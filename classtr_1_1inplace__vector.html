@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1inp
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::inplace_vector&lt; Element, Capacity &gt; Class Template Reference</div></div>
+  <div class="headertitle"><div class="title">tr::inplace_vector&lt; Element, Capacity &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__containers.html">Containers</a> &raquo; <a class="el" href="group__inplace__vector.html">Inplace vector</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -132,8 +132,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1inp
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> Capacity&gt;<br />
 requires std::is_nothrow_destructible_v&lt;Element&gt;<br />
 class tr::inplace_vector&lt; Element, Capacity &gt;</div><p>Inplace-allocated, fixed-capacity vector. </p>
-<p><span class="tt"><a class="el" href="classtr_1_1inplace__vector.html" title="Inplace-allocated, fixed-capacity vector.">tr::inplace_vector</a></span> mirrors the interace of a standard vector, but its elements are stored inplace within the object.</p>
-<p>Instances of <span class="tt"><a class="el" href="classtr_1_1inplace__vector.html" title="Inplace-allocated, fixed-capacity vector.">tr::inplace_vector</a></span> are copyable if <span class="tt">Element</span> is copyable and movable if <span class="tt">Element</span> is movable. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
+<p><span class="tt"><a class="el" href="classtr_1_1inplace__vector.html" title="Inplace-allocated, fixed-capacity vector.">tr::inplace_vector</a></span> mirrors the interace of <span class="tt">std::vector</span>, but its elements are stored inplace within the object. This eliminates any overhead or allocation uncertainty associated with dynamic allocation, but caps the maximum capacity of the container.</p>
+<p>The invalidation rules of <span class="tt"><a class="el" href="classtr_1_1inplace__vector.html" title="Inplace-allocated, fixed-capacity vector.">tr::inplace_vector</a></span> largely mirror those of <span class="tt">std::vector</span>, but without the total invalidation when <span class="tt">std::vector</span> has to reallocate its buffer. The only exception to this is that moving <span class="tt"><a class="el" href="classtr_1_1inplace__vector.html" title="Inplace-allocated, fixed-capacity vector.">tr::inplace_vector</a></span> is done in linear time, as it must move every element of the vector. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Element</td><td>Type of the elements of the vector. </td></tr>
     <tr><td class="paramname">Capacity</td><td>Maximum capacity of the vector. </td></tr>
@@ -150,7 +150,8 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:a0e33d7b81ecca075b2cc1262ca2a6787" id="r_a0e33d7b81ecca075b2cc1262ca2a6787"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a0e33d7b81ecca075b2cc1262ca2a6787">size_type</a> = <a class="el" href="namespacetr.html#a986fe14e263de48cad2eafa264faaf25">size_type_t</a>&lt;Capacity&gt;</td></tr>
+<tr id="pub-types-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Container traits</div></td></tr>
+<tr class="memitem:a0e33d7b81ecca075b2cc1262ca2a6787" id="r_a0e33d7b81ecca075b2cc1262ca2a6787"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a0e33d7b81ecca075b2cc1262ca2a6787">size_type</a> = <a class="el" href="group__meta.html#ga986fe14e263de48cad2eafa264faaf25">size_type_t</a>&lt;Capacity&gt;</td></tr>
 <tr class="memdesc:a0e33d7b81ecca075b2cc1262ca2a6787"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size type used by the container.  <br /></td></tr>
 <tr class="memitem:a292abc7c5ee84a43b19e9a4db7bcda1b" id="r_a292abc7c5ee84a43b19e9a4db7bcda1b"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a292abc7c5ee84a43b19e9a4db7bcda1b">difference_type</a> = std::ptrdiff_t</td></tr>
 <tr class="memdesc:a292abc7c5ee84a43b19e9a4db7bcda1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Difference type used by the container.  <br /></td></tr>
@@ -171,134 +172,135 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:a2719c2828368b3621a2b9b5a1ccb586a" id="r_a2719c2828368b3621a2b9b5a1ccb586a"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a2719c2828368b3621a2b9b5a1ccb586a">inplace_vector</a> () noexcept=default</td></tr>
-<tr class="memdesc:a2719c2828368b3621a2b9b5a1ccb586a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates an empty vector.  <br /></td></tr>
+<tr class="memdesc:a2719c2828368b3621a2b9b5a1ccb586a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an empty vector.  <br /></td></tr>
 <tr class="memitem:a3c139cf7496dde7c60fee7a46e30a1eb" id="r_a3c139cf7496dde7c60fee7a46e30a1eb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3c139cf7496dde7c60fee7a46e30a1eb">inplace_vector</a> (<a class="el" href="#a0e33d7b81ecca075b2cc1262ca2a6787">size_type</a> size) noexcept(std::is_nothrow_default_constructible_v&lt; Element &gt;)</td></tr>
-<tr class="memdesc:a3c139cf7496dde7c60fee7a46e30a1eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a vector with a certain number of default-initialized values.  <br /></td></tr>
+<tr class="memdesc:a3c139cf7496dde7c60fee7a46e30a1eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a vector with a default-initialized elements.  <br /></td></tr>
 <tr class="memitem:a6756b9bb4772be9bce98be8343086dff" id="r_a6756b9bb4772be9bce98be8343086dff"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6756b9bb4772be9bce98be8343086dff">inplace_vector</a> (<a class="el" href="#a0e33d7b81ecca075b2cc1262ca2a6787">size_type</a> size, const Element &amp;value) noexcept(std::is_nothrow_copy_constructible_v&lt; Element &gt;)</td></tr>
-<tr class="memdesc:a6756b9bb4772be9bce98be8343086dff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a vector with a certain number of copies of a value.  <br /></td></tr>
+<tr class="memdesc:a6756b9bb4772be9bce98be8343086dff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a vector with copied elements.  <br /></td></tr>
 <tr class="memitem:a05f118fb56e1fd041c8a5aebbf2a3b9d" id="r_a05f118fb56e1fd041c8a5aebbf2a3b9d"><td class="memTemplParams" colspan="2">template&lt;forward_iterator_to&lt; Element &gt; Iterator, std::sentinel_for&lt; Iterator &gt; Sentinel&gt; </td></tr>
 <tr class="memitem:a05f118fb56e1fd041c8a5aebbf2a3b9d template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a05f118fb56e1fd041c8a5aebbf2a3b9d">inplace_vector</a> (Iterator first, Sentinel last) noexcept(nothrow_forward_iterator_to&lt; Iterator, Element &gt;)</td></tr>
-<tr class="memdesc:a05f118fb56e1fd041c8a5aebbf2a3b9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a vector from an iterator pair.  <br /></td></tr>
+<tr class="memdesc:a05f118fb56e1fd041c8a5aebbf2a3b9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a vector by copying from a range of elements.  <br /></td></tr>
 <tr class="memitem:ae4dab13b056a8c49c48d4e4c625a017d" id="r_ae4dab13b056a8c49c48d4e4c625a017d"><td class="memTemplParams" colspan="2">template&lt;forward_range_to&lt; Element &gt; Range&gt; </td></tr>
 <tr class="memitem:ae4dab13b056a8c49c48d4e4c625a017d template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae4dab13b056a8c49c48d4e4c625a017d">inplace_vector</a> (Range &amp;&amp;range) noexcept(nothrow_forward_range_to&lt; Range, Element &gt;)</td></tr>
-<tr class="memdesc:ae4dab13b056a8c49c48d4e4c625a017d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a vector from a range.  <br /></td></tr>
-<tr class="memitem:af1a384c36d8365565160b9a4cbf587a2" id="r_af1a384c36d8365565160b9a4cbf587a2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af1a384c36d8365565160b9a4cbf587a2">inplace_vector</a> (std::initializer_list&lt; Element &gt; init) noexcept(std::is_nothrow_copy_constructible_v&lt; Element &gt;)</td></tr>
-<tr class="memdesc:af1a384c36d8365565160b9a4cbf587a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a vector from an initializer list.  <br /></td></tr>
+<tr class="memdesc:ae4dab13b056a8c49c48d4e4c625a017d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a vector by copying from a range of elements.  <br /></td></tr>
+<tr class="memitem:a875130b7736eed44da9c0888db694ddc" id="r_a875130b7736eed44da9c0888db694ddc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a875130b7736eed44da9c0888db694ddc">inplace_vector</a> (std::initializer_list&lt; Element &gt; list) noexcept(std::is_nothrow_copy_constructible_v&lt; Element &gt;)</td></tr>
+<tr class="memdesc:a875130b7736eed44da9c0888db694ddc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a vector by copying elements from an initializer list.  <br /></td></tr>
 <tr class="memitem:a788d420b45bd5cf342f0a09cf74a62e3" id="r_a788d420b45bd5cf342f0a09cf74a62e3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a788d420b45bd5cf342f0a09cf74a62e3">inplace_vector</a> (const inplace_vector &amp;rhs) noexcept(std::is_nothrow_copy_constructible_v&lt; Element &gt;)</td></tr>
-<tr class="memdesc:a788d420b45bd5cf342f0a09cf74a62e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies a vector.  <br /></td></tr>
-<tr class="memitem:a6521833861f92dab3b310c445f9ec940" id="r_a6521833861f92dab3b310c445f9ec940"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6521833861f92dab3b310c445f9ec940">inplace_vector</a> (inplace_vector &amp;&amp;rhs) noexcept(std::is_nothrow_move_constructible_v&lt; Element &gt;)</td></tr>
-<tr class="memdesc:a6521833861f92dab3b310c445f9ec940"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves a vector.  <br /></td></tr>
-<tr class="memitem:a5a3c98e26b14dae4cbd9e1b3944a0378" id="r_a5a3c98e26b14dae4cbd9e1b3944a0378"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5a3c98e26b14dae4cbd9e1b3944a0378">~inplace_vector</a> () noexcept</td></tr>
-<tr class="memdesc:a5a3c98e26b14dae4cbd9e1b3944a0378"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the vector.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Assignment operators</div></td></tr>
+<tr class="memdesc:a788d420b45bd5cf342f0a09cf74a62e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a vector by copying elements from another vector.  <br /></td></tr>
 <tr class="memitem:a752be38821c8f2ffeed3f11737871d38" id="r_a752be38821c8f2ffeed3f11737871d38"><td class="memItemLeft"><a class="el" href="#a2719c2828368b3621a2b9b5a1ccb586a">inplace_vector</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a752be38821c8f2ffeed3f11737871d38">operator=</a> (const <a class="el" href="#a2719c2828368b3621a2b9b5a1ccb586a">inplace_vector</a> &amp;rhs) noexcept(std::is_nothrow_copy_constructible_v&lt; Element &gt;)</td></tr>
-<tr class="memdesc:a752be38821c8f2ffeed3f11737871d38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy-assigns an inplace vector.  <br /></td></tr>
+<tr class="memdesc:a752be38821c8f2ffeed3f11737871d38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the contents of the vector with a copy of those from another vector.  <br /></td></tr>
+<tr class="memitem:a6521833861f92dab3b310c445f9ec940" id="r_a6521833861f92dab3b310c445f9ec940"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6521833861f92dab3b310c445f9ec940">inplace_vector</a> (inplace_vector &amp;&amp;rhs) noexcept(std::is_nothrow_move_constructible_v&lt; Element &gt;)</td></tr>
+<tr class="memdesc:a6521833861f92dab3b310c445f9ec940"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a vector by moving elements from another vector.  <br /></td></tr>
 <tr class="memitem:a8ccf86fa77d5d5f4347b12eceadd34c4" id="r_a8ccf86fa77d5d5f4347b12eceadd34c4"><td class="memItemLeft"><a class="el" href="#a2719c2828368b3621a2b9b5a1ccb586a">inplace_vector</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8ccf86fa77d5d5f4347b12eceadd34c4">operator=</a> (<a class="el" href="#a2719c2828368b3621a2b9b5a1ccb586a">inplace_vector</a> &amp;&amp;rhs) noexcept(std::is_nothrow_move_constructible_v&lt; Element &gt;)</td></tr>
-<tr class="memdesc:a8ccf86fa77d5d5f4347b12eceadd34c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move-assigns an inplace vector.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Access</div></td></tr>
+<tr class="memdesc:a8ccf86fa77d5d5f4347b12eceadd34c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the contents of the vector with those moved from another vector.  <br /></td></tr>
+<tr class="memitem:aed1602b2ac71a7622c683ccc69217526" id="r_aed1602b2ac71a7622c683ccc69217526"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aed1602b2ac71a7622c683ccc69217526">~inplace_vector</a> () noexcept=default</td></tr>
+<tr class="memdesc:aed1602b2ac71a7622c683ccc69217526"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the vector and all remaining elements in it.  <br /></td></tr>
+<tr class="memitem:ab53c7c56230326b9ff5a97788acdd56c" id="r_ab53c7c56230326b9ff5a97788acdd56c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab53c7c56230326b9ff5a97788acdd56c">~inplace_vector</a> () noexcept</td></tr>
+<tr class="memdesc:ab53c7c56230326b9ff5a97788acdd56c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the vector and all remaining elements in it.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Element access</div></td></tr>
 <tr class="memitem:a59b3b67205fd025f68d5c5b285568165" id="r_a59b3b67205fd025f68d5c5b285568165"><td class="memItemLeft"><a class="el" href="#af661d5042c4a5389b79594782366ccdb">reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a59b3b67205fd025f68d5c5b285568165">at</a> (<a class="el" href="#a0e33d7b81ecca075b2cc1262ca2a6787">size_type</a> offset) noexcept</td></tr>
-<tr class="memdesc:a59b3b67205fd025f68d5c5b285568165"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a reference to a value in the vector.  <br /></td></tr>
+<tr class="memdesc:a59b3b67205fd025f68d5c5b285568165"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to an element in the vector.  <br /></td></tr>
 <tr class="memitem:ad906680777efe992ee410119f1edeba4" id="r_ad906680777efe992ee410119f1edeba4"><td class="memItemLeft"><a class="el" href="#a8119a36364a31b74ff2d464a3e8250d6">const_reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad906680777efe992ee410119f1edeba4">at</a> (<a class="el" href="#a0e33d7b81ecca075b2cc1262ca2a6787">size_type</a> offset) const noexcept</td></tr>
-<tr class="memdesc:ad906680777efe992ee410119f1edeba4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a reference to a value in the vector.  <br /></td></tr>
+<tr class="memdesc:ad906680777efe992ee410119f1edeba4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to an element in the vector.  <br /></td></tr>
 <tr class="memitem:a93adefcb7bc19875b0e1faa43cdb3dd5" id="r_a93adefcb7bc19875b0e1faa43cdb3dd5"><td class="memItemLeft"><a class="el" href="#af661d5042c4a5389b79594782366ccdb">reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a93adefcb7bc19875b0e1faa43cdb3dd5">operator[]</a> (<a class="el" href="#a0e33d7b81ecca075b2cc1262ca2a6787">size_type</a> offset) noexcept</td></tr>
-<tr class="memdesc:a93adefcb7bc19875b0e1faa43cdb3dd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a reference to a value in the vector.  <br /></td></tr>
+<tr class="memdesc:a93adefcb7bc19875b0e1faa43cdb3dd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to an element in the vector.  <br /></td></tr>
 <tr class="memitem:abe0878ea6c83f7c20204067333a43e56" id="r_abe0878ea6c83f7c20204067333a43e56"><td class="memItemLeft"><a class="el" href="#a8119a36364a31b74ff2d464a3e8250d6">const_reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#abe0878ea6c83f7c20204067333a43e56">operator[]</a> (<a class="el" href="#a0e33d7b81ecca075b2cc1262ca2a6787">size_type</a> offset) const noexcept</td></tr>
-<tr class="memdesc:abe0878ea6c83f7c20204067333a43e56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a reference to a value in the vector.  <br /></td></tr>
+<tr class="memdesc:abe0878ea6c83f7c20204067333a43e56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to an element in the vector.  <br /></td></tr>
 <tr class="memitem:a9e1120f951abfc8baf67de44ffd4593e" id="r_a9e1120f951abfc8baf67de44ffd4593e"><td class="memItemLeft"><a class="el" href="#af661d5042c4a5389b79594782366ccdb">reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9e1120f951abfc8baf67de44ffd4593e">front</a> () noexcept</td></tr>
-<tr class="memdesc:a9e1120f951abfc8baf67de44ffd4593e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a reference to the first value in the vector.  <br /></td></tr>
+<tr class="memdesc:a9e1120f951abfc8baf67de44ffd4593e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the first element in the vector.  <br /></td></tr>
 <tr class="memitem:a247562b0a56483cb4ab8249635fb94d6" id="r_a247562b0a56483cb4ab8249635fb94d6"><td class="memItemLeft"><a class="el" href="#a8119a36364a31b74ff2d464a3e8250d6">const_reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a247562b0a56483cb4ab8249635fb94d6">front</a> () const noexcept</td></tr>
-<tr class="memdesc:a247562b0a56483cb4ab8249635fb94d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a reference to the first value in the vector.  <br /></td></tr>
+<tr class="memdesc:a247562b0a56483cb4ab8249635fb94d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the first element in the vector.  <br /></td></tr>
 <tr class="memitem:aacafe161766613a2945b300ea2f2fc38" id="r_aacafe161766613a2945b300ea2f2fc38"><td class="memItemLeft"><a class="el" href="#af661d5042c4a5389b79594782366ccdb">reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#aacafe161766613a2945b300ea2f2fc38">back</a> () noexcept</td></tr>
-<tr class="memdesc:aacafe161766613a2945b300ea2f2fc38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a reference to the last value in the vector.  <br /></td></tr>
+<tr class="memdesc:aacafe161766613a2945b300ea2f2fc38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the last element in the vector.  <br /></td></tr>
 <tr class="memitem:a8f252dc8b2b2583ccfdd8ee15869107e" id="r_a8f252dc8b2b2583ccfdd8ee15869107e"><td class="memItemLeft"><a class="el" href="#a8119a36364a31b74ff2d464a3e8250d6">const_reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8f252dc8b2b2583ccfdd8ee15869107e">back</a> () const noexcept</td></tr>
-<tr class="memdesc:a8f252dc8b2b2583ccfdd8ee15869107e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a reference to the last value in the vector.  <br /></td></tr>
+<tr class="memdesc:a8f252dc8b2b2583ccfdd8ee15869107e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the last element in the vector.  <br /></td></tr>
 <tr class="memitem:a215fbb2a0c05aeb4838071a81beab301" id="r_a215fbb2a0c05aeb4838071a81beab301"><td class="memItemLeft"><a class="el" href="#ad47c83e84d5a48647d3b4b1eb2ff82d3">pointer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a215fbb2a0c05aeb4838071a81beab301">data</a> () noexcept</td></tr>
-<tr class="memdesc:a215fbb2a0c05aeb4838071a81beab301"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a pointer to the data of the vector.  <br /></td></tr>
+<tr class="memdesc:a215fbb2a0c05aeb4838071a81beab301"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer to the data of the vector.  <br /></td></tr>
 <tr class="memitem:ad103928cf9f7c81204cb9cb8f2ea3481" id="r_ad103928cf9f7c81204cb9cb8f2ea3481"><td class="memItemLeft"><a class="el" href="#a2c341faff0f835804b3bb1e7814adb12">const_pointer</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad103928cf9f7c81204cb9cb8f2ea3481">data</a> () const noexcept</td></tr>
-<tr class="memdesc:ad103928cf9f7c81204cb9cb8f2ea3481"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a pointer to the data of the vector.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Iterators</div></td></tr>
+<tr class="memdesc:ad103928cf9f7c81204cb9cb8f2ea3481"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer to the data of the vector.  <br /></td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Iterators</div></td></tr>
 <tr class="memitem:a96072a72f3820ff9a8b82adc0d6bda97" id="r_a96072a72f3820ff9a8b82adc0d6bda97"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a96072a72f3820ff9a8b82adc0d6bda97">begin</a> () noexcept</td></tr>
-<tr class="memdesc:a96072a72f3820ff9a8b82adc0d6bda97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator to the beginning of the vector.  <br /></td></tr>
+<tr class="memdesc:a96072a72f3820ff9a8b82adc0d6bda97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an iterator to the beginning of the vector.  <br /></td></tr>
 <tr class="memitem:a8ea7874afee48d4ea9038eee69f21a12" id="r_a8ea7874afee48d4ea9038eee69f21a12"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1const__iterator.html">const_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8ea7874afee48d4ea9038eee69f21a12">begin</a> () const noexcept</td></tr>
-<tr class="memdesc:a8ea7874afee48d4ea9038eee69f21a12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator to the beginning of the vector.  <br /></td></tr>
+<tr class="memdesc:a8ea7874afee48d4ea9038eee69f21a12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an iterator to the beginning of the vector.  <br /></td></tr>
 <tr class="memitem:a2e32f236ddb0f516ef54bf0b0a4883f0" id="r_a2e32f236ddb0f516ef54bf0b0a4883f0"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1const__iterator.html">const_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2e32f236ddb0f516ef54bf0b0a4883f0">cbegin</a> () const noexcept</td></tr>
-<tr class="memdesc:a2e32f236ddb0f516ef54bf0b0a4883f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator to the beginning of the vector.  <br /></td></tr>
+<tr class="memdesc:a2e32f236ddb0f516ef54bf0b0a4883f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an iterator to the beginning of the vector.  <br /></td></tr>
 <tr class="memitem:a628254145532a6711e6cc9fa0f339f11" id="r_a628254145532a6711e6cc9fa0f339f11"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11">end</a> () noexcept</td></tr>
-<tr class="memdesc:a628254145532a6711e6cc9fa0f339f11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator to the end of the vector.  <br /></td></tr>
+<tr class="memdesc:a628254145532a6711e6cc9fa0f339f11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an iterator to the end of the vector.  <br /></td></tr>
 <tr class="memitem:a36f64b5a0a3c78cd5d57e4a54bb47425" id="r_a36f64b5a0a3c78cd5d57e4a54bb47425"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1const__iterator.html">const_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a36f64b5a0a3c78cd5d57e4a54bb47425">end</a> () const noexcept</td></tr>
-<tr class="memdesc:a36f64b5a0a3c78cd5d57e4a54bb47425"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator to the end of the vector.  <br /></td></tr>
+<tr class="memdesc:a36f64b5a0a3c78cd5d57e4a54bb47425"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an iterator to the end of the vector.  <br /></td></tr>
 <tr class="memitem:a8152dada336c134c8f98b56dc2ce1abf" id="r_a8152dada336c134c8f98b56dc2ce1abf"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1const__iterator.html">const_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8152dada336c134c8f98b56dc2ce1abf">cend</a> () const noexcept</td></tr>
-<tr class="memdesc:a8152dada336c134c8f98b56dc2ce1abf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator to the end of the vector.  <br /></td></tr>
+<tr class="memdesc:a8152dada336c134c8f98b56dc2ce1abf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an iterator to the end of the vector.  <br /></td></tr>
 <tr class="memitem:a2b70a5361e58bbaccf6b26f2ba66eaa3" id="r_a2b70a5361e58bbaccf6b26f2ba66eaa3"><td class="memItemLeft"><a class="el" href="#a4781dbcba91b8b2ab025d98fdbfc046f">reverse_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2b70a5361e58bbaccf6b26f2ba66eaa3">rbegin</a> () noexcept</td></tr>
-<tr class="memdesc:a2b70a5361e58bbaccf6b26f2ba66eaa3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator to the reverse beginning of the vector.  <br /></td></tr>
+<tr class="memdesc:a2b70a5361e58bbaccf6b26f2ba66eaa3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an iterator to the reverse beginning of the vector.  <br /></td></tr>
 <tr class="memitem:a9dd5bc8ae67f2b08f0b9b92c31b7bd93" id="r_a9dd5bc8ae67f2b08f0b9b92c31b7bd93"><td class="memItemLeft"><a class="el" href="#a992ae383f79d35e66ded8866f4ccab2e">const_reverse_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9dd5bc8ae67f2b08f0b9b92c31b7bd93">rbegin</a> () const noexcept</td></tr>
-<tr class="memdesc:a9dd5bc8ae67f2b08f0b9b92c31b7bd93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator to the reverse beginning of the vector.  <br /></td></tr>
+<tr class="memdesc:a9dd5bc8ae67f2b08f0b9b92c31b7bd93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an iterator to the reverse beginning of the vector.  <br /></td></tr>
 <tr class="memitem:a02ee6b2d22b1145ae496fecbd297b4f7" id="r_a02ee6b2d22b1145ae496fecbd297b4f7"><td class="memItemLeft"><a class="el" href="#a992ae383f79d35e66ded8866f4ccab2e">const_reverse_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a02ee6b2d22b1145ae496fecbd297b4f7">crbegin</a> () const noexcept</td></tr>
-<tr class="memdesc:a02ee6b2d22b1145ae496fecbd297b4f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator to the reverse beginning of the vector.  <br /></td></tr>
+<tr class="memdesc:a02ee6b2d22b1145ae496fecbd297b4f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an iterator to the reverse beginning of the vector.  <br /></td></tr>
 <tr class="memitem:ad04df5aa7060ad53266a76b20b21685a" id="r_ad04df5aa7060ad53266a76b20b21685a"><td class="memItemLeft"><a class="el" href="#a4781dbcba91b8b2ab025d98fdbfc046f">reverse_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad04df5aa7060ad53266a76b20b21685a">rend</a> () noexcept</td></tr>
-<tr class="memdesc:ad04df5aa7060ad53266a76b20b21685a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator to the reverse end of the vector.  <br /></td></tr>
+<tr class="memdesc:ad04df5aa7060ad53266a76b20b21685a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an iterator to the reverse end of the vector.  <br /></td></tr>
 <tr class="memitem:abdbb5cf64fac310750156fe88764b150" id="r_abdbb5cf64fac310750156fe88764b150"><td class="memItemLeft"><a class="el" href="#a992ae383f79d35e66ded8866f4ccab2e">const_reverse_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#abdbb5cf64fac310750156fe88764b150">rend</a> () const noexcept</td></tr>
-<tr class="memdesc:abdbb5cf64fac310750156fe88764b150"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator to the reverse end of the vector.  <br /></td></tr>
+<tr class="memdesc:abdbb5cf64fac310750156fe88764b150"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an iterator to the reverse end of the vector.  <br /></td></tr>
 <tr class="memitem:affe7c3955f1507a863cac7f40192b255" id="r_affe7c3955f1507a863cac7f40192b255"><td class="memItemLeft"><a class="el" href="#a992ae383f79d35e66ded8866f4ccab2e">const_reverse_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#affe7c3955f1507a863cac7f40192b255">crend</a> () const noexcept</td></tr>
-<tr class="memdesc:affe7c3955f1507a863cac7f40192b255"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator to the reverse end of the vector.  <br /></td></tr>
-<tr id="pub-methods-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Manipulation</div></td></tr>
+<tr class="memdesc:affe7c3955f1507a863cac7f40192b255"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an iterator to the reverse end of the vector.  <br /></td></tr>
+<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Modifiers</div></td></tr>
 <tr class="memitem:a82d004eae43b6ba5d93935a143d47b04" id="r_a82d004eae43b6ba5d93935a143d47b04"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a82d004eae43b6ba5d93935a143d47b04">clear</a> () noexcept</td></tr>
-<tr class="memdesc:a82d004eae43b6ba5d93935a143d47b04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Erases all values from the vector.  <br /></td></tr>
+<tr class="memdesc:a82d004eae43b6ba5d93935a143d47b04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Erases all elements from the vector.  <br /></td></tr>
 <tr class="memitem:ac4765a9ec94378006fc66f21a6452327" id="r_ac4765a9ec94378006fc66f21a6452327"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac4765a9ec94378006fc66f21a6452327">insert</a> (<a class="el" href="structtr_1_1inplace__vector_1_1const__iterator.html">const_iterator</a> where, const Element &amp;value) noexcept(std::is_nothrow_move_constructible_v&lt; Element &gt; &amp;&amp;std::is_nothrow_move_assignable_v&lt; Element &gt; &amp;&amp;std::is_nothrow_copy_constructible_v&lt; Element &gt;)</td></tr>
-<tr class="memdesc:ac4765a9ec94378006fc66f21a6452327"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts a value into the vector.  <br /></td></tr>
+<tr class="memdesc:ac4765a9ec94378006fc66f21a6452327"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts an element into the vector.  <br /></td></tr>
 <tr class="memitem:a406d86451ec0b99bbf4fd7559798ef72" id="r_a406d86451ec0b99bbf4fd7559798ef72"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a406d86451ec0b99bbf4fd7559798ef72">insert</a> (<a class="el" href="structtr_1_1inplace__vector_1_1const__iterator.html">const_iterator</a> where, Element &amp;&amp;value) noexcept(std::is_nothrow_move_constructible_v&lt; Element &gt; &amp;&amp;std::is_nothrow_move_assignable_v&lt; Element &gt;)</td></tr>
-<tr class="memdesc:a406d86451ec0b99bbf4fd7559798ef72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts a value into the vector.  <br /></td></tr>
+<tr class="memdesc:a406d86451ec0b99bbf4fd7559798ef72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts an element into the vector.  <br /></td></tr>
 <tr class="memitem:a6721d5e1ba15f32ed15f0472d0af20ef" id="r_a6721d5e1ba15f32ed15f0472d0af20ef"><td class="memTemplParams" colspan="2">template&lt;forward_iterator_to&lt; Element &gt; Iterator, std::sentinel_for&lt; Iterator &gt; Sentinel&gt; <br />
 requires std::move_constructible&lt;Element&gt; &amp;&amp; std::is_move_assignable_v&lt;Element&gt;</td></tr>
 <tr class="memitem:a6721d5e1ba15f32ed15f0472d0af20ef template"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6721d5e1ba15f32ed15f0472d0af20ef">insert</a> (<a class="el" href="structtr_1_1inplace__vector_1_1const__iterator.html">const_iterator</a> where, Iterator first, Sentinel last) noexcept(std::is_nothrow_move_constructible_v&lt; Element &gt; &amp;&amp;std::is_nothrow_move_assignable_v&lt; Element &gt; &amp;&amp;nothrow_forward_iterator_to&lt; Iterator, Element &gt;)</td></tr>
-<tr class="memdesc:a6721d5e1ba15f32ed15f0472d0af20ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts an iterator pair range into the string.  <br /></td></tr>
+<tr class="memdesc:a6721d5e1ba15f32ed15f0472d0af20ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts a range of elements into the vector.  <br /></td></tr>
 <tr class="memitem:a0a25dcb9686d999f42e113d94e59bf39" id="r_a0a25dcb9686d999f42e113d94e59bf39"><td class="memTemplParams" colspan="2">template&lt;forward_range_to&lt; Element &gt; Range&gt; <br />
 requires std::move_constructible&lt;Element&gt; &amp;&amp; std::is_move_assignable_v&lt;Element&gt;</td></tr>
 <tr class="memitem:a0a25dcb9686d999f42e113d94e59bf39 template"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0a25dcb9686d999f42e113d94e59bf39">insert</a> (<a class="el" href="structtr_1_1inplace__vector_1_1const__iterator.html">const_iterator</a> where, Range &amp;&amp;range) noexcept(std::is_nothrow_move_constructible_v&lt; Element &gt; &amp;&amp;std::is_nothrow_move_assignable_v&lt; Element &gt; &amp;&amp;nothrow_forward_range_to&lt; Range, Element &gt;)</td></tr>
-<tr class="memdesc:a0a25dcb9686d999f42e113d94e59bf39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts a range into the string.  <br /></td></tr>
-<tr class="memitem:a4e85166b960d1a0c636882d4ad36b42f" id="r_a4e85166b960d1a0c636882d4ad36b42f"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4e85166b960d1a0c636882d4ad36b42f">insert</a> (<a class="el" href="structtr_1_1inplace__vector_1_1const__iterator.html">const_iterator</a> where, std::initializer_list&lt; Element &gt; init) noexcept(std::is_nothrow_move_constructible_v&lt; Element &gt; &amp;&amp;std::is_nothrow_move_assignable_v&lt; Element &gt; &amp;&amp;std::is_nothrow_copy_constructible_v&lt; Element &gt;)</td></tr>
-<tr class="memdesc:a4e85166b960d1a0c636882d4ad36b42f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts an initializer list into the string.  <br /></td></tr>
+<tr class="memdesc:a0a25dcb9686d999f42e113d94e59bf39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies a range of elements into the vector.  <br /></td></tr>
+<tr class="memitem:a8c25424b515fb2d85faa09c350399cb1" id="r_a8c25424b515fb2d85faa09c350399cb1"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8c25424b515fb2d85faa09c350399cb1">insert</a> (<a class="el" href="structtr_1_1inplace__vector_1_1const__iterator.html">const_iterator</a> where, std::initializer_list&lt; Element &gt; list) noexcept(std::is_nothrow_move_constructible_v&lt; Element &gt; &amp;&amp;std::is_nothrow_move_assignable_v&lt; Element &gt; &amp;&amp;std::is_nothrow_copy_constructible_v&lt; Element &gt;)</td></tr>
+<tr class="memdesc:a8c25424b515fb2d85faa09c350399cb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies elements from an initializer list into the vector.  <br /></td></tr>
 <tr class="memitem:a6b3755e7e74abfcd519cafca9f474e68" id="r_a6b3755e7e74abfcd519cafca9f474e68"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
 requires std::move_constructible&lt;Element&gt; &amp;&amp; std::is_move_assignable_v&lt;Element&gt; &amp;&amp; std::constructible_from&lt;Element, Args...&gt;</td></tr>
 <tr class="memitem:a6b3755e7e74abfcd519cafca9f474e68 template"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6b3755e7e74abfcd519cafca9f474e68">emplace</a> (<a class="el" href="structtr_1_1inplace__vector_1_1const__iterator.html">const_iterator</a> where, Args &amp;&amp;... args) noexcept(std::is_nothrow_move_constructible_v&lt; Element &gt; &amp;&amp;std::is_nothrow_move_assignable_v&lt; Element &gt; &amp;&amp;std::is_nothrow_constructible_v&lt; Element, Args... &gt;)</td></tr>
-<tr class="memdesc:a6b3755e7e74abfcd519cafca9f474e68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emplaces a value in the vector.  <br /></td></tr>
+<tr class="memdesc:a6b3755e7e74abfcd519cafca9f474e68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emplaces an element in the vector.  <br /></td></tr>
 <tr class="memitem:ab8170f8303f8d9944affde339de76258" id="r_ab8170f8303f8d9944affde339de76258"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab8170f8303f8d9944affde339de76258">erase</a> (<a class="el" href="structtr_1_1inplace__vector_1_1const__iterator.html">const_iterator</a> where) noexcept(std::is_nothrow_move_assignable_v&lt; Element &gt;)</td></tr>
-<tr class="memdesc:ab8170f8303f8d9944affde339de76258"><td class="mdescLeft">&#160;</td><td class="mdescRight">Erases a value from the vector.  <br /></td></tr>
+<tr class="memdesc:ab8170f8303f8d9944affde339de76258"><td class="mdescLeft">&#160;</td><td class="mdescRight">Erases an element from the vector.  <br /></td></tr>
 <tr class="memitem:ad162c1656df0bc69551d7c050ef75915" id="r_ad162c1656df0bc69551d7c050ef75915"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad162c1656df0bc69551d7c050ef75915">erase</a> (<a class="el" href="structtr_1_1inplace__vector_1_1const__iterator.html">const_iterator</a> first, <a class="el" href="structtr_1_1inplace__vector_1_1const__iterator.html">const_iterator</a> last) noexcept(std::is_nothrow_move_assignable_v&lt; Element &gt;)</td></tr>
-<tr class="memdesc:ad162c1656df0bc69551d7c050ef75915"><td class="mdescLeft">&#160;</td><td class="mdescRight">Erases a range of values from the vector.  <br /></td></tr>
+<tr class="memdesc:ad162c1656df0bc69551d7c050ef75915"><td class="mdescLeft">&#160;</td><td class="mdescRight">Erases a range of elements from the vector.  <br /></td></tr>
 <tr class="memitem:aaeb6f77def0dfaebdf70f12fb8fe0092" id="r_aaeb6f77def0dfaebdf70f12fb8fe0092"><td class="memItemLeft"><a class="el" href="#af661d5042c4a5389b79594782366ccdb">reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#aaeb6f77def0dfaebdf70f12fb8fe0092">push_back</a> (const Element &amp;value) noexcept(std::is_nothrow_copy_constructible_v&lt; Element &gt;)</td></tr>
-<tr class="memdesc:aaeb6f77def0dfaebdf70f12fb8fe0092"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends a value to the vector.  <br /></td></tr>
+<tr class="memdesc:aaeb6f77def0dfaebdf70f12fb8fe0092"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends an element to the vector.  <br /></td></tr>
 <tr class="memitem:a1601df58cff514cab6af57b98f89a61c" id="r_a1601df58cff514cab6af57b98f89a61c"><td class="memItemLeft"><a class="el" href="#af661d5042c4a5389b79594782366ccdb">reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1601df58cff514cab6af57b98f89a61c">push_back</a> (Element &amp;&amp;value) noexcept(std::is_nothrow_move_constructible_v&lt; Element &gt;)</td></tr>
-<tr class="memdesc:a1601df58cff514cab6af57b98f89a61c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends a value to the vector.  <br /></td></tr>
+<tr class="memdesc:a1601df58cff514cab6af57b98f89a61c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends an element to the vector.  <br /></td></tr>
 <tr class="memitem:a82d92886591321e0f8f1d58730665550" id="r_a82d92886591321e0f8f1d58730665550"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; <br />
 requires std::constructible_from&lt;Element, Args...&gt;</td></tr>
 <tr class="memitem:a82d92886591321e0f8f1d58730665550 template"><td class="memItemLeft"><a class="el" href="#af661d5042c4a5389b79594782366ccdb">reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a82d92886591321e0f8f1d58730665550">emplace_back</a> (Args &amp;&amp;... args) noexcept(std::is_nothrow_constructible_v&lt; Element, Args... &gt;)</td></tr>
-<tr class="memdesc:a82d92886591321e0f8f1d58730665550"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emplaces a value at the end of the vector.  <br /></td></tr>
+<tr class="memdesc:a82d92886591321e0f8f1d58730665550"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emplaces an element at the end of the vector.  <br /></td></tr>
 <tr class="memitem:af4fafdd0b59d1e625117c4cca49fdaf0" id="r_af4fafdd0b59d1e625117c4cca49fdaf0"><td class="memTemplParams" colspan="2">template&lt;forward_iterator_to&lt; Element &gt; Iterator, std::sentinel_for&lt; Iterator &gt; Sentinel&gt; </td></tr>
 <tr class="memitem:af4fafdd0b59d1e625117c4cca49fdaf0 template"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#af4fafdd0b59d1e625117c4cca49fdaf0">append</a> (Iterator first, Sentinel last) noexcept(nothrow_forward_iterator_to&lt; Iterator, Element &gt;)</td></tr>
 <tr class="memdesc:af4fafdd0b59d1e625117c4cca49fdaf0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends an iterator pair range to the vector.  <br /></td></tr>
 <tr class="memitem:a2a28f0ef5bf7ea751def8526f71cd1c4" id="r_a2a28f0ef5bf7ea751def8526f71cd1c4"><td class="memTemplParams" colspan="2">template&lt;forward_range_to&lt; Element &gt; Range&gt; </td></tr>
 <tr class="memitem:a2a28f0ef5bf7ea751def8526f71cd1c4 template"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2a28f0ef5bf7ea751def8526f71cd1c4">append</a> (Range &amp;&amp;range) noexcept(nothrow_forward_range_to&lt; Range, Element &gt;)</td></tr>
-<tr class="memdesc:a2a28f0ef5bf7ea751def8526f71cd1c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends a range to the vector.  <br /></td></tr>
+<tr class="memdesc:a2a28f0ef5bf7ea751def8526f71cd1c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends a range of elements to the vector.  <br /></td></tr>
 <tr class="memitem:a9a58ac2dce70d8abdc2b3abe09711f04" id="r_a9a58ac2dce70d8abdc2b3abe09711f04"><td class="memItemLeft"><a class="el" href="structtr_1_1inplace__vector_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9a58ac2dce70d8abdc2b3abe09711f04">append</a> (std::initializer_list&lt; Element &gt; init) noexcept(std::is_nothrow_copy_constructible_v&lt; Element &gt;)</td></tr>
 <tr class="memdesc:a9a58ac2dce70d8abdc2b3abe09711f04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends an initializer list to the vector.  <br /></td></tr>
 <tr class="memitem:a33e8a0d7967989e01b9c4c83dddca46b" id="r_a33e8a0d7967989e01b9c4c83dddca46b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a33e8a0d7967989e01b9c4c83dddca46b">pop_back</a> () noexcept</td></tr>
-<tr class="memdesc:a33e8a0d7967989e01b9c4c83dddca46b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Erases a value from the end of the vector.  <br /></td></tr>
+<tr class="memdesc:a33e8a0d7967989e01b9c4c83dddca46b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Erases an element from the end of the vector.  <br /></td></tr>
 <tr class="memitem:a5a30ec33b176f736aad614b46649668b" id="r_a5a30ec33b176f736aad614b46649668b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5a30ec33b176f736aad614b46649668b">resize</a> (<a class="el" href="#a0e33d7b81ecca075b2cc1262ca2a6787">size_type</a> size) noexcept(std::is_nothrow_default_constructible_v&lt; Element &gt;)</td></tr>
-<tr class="memdesc:a5a30ec33b176f736aad614b46649668b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resizes the vector, default-constructing values if necessary.  <br /></td></tr>
+<tr class="memdesc:a5a30ec33b176f736aad614b46649668b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resizes the vector, default-constructing elements if necessary.  <br /></td></tr>
 <tr class="memitem:add3956cca5715dd2c719ad42ffec403c" id="r_add3956cca5715dd2c719ad42ffec403c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#add3956cca5715dd2c719ad42ffec403c">resize</a> (<a class="el" href="#a0e33d7b81ecca075b2cc1262ca2a6787">size_type</a> size, const Element &amp;value) noexcept(std::is_nothrow_copy_constructible_v&lt; Element &gt;)</td></tr>
-<tr class="memdesc:add3956cca5715dd2c719ad42ffec403c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resizes the vector, copy-constructing values if necessary.  <br /></td></tr>
+<tr class="memdesc:add3956cca5715dd2c719ad42ffec403c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resizes the vector, copy-constructing elements if necessary.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
-Size</h2></td></tr>
+Capacity</h2></td></tr>
 <tr class="memitem:acc0a40e0e9df5d4baaca98505ed03af3" id="r_acc0a40e0e9df5d4baaca98505ed03af3"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#acc0a40e0e9df5d4baaca98505ed03af3">empty</a> () const noexcept</td></tr>
-<tr class="memdesc:acc0a40e0e9df5d4baaca98505ed03af3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the vector is empty.  <br /></td></tr>
+<tr class="memdesc:acc0a40e0e9df5d4baaca98505ed03af3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the vector is empty.  <br /></td></tr>
 <tr class="memitem:a11adf06dd28743f1b5628bd31c957ca9" id="r_a11adf06dd28743f1b5628bd31c957ca9"><td class="memItemLeft">constexpr <a class="el" href="#a0e33d7b81ecca075b2cc1262ca2a6787">size_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a11adf06dd28743f1b5628bd31c957ca9">size</a> () const noexcept</td></tr>
-<tr class="memdesc:a11adf06dd28743f1b5628bd31c957ca9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the current size of the vector.  <br /></td></tr>
+<tr class="memdesc:a11adf06dd28743f1b5628bd31c957ca9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of elements in the vector.  <br /></td></tr>
 <tr class="memitem:a5a981f08912c32d23574acbaac87ce3b" id="r_a5a981f08912c32d23574acbaac87ce3b"><td class="memItemLeft">static constexpr <a class="el" href="#a0e33d7b81ecca075b2cc1262ca2a6787">size_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5a981f08912c32d23574acbaac87ce3b">max_size</a> () noexcept</td></tr>
-<tr class="memdesc:a5a981f08912c32d23574acbaac87ce3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the maximum capacity of the vector.  <br /></td></tr>
+<tr class="memdesc:a5a981f08912c32d23574acbaac87ce3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the maximum capacity of the vector.  <br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a0e33d7b81ecca075b2cc1262ca2a6787" name="a0e33d7b81ecca075b2cc1262ca2a6787"></a>
@@ -310,7 +312,7 @@ Size</h2></td></tr>
 template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> Capacity&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="classtr_1_1inplace__vector.html">tr::inplace_vector</a>&lt; Element, Capacity &gt;::size_type = <a class="el" href="namespacetr.html#a986fe14e263de48cad2eafa264faaf25">size_type_t</a>&lt;Capacity&gt;</td>
+          <td class="memname">using <a class="el" href="classtr_1_1inplace__vector.html">tr::inplace_vector</a>&lt; Element, Capacity &gt;::size_type = <a class="el" href="group__meta.html#ga986fe14e263de48cad2eafa264faaf25">size_type_t</a>&lt;Capacity&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -489,7 +491,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Creates an empty vector. </p>
+<p>Constructs an empty vector. </p>
 
 </div>
 </div>
@@ -518,13 +520,15 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Creates a vector with a certain number of default-initialized values. </p>
+<p>Constructs a vector with a default-initialized elements. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">size</td><td>Initial size of the vector. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">size</span> must not exceed the capacity of the vector. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to <span class="tt">size</span>. </dd></dl>
 
 </div>
 </div>
@@ -557,14 +561,16 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Creates a vector with a certain number of copies of a value. </p>
+<p>Constructs a vector with copied elements. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">size</td><td>Initial size of the vector. </td></tr>
-    <tr><td class="paramname">value</td><td>Value to initialize the values of the vector to. </td></tr>
+    <tr><td class="paramname">value</td><td>Value to initialize the elements of the vector with. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">size</span> must not exceed the capacity of the vector. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to <span class="tt">size</span>. </dd></dl>
 
 </div>
 </div>
@@ -599,7 +605,7 @@ template&lt;forward_iterator_to&lt; Element &gt; Iterator, std::sentinel_for&lt;
 </table>
 </div><div class="memdoc">
 
-<p>Creates a vector from an iterator pair. </p>
+<p>Constructs a vector by copying from a range of elements. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Iterator</td><td>Forward iterator type to an element convertible to <span class="tt">Element</span>. </td></tr>
@@ -609,12 +615,12 @@ template&lt;forward_iterator_to&lt; Element &gt; Iterator, std::sentinel_for&lt;
 </dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">first</td><td>Beginning iterator to the copied range. </td></tr>
-    <tr><td class="paramname">last</td><td>Ending iterator to the copied range. </td></tr>
+    <tr><td class="paramname">first,last</td><td>Pair of iterators defining the range of elements to copy from. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">std::ranges::distance(first, last)</span> must be less than or equal to <span class="tt">Capacity</span>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The size of <span class="tt">[first, last)</span> must not exceed the capacity of the vector. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the size of <span class="tt">[first, last)</span>. </dd></dl>
 
 </div>
 </div>
@@ -645,25 +651,26 @@ template&lt;forward_range_to&lt; Element &gt; Range&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Creates a vector from a range. </p>
+<p>Constructs a vector by copying from a range of elements. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Range</td><td>Forward range type to elements converible to <span class="tt">Element</span>. </td></tr>
+    <tr><td class="paramname">Range</td><td>Forward range type to elements convertible to <span class="tt">Element</span>. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">range</td><td>Range to copy into the vector. </td></tr>
+    <tr><td class="paramname">range</td><td>Range of elements to copy from. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">std::ranges::size(range)</span> must be less than or equal to <span class="tt">Capacity</span>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The size of <span class="tt">range</span> must not exceed the capacity of the vector. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the size of <span class="tt">range</span>. </dd></dl>
 
 </div>
 </div>
-<a id="af1a384c36d8365565160b9a4cbf587a2" name="af1a384c36d8365565160b9a4cbf587a2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af1a384c36d8365565160b9a4cbf587a2">&#9670;&#160;</a></span>inplace_vector() <span class="overload">[6/8]</span></h2>
+<a id="a875130b7736eed44da9c0888db694ddc" name="a875130b7736eed44da9c0888db694ddc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a875130b7736eed44da9c0888db694ddc">&#9670;&#160;</a></span>inplace_vector() <span class="overload">[6/8]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -676,7 +683,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
         <tr>
           <td class="memname"><a class="el" href="classtr_1_1inplace__vector.html">tr::inplace_vector</a>&lt; Element, Capacity &gt;::inplace_vector </td>
           <td>(</td>
-          <td class="paramtype">std::initializer_list&lt; Element &gt;</td>          <td class="paramname"><span class="paramname"><em>init</em></span></td><td>)</td>
+          <td class="paramtype">std::initializer_list&lt; Element &gt;</td>          <td class="paramname"><span class="paramname"><em>list</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -687,13 +694,15 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Creates a vector from an initializer list. </p>
+<p>Constructs a vector by copying elements from an initializer list. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">init</td><td>Initializer list of elements to copy into the vector. </td></tr>
+    <tr><td class="paramname">list</td><td>Initializer list of elements to copy from. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The size of <span class="tt">list</span> must not exceed the capacity of the vector. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the size of <span class="tt">list</span>. </dd></dl>
 
 </div>
 </div>
@@ -722,13 +731,14 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Copies a vector. </p>
+<p>Constructs a vector by copying elements from another vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">rhs</td><td>Vector to copy. </td></tr>
+    <tr><td class="paramname">rhs</td><td>Vector to copy from. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the size of <span class="tt">rhs</span>. </dd></dl>
 
 </div>
 </div>
@@ -757,18 +767,50 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Moves a vector. </p>
+<p>Constructs a vector by moving elements from another vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">rhs</td><td>Vector to move. The vector will be in a cleared state after this operation. </td></tr>
+    <tr><td class="paramname">rhs</td><td>Vector to move from. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Invalidation</dt><dd>All iterators (including <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span>) and references to elements previously stored in <span class="tt">rhs</span> are invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the size of <span class="tt">rhs</span>. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> will be left empty. </dd></dl>
 
 </div>
 </div>
-<a id="a5a3c98e26b14dae4cbd9e1b3944a0378" name="a5a3c98e26b14dae4cbd9e1b3944a0378"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5a3c98e26b14dae4cbd9e1b3944a0378">&#9670;&#160;</a></span>~inplace_vector()</h2>
+<a id="aed1602b2ac71a7622c683ccc69217526" name="aed1602b2ac71a7622c683ccc69217526"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed1602b2ac71a7622c683ccc69217526">&#9670;&#160;</a></span>~inplace_vector() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> Capacity&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtr_1_1inplace__vector.html">tr::inplace_vector</a>&lt; Element, Capacity &gt;::~<a class="el" href="#a2719c2828368b3621a2b9b5a1ccb586a">inplace_vector</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Destroys the vector and all remaining elements in it. </p>
+
+</div>
+</div>
+<a id="ab53c7c56230326b9ff5a97788acdd56c" name="ab53c7c56230326b9ff5a97788acdd56c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab53c7c56230326b9ff5a97788acdd56c">&#9670;&#160;</a></span>~inplace_vector() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -792,7 +834,8 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Destroys the vector. </p>
+<p>Destroys the vector and all remaining elements in it. </p>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the size of the vector. </dd></dl>
 
 </div>
 </div>
@@ -822,13 +865,15 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Copy-assigns an inplace vector. </p>
+<p>Replaces the contents of the vector with a copy of those from another vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">rhs</td><td>Vector to copy. </td></tr>
+    <tr><td class="paramname">rhs</td><td>Vector to copy the contents of. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Invalidation</dt><dd>All iterators (including <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span>) and references to elements previously stored in <span class="tt">*this</span> are invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the size of <span class="tt">rhs</span> and at most linear time with respect to the size of <span class="tt">*this</span>. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
 
 </div>
@@ -858,13 +903,15 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Move-assigns an inplace vector. </p>
+<p>Replaces the contents of the vector with those moved from another vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">rhs</td><td>Vector to move. The vector will be in a cleared state after this operation. </td></tr>
+    <tr><td class="paramname">rhs</td><td>Vector to move the contents of. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Invalidation</dt><dd>All iterators (including <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span>) and references to elements previously stored in <span class="tt">*this</span> and <span class="tt">rhs</span> are invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the size of <span class="tt">rhs</span> and at most linear time with respect to the size of <span class="tt">*this</span>. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
 
 </div>
@@ -894,7 +941,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets a reference to a value in the vector. </p>
+<p>Returns a reference to an element in the vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">offset</td><td>Index of the character within the vector. </td></tr>
@@ -902,7 +949,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt">offset</span> must be less than the size of the vector. </dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>Reference to a value within the vector. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to an element within the vector. </dd></dl>
 
 </div>
 </div>
@@ -931,7 +978,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets a reference to a value in the vector. </p>
+<p>Returns a reference to an element in the vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">offset</td><td>Index of the character within the vector. </td></tr>
@@ -939,7 +986,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt">offset</span> must be less than the size of the vector. </dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>Reference to a value within the vector. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to an element within the vector. </dd></dl>
 
 </div>
 </div>
@@ -968,7 +1015,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets a reference to a value in the vector. </p>
+<p>Returns a reference to an element in the vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">offset</td><td>Index of the character within the vector. </td></tr>
@@ -976,7 +1023,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt">offset</span> must be less than the size of the vector. </dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>Reference to a value within the vector. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to an element within the vector. </dd></dl>
 
 </div>
 </div>
@@ -1005,7 +1052,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets a reference to a value in the vector. </p>
+<p>Returns a reference to an element in the vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">offset</td><td>Index of the character within the vector. </td></tr>
@@ -1013,7 +1060,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt">offset</span> must be less than the size of the vector. </dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>Reference to a value within the vector. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to an element within the vector. </dd></dl>
 
 </div>
 </div>
@@ -1042,8 +1089,8 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets a reference to the first value in the vector. </p>
-<dl class="section return"><dt>Returns</dt><dd>Reference to the first value in the vector. </dd></dl>
+<p>Returns a reference to the first element in the vector. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the first element in the vector. </dd></dl>
 
 </div>
 </div>
@@ -1072,8 +1119,8 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets a reference to the first value in the vector. </p>
-<dl class="section return"><dt>Returns</dt><dd>Reference to the first value in the vector. </dd></dl>
+<p>Returns a reference to the first element in the vector. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the first element in the vector. </dd></dl>
 
 </div>
 </div>
@@ -1102,8 +1149,8 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets a reference to the last value in the vector. </p>
-<dl class="section return"><dt>Returns</dt><dd>Reference to the last value in the vector. </dd></dl>
+<p>Returns a reference to the last element in the vector. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the last element in the vector. </dd></dl>
 
 </div>
 </div>
@@ -1132,8 +1179,8 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets a reference to the last value in the vector. </p>
-<dl class="section return"><dt>Returns</dt><dd>Reference to the last value in the vector. </dd></dl>
+<p>Returns a reference to the last element in the vector. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the last element in the vector. </dd></dl>
 
 </div>
 </div>
@@ -1162,7 +1209,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets a pointer to the data of the vector. </p>
+<p>Returns a pointer to the data of the vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the data of the vector. </dd></dl>
 
 </div>
@@ -1192,7 +1239,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets a pointer to the data of the vector. </p>
+<p>Returns a pointer to the data of the vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the data of the vector. </dd></dl>
 
 </div>
@@ -1222,7 +1269,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets an iterator to the beginning of the vector. </p>
+<p>Returns an iterator to the beginning of the vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the beginning of the vector. </dd></dl>
 
 </div>
@@ -1252,7 +1299,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets an iterator to the beginning of the vector. </p>
+<p>Returns an iterator to the beginning of the vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the beginning of the vector. </dd></dl>
 
 </div>
@@ -1282,7 +1329,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets an iterator to the beginning of the vector. </p>
+<p>Returns an iterator to the beginning of the vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the beginning of the vector. </dd></dl>
 
 </div>
@@ -1312,7 +1359,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets an iterator to the end of the vector. </p>
+<p>Returns an iterator to the end of the vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the end of the vector. </dd></dl>
 
 </div>
@@ -1342,7 +1389,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets an iterator to the end of the vector. </p>
+<p>Returns an iterator to the end of the vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the end of the vector. </dd></dl>
 
 </div>
@@ -1372,7 +1419,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets an iterator to the end of the vector. </p>
+<p>Returns an iterator to the end of the vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the end of the vector. </dd></dl>
 
 </div>
@@ -1402,7 +1449,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets an iterator to the reverse beginning of the vector. </p>
+<p>Returns an iterator to the reverse beginning of the vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the reverse beginning of the vector. </dd></dl>
 
 </div>
@@ -1432,7 +1479,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets an iterator to the reverse beginning of the vector. </p>
+<p>Returns an iterator to the reverse beginning of the vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the reverse beginning of the vector. </dd></dl>
 
 </div>
@@ -1462,7 +1509,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets an iterator to the reverse beginning of the vector. </p>
+<p>Returns an iterator to the reverse beginning of the vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the reverse beginning of the vector. </dd></dl>
 
 </div>
@@ -1492,7 +1539,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets an iterator to the reverse end of the vector. </p>
+<p>Returns an iterator to the reverse end of the vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the reverse end of the vector. </dd></dl>
 
 </div>
@@ -1522,7 +1569,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets an iterator to the reverse end of the vector. </p>
+<p>Returns an iterator to the reverse end of the vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the reverse end of the vector. </dd></dl>
 
 </div>
@@ -1552,7 +1599,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets an iterator to the reverse end of the vector. </p>
+<p>Returns an iterator to the reverse end of the vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the reverse end of the vector. </dd></dl>
 
 </div>
@@ -1582,7 +1629,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets whether the vector is empty. </p>
+<p>Checks whether the vector is empty. </p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the vector is empty, <span class="tt">false</span> otherwise. </dd></dl>
 
 </div>
@@ -1612,8 +1659,8 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets the current size of the vector. </p>
-<dl class="section return"><dt>Returns</dt><dd>Size of the vector in elements. </dd></dl>
+<p>Returns the number of elements in the vector. </p>
+<dl class="section return"><dt>Returns</dt><dd>Number of elements in the vector. </dd></dl>
 
 </div>
 </div>
@@ -1642,8 +1689,8 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Gets the maximum capacity of the vector. </p>
-<dl class="section return"><dt>Returns</dt><dd>Maximum capacity of the vector in elements. </dd></dl>
+<p>Returns the maximum capacity of the vector. </p>
+<dl class="section return"><dt>Returns</dt><dd>Maximum capacity of the vector. </dd></dl>
 
 </div>
 </div>
@@ -1672,7 +1719,9 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Erases all values from the vector. </p>
+<p>Erases all elements from the vector. </p>
+<dl class="section user"><dt>Invalidation</dt><dd>All iterators (including <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span>) and references to elements stored in the vector are invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>At most linear time with respect to the size of the vector. </dd></dl>
 
 </div>
 </div>
@@ -1705,16 +1754,18 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Inserts a value into the vector. </p>
+<p>Inserts an element into the vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">where</td><td>Position within the vector to insert the value. </td></tr>
-    <tr><td class="paramname">value</td><td>Value to copy into the vector. </td></tr>
+    <tr><td class="paramname">where</td><td>Position within the vector to insert the element. </td></tr>
+    <tr><td class="paramname">value</td><td>Element value to copy into the vector. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd>The size of the string must be less than <span class="tt">Capacity</span>. </dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>Iterator to the position where the value was inserted. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The vector must not already be at capacity. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>All iterators (including <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span>) and references to elements stored at or after <span class="tt">where</span> are invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>At most linear time with respect to the size of the vector. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Iterator to the position where the element was inserted. </dd></dl>
 
 </div>
 </div>
@@ -1747,16 +1798,18 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Inserts a value into the vector. </p>
+<p>Inserts an element into the vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">where</td><td>Position within the vector to insert the value. </td></tr>
-    <tr><td class="paramname">value</td><td>Value to move into the vector. </td></tr>
+    <tr><td class="paramname">where</td><td>Position within the vector to insert the element. </td></tr>
+    <tr><td class="paramname">value</td><td>Element value to move into the vector. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd>The size of the string must be less than <span class="tt">Capacity</span>. </dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>Iterator to the position where the value was inserted. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The vector must not already be at capacity. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>All iterators (including <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span>) and references to elements stored at or after <span class="tt">where</span> are invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>At most linear time with respect to the size of the vector. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Iterator to the position where the element was inserted. </dd></dl>
 
 </div>
 </div>
@@ -1797,7 +1850,7 @@ requires std::move_constructible&lt;Element&gt; &amp;&amp; std::is_move_assignab
 </table>
 </div><div class="memdoc">
 
-<p>Inserts an iterator pair range into the string. </p>
+<p>Inserts a range of elements into the vector. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Iterator</td><td>Forward iterator type to an element convertible to <span class="tt">Element</span>. </td></tr>
@@ -1808,12 +1861,13 @@ requires std::move_constructible&lt;Element&gt; &amp;&amp; std::is_move_assignab
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">where</td><td>Position within the vector to insert the range. </td></tr>
-    <tr><td class="paramname">first</td><td>Beginning iterator of the range to insert. </td></tr>
-    <tr><td class="paramname">last</td><td>Ending iterator of the range to insert. </td></tr>
+    <tr><td class="paramname">first,last</td><td>Pair of iterator defining the range of elements to copy from. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">this-&gt;<a class="el" href="#a11adf06dd28743f1b5628bd31c957ca9" title="Gets the current size of the vector.">size()</a> + std::distance(first, last)</span> must be less than or equal to <span class="tt">Capacity</span>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The combined sizes of the vector and <span class="tt">[first, last)</span> must not exceed the capacity of the vector. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>All iterators (including <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span>) and references to elements stored at or after <span class="tt">where</span> are invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the size of <span class="tt">[first, last)</span> and at most linear time with respect to the size of the vector. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the position where the range was inserted. </dd></dl>
 
 </div>
@@ -1850,27 +1904,29 @@ requires std::move_constructible&lt;Element&gt; &amp;&amp; std::is_move_assignab
 </table>
 </div><div class="memdoc">
 
-<p>Inserts a range into the string. </p>
+<p>Copies a range of elements into the vector. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Range</td><td>Forward range type to elements converible to <span class="tt">Element</span>. </td></tr>
+    <tr><td class="paramname">Range</td><td>Forward range type to elements convertible to <span class="tt">Element</span>. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">where</td><td>Position within the vector to insert the range. </td></tr>
-    <tr><td class="paramname">range</td><td>Range to insert. </td></tr>
+    <tr><td class="paramname">range</td><td>Range of elements to copy from. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">this-&gt;<a class="el" href="#a11adf06dd28743f1b5628bd31c957ca9" title="Gets the current size of the vector.">size()</a> + std::ranges::size(range)</span> must be less than or equal to <span class="tt">Capacity</span>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The combined sizes of the vector and <span class="tt">range</span> must not exceed the capacity of the vector. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>All iterators (including <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span>) and references to elements stored at or after <span class="tt">where</span> are invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the size of <span class="tt">range</span> and at most linear time with respect to the size of the vector. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the position where the range was inserted. </dd></dl>
 
 </div>
 </div>
-<a id="a4e85166b960d1a0c636882d4ad36b42f" name="a4e85166b960d1a0c636882d4ad36b42f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4e85166b960d1a0c636882d4ad36b42f">&#9670;&#160;</a></span>insert() <span class="overload">[5/5]</span></h2>
+<a id="a8c25424b515fb2d85faa09c350399cb1" name="a8c25424b515fb2d85faa09c350399cb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c25424b515fb2d85faa09c350399cb1">&#9670;&#160;</a></span>insert() <span class="overload">[5/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1888,7 +1944,7 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::initializer_list&lt; Element &gt;</td>          <td class="paramname"><span class="paramname"><em>init</em></span>&#160;)</td>
+          <td class="paramtype">std::initializer_list&lt; Element &gt;</td>          <td class="paramname"><span class="paramname"><em>list</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -1898,15 +1954,17 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Inserts an initializer list into the string. </p>
+<p>Copies elements from an initializer list into the vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">where</td><td>Position within the vector to insert the list. </td></tr>
-    <tr><td class="paramname">init</td><td>Initializer list to insert. </td></tr>
+    <tr><td class="paramname">list</td><td>Initializer list to insert. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">this-&gt;<a class="el" href="#a11adf06dd28743f1b5628bd31c957ca9" title="Gets the current size of the vector.">size()</a> + init.size()</span> must be less than or equal to <span class="tt">Capacity</span>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The combined sizes of the vector and <span class="tt">list</span> must not exceed the capacity of the vector. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>All iterators (including <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span>) and references to elements stored at or after <span class="tt">where</span> are invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the size of <span class="tt">list</span> and at most linear time with respect to the size of the vector. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the position where the list was inserted. </dd></dl>
 
 </div>
@@ -1943,22 +2001,24 @@ requires std::move_constructible&lt;Element&gt; &amp;&amp; std::is_move_assignab
 </table>
 </div><div class="memdoc">
 
-<p>Emplaces a value in the vector. </p>
+<p>Emplaces an element in the vector. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Args</td><td>Types of the arguments to the constructor of a value. </td></tr>
+    <tr><td class="paramname">Args</td><td>Types of the arguments to the constructor of an element. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">where</td><td>Position within the vector to emplace the value. </td></tr>
-    <tr><td class="paramname">args</td><td>Arguments to the constructor of the value. </td></tr>
+    <tr><td class="paramname">where</td><td>Position within the vector to emplace the element. </td></tr>
+    <tr><td class="paramname">args</td><td>Arguments to the constructor of the element. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd>The size of the string must be less than <span class="tt">Capacity</span>. </dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>Iterator to the position where the value was inserted. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The vector must not already be at capacity. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>All iterators (including <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span>) and references to elements stored at or after <span class="tt">where</span> are invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>At most linear time with respect to the size of the vector. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Iterator to the position where the element was inserted. </dd></dl>
 
 </div>
 </div>
@@ -1987,13 +2047,16 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Erases a value from the vector. </p>
+<p>Erases an element from the vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">where</td><td>Iterator to the value to erase. </td></tr>
+    <tr><td class="paramname">where</td><td>Iterator to the element to erase. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">where</span> must not be equal to <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span>. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>All iterators (including <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span>) and references to elements stored at or after <span class="tt">where</span> are invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>At most linear time with respect to the size of the vector. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the position where the character was erased. </dd></dl>
 
 </div>
@@ -2027,14 +2090,15 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Erases a range of values from the vector. </p>
+<p>Erases a range of elements from the vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">first</td><td>Iterator to the first value to erase. </td></tr>
-    <tr><td class="paramname">last</td><td>Iterator to one past the last value to erase. </td></tr>
+    <tr><td class="paramname">first,last</td><td>Pair of iterators defining the range of elements to erase. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Invalidation</dt><dd>All iterators (including <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span>) and references to elements stored at or after <span class="tt">first</span> are invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the size of <span class="tt">[first, last)</span> and at most linear time with respect to the size of the vector. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the position where the first character was erased. </dd></dl>
 
 </div>
@@ -2064,14 +2128,15 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Appends a value to the vector. </p>
+<p>Appends an element to the vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">value</td><td>Value to copy-append to the vector. </td></tr>
+    <tr><td class="paramname">value</td><td>Element to copy-append to the vector. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd>The size of the string must be less than <span class="tt">Capacity</span>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The vector must not already be at capacity. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>The <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span> iterator is invalidated. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference to the appended value. </dd></dl>
 
 </div>
@@ -2101,15 +2166,16 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Appends a value to the vector. </p>
+<p>Appends an element to the vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">value</td><td>Value to move-append to the vector. </td></tr>
+    <tr><td class="paramname">value</td><td>Element to move-append to the vector. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd>The size of the string must be less than <span class="tt">Capacity</span>. </dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>Reference to the appended value. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The vector must not already be at capacity. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>The <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span> iterator is invalidated. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the appended element. </dd></dl>
 
 </div>
 </div>
@@ -2141,21 +2207,22 @@ requires std::constructible_from&lt;Element, Args...&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p>Emplaces a value at the end of the vector. </p>
+<p>Emplaces an element at the end of the vector. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Args</td><td>Types of the arguments to the constructor of a value. </td></tr>
+    <tr><td class="paramname">Args</td><td>Types of the arguments to the constructor of an element. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">args</td><td>Arguments to the constructor of the value. </td></tr>
+    <tr><td class="paramname">args</td><td>Arguments to the constructor of the element. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd>The size of the string must be less than <span class="tt">Capacity</span>. </dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>Reference to the emplaced value. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The vector must not already be at capacity. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>The <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span> iterator is invalidated. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the emplaced element. </dd></dl>
 
 </div>
 </div>
@@ -2200,12 +2267,13 @@ template&lt;forward_iterator_to&lt; Element &gt; Iterator, std::sentinel_for&lt;
 </dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">first</td><td>Beginning iterator of the range to append. </td></tr>
-    <tr><td class="paramname">last</td><td>Ending iterator of the range to append. </td></tr>
+    <tr><td class="paramname">first,last</td><td>Pair of iterators defining the range of elements to append. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">this-&gt;<a class="el" href="#a11adf06dd28743f1b5628bd31c957ca9" title="Gets the current size of the vector.">size()</a> + std::distance(first, last)</span> must be less than or equal to <span class="tt">Capacity</span>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The combined sizes of the vector and <span class="tt">[first, last)</span> must not exceed the capacity of the vector. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>The <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span> iterator is invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the size of <span class="tt">[first, last)</span>. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the position where the first element was appended. </dd></dl>
 
 </div>
@@ -2237,20 +2305,22 @@ template&lt;forward_range_to&lt; Element &gt; Range&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Appends a range to the vector. </p>
+<p>Appends a range of elements to the vector. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Range</td><td>Forward range type to elements converible to <span class="tt">Element</span>. </td></tr>
+    <tr><td class="paramname">Range</td><td>Forward range type to elements convertible to <span class="tt">Element</span>. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">range</td><td>Range to append. </td></tr>
+    <tr><td class="paramname">range</td><td>Range of elements to append. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">this-&gt;<a class="el" href="#a11adf06dd28743f1b5628bd31c957ca9" title="Gets the current size of the vector.">size()</a> + std::ranges::size(range)</span> must be less than or equal to <span class="tt">Capacity</span>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The combined sizes of the vector and <span class="tt">range</span> must not exceed the capacity of the vector. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>The <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span> iterator is invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the size of <span class="tt">range</span>. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the position where the first element was appended. </dd></dl>
 
 </div>
@@ -2283,11 +2353,13 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 <p>Appends an initializer list to the vector. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">init</td><td>Initializer list to append. </td></tr>
+    <tr><td class="paramname">init</td><td>Initializer list of elements to append. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">this-&gt;<a class="el" href="#a11adf06dd28743f1b5628bd31c957ca9" title="Gets the current size of the vector.">size()</a> + init.size()</span> must be less than or equal to <span class="tt">Capacity</span>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The combined sizes of the vector and <span class="tt">list</span> must not exceed the capacity of the vector. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>The <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span> iterator is invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the size of <span class="tt">list</span>. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the position where the first element was appended. </dd></dl>
 
 </div>
@@ -2317,7 +2389,9 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Erases a value from the end of the vector. </p>
+<p>Erases an element from the end of the vector. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>The vector must not be empty. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>Iterators and references to the previous last element in the vector, as well as the <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span> iterator, are invalidated. </dd></dl>
 
 </div>
 </div>
@@ -2346,14 +2420,16 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Resizes the vector, default-constructing values if necessary. </p>
+<p>Resizes the vector, default-constructing elements if necessary. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">size</td><td>New size of the vector. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a11adf06dd28743f1b5628bd31c957ca9" title="Gets the current size of the vector.">size</a></span> must be less than or equal to <span class="tt">Capacity</span>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">size</span> must be less than or equal to the capacity of the vector. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>If <span class="tt">size</span> is less than the current size of the vector, all iterators (including <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span>) and references to elements at or after <span class="tt"><a class="el" href="#a96072a72f3820ff9a8b82adc0d6bda97" title="Returns an iterator to the beginning of the vector.">begin()</a> + size</span> are invalidated. Otherwise, if <span class="tt">size</span> is greater than the current size of the vector, only the <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span> iterator is invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the number of newly constructed elements. </dd></dl>
 
 </div>
 </div>
@@ -2386,15 +2462,17 @@ template&lt;typename Element, <a class="el" href="namespacetr_1_1aliases_1_1inte
 </table>
 </div><div class="memdoc">
 
-<p>Resizes the vector, copy-constructing values if necessary. </p>
+<p>Resizes the vector, copy-constructing elements if necessary. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">size</td><td>New size of the vector. </td></tr>
-    <tr><td class="paramname">value</td><td>Value to fill the vector with. </td></tr>
+    <tr><td class="paramname">value</td><td>Value to fill new elements of the vector with. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a11adf06dd28743f1b5628bd31c957ca9" title="Gets the current size of the vector.">size</a></span> must be less than or equal to <span class="tt">Capacity</span>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">size</span> must be less than or equal to the capacity of the vector. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>If <span class="tt">size</span> is less than the current size of the vector, all iterators (including <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span>) and references to elements at or after <span class="tt"><a class="el" href="#a96072a72f3820ff9a8b82adc0d6bda97" title="Returns an iterator to the beginning of the vector.">begin()</a> + size</span> are invalidated. Otherwise, if <span class="tt">size</span> is greater than the current size of the vector, only the <span class="tt"><a class="el" href="#a628254145532a6711e6cc9fa0f339f11" title="Returns an iterator to the end of the vector.">end()</a></span> iterator is invalidated. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the number of newly constructed elements. </dd></dl>
 
 </div>
 </div>

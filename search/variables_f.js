@@ -1,13 +1,9 @@
 var searchData=
 [
-  ['r_0',['r',['../structtr_1_1rgb.html#af34359d93f617c44e4edaa1195a0ae92',1,'tr::rgb::r'],['../structtr_1_1rgba.html#a2a5c6c926d24cf75e6980c08c68e2f17',1,'tr::rgba::r']]],
-  ['radius_1',['radius',['../structtr_1_1circle.html#a94ab26f045add31b0f33c26ac6b512f8',1,'tr::circle']]],
-  ['rectangles_2',['rectangles',['../structtr_1_1bitmap__atlas.html#abe917ae429948b7cc2c8abd57ccfff5d',1,'tr::bitmap_atlas']]],
-  ['renderer_3',['renderer',['../structtr_1_1graphics__context_1_1info.html#a709b9942684adc54b92501eb25976590',1,'tr::graphics_context::info']]],
-  ['repeat_4',['repeat',['../structtr_1_1key__down__event.html#a624051223b2a7b340f242d8c86f932f9',1,'tr::key_down_event']]],
-  ['reverse_5falpha_5fblending_5',['reverse_alpha_blending',['../namespacetr.html#a177767a0e9be56e2cdbf7cd8e1cb36b2',1,'tr']]],
-  ['rgb_5fdst_6',['rgb_dst',['../structtr_1_1blend__mode.html#a31e0312eaa04584927e91fede59dfbb5',1,'tr::blend_mode']]],
-  ['rgb_5ffn_7',['rgb_fn',['../structtr_1_1blend__mode.html#a3b1ef1c349470c62756ec1723530bb85',1,'tr::blend_mode']]],
-  ['rgb_5fsrc_8',['rgb_src',['../structtr_1_1blend__mode.html#a23a2d97d67a4194e63822b48bb7b45a0',1,'tr::blend_mode']]],
-  ['right_9',['right',['../structtr_1_1rectangle__edges.html#a41432a593a9a890ffeaa3609bb9255c0',1,'tr::rectangle_edges']]]
+  ['s_0',['s',['../structtr_1_1hsv.html#ab6ff000dfeaa81b48c32e456a24c4a01',1,'tr::hsv']]],
+  ['scan_1',['scan',['../structtr_1_1key__down__event.html#a39e715fd74146abb09b598589c4bb13a',1,'tr::key_down_event::scan'],['../structtr_1_1key__up__event.html#a27fbe70c49a3b92e7cbd6797692138a1',1,'tr::key_up_event::scan']]],
+  ['size_2',['size',['../structtr_1_1backbuffer__resize__event.html#ae5ded9f4761e5a1e930b15c484f1d319',1,'tr::backbuffer_resize_event::size'],['../structtr_1_1ttf__measure__result.html#a2f36f63de6db754447473f670aadda07',1,'tr::ttf_measure_result::size'],['../structtr_1_1window__parameters.html#a89a02449cad9e31963c148a24ecf2f26',1,'tr::window_parameters::size'],['../structtr_1_1rectangle.html#aa6f031343b7bdc3cd7de67d6b62612d2',1,'tr::rectangle::size']]],
+  ['source_3',['source',['../structtr_1_1log__message.html#a859c28bbe97e0aefc558d768c4e77dd0',1,'tr::log_message']]],
+  ['start_4',['start',['../classtr_1_1audio__source.html#a1056cc7078ad3873c85c0bf573d0f9b8',1,'tr::audio_source::start'],['../structtr_1_1benchmark_1_1measurement.html#a4c82ba1d836be38aff0c4b0c078bc4cf',1,'tr::benchmark::measurement::start']]],
+  ['string_5',['string',['../structtr_1_1log__message.html#a840255415d6579c395f0f7c11b2796a6',1,'tr::log_message']]]
 ];

@@ -8,5 +8,5 @@ var classtr_1_1variant =
     [ "get_if", "classtr_1_1variant.html#a2ada871f5aca0550e614f2ac0aa5c760", null ],
     [ "is", "classtr_1_1variant.html#a6a44fb42f11b54b5d54feb812c787f55", null ],
     [ "get", "classtr_1_1variant.html#a4bc11d1dd40f686caa8785be361ca61a", null ],
-    [ "visit", "classtr_1_1variant.html#aaacffac99aaa01b583706020b4a493d6", null ]
+    [ "visit", "classtr_1_1variant.html#a8073886b1c7f813b555b661d0e1b875b", null ]
 ];

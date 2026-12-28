@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1ttf
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::ttfont_error Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::ttfont_error Class Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__ttfont.html">TrueType fonts</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -143,19 +143,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1ttf
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:af967c08b53654c35cc852ac1f84d2278" id="r_af967c08b53654c35cc852ac1f84d2278"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af967c08b53654c35cc852ac1f84d2278">ttfont_error</a> (std::string &amp;&amp;description) noexcept</td></tr>
-<tr class="memdesc:af967c08b53654c35cc852ac1f84d2278"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a window error.  <br /></td></tr>
-<tr class="memitem:ab8871072c36318d464ceef8141ca977a" id="r_ab8871072c36318d464ceef8141ca977a"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
-<tr class="memitem:ab8871072c36318d464ceef8141ca977a template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab8871072c36318d464ceef8141ca977a">ttfont_error</a> (std::format_string&lt; Args... &gt; description_fmt, Args &amp;&amp;... args)</td></tr>
-<tr class="memdesc:ab8871072c36318d464ceef8141ca977a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a font error.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Information</div></td></tr>
+<tr class="memdesc:af967c08b53654c35cc852ac1f84d2278"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a font error.  <br /></td></tr>
+<tr class="memitem:a3896148c70171c22f31327408e3a7184" id="r_a3896148c70171c22f31327408e3a7184"><td class="memTemplParams" colspan="2">template&lt;typename... DescriptionFormatArgs&gt; </td></tr>
+<tr class="memitem:a3896148c70171c22f31327408e3a7184 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3896148c70171c22f31327408e3a7184">ttfont_error</a> (std::format_string&lt; DescriptionFormatArgs... &gt; description_format_string, DescriptionFormatArgs &amp;&amp;... description_format_args)</td></tr>
+<tr class="memdesc:a3896148c70171c22f31327408e3a7184"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a font error.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
 <tr class="memitem:af61dde13191fb511c8b4fde48ad24de2" id="r_af61dde13191fb511c8b4fde48ad24de2"><td class="memItemLeft">std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#af61dde13191fb511c8b4fde48ad24de2">name</a> () const noexcept override</td></tr>
-<tr class="memdesc:af61dde13191fb511c8b4fde48ad24de2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the name of the error.  <br /></td></tr>
+<tr class="memdesc:af61dde13191fb511c8b4fde48ad24de2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the name of the error.  <br /></td></tr>
 <tr class="memitem:a79477d738b306ced8d557d2b2335ed2e" id="r_a79477d738b306ced8d557d2b2335ed2e"><td class="memItemLeft">std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#a79477d738b306ced8d557d2b2335ed2e">description</a> () const noexcept override</td></tr>
-<tr class="memdesc:a79477d738b306ced8d557d2b2335ed2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the description of the error.  <br /></td></tr>
+<tr class="memdesc:a79477d738b306ced8d557d2b2335ed2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the description of the error.  <br /></td></tr>
 <tr class="memitem:aa75e5e7801a85fe94afc864da46ae253" id="r_aa75e5e7801a85fe94afc864da46ae253"><td class="memItemLeft">std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#aa75e5e7801a85fe94afc864da46ae253">details</a> () const noexcept override</td></tr>
-<tr class="memdesc:aa75e5e7801a85fe94afc864da46ae253"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets further details about the error.  <br /></td></tr>
+<tr class="memdesc:aa75e5e7801a85fe94afc864da46ae253"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns further details about the error.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classtr_1_1exception"><td colspan="2" class="dyn-inherit"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classtr_1_1exception.html">tr::exception</a></td></tr>
 <tr class="memitem:a00892b4abc5abaeb536e960543b7254c inherit pub_methods_classtr_1_1exception" id="r_a00892b4abc5abaeb536e960543b7254c"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1exception.html#a00892b4abc5abaeb536e960543b7254c">what</a> () const noexcept final</td></tr>
 <tr class="memdesc:a00892b4abc5abaeb536e960543b7254c inherit pub_methods_classtr_1_1exception"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a formatted error message.  <br /></td></tr>
@@ -184,7 +184,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Constructs a window error. </p>
+<p>Constructs a font error. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">description</td><td>Description of the error. </td></tr>
@@ -194,13 +194,13 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ab8871072c36318d464ceef8141ca977a" name="ab8871072c36318d464ceef8141ca977a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab8871072c36318d464ceef8141ca977a">&#9670;&#160;</a></span>ttfont_error() <span class="overload">[2/2]</span></h2>
+<a id="a3896148c70171c22f31327408e3a7184" name="a3896148c70171c22f31327408e3a7184"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3896148c70171c22f31327408e3a7184">&#9670;&#160;</a></span>ttfont_error() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename... Args&gt; </div>
+template&lt;typename... DescriptionFormatArgs&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -208,12 +208,12 @@ template&lt;typename... Args&gt; </div>
         <tr>
           <td class="memname">tr::ttfont_error::ttfont_error </td>
           <td>(</td>
-          <td class="paramtype">std::format_string&lt; Args... &gt;</td>          <td class="paramname"><span class="paramname"><em>description_fmt</em></span>, </td>
+          <td class="paramtype">std::format_string&lt; DescriptionFormatArgs... &gt;</td>          <td class="paramname"><span class="paramname"><em>description_format_string</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Args &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;)</td>
+          <td class="paramtype">DescriptionFormatArgs &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>description_format_args</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -226,17 +226,18 @@ template&lt;typename... Args&gt; </div>
 <p>Constructs a font error. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Args</td><td>Types of the formatting arguments. </td></tr>
+    <tr><td class="paramname">DescriptionFormatArgs</td><td>Types of the description formatting arguments. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">description_fmt</td><td>Error description format string. </td></tr>
-    <tr><td class="paramname">args</td><td>Formatting arguments. </td></tr>
+    <tr><td class="paramname">description_format_string</td><td>Error description format string. </td></tr>
+    <tr><td class="paramname">description_format_args</td><td>Error description formatting arguments. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
@@ -264,7 +265,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the name of the error. </p>
+<p>Returns the name of the error. </p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">"TrueType font error"</span>. </dd></dl>
 
 <p>Implements <a class="el" href="classtr_1_1exception.html#ac44aaad3bc2fca5359317fead7b5831b">tr::exception</a>.</p>
@@ -294,7 +295,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the description of the error. </p>
+<p>Returns the description of the error. </p>
 <dl class="section return"><dt>Returns</dt><dd>Description of the error. </dd></dl>
 
 <p>Implements <a class="el" href="classtr_1_1exception.html#a1da44d607b7e2666fcc24aabae326a9f">tr::exception</a>.</p>
@@ -324,7 +325,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Gets further details about the error. </p>
+<p>Returns further details about the error. </p>
 <dl class="section return"><dt>Returns</dt><dd>Details of the error. </dd></dl>
 
 <p>Implements <a class="el" href="classtr_1_1exception.html#a26b7c5d53aa369a7b52bd650490d558d">tr::exception</a>.</p>

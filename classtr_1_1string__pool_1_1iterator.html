@@ -144,7 +144,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1str
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:ad63a303a7f6f348cbe01dc4869441d08" id="r_ad63a303a7f6f348cbe01dc4869441d08"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ad63a303a7f6f348cbe01dc4869441d08">value_type</a> = <a class="el" href="namespacetr.html#af4536441b49fec056af6a2432b30afff">zstring_view</a></td></tr>
+<tr id="pub-types-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Iterator traits</div></td></tr>
+<tr class="memitem:ad63a303a7f6f348cbe01dc4869441d08" id="r_ad63a303a7f6f348cbe01dc4869441d08"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ad63a303a7f6f348cbe01dc4869441d08">value_type</a> = <a class="el" href="group__zstring__view.html#gaf4536441b49fec056af6a2432b30afff">zstring_view</a></td></tr>
 <tr class="memdesc:ad63a303a7f6f348cbe01dc4869441d08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Value type used by the iterator.  <br /></td></tr>
 <tr class="memitem:a81317e1465c88435cb5b4192f2e106d1" id="r_a81317e1465c88435cb5b4192f2e106d1"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a81317e1465c88435cb5b4192f2e106d1">difference_type</a> = std::ptrdiff_t</td></tr>
 <tr class="memdesc:a81317e1465c88435cb5b4192f2e106d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Difference type used by the iterator.  <br /></td></tr>
@@ -153,20 +154,25 @@ Public Types</h2></td></tr>
 <tr class="memitem:a5bcf8121cfee4cc16fe7289a86885e60" id="r_a5bcf8121cfee4cc16fe7289a86885e60"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a5bcf8121cfee4cc16fe7289a86885e60">iterator_concept</a> = std::bidirectional_iterator_tag</td></tr>
 <tr class="memdesc:a5bcf8121cfee4cc16fe7289a86885e60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Iterator concept of the iterator.  <br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
-Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Other operators</div></td></tr>
+<tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
+Operators</h2></td></tr>
+<tr class="memitem:a6af8f5289c080a1cd91e5edc9c551a42" id="r_a6af8f5289c080a1cd91e5edc9c551a42"><td class="memItemLeft">std::strong_ordering&#160;</td><td class="memItemRight"><a class="el" href="#a6af8f5289c080a1cd91e5edc9c551a42">operator&lt;=&gt;</a> (<a class="el" href="classtr_1_1string__pool_1_1iterator.html">iterator</a> lhs, <a class="el" href="classtr_1_1string__pool_1_1iterator.html">iterator</a> rhs) noexcept=default</td></tr>
+<tr class="memdesc:a6af8f5289c080a1cd91e5edc9c551a42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares string pool iterators.  <br /></td></tr>
+<tr class="memitem:abfdb719ab3499a64ced3766b516917fe" id="r_abfdb719ab3499a64ced3766b516917fe"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#abfdb719ab3499a64ced3766b516917fe">operator==</a> (<a class="el" href="classtr_1_1string__pool_1_1iterator.html">iterator</a> lhs, <a class="el" href="classtr_1_1string__pool_1_1iterator.html">iterator</a> rhs) noexcept=default</td></tr>
+<tr class="memdesc:abfdb719ab3499a64ced3766b516917fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares string pool iterators for equality.  <br /></td></tr>
 <tr class="memitem:a50c9e4807d5cd4c064cd498643cd94f7" id="r_a50c9e4807d5cd4c064cd498643cd94f7"><td class="memItemLeft"><a class="el" href="classtr_1_1string__pool_1_1iterator.html">iterator</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a50c9e4807d5cd4c064cd498643cd94f7">operator++</a> () noexcept</td></tr>
 <tr class="memdesc:a50c9e4807d5cd4c064cd498643cd94f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Increments the iterator.  <br /></td></tr>
 <tr class="memitem:a4caceb7b35fa78c13ae89dd03cce1344" id="r_a4caceb7b35fa78c13ae89dd03cce1344"><td class="memItemLeft"><a class="el" href="classtr_1_1string__pool_1_1iterator.html">iterator</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a4caceb7b35fa78c13ae89dd03cce1344">operator--</a> () noexcept</td></tr>
 <tr class="memdesc:a4caceb7b35fa78c13ae89dd03cce1344"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decrements the iterator.  <br /></td></tr>
 <tr class="memitem:ab81358557ffdab76e7d2c9127cc03fff" id="r_ab81358557ffdab76e7d2c9127cc03fff"><td class="memItemLeft"><a class="el" href="#ad63a303a7f6f348cbe01dc4869441d08">value_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab81358557ffdab76e7d2c9127cc03fff">operator*</a> () const noexcept</td></tr>
 <tr class="memdesc:ab81358557ffdab76e7d2c9127cc03fff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dereferences the iterator.  <br /></td></tr>
-<tr class="inherit_header pub_methods_classtr_1_1iterator__interface"><td colspan="2" class="dyn-inherit"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classtr_1_1iterator__interface.html">tr::iterator_interface&lt; iterator &gt;</a></td></tr>
-<tr class="memitem:aec41afd62c20aa017c2ebaed29351d9a inherit pub_methods_classtr_1_1iterator__interface" id="r_aec41afd62c20aa017c2ebaed29351d9a"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1iterator__interface.html#aec41afd62c20aa017c2ebaed29351d9a">operator-&gt;</a> () const noexcept(noexcept(*base()))</td></tr>
-<tr class="memdesc:aec41afd62c20aa017c2ebaed29351d9a inherit pub_methods_classtr_1_1iterator__interface"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized pointer dereferencing operator.  <br /></td></tr>
-<tr class="memitem:a41b475644dedff39f9a727a63a230d27 inherit pub_methods_classtr_1_1iterator__interface" id="r_a41b475644dedff39f9a727a63a230d27"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1iterator__interface.html#a41b475644dedff39f9a727a63a230d27">operator[]</a> (Difference diff) const noexcept(noexcept(*(base()+diff)))</td></tr>
-<tr class="memdesc:a41b475644dedff39f9a727a63a230d27 inherit pub_methods_classtr_1_1iterator__interface"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized subscripting operator.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
+Additional Inherited Members</h2></td></tr>
+<tr class="memitem:aec41afd62c20aa017c2ebaed29351d9a" id="r_aec41afd62c20aa017c2ebaed29351d9a"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1iterator__interface.html#aec41afd62c20aa017c2ebaed29351d9a">operator-&gt;</a> () const noexcept(noexcept(*base()))</td></tr>
+<tr class="memdesc:aec41afd62c20aa017c2ebaed29351d9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized pointer dereferencing operator.  <br /></td></tr>
+<tr class="memitem:a41b475644dedff39f9a727a63a230d27" id="r_a41b475644dedff39f9a727a63a230d27"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1iterator__interface.html#a41b475644dedff39f9a727a63a230d27">operator[]</a> (Difference diff) const noexcept(noexcept(*(base()+diff)))</td></tr>
+<tr class="memdesc:a41b475644dedff39f9a727a63a230d27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized subscripting operator.  <br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="ad63a303a7f6f348cbe01dc4869441d08" name="ad63a303a7f6f348cbe01dc4869441d08"></a>
@@ -176,7 +182,7 @@ Public Member Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#ad63a303a7f6f348cbe01dc4869441d08">tr::string_pool::iterator::value_type</a> = <a class="el" href="namespacetr.html#af4536441b49fec056af6a2432b30afff">zstring_view</a></td>
+          <td class="memname">using <a class="el" href="#ad63a303a7f6f348cbe01dc4869441d08">tr::string_pool::iterator::value_type</a> = <a class="el" href="group__zstring__view.html#gaf4536441b49fec056af6a2432b30afff">zstring_view</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -317,6 +323,83 @@ Public Member Functions</h2></td></tr>
 
 <p>Dereferences the iterator. </p>
 <dl class="section return"><dt>Returns</dt><dd>View to the pointed-to string. </dd></dl>
+
+</div>
+</div>
+<a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a6af8f5289c080a1cd91e5edc9c551a42" name="a6af8f5289c080a1cd91e5edc9c551a42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6af8f5289c080a1cd91e5edc9c551a42">&#9670;&#160;</a></span>operator&lt;=&gt;</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::strong_ordering operator&lt;=&gt; </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtr_1_1string__pool_1_1iterator.html">iterator</a></td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classtr_1_1string__pool_1_1iterator.html">iterator</a></td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compares string pool iterators. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lhs,rhs</td><td>Iterators to compare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Ordering of the iterators. </dd></dl>
+
+</div>
+</div>
+<a id="abfdb719ab3499a64ced3766b516917fe" name="abfdb719ab3499a64ced3766b516917fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfdb719ab3499a64ced3766b516917fe">&#9670;&#160;</a></span>operator==</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator== </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtr_1_1string__pool_1_1iterator.html">iterator</a></td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classtr_1_1string__pool_1_1iterator.html">iterator</a></td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compares string pool iterators for equality. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lhs,rhs</td><td>Iterators to compare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the iterators point to the same element, <span class="tt">false</span> otherwise. </dd></dl>
 
 </div>
 </div>

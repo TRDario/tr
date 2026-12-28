@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['msecs_0',['msecs',['../namespacetr_1_1aliases_1_1chrono__aliases.html#a10cca773e420ce7e2dd4eb33c6381683',1,'tr::msecs'],['../namespacetr_1_1aliases_1_1chrono__aliases.html#a10cca773e420ce7e2dd4eb33c6381683',1,'tr::aliases::msecs'],['../namespacetr_1_1aliases_1_1chrono__aliases.html#a10cca773e420ce7e2dd4eb33c6381683',1,'tr::aliases::chrono_aliases::msecs']]]
+  ['localization_5fscript_5ferror_0',['localization_script_error',['../group__localization__script__error.html#ga5d0b9d07f28d7988881dea3b58bec727',1,'tr']]]
 ];

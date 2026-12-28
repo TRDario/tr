@@ -122,53 +122,68 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structtr_1_1bi
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::binary_writer&lt; std::string &gt; Struct Reference</div></div>
+  <div class="headertitle"><div class="title">tr::binary_writer&lt; std::string &gt; Struct Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__binary__io.html">Binary reading and writing</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Standard string binary writer.  
+<p>Binary writer for strings.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Standard string binary writer. </p>
+<div class="textblock"><p>Binary writer for strings. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a9ba1e64e748a22d27c38a7c79a86a22b" id="r_a9ba1e64e748a22d27c38a7c79a86a22b"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a9ba1e64e748a22d27c38a7c79a86a22b">operator()</a> (std::ostream &amp;os, const std::string &amp;in)</td></tr>
-<tr class="memdesc:a9ba1e64e748a22d27c38a7c79a86a22b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a variable to a stream.  <br /></td></tr>
+<tr class="memitem:a3d49c156afa53353ad66430abb8b9225" id="r_a3d49c156afa53353ad66430abb8b9225"><td class="memTemplParams" colspan="2">template&lt;binary_sink Sink&gt; </td></tr>
+<tr class="memitem:a3d49c156afa53353ad66430abb8b9225 template"><td class="memItemLeft">static constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#a3d49c156afa53353ad66430abb8b9225">operator()</a> (Sink &amp;sink, const std::string &amp;input)</td></tr>
+<tr class="memdesc:a3d49c156afa53353ad66430abb8b9225"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a string to a binary source.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a9ba1e64e748a22d27c38a7c79a86a22b" name="a9ba1e64e748a22d27c38a7c79a86a22b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9ba1e64e748a22d27c38a7c79a86a22b">&#9670;&#160;</a></span>operator()()</h2>
+<a id="a3d49c156afa53353ad66430abb8b9225" name="a3d49c156afa53353ad66430abb8b9225"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d49c156afa53353ad66430abb8b9225">&#9670;&#160;</a></span>operator()()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;binary_sink Sink&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="structtr_1_1binary__writer.html">tr::binary_writer</a>&lt; std::string &gt;::operator() </td>
+          <td class="memname">constexpr void <a class="el" href="structtr_1_1binary__writer.html">tr::binary_writer</a>&lt; std::string &gt;::operator() </td>
           <td>(</td>
-          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>os</em></span>, </td>
+          <td class="paramtype">Sink &amp;</td>          <td class="paramname"><span class="paramname"><em>sink</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>in</em></span>&#160;)</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>input</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Writes a variable to a stream. </p>
+<p>Writes a string to a binary source. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Sink</td><td>Binary sink type. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">os</td><td>Output stream. </td></tr>
-    <tr><td class="paramname">in</td><td>Variable to write to the stream. </td></tr>
+    <tr><td class="paramname">sink</td><td>Binary sink to write to. </td></tr>
+    <tr><td class="paramname">input</td><td>String to write. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classtr_1_1binary__write__error.html" title="Error thrown when a binary write fails.">binary_write_error</a></td><td>If writing the string failed. </td></tr>
   </table>
   </dd>
 </dl>

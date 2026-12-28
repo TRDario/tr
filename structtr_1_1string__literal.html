@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structtr_1_1st
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::string_literal&lt; Size &gt; Struct Template Reference</div></div>
+  <div class="headertitle"><div class="title">tr::string_literal&lt; Size &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__containers.html">Containers</a> &raquo; <a class="el" href="group__string__literal.html">String literals</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -140,28 +140,28 @@ struct tr::string_literal&lt; Size &gt;</div><p>Literal object holding a charact
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
-<tr class="memitem:a9afd26a1ec62274c769050c6eb7a1140" id="r_a9afd26a1ec62274c769050c6eb7a1140"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#a9afd26a1ec62274c769050c6eb7a1140">string_literal</a> (const char(&amp;str)[Size]) noexcept</td></tr>
-<tr class="memdesc:a9afd26a1ec62274c769050c6eb7a1140"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a template string literal from a real string literal.  <br /></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
+<tr class="memitem:acb9570dc48528a84ff90c841091e835a" id="r_acb9570dc48528a84ff90c841091e835a"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#acb9570dc48528a84ff90c841091e835a">string_literal</a> (const char(&amp;source)[Size]) noexcept</td></tr>
+<tr class="memdesc:acb9570dc48528a84ff90c841091e835a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a template string literal from a real string literal.  <br /></td></tr>
 <tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Conversion operators</div></td></tr>
 <tr class="memitem:a92efd75547bb8bf5e777ed73ee547e78" id="r_a92efd75547bb8bf5e777ed73ee547e78"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#a92efd75547bb8bf5e777ed73ee547e78">operator const char *</a> () const noexcept</td></tr>
-<tr class="memdesc:a92efd75547bb8bf5e777ed73ee547e78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a C-string pointing to the string literal.  <br /></td></tr>
+<tr class="memdesc:a92efd75547bb8bf5e777ed73ee547e78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a C-string pointing to the string literal.  <br /></td></tr>
 <tr class="memitem:a6fa662d6001a8a9af22e6b56bfffb9e6" id="r_a6fa662d6001a8a9af22e6b56bfffb9e6"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#a6fa662d6001a8a9af22e6b56bfffb9e6">operator std::string_view</a> () const noexcept</td></tr>
-<tr class="memdesc:a6fa662d6001a8a9af22e6b56bfffb9e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a string view to the string literal.  <br /></td></tr>
+<tr class="memdesc:a6fa662d6001a8a9af22e6b56bfffb9e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a string view to the string literal.  <br /></td></tr>
 <tr class="memitem:a2f3ef6a4930a1553de10e0e6c0a4dcf7" id="r_a2f3ef6a4930a1553de10e0e6c0a4dcf7"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
 <tr class="memitem:a2f3ef6a4930a1553de10e0e6c0a4dcf7 template"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#a2f3ef6a4930a1553de10e0e6c0a4dcf7">operator std::format_string&lt; Args... &gt;</a> () const noexcept</td></tr>
-<tr class="memdesc:a2f3ef6a4930a1553de10e0e6c0a4dcf7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a format string view to the string literal.  <br /></td></tr>
+<tr class="memdesc:a2f3ef6a4930a1553de10e0e6c0a4dcf7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a format string view to the string literal.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
 Data</h2></td></tr>
 <tr class="memitem:a6fddcfbdb9391ff9bf4c2ffc60359c57" id="r_a6fddcfbdb9391ff9bf4c2ffc60359c57"><td class="memItemLeft">char&#160;</td><td class="memItemRight"><a class="el" href="#a6fddcfbdb9391ff9bf4c2ffc60359c57">data</a> [Size]</td></tr>
-<tr class="memdesc:a6fddcfbdb9391ff9bf4c2ffc60359c57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Backing character array of the string.  <br /></td></tr>
+<tr class="memdesc:a6fddcfbdb9391ff9bf4c2ffc60359c57"><td class="mdescLeft">&#160;</td><td class="mdescRight">NUL-terminated backing character array of the string.  <br /></td></tr>
 <tr class="memitem:a5cac6fea8b798bc89762fafddb52d54d" id="r_a5cac6fea8b798bc89762fafddb52d54d"><td class="memItemLeft">static consteval <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5cac6fea8b798bc89762fafddb52d54d">size</a> () noexcept</td></tr>
-<tr class="memdesc:a5cac6fea8b798bc89762fafddb52d54d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the length of the literal.  <br /></td></tr>
+<tr class="memdesc:a5cac6fea8b798bc89762fafddb52d54d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the length of the literal.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a9afd26a1ec62274c769050c6eb7a1140" name="a9afd26a1ec62274c769050c6eb7a1140"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9afd26a1ec62274c769050c6eb7a1140">&#9670;&#160;</a></span>string_literal()</h2>
+<a id="acb9570dc48528a84ff90c841091e835a" name="acb9570dc48528a84ff90c841091e835a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb9570dc48528a84ff90c841091e835a">&#9670;&#160;</a></span>string_literal()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -174,7 +174,7 @@ template&lt;<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#
         <tr>
           <td class="memname"><a class="el" href="structtr_1_1string__literal.html">tr::string_literal</a>&lt; Size &gt;::string_literal </td>
           <td>(</td>
-          <td class="paramtype">const char(&amp;)</td>          <td class="paramname"><span class="paramname"><em>str</em></span>[Size]</td><td>)</td>
+          <td class="paramtype">const char(&amp;)</td>          <td class="paramname"><span class="paramname"><em>source</em></span>[Size]</td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -188,7 +188,7 @@ template&lt;<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#
 <p>Constructs a template string literal from a real string literal. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">str</td><td>Source string literal to copy. </td></tr>
+    <tr><td class="paramname">source</td><td>Source string literal to copy. </td></tr>
   </table>
   </dd>
 </dl>
@@ -221,7 +221,7 @@ template&lt;<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#
 </table>
 </div><div class="memdoc">
 
-<p>Gets a C-string pointing to the string literal. </p>
+<p>Returns a C-string pointing to the string literal. </p>
 <dl class="section return"><dt>Returns</dt><dd>C-string pointing to the string literal. </dd></dl>
 
 </div>
@@ -251,7 +251,7 @@ template&lt;<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#
 </table>
 </div><div class="memdoc">
 
-<p>Gets a string view to the string literal. </p>
+<p>Returns a string view to the string literal. </p>
 <dl class="section return"><dt>Returns</dt><dd>String view to the string literal. </dd></dl>
 
 </div>
@@ -283,7 +283,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Gets a format string view to the string literal. </p>
+<p>Returns a format string view to the string literal. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Args</td><td>List of arguments to the formatting function. </td></tr>
@@ -319,8 +319,8 @@ template&lt;<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#
 </table>
 </div><div class="memdoc">
 
-<p>Gets the length of the literal. </p>
-<dl class="section return"><dt>Returns</dt><dd>Length of the string literal. </dd></dl>
+<p>Returns the length of the literal. </p>
+<dl class="section return"><dt>Returns</dt><dd>Length of the literal in characters, excluding the NUL terminator. </dd></dl>
 
 </div>
 </div>
@@ -339,7 +339,7 @@ template&lt;<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#
       </table>
 </div><div class="memdoc">
 
-<p>Backing character array of the string. </p>
+<p>NUL-terminated backing character array of the string. </p>
 
 </div>
 </div>

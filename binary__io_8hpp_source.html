@@ -126,161 +126,218 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('binary__io_8hp
 </div><!--header-->
 <div class="contents">
 <a href="binary__io_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#pragma once</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;<a class="code" href="integer_8hpp.html">tr/utility/integer.hpp</a>&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;<a class="code" href="specialization__of_8hpp.html">tr/utility/specialization_of.hpp</a>&gt;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">//</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacetr.html">tr</a></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>{</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Out&gt;</div>
-<div class="foldopen" id="foldopen00016" data-start="{" data-end="};">
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="structtr_1_1binary__reader.html">   16</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structtr_1_1binary__reader.html">binary_reader</a></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    {</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>        <span class="keyword">static_assert</span>(<span class="stringliteral">&quot;binary_reader is not specialized for this type!&quot;</span>);</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#ifdef TR_DOXYGEN</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="structtr_1_1binary__reader.html#a23a75941eb0a288c3cd9f861e5d5c316">   24</a></span>        <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="structtr_1_1binary__reader.html#a23a75941eb0a288c3cd9f861e5d5c316">operator()</a>(std::istream&amp; is, Out&amp; out);</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    };</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;<a class="code" href="binary__sink_8hpp.html">tr/utility/binary_sink.hpp</a>&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;<a class="code" href="binary__source_8hpp.html">tr/utility/binary_source.hpp</a>&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;<a class="code" href="ranges_8hpp.html">tr/utility/ranges.hpp</a>&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;<a class="code" href="specialization__of_8hpp.html">tr/utility/specialization_of.hpp</a>&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">//</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacetr.html">tr</a></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>{</div>
+<div class="foldopen" id="foldopen00020" data-start="{" data-end="};">
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="classtr_1_1binary__read__error.html">   20</a></span>    <span class="keyword">class </span><a class="code hl_function" href="classtr_1_1binary__read__error.html#a4d269cbe5ebf2c113ff6dbd93df776db">binary_read_error</a> : <span class="keyword">public</span> <a class="code hl_class" href="classtr_1_1exception.html">exception</a></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>      <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classtr_1_1binary__read__error.html#a4d269cbe5ebf2c113ff6dbd93df776db">   31</a></span>        [[nodiscard]] <a class="code hl_function" href="classtr_1_1binary__read__error.html#a4d269cbe5ebf2c113ff6dbd93df776db">binary_read_error</a>(<a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="code hl_function" href="classtr_1_1binary__read__error.html#a916bb5834211c5bf86a2eb7bb311c8bf">start_position</a>, <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="code hl_function" href="classtr_1_1binary__read__error.html#a3154896a7d941b8908362df20ab4f5d2">expected_bytes</a>, <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="code hl_function" href="classtr_1_1binary__read__error.html#afecf33e978f45c972145597e7d43adee">read_bytes</a>);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classtr_1_1binary__read__error.html#adb550a564a85ae66713c5654bdfd9304">   39</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="classtr_1_1binary__read__error.html#adb550a564a85ae66713c5654bdfd9304">name</a>() const noexcept override;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classtr_1_1binary__read__error.html#a5b216238a4d2adbd9fccc1393159d18f">   43</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="classtr_1_1binary__read__error.html#a5b216238a4d2adbd9fccc1393159d18f">description</a>() const noexcept override;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classtr_1_1binary__read__error.html#a7fd850495ec2bb601186bbee63ebc8e7">   47</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="classtr_1_1binary__read__error.html#a7fd850495ec2bb601186bbee63ebc8e7">details</a>() const noexcept override;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classtr_1_1binary__read__error.html#a916bb5834211c5bf86a2eb7bb311c8bf">   51</a></span>        [[nodiscard]] <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="code hl_function" href="classtr_1_1binary__read__error.html#a916bb5834211c5bf86a2eb7bb311c8bf">start_position</a>() const noexcept;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classtr_1_1binary__read__error.html#a3154896a7d941b8908362df20ab4f5d2">   55</a></span>        [[nodiscard]] <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="code hl_function" href="classtr_1_1binary__read__error.html#a3154896a7d941b8908362df20ab4f5d2">expected_bytes</a>() const noexcept;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="classtr_1_1binary__read__error.html#afecf33e978f45c972145597e7d43adee">   59</a></span>        [[nodiscard]] <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="code hl_function" href="classtr_1_1binary__read__error.html#afecf33e978f45c972145597e7d43adee">read_bytes</a>() const noexcept;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>      private:</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> m_start_position;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> m_expected_bytes;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> m_read_bytes;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        std::<span class="keywordtype">string</span> m_description;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    };</div>
 </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> In&gt;</div>
-<div class="foldopen" id="foldopen00032" data-start="{" data-end="};">
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structtr_1_1binary__writer.html">   32</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structtr_1_1binary__writer.html">binary_writer</a></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    {</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <span class="keyword">static_assert</span>(<span class="stringliteral">&quot;binary_writer is not specialized for this type!&quot;</span>);</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#ifdef TR_DOXYGEN</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structtr_1_1binary__writer.html#a8f5ef668b40574f42197e75239254822">   40</a></span>        <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="structtr_1_1binary__writer.html#a8f5ef668b40574f42197e75239254822">operator()</a>(std::ostream&amp; os, <span class="keyword">const</span> In&amp; in);</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    };</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
+<div class="foldopen" id="foldopen00079" data-start="{" data-end="};">
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classtr_1_1binary__write__error.html">   79</a></span>    class <a class="code hl_function" href="classtr_1_1binary__write__error.html#a1985c7711efa66a289c4252946f11509">binary_write_error</a> : public <a class="code hl_class" href="classtr_1_1exception.html">exception</a></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>      <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="classtr_1_1binary__write__error.html#a1985c7711efa66a289c4252946f11509">   87</a></span>        <a class="code hl_function" href="classtr_1_1binary__write__error.html#a1985c7711efa66a289c4252946f11509">binary_write_error</a>(<a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="code hl_function" href="classtr_1_1binary__write__error.html#a12bd5ab7e539a9aaee2fa450809da8b9">start_position</a>, <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="code hl_function" href="classtr_1_1binary__write__error.html#a2c86490da746da3db506817bb9a3f0c8">expected_bytes</a>, <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="code hl_function" href="classtr_1_1binary__write__error.html#ac6ea025d1e4669b39f9dcd368cf147aa">written_bytes</a>);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classtr_1_1binary__write__error.html#a4b9854776b6314e13292ebc50005cdf1">   94</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="classtr_1_1binary__write__error.html#a4b9854776b6314e13292ebc50005cdf1">name</a>() const noexcept override;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="classtr_1_1binary__write__error.html#a24b2b8506eee242d54b94da0f2585daf">   98</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="classtr_1_1binary__write__error.html#a24b2b8506eee242d54b94da0f2585daf">description</a>() const noexcept override;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="classtr_1_1binary__write__error.html#a25949860cae37990437525dbeb628112">  102</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="classtr_1_1binary__write__error.html#a25949860cae37990437525dbeb628112">details</a>() const noexcept override;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="classtr_1_1binary__write__error.html#a12bd5ab7e539a9aaee2fa450809da8b9">  106</a></span>        [[nodiscard]] <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="code hl_function" href="classtr_1_1binary__write__error.html#a12bd5ab7e539a9aaee2fa450809da8b9">start_position</a>() const noexcept;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="classtr_1_1binary__write__error.html#a2c86490da746da3db506817bb9a3f0c8">  110</a></span>        [[nodiscard]] <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="code hl_function" href="classtr_1_1binary__write__error.html#a2c86490da746da3db506817bb9a3f0c8">expected_bytes</a>() const noexcept;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="classtr_1_1binary__write__error.html#ac6ea025d1e4669b39f9dcd368cf147aa">  114</a></span>        [[nodiscard]] <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="code hl_function" href="classtr_1_1binary__write__error.html#ac6ea025d1e4669b39f9dcd368cf147aa">written_bytes</a>() const noexcept;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>      private:</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> m_start_position;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> m_expected_bytes;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> m_written_bytes;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        std::<span class="keywordtype">string</span> m_description;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    };</div>
 </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="comment">//</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Target&gt;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="concepttr_1_1binary__readable.html">   48</a></span>    <span class="keyword">concept </span><a class="code hl_concept" href="concepttr_1_1binary__readable.html">binary_readable</a> = <span class="keyword">requires</span>(std::istream&amp; is, Target&amp; out) { <a class="code hl_struct" href="structtr_1_1binary__reader.html">tr::binary_reader&lt;std::remove_cvref_t&lt;Target&gt;</a>&gt;{}(is, out); } ||</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>                              <a class="code hl_concept" href="concepttr_1_1specialization__of__tc.html">specialization_of_tc&lt;std::remove_cvref_t&lt;Target&gt;</a>, std::span&gt;;</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Target&gt;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="concepttr_1_1binary__constructible.html">   53</a></span>    <span class="keyword">concept </span><a class="code hl_concept" href="concepttr_1_1binary__constructible.html">binary_constructible</a> = <a class="code hl_concept" href="concepttr_1_1binary__readable.html">binary_readable&lt;Target&gt;</a> &amp;&amp; std::default_initializable&lt;Target&gt;;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Target&gt;</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="concepttr_1_1binary__writable.html">   57</a></span>    <span class="keyword">concept </span><a class="code hl_concept" href="concepttr_1_1binary__writable.html">binary_writable</a> = <span class="keyword">requires</span>(std::ostream&amp; os, <span class="keyword">const</span> Target&amp; in) { <a class="code hl_struct" href="structtr_1_1binary__writer.html">tr::binary_writer&lt;std::remove_const_t&lt;Target&gt;</a>&gt;{}(os, in); };</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keyword">template</span> &lt;binary_readable Out&gt;</div>
-<div class="foldopen" id="foldopen00067" data-start="{" data-end="}">
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="namespacetr.html#a50d72bfc725edabbbeb3fd7dea54cc93">   67</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="namespacetr.html#a50d72bfc725edabbbeb3fd7dea54cc93">read_binary</a>(std::istream&amp; is, Out&amp; out)</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    {</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <a class="code hl_struct" href="structtr_1_1binary__reader.html">binary_reader&lt;Out&gt;</a>{}(is, out);</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    }</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="comment">//</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    template &lt;typename Output&gt;</div>
+<div class="foldopen" id="foldopen00139" data-start="{" data-end="};">
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="structtr_1_1binary__reader.html">  139</a></span>    struct <a class="code hl_struct" href="structtr_1_1binary__reader.html">binary_reader</a></div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    {</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        <span class="keyword">static_assert</span>(<span class="keyword">false</span>, <span class="stringliteral">&quot;tr::binary_reader is not specialized for this type!&quot;</span>);</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="preprocessor">#ifdef TR_DOXYGEN</span></div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        <span class="keyword">template</span> &lt;binary_source Source&gt;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="structtr_1_1binary__reader.html#a2319d446fa9e7bb8904b014f82446952">  150</a></span>        <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="structtr_1_1binary__reader.html#a2319d446fa9e7bb8904b014f82446952">operator()</a>(Source&amp; source, Output&amp; output);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    };</div>
 </div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keyword">template</span> &lt;binary_readable Out, usize Size&gt;</div>
-<div class="foldopen" id="foldopen00078" data-start="{" data-end="}">
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="namespacetr.html#a1dd5d0d7db29b72d5e6685258f63850e">   78</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="namespacetr.html#a50d72bfc725edabbbeb3fd7dea54cc93">read_binary</a>(std::istream&amp; is, std::span&lt;Out, Size&gt; out)</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    {</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<span class="keyword">requires</span> { <span class="keyword">requires</span> std::same_as&lt;typename binary_reader&lt;Out&gt;::default_reader, std::true_type&gt;; }) {</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            is.read(<span class="keyword">reinterpret_cast&lt;</span><span class="keywordtype">char</span>*<span class="keyword">&gt;</span>(out.data()), out.size_bytes());</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        }</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>            <span class="keywordflow">for</span> (Out&amp; v : out) {</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>                <a class="code hl_function" href="namespacetr.html#a50d72bfc725edabbbeb3fd7dea54cc93">read_binary</a>(is, v);</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            }</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        }</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    }</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span></div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Input&gt;</div>
+<div class="foldopen" id="foldopen00159" data-start="{" data-end="};">
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="structtr_1_1binary__writer.html">  159</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structtr_1_1binary__writer.html">binary_writer</a></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    {</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        <span class="keyword">static_assert</span>(<span class="keyword">false</span>, <span class="stringliteral">&quot;tr::binary_writer is not specialized for this type!&quot;</span>);</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span><span class="preprocessor">#ifdef TR_DOXYGEN</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>        <span class="keyword">template</span> &lt;binary_sink Sink&gt;</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="structtr_1_1binary__writer.html#afebd104cc39b5ce0af1cd4358649662f">  170</a></span>        <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="structtr_1_1binary__writer.html#afebd104cc39b5ce0af1cd4358649662f">operator()</a>(Sink&amp; sink, <span class="keyword">const</span> Input&amp; input);</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    };</div>
 </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span>... Outs&gt;</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        <span class="keyword">requires</span>(<span class="keyword">sizeof</span>...(Outs) &gt;= 2 &amp;&amp; (binary_readable&lt;Outs&gt; &amp;&amp; ...))</div>
-<div class="foldopen" id="foldopen00096" data-start="{" data-end="}">
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="namespacetr.html#a9327dc313cd950663c0bc6708fb4a62d">   96</a></span>    void <a class="code hl_function" href="namespacetr.html#a50d72bfc725edabbbeb3fd7dea54cc93">read_binary</a>(std::istream&amp; is, Outs&amp;&amp;... outs)</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    {</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        (<a class="code hl_function" href="namespacetr.html#a50d72bfc725edabbbeb3fd7dea54cc93">read_binary</a>(is, outs), ...);</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    }</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <span class="comment">//</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span></div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Target, <span class="keyword">typename</span> Source&gt;</div>
+<div class="foldopen" id="foldopen00181" data-start="{" data-end="}">
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno"><a class="line" href="concepttr_1_1binary__readable__with.html">  181</a></span>    <span class="keyword">concept </span><a class="code hl_concept" href="concepttr_1_1binary__readable__with.html">binary_readable_with</a> = <span class="keyword">requires</span>(Source&amp;&amp; source, Target&amp;&amp; output) {</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>        <a class="code hl_struct" href="structtr_1_1binary__reader.html">tr::binary_reader&lt;std::remove_cvref_t&lt;Target&gt;</a>&gt;{}(source, std::forward&lt;Target&gt;(output));</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    };</div>
 </div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span></div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="keyword">template</span> &lt;binary_constructible Out&gt;</div>
-<div class="foldopen" id="foldopen00106" data-start="{" data-end="}">
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="namespacetr.html#a3df05c3088b1af8e42df2771d9fdc9ec">  106</a></span>    [[nodiscard]] Out <a class="code hl_function" href="namespacetr.html#a50d72bfc725edabbbeb3fd7dea54cc93">read_binary</a>(std::istream&amp; is)</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    {</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        Out out;</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <a class="code hl_function" href="namespacetr.html#a50d72bfc725edabbbeb3fd7dea54cc93">read_binary</a>(is, out);</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        <span class="keywordflow">return</span> out;</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    }</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span></div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Target, <span class="keyword">typename</span> Source&gt;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno"><a class="line" href="concepttr_1_1binary__constructible__with.html">  190</a></span>    <span class="keyword">concept </span><a class="code hl_concept" href="concepttr_1_1binary__constructible__with.html">binary_constructible_with</a> = <a class="code hl_concept" href="concepttr_1_1binary__readable__with.html">binary_readable_with&lt;Target&amp;, Source&gt;</a> &amp;&amp; std::default_initializable&lt;Target&gt;;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span></div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Target, <span class="keyword">typename</span> Sink&gt;</div>
+<div class="foldopen" id="foldopen00197" data-start="{" data-end="}">
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="concepttr_1_1binary__writable__with.html">  197</a></span>    <span class="keyword">concept </span><a class="code hl_concept" href="concepttr_1_1binary__writable__with.html">binary_writable_with</a> = <span class="keyword">requires</span>(Sink&amp;&amp; sink, Target&amp;&amp; input) {</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        <a class="code hl_struct" href="structtr_1_1binary__writer.html">tr::binary_writer&lt;std::remove_cvref_t&lt;Target&gt;</a>&gt;{}(sink, std::forward&lt;Target&gt;(input));</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    };</div>
 </div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span></div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="namespacetr.html#a232a461e6b885218468a9b4f4e3e3e63">  117</a></span>    [[nodiscard]] <span class="keywordtype">bool</span> <a class="code hl_function" href="namespacetr.html#a232a461e6b885218468a9b4f4e3e3e63">read_binary_magic</a>(std::istream&amp; is, std::string_view magic);</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="comment">//</span></div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span></div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Iterator&gt;</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <span class="keyword">requires</span> std::output_iterator&lt;Iterator, char&gt; || std::output_iterator&lt;Iterator, signed char&gt; ||</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>                 std::output_iterator&lt;Iterator, unsigned char&gt; || std::output_iterator&lt;Iterator, std::byte&gt;</div>
-<div class="foldopen" id="foldopen00128" data-start="{" data-end="}">
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="namespacetr.html#a773c81727b467a21e5f7204baf85bd58">  128</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="namespacetr.html#a773c81727b467a21e5f7204baf85bd58">flush_binary</a>(std::istream&amp; is, Iterator out)</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    {</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        <span class="keywordflow">while</span> (is.peek() != EOF) {</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>            <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (std::output_iterator&lt;Iterator, char&gt;) {</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>                *out++ = <span class="keyword">static_cast&lt;</span><span class="keywordtype">char</span><span class="keyword">&gt;</span>(is.get());</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>            }</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>            <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (std::output_iterator&lt;Iterator, signed char&gt;) {</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>                *out++ = <span class="keyword">static_cast&lt;</span><span class="keywordtype">signed</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(is.get());</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>            }</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>            <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (std::output_iterator&lt;Iterator, unsigned char&gt;) {</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>                *out++ = <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(is.get());</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>            }</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>            <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>                *out++ = <span class="keyword">static_cast&lt;</span>std::byte<span class="keyword">&gt;</span>(is.get());</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>            }</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        }</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    }</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span> </div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="comment">//</span></div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span></div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <span class="keyword">template</span> &lt;binary_source Source, binary_readable_with&lt;Source&gt;... Outputs&gt;</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>        <span class="keyword">requires</span>(<span class="keyword">sizeof</span>...(Outputs) &gt;= 1)</div>
+<div class="foldopen" id="foldopen00212" data-start="{" data-end="}">
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno"><a class="line" href="group__binary__io.html#ga2d58666309f828f5efe68cf0606725cf">  212</a></span>    <span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="group__binary__io.html#ga2d58666309f828f5efe68cf0606725cf">read_binary</a>(Source&amp;&amp; source, Outputs&amp;&amp;... outputs)</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    {</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        (<a class="code hl_struct" href="structtr_1_1binary__reader.html">tr::binary_reader&lt;std::remove_cvref_t&lt;Outputs&gt;</a>&gt;{}(source, std::forward&lt;Outputs&gt;(outputs)), ...);</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    }</div>
 </div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span></div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="namespacetr.html#a4f19e4853df2996880d06b0e9806bcef">  149</a></span>    [[nodiscard]] std::vector&lt;std::byte&gt; <a class="code hl_function" href="namespacetr.html#a773c81727b467a21e5f7204baf85bd58">flush_binary</a>(std::istream&amp; is);</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <span class="comment">//</span></div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span></div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keyword">template</span> &lt;binary_writable In&gt;</div>
-<div class="foldopen" id="foldopen00158" data-start="{" data-end="}">
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="namespacetr.html#aa260e2b0da215d5585e8ee8a9d9f5c5a">  158</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="namespacetr.html#aa260e2b0da215d5585e8ee8a9d9f5c5a">write_binary</a>(std::ostream&amp; os, <span class="keyword">const</span> In&amp; in)</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    {</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        <a class="code hl_struct" href="structtr_1_1binary__writer.html">binary_writer&lt;std::remove_const_t&lt;In&gt;</a>&gt;{}(os, in);</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    }</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Output, binary_source Source&gt;</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        <span class="keyword">requires</span> binary_constructible_with&lt;Output, Source&gt;</div>
+<div class="foldopen" id="foldopen00226" data-start="{" data-end="}">
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno"><a class="line" href="group__binary__io.html#ga983e97f5028645cef9dae93061ad607f">  226</a></span>    [[nodiscard]] <span class="keyword">constexpr</span> Output <a class="code hl_function" href="group__binary__io.html#ga2d58666309f828f5efe68cf0606725cf">read_binary</a>(Source&amp;&amp; source)</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    {</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        Output out;</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        <a class="code hl_function" href="group__binary__io.html#ga2d58666309f828f5efe68cf0606725cf">read_binary</a>(source, out);</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        <span class="keywordflow">return</span> out;</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    }</div>
 </div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span></div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="keyword">template</span> &lt;binary_writable... Ins&gt;</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        <span class="keyword">requires</span>(<span class="keyword">sizeof</span>...(Ins) &gt;= 2)</div>
-<div class="foldopen" id="foldopen00169" data-start="{" data-end="}">
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno"><a class="line" href="namespacetr.html#a564dc00a3e8bd7ed3ddd92661684f3f0">  169</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="namespacetr.html#aa260e2b0da215d5585e8ee8a9d9f5c5a">write_binary</a>(std::ostream&amp; os, <span class="keyword">const</span> Ins&amp;... ins)</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    {</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        (<a class="code hl_function" href="namespacetr.html#aa260e2b0da215d5585e8ee8a9d9f5c5a">write_binary</a>(os, ins), ...);</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    }</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span></div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    <span class="keyword">template</span> &lt;binary_source Source, usize Size&gt;</div>
+<div class="foldopen" id="foldopen00241" data-start="{" data-end="}">
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno"><a class="line" href="group__binary__io.html#ga6141dd7756a3059a8b70d6d3923f2634">  241</a></span>    [[nodiscard]] <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="group__binary__io.html#ga6141dd7756a3059a8b70d6d3923f2634">check_binary_magic</a>(Source&amp;&amp; source, <span class="keyword">const</span> <span class="keywordtype">char</span> (&amp;magic)[Size])</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    {</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        std::array&lt;char, Size - 1&gt; buffer;</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        <a class="code hl_function" href="group__binary__io.html#ga2d58666309f828f5efe68cf0606725cf">read_binary</a>(source, <a class="code hl_function" href="group__ranges.html#ga3b2fa4a6f8904ab44d0d356078408336">as_mut_bytes</a>(buffer));</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        <span class="keywordflow">return</span> std::string_view{buffer.data(), Size - 1} == std::string_view{magic};</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    }</div>
 </div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span></div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="namespacetr.html#a28b063bbda74084a48b104d089479462">  177</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="namespacetr.html#a28b063bbda74084a48b104d089479462">write_binary_magic</a>(std::ostream&amp; os, std::string_view magic);</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span></div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>} <span class="comment">// namespace tr</span></div>
-<div class="ttc" id="aconcepttr_1_1binary__constructible_html"><div class="ttname"><a href="concepttr_1_1binary__constructible.html">tr::binary_constructible</a></div><div class="ttdoc">Type able to be constructed with read_binary.</div><div class="ttdef"><b>Definition</b> binary_io.hpp:53</div></div>
-<div class="ttc" id="aconcepttr_1_1binary__readable_html"><div class="ttname"><a href="concepttr_1_1binary__readable.html">tr::binary_readable</a></div><div class="ttdoc">Type able to be read with read_binary.</div><div class="ttdef"><b>Definition</b> binary_io.hpp:48</div></div>
-<div class="ttc" id="aconcepttr_1_1binary__writable_html"><div class="ttname"><a href="concepttr_1_1binary__writable.html">tr::binary_writable</a></div><div class="ttdoc">Type able to be read with a stream write_binary.</div><div class="ttdef"><b>Definition</b> binary_io.hpp:57</div></div>
-<div class="ttc" id="aconcepttr_1_1specialization__of__tc_html"><div class="ttname"><a href="concepttr_1_1specialization__of__tc.html">tr::specialization_of_tc</a></div><div class="ttdoc">Concept denoting a specialization of a template.</div><div class="ttdef"><b>Definition</b> specialization_of.hpp:178</div></div>
-<div class="ttc" id="ainteger_8hpp_html"><div class="ttname"><a href="integer_8hpp.html">integer.hpp</a></div><div class="ttdoc">Provides integer utilities.</div></div>
-<div class="ttc" id="anamespacetr_html"><div class="ttname"><a href="namespacetr.html">tr</a></div><div class="ttdoc">Namespace containing all tr functionality.</div><div class="ttdef"><b>Definition</b> audio_buffer.hpp:10</div></div>
-<div class="ttc" id="anamespacetr_html_a232a461e6b885218468a9b4f4e3e3e63"><div class="ttname"><a href="namespacetr.html#a232a461e6b885218468a9b4f4e3e3e63">tr::read_binary_magic</a></div><div class="ttdeci">bool read_binary_magic(std::istream &amp;is, std::string_view magic)</div><div class="ttdoc">Checks for magic bytes from a stream.</div></div>
-<div class="ttc" id="anamespacetr_html_a28b063bbda74084a48b104d089479462"><div class="ttname"><a href="namespacetr.html#a28b063bbda74084a48b104d089479462">tr::write_binary_magic</a></div><div class="ttdeci">void write_binary_magic(std::ostream &amp;os, std::string_view magic)</div><div class="ttdoc">Writes magic bytes to a stream.</div></div>
-<div class="ttc" id="anamespacetr_html_a50d72bfc725edabbbeb3fd7dea54cc93"><div class="ttname"><a href="namespacetr.html#a50d72bfc725edabbbeb3fd7dea54cc93">tr::read_binary</a></div><div class="ttdeci">void read_binary(std::istream &amp;is, Out &amp;out)</div><div class="ttdoc">Reads binary data from a stream.</div><div class="ttdef"><b>Definition</b> binary_io.hpp:67</div></div>
-<div class="ttc" id="anamespacetr_html_a773c81727b467a21e5f7204baf85bd58"><div class="ttname"><a href="namespacetr.html#a773c81727b467a21e5f7204baf85bd58">tr::flush_binary</a></div><div class="ttdeci">void flush_binary(std::istream &amp;is, Iterator out)</div><div class="ttdoc">Flushes the rest of the stream into an output iterator.</div><div class="ttdef"><b>Definition</b> binary_io.hpp:128</div></div>
-<div class="ttc" id="anamespacetr_html_aa260e2b0da215d5585e8ee8a9d9f5c5a"><div class="ttname"><a href="namespacetr.html#aa260e2b0da215d5585e8ee8a9d9f5c5a">tr::write_binary</a></div><div class="ttdeci">void write_binary(std::ostream &amp;os, const In &amp;in)</div><div class="ttdoc">Writes binary data to a stream.</div><div class="ttdef"><b>Definition</b> binary_io.hpp:158</div></div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span> </div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="comment">//</span></div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    <span class="keyword">template</span> &lt;binary_sink Sink, binary_writable_with&lt;Sink&gt;... Inputs&gt;</div>
+<div class="foldopen" id="foldopen00258" data-start="{" data-end="}">
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno"><a class="line" href="group__binary__io.html#gaba485a3ab3f899f7ce003202841a69a1">  258</a></span>    <span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="group__binary__io.html#gaba485a3ab3f899f7ce003202841a69a1">write_binary</a>(Sink&amp;&amp; sink, Inputs&amp;&amp;... inputs)</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    {</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>        (<a class="code hl_struct" href="structtr_1_1binary__writer.html">tr::binary_writer&lt;std::remove_cvref_t&lt;Inputs&gt;</a>&gt;{}(sink, std::forward&lt;Inputs&gt;(inputs)), ...);</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    }</div>
+</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span></div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    <span class="keyword">template</span> &lt;binary_sink Sink&gt;</div>
+<div class="foldopen" id="foldopen00270" data-start="{" data-end="}">
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno"><a class="line" href="group__binary__io.html#ga949a83515158a7fdb33dbe87b9d66381">  270</a></span>    <span class="keyword">constexpr</span> <span class="keywordtype">void</span> <a class="code hl_function" href="group__binary__io.html#ga949a83515158a7fdb33dbe87b9d66381">write_binary_magic</a>(Sink&amp;&amp; sink, std::string_view magic)</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    {</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="code hl_function" href="classtr_1_1binary__read__error.html#a916bb5834211c5bf86a2eb7bb311c8bf">start_position</a>{sink.position()};</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> written_bytes{sink.write(<a class="code hl_function" href="group__ranges.html#gab345ebd3576d9ad938970f6b18c34a7f">range_bytes</a>(magic))};</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        <span class="keywordflow">if</span> (written_bytes != magic.size()) {</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>            <span class="keywordflow">throw</span> <a class="code hl_class" href="classtr_1_1binary__write__error.html">binary_write_error</a>{<a class="code hl_function" href="classtr_1_1binary__read__error.html#a916bb5834211c5bf86a2eb7bb311c8bf">start_position</a>, magic.size(), written_bytes};</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        }</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    }</div>
+</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span> </div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>} <span class="comment">// namespace tr</span></div>
+<div class="ttc" id="abinary__sink_8hpp_html"><div class="ttname"><a href="binary__sink_8hpp.html">binary_sink.hpp</a></div><div class="ttdoc">Provides binary sinks.</div></div>
+<div class="ttc" id="abinary__source_8hpp_html"><div class="ttname"><a href="binary__source_8hpp.html">binary_source.hpp</a></div><div class="ttdoc">Provides binary sources.</div></div>
+<div class="ttc" id="aclasstr_1_1binary__read__error_html_a3154896a7d941b8908362df20ab4f5d2"><div class="ttname"><a href="classtr_1_1binary__read__error.html#a3154896a7d941b8908362df20ab4f5d2">tr::binary_read_error::expected_bytes</a></div><div class="ttdeci">usize expected_bytes() const noexcept</div><div class="ttdoc">Returns the number of bytes expected to be read.</div></div>
+<div class="ttc" id="aclasstr_1_1binary__read__error_html_a4d269cbe5ebf2c113ff6dbd93df776db"><div class="ttname"><a href="classtr_1_1binary__read__error.html#a4d269cbe5ebf2c113ff6dbd93df776db">tr::binary_read_error::binary_read_error</a></div><div class="ttdeci">binary_read_error(usize start_position, usize expected_bytes, usize read_bytes)</div><div class="ttdoc">Constructs a binary read error.</div></div>
+<div class="ttc" id="aclasstr_1_1binary__read__error_html_a5b216238a4d2adbd9fccc1393159d18f"><div class="ttname"><a href="classtr_1_1binary__read__error.html#a5b216238a4d2adbd9fccc1393159d18f">tr::binary_read_error::description</a></div><div class="ttdeci">std::string_view description() const noexcept override</div><div class="ttdoc">Returns the description of the error.</div></div>
+<div class="ttc" id="aclasstr_1_1binary__read__error_html_a7fd850495ec2bb601186bbee63ebc8e7"><div class="ttname"><a href="classtr_1_1binary__read__error.html#a7fd850495ec2bb601186bbee63ebc8e7">tr::binary_read_error::details</a></div><div class="ttdeci">std::string_view details() const noexcept override</div><div class="ttdoc">Returns further details about the error.</div></div>
+<div class="ttc" id="aclasstr_1_1binary__read__error_html_a916bb5834211c5bf86a2eb7bb311c8bf"><div class="ttname"><a href="classtr_1_1binary__read__error.html#a916bb5834211c5bf86a2eb7bb311c8bf">tr::binary_read_error::start_position</a></div><div class="ttdeci">usize start_position() const noexcept</div><div class="ttdoc">Returns the starting position of the read that threw the error.</div></div>
+<div class="ttc" id="aclasstr_1_1binary__read__error_html_adb550a564a85ae66713c5654bdfd9304"><div class="ttname"><a href="classtr_1_1binary__read__error.html#adb550a564a85ae66713c5654bdfd9304">tr::binary_read_error::name</a></div><div class="ttdeci">std::string_view name() const noexcept override</div><div class="ttdoc">Returns the name of the error.</div></div>
+<div class="ttc" id="aclasstr_1_1binary__read__error_html_afecf33e978f45c972145597e7d43adee"><div class="ttname"><a href="classtr_1_1binary__read__error.html#afecf33e978f45c972145597e7d43adee">tr::binary_read_error::read_bytes</a></div><div class="ttdeci">usize read_bytes() const noexcept</div><div class="ttdoc">Returns the number of bytes actually read.</div></div>
+<div class="ttc" id="aclasstr_1_1binary__write__error_html"><div class="ttname"><a href="classtr_1_1binary__write__error.html">tr::binary_write_error</a></div><div class="ttdoc">Error thrown when a binary write fails.</div><div class="ttdef"><b>Definition</b> binary_io.hpp:80</div></div>
+<div class="ttc" id="aclasstr_1_1binary__write__error_html_a12bd5ab7e539a9aaee2fa450809da8b9"><div class="ttname"><a href="classtr_1_1binary__write__error.html#a12bd5ab7e539a9aaee2fa450809da8b9">tr::binary_write_error::start_position</a></div><div class="ttdeci">usize start_position() const noexcept</div><div class="ttdoc">Returns the starting position of the write that threw the error.</div></div>
+<div class="ttc" id="aclasstr_1_1binary__write__error_html_a1985c7711efa66a289c4252946f11509"><div class="ttname"><a href="classtr_1_1binary__write__error.html#a1985c7711efa66a289c4252946f11509">tr::binary_write_error::binary_write_error</a></div><div class="ttdeci">binary_write_error(usize start_position, usize expected_bytes, usize written_bytes)</div><div class="ttdoc">Constructs a binary write error.</div></div>
+<div class="ttc" id="aclasstr_1_1binary__write__error_html_a24b2b8506eee242d54b94da0f2585daf"><div class="ttname"><a href="classtr_1_1binary__write__error.html#a24b2b8506eee242d54b94da0f2585daf">tr::binary_write_error::description</a></div><div class="ttdeci">std::string_view description() const noexcept override</div><div class="ttdoc">Returns the description of the error.</div></div>
+<div class="ttc" id="aclasstr_1_1binary__write__error_html_a25949860cae37990437525dbeb628112"><div class="ttname"><a href="classtr_1_1binary__write__error.html#a25949860cae37990437525dbeb628112">tr::binary_write_error::details</a></div><div class="ttdeci">std::string_view details() const noexcept override</div><div class="ttdoc">Returns further details about the error.</div></div>
+<div class="ttc" id="aclasstr_1_1binary__write__error_html_a2c86490da746da3db506817bb9a3f0c8"><div class="ttname"><a href="classtr_1_1binary__write__error.html#a2c86490da746da3db506817bb9a3f0c8">tr::binary_write_error::expected_bytes</a></div><div class="ttdeci">usize expected_bytes() const noexcept</div><div class="ttdoc">Returns the number of bytes expected to be written.</div></div>
+<div class="ttc" id="aclasstr_1_1binary__write__error_html_a4b9854776b6314e13292ebc50005cdf1"><div class="ttname"><a href="classtr_1_1binary__write__error.html#a4b9854776b6314e13292ebc50005cdf1">tr::binary_write_error::name</a></div><div class="ttdeci">std::string_view name() const noexcept override</div><div class="ttdoc">Returns the name of the error.</div></div>
+<div class="ttc" id="aclasstr_1_1binary__write__error_html_ac6ea025d1e4669b39f9dcd368cf147aa"><div class="ttname"><a href="classtr_1_1binary__write__error.html#ac6ea025d1e4669b39f9dcd368cf147aa">tr::binary_write_error::written_bytes</a></div><div class="ttdeci">usize written_bytes() const noexcept</div><div class="ttdoc">Returns the number of bytes actually written.</div></div>
+<div class="ttc" id="aclasstr_1_1exception_html"><div class="ttname"><a href="classtr_1_1exception.html">tr::exception</a></div><div class="ttdoc">Extension of std::exception and base class of tr errors.</div><div class="ttdef"><b>Definition</b> utility/exception.hpp:17</div></div>
+<div class="ttc" id="aconcepttr_1_1binary__constructible__with_html"><div class="ttname"><a href="concepttr_1_1binary__constructible__with.html">tr::binary_constructible_with</a></div><div class="ttdoc">Concept checking for a type constructible with tr::read_binary() using a source of type Source.</div><div class="ttdef"><b>Definition</b> binary_io.hpp:190</div></div>
+<div class="ttc" id="aconcepttr_1_1binary__readable__with_html"><div class="ttname"><a href="concepttr_1_1binary__readable__with.html">tr::binary_readable_with</a></div><div class="ttdoc">Concept checking for a type readable with tr::read_binary() using a source of type Source.</div><div class="ttdef"><b>Definition</b> binary_io.hpp:181</div></div>
+<div class="ttc" id="aconcepttr_1_1binary__writable__with_html"><div class="ttname"><a href="concepttr_1_1binary__writable__with.html">tr::binary_writable_with</a></div><div class="ttdoc">Concept checking for a type writable with tr::write_binary() using a sink of type Sink.</div><div class="ttdef"><b>Definition</b> binary_io.hpp:197</div></div>
+<div class="ttc" id="agroup__binary__io_html_ga2d58666309f828f5efe68cf0606725cf"><div class="ttname"><a href="group__binary__io.html#ga2d58666309f828f5efe68cf0606725cf">tr::read_binary</a></div><div class="ttdeci">constexpr void read_binary(Source &amp;&amp;source, Outputs &amp;&amp;... outputs)</div><div class="ttdoc">Reads objects encoded in a binary format from a source.</div><div class="ttdef"><b>Definition</b> binary_io.hpp:212</div></div>
+<div class="ttc" id="agroup__binary__io_html_ga6141dd7756a3059a8b70d6d3923f2634"><div class="ttname"><a href="group__binary__io.html#ga6141dd7756a3059a8b70d6d3923f2634">tr::check_binary_magic</a></div><div class="ttdeci">constexpr bool check_binary_magic(Source &amp;&amp;source, const char(&amp;magic)[Size])</div><div class="ttdoc">Checks for magic bytes.</div><div class="ttdef"><b>Definition</b> binary_io.hpp:241</div></div>
+<div class="ttc" id="agroup__binary__io_html_ga949a83515158a7fdb33dbe87b9d66381"><div class="ttname"><a href="group__binary__io.html#ga949a83515158a7fdb33dbe87b9d66381">tr::write_binary_magic</a></div><div class="ttdeci">constexpr void write_binary_magic(Sink &amp;&amp;sink, std::string_view magic)</div><div class="ttdoc">Writes magic bytes to a sink.</div><div class="ttdef"><b>Definition</b> binary_io.hpp:270</div></div>
+<div class="ttc" id="agroup__binary__io_html_gaba485a3ab3f899f7ce003202841a69a1"><div class="ttname"><a href="group__binary__io.html#gaba485a3ab3f899f7ce003202841a69a1">tr::write_binary</a></div><div class="ttdeci">constexpr void write_binary(Sink &amp;&amp;sink, Inputs &amp;&amp;... inputs)</div><div class="ttdoc">Writes an object encoded in a binary format to a sink.</div><div class="ttdef"><b>Definition</b> binary_io.hpp:258</div></div>
+<div class="ttc" id="agroup__ranges_html_ga3b2fa4a6f8904ab44d0d356078408336"><div class="ttname"><a href="group__ranges.html#ga3b2fa4a6f8904ab44d0d356078408336">tr::as_mut_bytes</a></div><div class="ttdeci">std::span&lt; std::byte, sizeof(Object)&gt; as_mut_bytes(Object &amp;object) noexcept</div><div class="ttdoc">Returns a view of an object as a span of mutable bytes.</div><div class="ttdef"><b>Definition</b> ranges.hpp:88</div></div>
+<div class="ttc" id="agroup__ranges_html_gab345ebd3576d9ad938970f6b18c34a7f"><div class="ttname"><a href="group__ranges.html#gab345ebd3576d9ad938970f6b18c34a7f">tr::range_bytes</a></div><div class="ttdeci">auto range_bytes(Range &amp;&amp;range) noexcept</div><div class="ttdoc">Returns a view of a contiguous range as a span of immutable bytes.</div><div class="ttdef"><b>Definition</b> ranges.hpp:50</div></div>
+<div class="ttc" id="anamespacetr_1_1aliases_1_1integer__aliases_html_a401704cad707ec504dfeae361641bb9b"><div class="ttname"><a href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">tr::aliases::integer_aliases::usize</a></div><div class="ttdeci">std::size_t usize</div><div class="ttdoc">Unsigned size integer.</div><div class="ttdef"><b>Definition</b> integer.hpp:34</div></div>
+<div class="ttc" id="anamespacetr_html"><div class="ttname"><a href="namespacetr.html">tr</a></div><div class="ttdoc">Namespace containing all tr functionality.</div><div class="ttdef"><b>Definition</b> audio_buffer.hpp:9</div></div>
+<div class="ttc" id="aranges_8hpp_html"><div class="ttname"><a href="ranges_8hpp.html">ranges.hpp</a></div><div class="ttdoc">Provides miscellaneous range utilities.</div></div>
 <div class="ttc" id="aspecialization__of_8hpp_html"><div class="ttname"><a href="specialization__of_8hpp.html">specialization_of.hpp</a></div><div class="ttdoc">Provides utilities for determining whether a type is a specialization of a template.</div></div>
-<div class="ttc" id="astructtr_1_1binary__reader_html"><div class="ttname"><a href="structtr_1_1binary__reader.html">tr::binary_reader</a></div><div class="ttdoc">Interface for custom readers for use in read_binary.</div><div class="ttdef"><b>Definition</b> binary_io.hpp:17</div></div>
-<div class="ttc" id="astructtr_1_1binary__reader_html_a23a75941eb0a288c3cd9f861e5d5c316"><div class="ttname"><a href="structtr_1_1binary__reader.html#a23a75941eb0a288c3cd9f861e5d5c316">tr::binary_reader::operator()</a></div><div class="ttdeci">static void operator()(std::istream &amp;is, Out &amp;out)</div><div class="ttdoc">Reads a variable from a stream.</div></div>
-<div class="ttc" id="astructtr_1_1binary__writer_html"><div class="ttname"><a href="structtr_1_1binary__writer.html">tr::binary_writer</a></div><div class="ttdoc">Interface for custom writers for use in write_binary.</div><div class="ttdef"><b>Definition</b> binary_io.hpp:33</div></div>
-<div class="ttc" id="astructtr_1_1binary__writer_html_a8f5ef668b40574f42197e75239254822"><div class="ttname"><a href="structtr_1_1binary__writer.html#a8f5ef668b40574f42197e75239254822">tr::binary_writer::operator()</a></div><div class="ttdeci">static void operator()(std::ostream &amp;os, const In &amp;in)</div><div class="ttdoc">Writes a variable to a stream.</div></div>
+<div class="ttc" id="astructtr_1_1binary__reader_html"><div class="ttname"><a href="structtr_1_1binary__reader.html">tr::binary_reader</a></div><div class="ttdoc">Interface for custom readers for use in tr::read_binary().</div><div class="ttdef"><b>Definition</b> binary_io.hpp:140</div></div>
+<div class="ttc" id="astructtr_1_1binary__reader_html_a2319d446fa9e7bb8904b014f82446952"><div class="ttname"><a href="structtr_1_1binary__reader.html#a2319d446fa9e7bb8904b014f82446952">tr::binary_reader::operator()</a></div><div class="ttdeci">static constexpr void operator()(Source &amp;source, Output &amp;output)</div><div class="ttdoc">Reads a value from a binary source.</div></div>
+<div class="ttc" id="astructtr_1_1binary__writer_html"><div class="ttname"><a href="structtr_1_1binary__writer.html">tr::binary_writer</a></div><div class="ttdoc">Interface for custom writers for use in tr::write_binary().</div><div class="ttdef"><b>Definition</b> binary_io.hpp:160</div></div>
+<div class="ttc" id="astructtr_1_1binary__writer_html_afebd104cc39b5ce0af1cd4358649662f"><div class="ttname"><a href="structtr_1_1binary__writer.html#afebd104cc39b5ce0af1cd4358649662f">tr::binary_writer::operator()</a></div><div class="ttdeci">static constexpr void operator()(Sink &amp;sink, const Input &amp;input)</div><div class="ttdoc">Writes a value to a binary sink.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1ang
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::angle&lt; Rep &gt; Class Template Reference</div></div>
+  <div class="headertitle"><div class="title">tr::angle&lt; Rep &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__math.html">Math and geometry</a> &raquo; <a class="el" href="group__angle.html">Angles</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -140,16 +140,15 @@ class tr::angle&lt; Rep &gt;</div><p>Abstract angle datatype. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:aff7db063418e4ba84edb9c99ce760098" id="r_aff7db063418e4ba84edb9c99ce760098"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#aff7db063418e4ba84edb9c99ce760098">angle</a> () noexcept=default</td></tr>
 <tr class="memdesc:aff7db063418e4ba84edb9c99ce760098"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a zero angle.  <br /></td></tr>
 <tr class="memitem:a270aa9e8dbfb0f6abd971d52b07f3f59" id="r_a270aa9e8dbfb0f6abd971d52b07f3f59"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a270aa9e8dbfb0f6abd971d52b07f3f59">angle</a> (Rep rads) noexcept</td></tr>
 <tr class="memdesc:a270aa9e8dbfb0f6abd971d52b07f3f59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an angle from a numeric value in radians.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Conversion operators</div></td></tr>
-<tr class="memitem:a076f8cafadfeb9696e2a3910f20a5ad5" id="r_a076f8cafadfeb9696e2a3910f20a5ad5"><td class="memTemplParams" colspan="2">template&lt;std::floating_point TargetRep&gt; </td></tr>
-<tr class="memitem:a076f8cafadfeb9696e2a3910f20a5ad5 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a076f8cafadfeb9696e2a3910f20a5ad5">operator angle&lt; TargetRep &gt;</a> () const noexcept</td></tr>
-<tr class="memdesc:a076f8cafadfeb9696e2a3910f20a5ad5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Casts the angle to an angle represented with another datatype.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Arithmetic operators</div></td></tr>
+<tr class="memitem:a131b2f1449d8b133bb61bc53e38275b3" id="r_a131b2f1449d8b133bb61bc53e38275b3"><td class="memTemplParams" colspan="2">template&lt;std::floating_point RhsRep&gt; </td></tr>
+<tr class="memitem:a131b2f1449d8b133bb61bc53e38275b3 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a131b2f1449d8b133bb61bc53e38275b3">angle</a> (angle&lt; RhsRep &gt; angle) noexcept</td></tr>
+<tr class="memdesc:a131b2f1449d8b133bb61bc53e38275b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an angle from an angle represented with a different type.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Arithmetic operators</div></td></tr>
 <tr class="memitem:a9fb23803823903c9a48ed15ee42cb4e8" id="r_a9fb23803823903c9a48ed15ee42cb4e8"><td class="memTemplParams" colspan="2">template&lt;arithmetic RhsRep&gt; </td></tr>
 <tr class="memitem:a9fb23803823903c9a48ed15ee42cb4e8 template"><td class="memItemLeft">constexpr <a class="el" href="#aff7db063418e4ba84edb9c99ce760098">angle</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9fb23803823903c9a48ed15ee42cb4e8">operator+=</a> (<a class="el" href="#aff7db063418e4ba84edb9c99ce760098">angle</a>&lt; RhsRep &gt; rhs) noexcept</td></tr>
 <tr class="memdesc:a9fb23803823903c9a48ed15ee42cb4e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds an angle to the angle.  <br /></td></tr>
@@ -165,24 +164,24 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a8e5c96f982f1cbbe3fd51453094c990f" id="r_a8e5c96f982f1cbbe3fd51453094c990f"><td class="memTemplParams" colspan="2">template&lt;arithmetic RhsRep&gt; </td></tr>
 <tr class="memitem:a8e5c96f982f1cbbe3fd51453094c990f template"><td class="memItemLeft">constexpr <a class="el" href="#aff7db063418e4ba84edb9c99ce760098">angle</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8e5c96f982f1cbbe3fd51453094c990f">operator%=</a> (<a class="el" href="#aff7db063418e4ba84edb9c99ce760098">angle</a>&lt; RhsRep &gt; rhs) noexcept</td></tr>
 <tr class="memdesc:a8e5c96f982f1cbbe3fd51453094c990f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modulos the angle by another angle.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Conversion</div></td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Unit conversion</div></td></tr>
 <tr class="memitem:a3c63fdef1fff3834541894d78fd42446" id="r_a3c63fdef1fff3834541894d78fd42446"><td class="memItemLeft">constexpr Rep&#160;</td><td class="memItemRight"><a class="el" href="#a3c63fdef1fff3834541894d78fd42446">rads</a> () const noexcept</td></tr>
 <tr class="memdesc:a3c63fdef1fff3834541894d78fd42446"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the angle value into a numeric radian value.  <br /></td></tr>
 <tr class="memitem:a5565b9d3328bcd11261ff26bee4d996c" id="r_a5565b9d3328bcd11261ff26bee4d996c"><td class="memItemLeft">constexpr Rep&#160;</td><td class="memItemRight"><a class="el" href="#a5565b9d3328bcd11261ff26bee4d996c">degs</a> () const noexcept</td></tr>
 <tr class="memdesc:a5565b9d3328bcd11261ff26bee4d996c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the angle value into a numeric degree value.  <br /></td></tr>
 <tr class="memitem:addba8d93751075b7c8fb88028f8ce4cd" id="r_addba8d93751075b7c8fb88028f8ce4cd"><td class="memItemLeft">constexpr Rep&#160;</td><td class="memItemRight"><a class="el" href="#addba8d93751075b7c8fb88028f8ce4cd">turns</a> () const noexcept</td></tr>
 <tr class="memdesc:addba8d93751075b7c8fb88028f8ce4cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the angle value into a numeric turn value.  <br /></td></tr>
-<tr id="pub-methods-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Trigonometry</div></td></tr>
+<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Trigonometry</div></td></tr>
 <tr class="memitem:abfbc03de0f432eb135a000ef07055568" id="r_abfbc03de0f432eb135a000ef07055568"><td class="memItemLeft">Rep&#160;</td><td class="memItemRight"><a class="el" href="#abfbc03de0f432eb135a000ef07055568">sin</a> () const noexcept</td></tr>
-<tr class="memdesc:abfbc03de0f432eb135a000ef07055568"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the sine of the angle.  <br /></td></tr>
+<tr class="memdesc:abfbc03de0f432eb135a000ef07055568"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the sine of the angle.  <br /></td></tr>
 <tr class="memitem:a5bf61bed510227fa289dd3fa6650e4ac" id="r_a5bf61bed510227fa289dd3fa6650e4ac"><td class="memItemLeft">Rep&#160;</td><td class="memItemRight"><a class="el" href="#a5bf61bed510227fa289dd3fa6650e4ac">cos</a> () const noexcept</td></tr>
-<tr class="memdesc:a5bf61bed510227fa289dd3fa6650e4ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the cosine of the angle.  <br /></td></tr>
+<tr class="memdesc:a5bf61bed510227fa289dd3fa6650e4ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the cosine of the angle.  <br /></td></tr>
 <tr class="memitem:a5ad5ee1480f944d8fe3c9a98fa49f297" id="r_a5ad5ee1480f944d8fe3c9a98fa49f297"><td class="memItemLeft">Rep&#160;</td><td class="memItemRight"><a class="el" href="#a5ad5ee1480f944d8fe3c9a98fa49f297">tan</a> () const noexcept</td></tr>
-<tr class="memdesc:a5ad5ee1480f944d8fe3c9a98fa49f297"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the tangent of the angle.  <br /></td></tr>
+<tr class="memdesc:a5ad5ee1480f944d8fe3c9a98fa49f297"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the tangent of the angle.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aff7db063418e4ba84edb9c99ce760098" name="aff7db063418e4ba84edb9c99ce760098"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aff7db063418e4ba84edb9c99ce760098">&#9670;&#160;</a></span>angle() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aff7db063418e4ba84edb9c99ce760098">&#9670;&#160;</a></span>angle() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -211,7 +210,7 @@ template&lt;std::floating_point Rep&gt; </div>
 </div>
 </div>
 <a id="a270aa9e8dbfb0f6abd971d52b07f3f59" name="a270aa9e8dbfb0f6abd971d52b07f3f59"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a270aa9e8dbfb0f6abd971d52b07f3f59">&#9670;&#160;</a></span>angle() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a270aa9e8dbfb0f6abd971d52b07f3f59">&#9670;&#160;</a></span>angle() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -245,25 +244,24 @@ template&lt;std::floating_point Rep&gt; </div>
 
 </div>
 </div>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a076f8cafadfeb9696e2a3910f20a5ad5" name="a076f8cafadfeb9696e2a3910f20a5ad5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a076f8cafadfeb9696e2a3910f20a5ad5">&#9670;&#160;</a></span>operator angle&lt; TargetRep &gt;()</h2>
+<a id="a131b2f1449d8b133bb61bc53e38275b3" name="a131b2f1449d8b133bb61bc53e38275b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a131b2f1449d8b133bb61bc53e38275b3">&#9670;&#160;</a></span>angle() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;std::floating_point Rep&gt; </div>
 <div class="memtemplate">
-template&lt;std::floating_point TargetRep&gt; </div>
+template&lt;std::floating_point RhsRep&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtr_1_1angle.html">tr::angle</a>&lt; Rep &gt;::operator <a class="el" href="#aff7db063418e4ba84edb9c99ce760098">angle</a>&lt; TargetRep &gt; </td>
+          <td class="memname"><a class="el" href="classtr_1_1angle.html">tr::angle</a>&lt; Rep &gt;::angle </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
+          <td class="paramtype">angle&lt; RhsRep &gt;</td>          <td class="paramname"><span class="paramname"><em>angle</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
@@ -273,17 +271,23 @@ template&lt;std::floating_point TargetRep&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Casts the angle to an angle represented with another datatype. </p>
+<p>Constructs an angle from an angle represented with a different type. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">TargetRep</td><td>Representation type to cast to. </td></tr>
+    <tr><td class="paramname">RhsRep</td><td>Right-hand side angle representation type. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Cast angle value. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">angle</td><td>Angle to convert. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a9fb23803823903c9a48ed15ee42cb4e8" name="a9fb23803823903c9a48ed15ee42cb4e8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9fb23803823903c9a48ed15ee42cb4e8">&#9670;&#160;</a></span>operator+=()</h2>
 
@@ -619,7 +623,7 @@ template&lt;std::floating_point Rep&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Computes the sine of the angle. </p>
+<p>Returns the sine of the angle. </p>
 <dl class="section return"><dt>Returns</dt><dd>Sine of the angle. </dd></dl>
 
 </div>
@@ -649,7 +653,7 @@ template&lt;std::floating_point Rep&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Computes the cosine of the angle. </p>
+<p>Returns the cosine of the angle. </p>
 <dl class="section return"><dt>Returns</dt><dd>Cosine of the angle. </dd></dl>
 
 </div>
@@ -679,7 +683,7 @@ template&lt;std::floating_point Rep&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Computes the tangent of the angle. </p>
+<p>Returns the tangent of the angle. </p>
 <dl class="section return"><dt>Returns</dt><dd>Tangent of the angle. </dd></dl>
 
 </div>

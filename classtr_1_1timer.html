@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1tim
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::timer Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::timer Class Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -140,15 +140,15 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:a5a8e14f3699fbc4809decb2c692419da" id="r_a5a8e14f3699fbc4809decb2c692419da"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5a8e14f3699fbc4809decb2c692419da">timer</a> ()=default</td></tr>
 <tr class="memdesc:a5a8e14f3699fbc4809decb2c692419da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an inactive timer.  <br /></td></tr>
 <tr class="memitem:a40b989267ac82cb64ed1f84ca0c42f9c" id="r_a40b989267ac82cb64ed1f84ca0c42f9c"><td class="memTemplParams" colspan="2">template&lt;typename Rep, typename Period, std::convertible_to&lt; std::function&lt; void()&gt; &gt; Callback&gt; </td></tr>
 <tr class="memitem:a40b989267ac82cb64ed1f84ca0c42f9c template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a40b989267ac82cb64ed1f84ca0c42f9c">timer</a> (const std::chrono::duration&lt; Rep, Period &gt; &amp;interval, Callback &amp;&amp;cb)</td></tr>
 <tr class="memdesc:a40b989267ac82cb64ed1f84ca0c42f9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an active timer.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Status</div></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
 <tr class="memitem:adc8c964376bff850f1a57cbd4d2647b8" id="r_adc8c964376bff850f1a57cbd4d2647b8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adc8c964376bff850f1a57cbd4d2647b8">active</a> () const</td></tr>
-<tr class="memdesc:adc8c964376bff850f1a57cbd4d2647b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reports whether the timer is active.  <br /></td></tr>
+<tr class="memdesc:adc8c964376bff850f1a57cbd4d2647b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the timer is active.  <br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a3847fda5d05097fca660f911e8786183" name="a3847fda5d05097fca660f911e8786183"></a>
@@ -225,7 +225,6 @@ template&lt;typename Rep, typename Period, std::convertible_to&lt; std::function
 </div><div class="memdoc">
 
 <p>Constructs an active timer. </p>
-<dl class="section warning"><dt>Warning</dt><dd>If the callback throws an exception, the timer will silently go inactive. </dd></dl>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Rep</td><td>Duration representation. </td></tr>
@@ -241,6 +240,7 @@ template&lt;typename Rep, typename Period, std::convertible_to&lt; std::function
   </table>
   </dd>
 </dl>
+<dl class="section warning"><dt>Warning</dt><dd>If the callback throws an exception, the timer will silently go inactive. </dd></dl>
 
 </div>
 </div>
@@ -268,7 +268,7 @@ template&lt;typename Rep, typename Period, std::convertible_to&lt; std::function
 </table>
 </div><div class="memdoc">
 
-<p>Reports whether the timer is active. </p>
+<p>Checks whether the timer is active. </p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the timer is active, <span class="tt">false</span> otherwise. </dd></dl>
 
 </div>

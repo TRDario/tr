@@ -126,23 +126,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('shader_8hpp.ht
 </div><!--header-->
 <div class="contents">
 
-<p>Provides <span class="tt"><a class="el" href="classtr_1_1vertex__shader.html" title="Vertex shader program.">tr::vertex_shader</a></span>, <span class="tt"><a class="el" href="classtr_1_1fragment__shader.html" title="Fragment shader program.">tr::fragment_shader</a></span>, and related functionality.  
+<p>Provides shader classes and related functionality.  
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Provides <span class="tt"><a class="el" href="classtr_1_1vertex__shader.html" title="Vertex shader program.">tr::vertex_shader</a></span>, <span class="tt"><a class="el" href="classtr_1_1fragment__shader.html" title="Fragment shader program.">tr::fragment_shader</a></span>, and related functionality. </p>
+<div class="textblock"><p>Provides shader classes and related functionality. </p>
 </div>
 <p><a href="shader_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:tr_3A_3Ashader_5Fload_5Ferror" id="r_tr_3A_3Ashader_5Fload_5Ferror"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader__load__error.html">tr::shader_load_error</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shader loading error.  <a href="classtr_1_1shader__load__error.html#details">More...</a><br /></td></tr>
 <tr class="memitem:tr_3A_3Ashader" id="r_tr_3A_3Ashader"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html">tr::shader</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base shader program class.  <a href="classtr_1_1shader.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Object representing a shader program.  <a href="classtr_1_1shader.html#details">More...</a><br /></td></tr>
 <tr class="memitem:tr_3A_3Avertex_5Fshader" id="r_tr_3A_3Avertex_5Fshader"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1vertex__shader.html">tr::vertex_shader</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vertex shader program.  <a href="classtr_1_1vertex__shader.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Object representing a vertex shader program.  <a href="classtr_1_1vertex__shader.html#details">More...</a><br /></td></tr>
 <tr class="memitem:tr_3A_3Afragment_5Fshader" id="r_tr_3A_3Afragment_5Fshader"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1fragment__shader.html">tr::fragment_shader</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fragment shader program.  <a href="classtr_1_1fragment__shader.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Object representing a fragment shader program.  <a href="classtr_1_1fragment__shader.html#details">More...</a><br /></td></tr>
 <tr class="memitem:tr_3A_3Acompute_5Fshader" id="r_tr_3A_3Acompute_5Fshader"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1compute__shader.html">tr::compute_shader</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute shader program.  <a href="classtr_1_1compute__shader.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Object representing a compute shader program.  <a href="classtr_1_1compute__shader.html#details">More...</a><br /></td></tr>
 <tr class="memitem:std_3A_3Aformatter_3C_20tr_3A_3Ashader_20_3E" id="r_std_3A_3Aformatter_3C_20tr_3A_3Ashader_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structstd_1_1formatter_3_01tr_1_1shader_01_4.html">std::formatter&lt; tr::shader &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shader formatter.  <a href="structstd_1_1formatter_3_01tr_1_1shader_01_4.html#details">More...</a><br /></td></tr>
 <tr class="memitem:std_3A_3Aformatter_3C_20tr_3A_3Avertex_5Fshader_20_3E" id="r_std_3A_3Aformatter_3C_20tr_3A_3Avertex_5Fshader_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structstd_1_1formatter_3_01tr_1_1vertex__shader_01_4.html">std::formatter&lt; tr::vertex_shader &gt;</a></td></tr>
@@ -158,15 +160,22 @@ Namespaces</h2></td></tr>
 <tr class="memdesc:namespacetr"><td class="mdescLeft">&#160;</td><td class="mdescRight">Namespace containing all tr functionality. <br /></td></tr>
 <tr class="memitem:tr_3A_3Ainternal" id="r_tr_3A_3Ainternal"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacetr_1_1internal.html">tr::internal</a></td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga8d2c9735baa71dd032d7a830475c41f3" id="r_ga8d2c9735baa71dd032d7a830475c41f3"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group__sysgfx.html#ga8d2c9735baa71dd032d7a830475c41f3">tr::image_access</a> : u32 { <a class="el" href="group__sysgfx.html#gga8d2c9735baa71dd032d7a830475c41f3abefe72871b2de8f4f0e20108517e31fe">tr::image_access::read_only</a>
+, <a class="el" href="group__sysgfx.html#gga8d2c9735baa71dd032d7a830475c41f3a2629564984b808cf7e6cfc61a0286d69">tr::image_access::write_only</a>
+, <a class="el" href="group__sysgfx.html#gga8d2c9735baa71dd032d7a830475c41f3a06ad287ea83b37a6f9db3d8d10d72c8f">tr::image_access::read_write</a>
+ }</td></tr>
+<tr class="memdesc:ga8d2c9735baa71dd032d7a830475c41f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shader image access type.  <a href="group__sysgfx.html#ga8d2c9735baa71dd032d7a830475c41f3">More...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr id="func-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Shaders</div></td></tr>
-<tr class="memitem:aa1273845e0b14a04d63c33e18411f041" id="r_aa1273845e0b14a04d63c33e18411f041"><td class="memItemLeft"><a class="el" href="classtr_1_1vertex__shader.html">vertex_shader</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#aa1273845e0b14a04d63c33e18411f041">tr::load_vertex_shader</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, const std::filesystem::path &amp;path, std::string_view label={})</td></tr>
-<tr class="memdesc:aa1273845e0b14a04d63c33e18411f041"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a vertex shader from file.  <br /></td></tr>
-<tr class="memitem:a8dcdd4ed9ae2a883111eadc41f26178d" id="r_a8dcdd4ed9ae2a883111eadc41f26178d"><td class="memItemLeft"><a class="el" href="classtr_1_1fragment__shader.html">fragment_shader</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a8dcdd4ed9ae2a883111eadc41f26178d">tr::load_fragment_shader</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, const std::filesystem::path &amp;path, std::string_view label={})</td></tr>
-<tr class="memdesc:a8dcdd4ed9ae2a883111eadc41f26178d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a fragment shader from file.  <br /></td></tr>
-<tr class="memitem:aef7690624edce9038a1a0f6478bdb0c8" id="r_aef7690624edce9038a1a0f6478bdb0c8"><td class="memItemLeft"><a class="el" href="classtr_1_1compute__shader.html">compute_shader</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#aef7690624edce9038a1a0f6478bdb0c8">tr::load_compute_shader</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, const std::filesystem::path &amp;path, std::string_view label={})</td></tr>
-<tr class="memdesc:aef7690624edce9038a1a0f6478bdb0c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a compute shader from file.  <br /></td></tr>
+<tr class="memitem:gaa1273845e0b14a04d63c33e18411f041" id="r_gaa1273845e0b14a04d63c33e18411f041"><td class="memItemLeft"><a class="el" href="classtr_1_1vertex__shader.html">vertex_shader</a>&#160;</td><td class="memItemRight"><a class="el" href="group__shader.html#gaa1273845e0b14a04d63c33e18411f041">tr::load_vertex_shader</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, const std::filesystem::path &amp;path, std::string_view label={})</td></tr>
+<tr class="memdesc:gaa1273845e0b14a04d63c33e18411f041"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a vertex shader from a source file.  <br /></td></tr>
+<tr class="memitem:ga8dcdd4ed9ae2a883111eadc41f26178d" id="r_ga8dcdd4ed9ae2a883111eadc41f26178d"><td class="memItemLeft"><a class="el" href="classtr_1_1fragment__shader.html">fragment_shader</a>&#160;</td><td class="memItemRight"><a class="el" href="group__shader.html#ga8dcdd4ed9ae2a883111eadc41f26178d">tr::load_fragment_shader</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, const std::filesystem::path &amp;path, std::string_view label={})</td></tr>
+<tr class="memdesc:ga8dcdd4ed9ae2a883111eadc41f26178d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a fragment shader from a source file.  <br /></td></tr>
+<tr class="memitem:gaef7690624edce9038a1a0f6478bdb0c8" id="r_gaef7690624edce9038a1a0f6478bdb0c8"><td class="memItemLeft"><a class="el" href="classtr_1_1compute__shader.html">compute_shader</a>&#160;</td><td class="memItemRight"><a class="el" href="group__shader.html#gaef7690624edce9038a1a0f6478bdb0c8">tr::load_compute_shader</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, const std::filesystem::path &amp;path, std::string_view label={})</td></tr>
+<tr class="memdesc:gaef7690624edce9038a1a0f6478bdb0c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a compute shader from a source file.  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

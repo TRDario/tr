@@ -122,18 +122,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1bit
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::bitmap Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::bitmap Class Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__bitmap.html">Bitmaps</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Two-dimensional bitmap image.  
+<p>Container managing a two-dimensional bitmap image.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Two-dimensional bitmap image. </p>
-<p>Moved-from instances of <span class="tt"><a class="el" href="classtr_1_1bitmap.html" title="Two-dimensional bitmap image.">tr::bitmap</a></span> are left in a special 'invalid' state. Invalid <span class="tt"><a class="el" href="classtr_1_1bitmap.html" title="Two-dimensional bitmap image.">tr::bitmap</a></span> instances may not be interacted with besides moving a new value into them and checking for validity using <span class="tt"><a class="el" href="#aac2aec8c3d74cbdf6451c7a68e02397f" title="Gets whether the bitmap is in a valid state.">valid()</a></span>. </p>
+<div class="textblock"><p>Container managing a two-dimensional bitmap image. </p>
+<p><span class="tt"><a class="el" href="classtr_1_1bitmap.html" title="Container managing a two-dimensional bitmap image.">tr::bitmap</a></span> objects manage dynamically allocated two-dimensional bitmap images. Unlike <span class="tt"><a class="el" href="classtr_1_1texture.html" title="Container for a two-dimensional texture accessible to shaders.">tr::texture</a></span>, which stores its texture on the GPU, <span class="tt"><a class="el" href="classtr_1_1bitmap.html" title="Container managing a two-dimensional bitmap image.">tr::bitmap</a></span> images are stored in CPU memory. The pixels of a bitmap are arranged in rows in memory, with the top row going first. The distance between two rows of pixels is defined by the pitch of the bitmap, which need not be stored entirely contiguously in memory. Pixels are stored contiguously within a row and are stored in a uniform format. Bitmaps do not necessarily have to own their pixel data, and may instead serve as a view for data managed outside of the object.</p>
+<p><span class="tt"><a class="el" href="classtr_1_1bitmap.html" title="Container managing a two-dimensional bitmap image.">tr::bitmap</a></span> objects may be 'empty', i.e. in a state where they do not actually represent any bitmap. They remain fully usable in this state, though some operations are meaningless for such objects.</p>
+<p>The pixels of a bitmap can be iterated through. When iterated with one-dimensional offsets, the pixels are iterated left-to-right, top-to-bottom. Bitmaps model a random access range. </p><dl class="section user"><dt>Invalidation</dt><dd>A bitmap with unowned pixel data is invalidated when an operation invalidates any of its pixel data. </dd></dl>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
+<tr id="pub-types-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Container traits</div></td></tr>
 <tr class="memitem:a1ce4c7bd543989ed57e4dc06a8e63cac" id="r_a1ce4c7bd543989ed57e4dc06a8e63cac"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a1ce4c7bd543989ed57e4dc06a8e63cac">reference</a> = <a class="el" href="classtr_1_1pixel__proxy.html">pixel_proxy</a></td></tr>
 <tr class="memdesc:a1ce4c7bd543989ed57e4dc06a8e63cac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reference type used by the bitmap.  <br /></td></tr>
 <tr class="memitem:acafb3a38e1c78b6687ef68abeceb851f" id="r_acafb3a38e1c78b6687ef68abeceb851f"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#acafb3a38e1c78b6687ef68abeceb851f">const_reference</a> = <a class="el" href="classtr_1_1const__pixel__proxy.html">const_pixel_proxy</a></td></tr>
@@ -145,70 +148,68 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
-<tr class="memitem:ae187a1b92a248f6e52a98a16cc496a7a" id="r_ae187a1b92a248f6e52a98a16cc496a7a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae187a1b92a248f6e52a98a16cc496a7a">bitmap</a> (glm::ivec2 size, <a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a> format=<a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a>)</td></tr>
-<tr class="memdesc:ae187a1b92a248f6e52a98a16cc496a7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a blank bitmap.  <br /></td></tr>
-<tr class="memitem:a0f6a3510f647f53ec81aaeb7d9a38b4f" id="r_a0f6a3510f647f53ec81aaeb7d9a38b4f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0f6a3510f647f53ec81aaeb7d9a38b4f">bitmap</a> (const bitmap &amp;bitmap, <a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a> format=<a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a>)</td></tr>
-<tr class="memdesc:a0f6a3510f647f53ec81aaeb7d9a38b4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clones a bitmap.  <br /></td></tr>
-<tr class="memitem:ac14c2707d2f9566d4b2f5ccd4ef382eb" id="r_ac14c2707d2f9566d4b2f5ccd4ef382eb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac14c2707d2f9566d4b2f5ccd4ef382eb">bitmap</a> (const <a class="el" href="classtr_1_1bitmap__view.html">bitmap_view</a> &amp;view, <a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a> format=<a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a>)</td></tr>
-<tr class="memdesc:ac14c2707d2f9566d4b2f5ccd4ef382eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clones a bitmap view.  <br /></td></tr>
-<tr class="memitem:a9ee0598b32dd924b90d49c70645a622c" id="r_a9ee0598b32dd924b90d49c70645a622c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9ee0598b32dd924b90d49c70645a622c">bitmap</a> (<a class="el" href="classtr_1_1sub__bitmap.html">sub_bitmap</a> source, <a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a> format=<a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a>)</td></tr>
-<tr class="memdesc:a9ee0598b32dd924b90d49c70645a622c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clones a sub-bitmap.  <br /></td></tr>
-<tr class="memitem:a635122ecf1d0067aea85af0ef0abff8b" id="r_a635122ecf1d0067aea85af0ef0abff8b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a635122ecf1d0067aea85af0ef0abff8b">bitmap</a> (const bitmap &amp;)=delete</td></tr>
-<tr class="memdesc:a635122ecf1d0067aea85af0ef0abff8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bitmaps are not copyable.  <br /></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
+<tr class="memitem:aa24e12c4175917cdbe7925f7594739c9" id="r_aa24e12c4175917cdbe7925f7594739c9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa24e12c4175917cdbe7925f7594739c9">bitmap</a> () noexcept=default</td></tr>
+<tr class="memdesc:aa24e12c4175917cdbe7925f7594739c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an empty bitmap.  <br /></td></tr>
+<tr class="memitem:ae187a1b92a248f6e52a98a16cc496a7a" id="r_ae187a1b92a248f6e52a98a16cc496a7a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae187a1b92a248f6e52a98a16cc496a7a">bitmap</a> (glm::ivec2 size, <a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a> format=<a class="el" href="group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a>)</td></tr>
+<tr class="memdesc:ae187a1b92a248f6e52a98a16cc496a7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a blank bitmap.  <br /></td></tr>
+<tr class="memitem:a2319dd5a8634b7a6ba42da57a0b52cc1" id="r_a2319dd5a8634b7a6ba42da57a0b52cc1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2319dd5a8634b7a6ba42da57a0b52cc1">bitmap</a> (std::byte *data, int pitch, glm::ivec2 size, <a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a> format)</td></tr>
+<tr class="memdesc:a2319dd5a8634b7a6ba42da57a0b52cc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a non-owning bitmap over pixel data.  <br /></td></tr>
+<tr class="memitem:a0f6a3510f647f53ec81aaeb7d9a38b4f" id="r_a0f6a3510f647f53ec81aaeb7d9a38b4f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0f6a3510f647f53ec81aaeb7d9a38b4f">bitmap</a> (const bitmap &amp;bitmap, <a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a> format=<a class="el" href="group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a>)</td></tr>
+<tr class="memdesc:a0f6a3510f647f53ec81aaeb7d9a38b4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a bitmap by cloning another bitmap.  <br /></td></tr>
+<tr class="memitem:a9ee0598b32dd924b90d49c70645a622c" id="r_a9ee0598b32dd924b90d49c70645a622c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9ee0598b32dd924b90d49c70645a622c">bitmap</a> (<a class="el" href="classtr_1_1sub__bitmap.html">sub_bitmap</a> source, <a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a> format=<a class="el" href="group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a>)</td></tr>
+<tr class="memdesc:a9ee0598b32dd924b90d49c70645a622c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a bitmap by cloning a sub-bitmap.  <br /></td></tr>
+<tr class="memitem:a51c8de6c80d69da9e94870915591174a" id="r_a51c8de6c80d69da9e94870915591174a"><td class="memItemLeft"><a class="el" href="#aa24e12c4175917cdbe7925f7594739c9">bitmap</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a51c8de6c80d69da9e94870915591174a">operator=</a> (const <a class="el" href="#aa24e12c4175917cdbe7925f7594739c9">bitmap</a> &amp;)=delete</td></tr>
+<tr class="memdesc:a51c8de6c80d69da9e94870915591174a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bitmaps are not implicitly copy-assignable.  <br /></td></tr>
 <tr class="memitem:a7afeb1e369186730df901c03c7bc51da" id="r_a7afeb1e369186730df901c03c7bc51da"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7afeb1e369186730df901c03c7bc51da">bitmap</a> (bitmap &amp;&amp;rhs) noexcept=default</td></tr>
-<tr class="memdesc:a7afeb1e369186730df901c03c7bc51da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves a bitmap.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Assignment operators</div></td></tr>
-<tr class="memitem:a51c8de6c80d69da9e94870915591174a" id="r_a51c8de6c80d69da9e94870915591174a"><td class="memItemLeft"><a class="el" href="#ae187a1b92a248f6e52a98a16cc496a7a">bitmap</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a51c8de6c80d69da9e94870915591174a">operator=</a> (const <a class="el" href="#ae187a1b92a248f6e52a98a16cc496a7a">bitmap</a> &amp;)=delete</td></tr>
-<tr class="memdesc:a51c8de6c80d69da9e94870915591174a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bitmaps are not copyable.  <br /></td></tr>
-<tr class="memitem:a8cfd7dee311c4385a32d46e82433405a" id="r_a8cfd7dee311c4385a32d46e82433405a"><td class="memItemLeft"><a class="el" href="#ae187a1b92a248f6e52a98a16cc496a7a">bitmap</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8cfd7dee311c4385a32d46e82433405a">operator=</a> (<a class="el" href="#ae187a1b92a248f6e52a98a16cc496a7a">bitmap</a> &amp;&amp;rhs) noexcept=default</td></tr>
-<tr class="memdesc:a8cfd7dee311c4385a32d46e82433405a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves a bitmap.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Sub-bitmap</div></td></tr>
-<tr class="memitem:a9fc7da8cd928d6b201cf7c1a6e63c62c" id="r_a9fc7da8cd928d6b201cf7c1a6e63c62c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9fc7da8cd928d6b201cf7c1a6e63c62c">operator sub_bitmap</a> () const noexcept</td></tr>
-<tr class="memdesc:a9fc7da8cd928d6b201cf7c1a6e63c62c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a sub-bitmap spanning the entire bitmap.  <br /></td></tr>
-<tr class="memitem:aadc5d7bc9dbef9d08a12e52db6116dbd" id="r_aadc5d7bc9dbef9d08a12e52db6116dbd"><td class="memItemLeft"><a class="el" href="classtr_1_1sub__bitmap.html">sub_bitmap</a>&#160;</td><td class="memItemRight"><a class="el" href="#aadc5d7bc9dbef9d08a12e52db6116dbd">sub</a> (<a class="el" href="structtr_1_1rectangle.html">rectangle</a>&lt; int &gt; region) const noexcept</td></tr>
-<tr class="memdesc:aadc5d7bc9dbef9d08a12e52db6116dbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a sub-bitmap of the bitmap.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Information</div></td></tr>
-<tr class="memitem:aac2aec8c3d74cbdf6451c7a68e02397f" id="r_aac2aec8c3d74cbdf6451c7a68e02397f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aac2aec8c3d74cbdf6451c7a68e02397f">valid</a> () const noexcept</td></tr>
-<tr class="memdesc:aac2aec8c3d74cbdf6451c7a68e02397f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the bitmap is in a valid state.  <br /></td></tr>
-<tr class="memitem:a147ad036113474db0070d2bfe7d4b1dc" id="r_a147ad036113474db0070d2bfe7d4b1dc"><td class="memItemLeft">glm::ivec2&#160;</td><td class="memItemRight"><a class="el" href="#a147ad036113474db0070d2bfe7d4b1dc">size</a> () const noexcept</td></tr>
-<tr class="memdesc:a147ad036113474db0070d2bfe7d4b1dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the size of the bitmap.  <br /></td></tr>
-<tr class="memitem:ade6e099b959931b6ec5b53b5703320bc" id="r_ade6e099b959931b6ec5b53b5703320bc"><td class="memItemLeft"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a>&#160;</td><td class="memItemRight"><a class="el" href="#ade6e099b959931b6ec5b53b5703320bc">format</a> () const noexcept</td></tr>
-<tr class="memdesc:ade6e099b959931b6ec5b53b5703320bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the format of the bitmap.  <br /></td></tr>
-<tr class="memitem:a8e06bc86c0a5e25a9071a9746fc430ea" id="r_a8e06bc86c0a5e25a9071a9746fc430ea"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8e06bc86c0a5e25a9071a9746fc430ea">pitch</a> () const noexcept</td></tr>
-<tr class="memdesc:a8e06bc86c0a5e25a9071a9746fc430ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the pitch of the bitmap.  <br /></td></tr>
-<tr id="pub-methods-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Access</div></td></tr>
+<tr class="memdesc:a7afeb1e369186730df901c03c7bc51da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a bitmap by moving the contents of <span class="tt">rhs</span>.  <br /></td></tr>
+<tr class="memitem:a8cfd7dee311c4385a32d46e82433405a" id="r_a8cfd7dee311c4385a32d46e82433405a"><td class="memItemLeft"><a class="el" href="#aa24e12c4175917cdbe7925f7594739c9">bitmap</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8cfd7dee311c4385a32d46e82433405a">operator=</a> (<a class="el" href="#aa24e12c4175917cdbe7925f7594739c9">bitmap</a> &amp;&amp;rhs) noexcept=default</td></tr>
+<tr class="memdesc:a8cfd7dee311c4385a32d46e82433405a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the contents of the bitmap with those moved from <span class="tt">rhs</span>.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Element access</div></td></tr>
 <tr class="memitem:a88ba2375dbf0e22d2de32ce7a1a6529e" id="r_a88ba2375dbf0e22d2de32ce7a1a6529e"><td class="memItemLeft"><a class="el" href="#a1ce4c7bd543989ed57e4dc06a8e63cac">reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a88ba2375dbf0e22d2de32ce7a1a6529e">operator[]</a> (int x, int y) noexcept</td></tr>
-<tr class="memdesc:a88ba2375dbf0e22d2de32ce7a1a6529e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets mutable access to a pixel of the bitmap.  <br /></td></tr>
+<tr class="memdesc:a88ba2375dbf0e22d2de32ce7a1a6529e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a mutable proxy to a pixel of the bitmap.  <br /></td></tr>
 <tr class="memitem:adeea3a94c4064613a94516f6d52e7a0f" id="r_adeea3a94c4064613a94516f6d52e7a0f"><td class="memItemLeft"><a class="el" href="#a1ce4c7bd543989ed57e4dc06a8e63cac">reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#adeea3a94c4064613a94516f6d52e7a0f">operator[]</a> (glm::ivec2 pos) noexcept</td></tr>
-<tr class="memdesc:adeea3a94c4064613a94516f6d52e7a0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets mutable access to a pixel of the bitmap.  <br /></td></tr>
+<tr class="memdesc:adeea3a94c4064613a94516f6d52e7a0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a mutable proxy to a pixel of the bitmap.  <br /></td></tr>
 <tr class="memitem:ab17f34dd3eda9215d654896ee99977a0" id="r_ab17f34dd3eda9215d654896ee99977a0"><td class="memItemLeft"><a class="el" href="#acafb3a38e1c78b6687ef68abeceb851f">const_reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab17f34dd3eda9215d654896ee99977a0">operator[]</a> (int x, int y) const noexcept</td></tr>
-<tr class="memdesc:ab17f34dd3eda9215d654896ee99977a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets immutable access to a pixel of the bitmap.  <br /></td></tr>
+<tr class="memdesc:ab17f34dd3eda9215d654896ee99977a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an immutable proxy to a pixel of the bitmap.  <br /></td></tr>
 <tr class="memitem:a32b96a96fa87d759632fdd3466a894f9" id="r_a32b96a96fa87d759632fdd3466a894f9"><td class="memItemLeft"><a class="el" href="#acafb3a38e1c78b6687ef68abeceb851f">const_reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a32b96a96fa87d759632fdd3466a894f9">operator[]</a> (glm::ivec2 pos) const noexcept</td></tr>
-<tr class="memdesc:a32b96a96fa87d759632fdd3466a894f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets immutable access to a pixel of the bitmap.  <br /></td></tr>
+<tr class="memdesc:a32b96a96fa87d759632fdd3466a894f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an immutable proxy to a pixel of the bitmap.  <br /></td></tr>
 <tr class="memitem:ab4d573840c118f76be5bd3274e3b8cdf" id="r_ab4d573840c118f76be5bd3274e3b8cdf"><td class="memItemLeft">std::byte *&#160;</td><td class="memItemRight"><a class="el" href="#ab4d573840c118f76be5bd3274e3b8cdf">data</a> () noexcept</td></tr>
-<tr class="memdesc:ab4d573840c118f76be5bd3274e3b8cdf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the raw data of the bitmap.  <br /></td></tr>
+<tr class="memdesc:ab4d573840c118f76be5bd3274e3b8cdf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer to the raw data of the bitmap.  <br /></td></tr>
 <tr class="memitem:ac6bce0210b86142deaed3844d115d483" id="r_ac6bce0210b86142deaed3844d115d483"><td class="memItemLeft">const std::byte *&#160;</td><td class="memItemRight"><a class="el" href="#ac6bce0210b86142deaed3844d115d483">data</a> () const noexcept</td></tr>
-<tr class="memdesc:ac6bce0210b86142deaed3844d115d483"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the raw data of the bitmap.  <br /></td></tr>
-<tr id="pub-methods-5" class="groupHeader"><td colspan="2"><div class="groupHeader">Iterators</div></td></tr>
+<tr class="memdesc:ac6bce0210b86142deaed3844d115d483"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer to the raw data of the bitmap.  <br /></td></tr>
+<tr class="memitem:a9fc7da8cd928d6b201cf7c1a6e63c62c" id="r_a9fc7da8cd928d6b201cf7c1a6e63c62c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9fc7da8cd928d6b201cf7c1a6e63c62c">operator sub_bitmap</a> () const noexcept</td></tr>
+<tr class="memdesc:a9fc7da8cd928d6b201cf7c1a6e63c62c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a sub-bitmap spanning the entire bitmap.  <br /></td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Iterators</div></td></tr>
 <tr class="memitem:ab5f2b8d25ef04e6f7afffac96f129b29" id="r_ab5f2b8d25ef04e6f7afffac96f129b29"><td class="memItemLeft"><a class="el" href="#a64d3a67ae2e21ace88c316e6bf7cedf7">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab5f2b8d25ef04e6f7afffac96f129b29">begin</a> () noexcept</td></tr>
-<tr class="memdesc:ab5f2b8d25ef04e6f7afffac96f129b29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a mutable iterator to the beginning of the bitmap.  <br /></td></tr>
+<tr class="memdesc:ab5f2b8d25ef04e6f7afffac96f129b29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a mutable iterator to the beginning of the bitmap.  <br /></td></tr>
 <tr class="memitem:ab44c2970eaae84fa36a104a3fb1cc6e4" id="r_ab44c2970eaae84fa36a104a3fb1cc6e4"><td class="memItemLeft"><a class="el" href="#ab0301b0c51e72c269d96dce956278a69">const_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab44c2970eaae84fa36a104a3fb1cc6e4">begin</a> () const noexcept</td></tr>
-<tr class="memdesc:ab44c2970eaae84fa36a104a3fb1cc6e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an immutable iterator to the beginning of the bitmap.  <br /></td></tr>
+<tr class="memdesc:ab44c2970eaae84fa36a104a3fb1cc6e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an immutable iterator to the beginning of the bitmap.  <br /></td></tr>
 <tr class="memitem:abc0f12be03bd489445b5c63c828bce28" id="r_abc0f12be03bd489445b5c63c828bce28"><td class="memItemLeft"><a class="el" href="#ab0301b0c51e72c269d96dce956278a69">const_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#abc0f12be03bd489445b5c63c828bce28">cbegin</a> () const noexcept</td></tr>
-<tr class="memdesc:abc0f12be03bd489445b5c63c828bce28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an immutable iterator to the beginning of the bitmap.  <br /></td></tr>
+<tr class="memdesc:abc0f12be03bd489445b5c63c828bce28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an immutable iterator to the beginning of the bitmap.  <br /></td></tr>
 <tr class="memitem:a63061a41423325b5d2bf0ab0afee4729" id="r_a63061a41423325b5d2bf0ab0afee4729"><td class="memItemLeft"><a class="el" href="#a64d3a67ae2e21ace88c316e6bf7cedf7">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a63061a41423325b5d2bf0ab0afee4729">end</a> () noexcept</td></tr>
-<tr class="memdesc:a63061a41423325b5d2bf0ab0afee4729"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a mutable iterator to one past the end of the bitmap.  <br /></td></tr>
+<tr class="memdesc:a63061a41423325b5d2bf0ab0afee4729"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a mutable iterator to one past the end of the bitmap.  <br /></td></tr>
 <tr class="memitem:ad2e97cea8712c051929d132e0da2acaa" id="r_ad2e97cea8712c051929d132e0da2acaa"><td class="memItemLeft"><a class="el" href="#ab0301b0c51e72c269d96dce956278a69">const_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad2e97cea8712c051929d132e0da2acaa">end</a> () const noexcept</td></tr>
-<tr class="memdesc:ad2e97cea8712c051929d132e0da2acaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an immutable iterator to one past the end of the bitmap.  <br /></td></tr>
+<tr class="memdesc:ad2e97cea8712c051929d132e0da2acaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an immutable iterator to one past the end of the bitmap.  <br /></td></tr>
 <tr class="memitem:aec578edce72f827579502c089e2cd613" id="r_aec578edce72f827579502c089e2cd613"><td class="memItemLeft"><a class="el" href="#ab0301b0c51e72c269d96dce956278a69">const_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#aec578edce72f827579502c089e2cd613">cend</a> () const noexcept</td></tr>
-<tr class="memdesc:aec578edce72f827579502c089e2cd613"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an immutable iterator to one past the end of the bitmap.  <br /></td></tr>
-<tr id="pub-methods-6" class="groupHeader"><td colspan="2"><div class="groupHeader">Manipulation</div></td></tr>
+<tr class="memdesc:aec578edce72f827579502c089e2cd613"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an immutable iterator to one past the end of the bitmap.  <br /></td></tr>
+<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Modifiers</div></td></tr>
 <tr class="memitem:a9adaf055e0408a63e780004390cb2570" id="r_a9adaf055e0408a63e780004390cb2570"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9adaf055e0408a63e780004390cb2570">blit</a> (glm::ivec2 tl, <a class="el" href="classtr_1_1sub__bitmap.html">sub_bitmap</a> source) noexcept</td></tr>
 <tr class="memdesc:a9adaf055e0408a63e780004390cb2570"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blits a sub-bitmap to the bitmap.  <br /></td></tr>
 <tr class="memitem:a1745998b56a53841ed51b627f8202414" id="r_a1745998b56a53841ed51b627f8202414"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1745998b56a53841ed51b627f8202414">fill</a> (<a class="el" href="structtr_1_1rectangle.html">rectangle</a>&lt; int &gt; region, <a class="el" href="structtr_1_1rgba.html">rgba</a>&lt; <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a942cfbfc8bf5094139c2f52fba2b8b17">u8</a> &gt; color) noexcept</td></tr>
 <tr class="memdesc:a1745998b56a53841ed51b627f8202414"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills a region of the bitmap with a solid color.  <br /></td></tr>
-<tr id="pub-methods-7" class="groupHeader"><td colspan="2"><div class="groupHeader">Saving</div></td></tr>
+<tr id="pub-methods-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
+<tr class="memitem:a77c6e1ba3269e4bb7b8bdd986cfb8400" id="r_a77c6e1ba3269e4bb7b8bdd986cfb8400"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a77c6e1ba3269e4bb7b8bdd986cfb8400">empty</a> () const noexcept</td></tr>
+<tr class="memdesc:a77c6e1ba3269e4bb7b8bdd986cfb8400"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the bitmap has no pixels.  <br /></td></tr>
+<tr class="memitem:a147ad036113474db0070d2bfe7d4b1dc" id="r_a147ad036113474db0070d2bfe7d4b1dc"><td class="memItemLeft">glm::ivec2&#160;</td><td class="memItemRight"><a class="el" href="#a147ad036113474db0070d2bfe7d4b1dc">size</a> () const noexcept</td></tr>
+<tr class="memdesc:a147ad036113474db0070d2bfe7d4b1dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the size of the bitmap.  <br /></td></tr>
+<tr class="memitem:ade6e099b959931b6ec5b53b5703320bc" id="r_ade6e099b959931b6ec5b53b5703320bc"><td class="memItemLeft"><a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a>&#160;</td><td class="memItemRight"><a class="el" href="#ade6e099b959931b6ec5b53b5703320bc">format</a> () const noexcept</td></tr>
+<tr class="memdesc:ade6e099b959931b6ec5b53b5703320bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the format of the bitmap.  <br /></td></tr>
+<tr class="memitem:a8e06bc86c0a5e25a9071a9746fc430ea" id="r_a8e06bc86c0a5e25a9071a9746fc430ea"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8e06bc86c0a5e25a9071a9746fc430ea">pitch</a> () const noexcept</td></tr>
+<tr class="memdesc:a8e06bc86c0a5e25a9071a9746fc430ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the pitch of the bitmap.  <br /></td></tr>
+<tr id="pub-methods-5" class="groupHeader"><td colspan="2"><div class="groupHeader">Operations</div></td></tr>
+<tr class="memitem:aadc5d7bc9dbef9d08a12e52db6116dbd" id="r_aadc5d7bc9dbef9d08a12e52db6116dbd"><td class="memItemLeft"><a class="el" href="classtr_1_1sub__bitmap.html">sub_bitmap</a>&#160;</td><td class="memItemRight"><a class="el" href="#aadc5d7bc9dbef9d08a12e52db6116dbd">sub</a> (<a class="el" href="structtr_1_1rectangle.html">rectangle</a>&lt; int &gt; region) const noexcept</td></tr>
+<tr class="memdesc:aadc5d7bc9dbef9d08a12e52db6116dbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a sub-bitmap of the bitmap.  <br /></td></tr>
 <tr class="memitem:a64d93fb669064cc945590af87d29900d" id="r_a64d93fb669064cc945590af87d29900d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a64d93fb669064cc945590af87d29900d">save</a> (const std::filesystem::path &amp;path) const</td></tr>
 <tr class="memdesc:a64d93fb669064cc945590af87d29900d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Saves the bitmap to a .png file.  <br /></td></tr>
 </table>
@@ -278,8 +279,35 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aa24e12c4175917cdbe7925f7594739c9" name="aa24e12c4175917cdbe7925f7594739c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa24e12c4175917cdbe7925f7594739c9">&#9670;&#160;</a></span>bitmap() <span class="overload">[1/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::bitmap::bitmap </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs an empty bitmap. </p>
+
+</div>
+</div>
 <a id="ae187a1b92a248f6e52a98a16cc496a7a" name="ae187a1b92a248f6e52a98a16cc496a7a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae187a1b92a248f6e52a98a16cc496a7a">&#9670;&#160;</a></span>bitmap() <span class="overload">[1/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae187a1b92a248f6e52a98a16cc496a7a">&#9670;&#160;</a></span>bitmap() <span class="overload">[2/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -295,7 +323,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a></td>          <td class="paramname"><span class="paramname"><em>format</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a></td>          <td class="paramname"><span class="paramname"><em>format</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -305,7 +333,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Creates a blank bitmap. </p>
+<p>Constructs a blank bitmap. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">size</td><td>Size of the bitmap. </td></tr>
@@ -313,11 +341,65 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>If <span class="tt">size</span> is such that the constructed bitmap is empty, <span class="tt"><a class="el" href="#ade6e099b959931b6ec5b53b5703320bc" title="Returns the format of the bitmap.">format()</a></span> is not required to match <span class="tt">format</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a2319dd5a8634b7a6ba42da57a0b52cc1" name="a2319dd5a8634b7a6ba42da57a0b52cc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2319dd5a8634b7a6ba42da57a0b52cc1">&#9670;&#160;</a></span>bitmap() <span class="overload">[3/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::bitmap::bitmap </td>
+          <td>(</td>
+          <td class="paramtype">std::byte *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>pitch</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::ivec2</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a></td>          <td class="paramname"><span class="paramname"><em>format</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a non-owning bitmap over pixel data. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>Pointer to the pixel data. </td></tr>
+    <tr><td class="paramname">pitch</td><td>Pitch of the pixel data. </td></tr>
+    <tr><td class="paramname">size</td><td>Size of the bitmap. </td></tr>
+    <tr><td class="paramname">format</td><td>Format of the bitmap. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>If <span class="tt">size</span> is such that the constructed bitmap is empty, <span class="tt"><a class="el" href="#ade6e099b959931b6ec5b53b5703320bc" title="Returns the format of the bitmap.">format()</a></span> and <span class="tt"><a class="el" href="#a8e06bc86c0a5e25a9071a9746fc430ea" title="Returns the pitch of the bitmap.">pitch()</a></span> are not required to match <span class="tt">format</span> and <span class="tt">pitch</span>. </dd></dl>
 
 </div>
 </div>
 <a id="a0f6a3510f647f53ec81aaeb7d9a38b4f" name="a0f6a3510f647f53ec81aaeb7d9a38b4f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0f6a3510f647f53ec81aaeb7d9a38b4f">&#9670;&#160;</a></span>bitmap() <span class="overload">[2/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f6a3510f647f53ec81aaeb7d9a38b4f">&#9670;&#160;</a></span>bitmap() <span class="overload">[4/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -333,7 +415,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a></td>          <td class="paramname"><span class="paramname"><em>format</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a></td>          <td class="paramname"><span class="paramname"><em>format</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -343,57 +425,21 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Clones a bitmap. </p>
+<p>Constructs a bitmap by cloning another bitmap. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">bitmap</td><td>Source bitmap to copy. </td></tr>
+    <tr><td class="paramname">bitmap</td><td>Source bitmap to copy from. </td></tr>
     <tr><td class="paramname">format</td><td>Pixel format of the bitmap. </td></tr>
   </table>
   </dd>
 </dl>
-
-</div>
-</div>
-<a id="ac14c2707d2f9566d4b2f5ccd4ef382eb" name="ac14c2707d2f9566d4b2f5ccd4ef382eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac14c2707d2f9566d4b2f5ccd4ef382eb">&#9670;&#160;</a></span>bitmap() <span class="overload">[3/6]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">tr::bitmap::bitmap </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classtr_1_1bitmap__view.html">bitmap_view</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>view</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a></td>          <td class="paramname"><span class="paramname"><em>format</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel explicit">explicit</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Clones a bitmap view. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">view</td><td>Source bitmap view to copy. </td></tr>
-    <tr><td class="paramname">format</td><td>Pixel format of the bitmap. </td></tr>
-  </table>
-  </dd>
-</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>If <span class="tt"><a class="el" href="classtr_1_1bitmap.html" title="Container managing a two-dimensional bitmap image.">bitmap</a></span> is such that the constructed bitmap is empty, <span class="tt"><a class="el" href="#ade6e099b959931b6ec5b53b5703320bc" title="Returns the format of the bitmap.">format()</a></span> is not required to match <span class="tt">format</span>. </dd></dl>
 
 </div>
 </div>
 <a id="a9ee0598b32dd924b90d49c70645a622c" name="a9ee0598b32dd924b90d49c70645a622c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9ee0598b32dd924b90d49c70645a622c">&#9670;&#160;</a></span>bitmap() <span class="overload">[4/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ee0598b32dd924b90d49c70645a622c">&#9670;&#160;</a></span>bitmap() <span class="overload">[5/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -409,7 +455,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a></td>          <td class="paramname"><span class="paramname"><em>format</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a></td>          <td class="paramname"><span class="paramname"><em>format</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -419,41 +465,16 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Clones a sub-bitmap. </p>
+<p>Constructs a bitmap by cloning a sub-bitmap. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">source</td><td>Source sub-bitmap to copy. </td></tr>
+    <tr><td class="paramname">source</td><td>Source sub-bitmap to copy from. </td></tr>
     <tr><td class="paramname">format</td><td>Pixel format of the bitmap. </td></tr>
   </table>
   </dd>
 </dl>
-
-</div>
-</div>
-<a id="a635122ecf1d0067aea85af0ef0abff8b" name="a635122ecf1d0067aea85af0ef0abff8b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a635122ecf1d0067aea85af0ef0abff8b">&#9670;&#160;</a></span>bitmap() <span class="overload">[5/6]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">tr::bitmap::bitmap </td>
-          <td>(</td>
-          <td class="paramtype">const bitmap &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Bitmaps are not copyable. </p>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>If <span class="tt">source</span> is such that the constructed bitmap is empty, <span class="tt"><a class="el" href="#ade6e099b959931b6ec5b53b5703320bc" title="Returns the format of the bitmap.">format()</a></span> is not required to match <span class="tt">format</span>. </dd></dl>
 
 </div>
 </div>
@@ -480,13 +501,15 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Moves a bitmap. </p>
-<p><span class="tt">rhs</span> is left in an invalid state after the move as per the class description. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Constructs a bitmap by moving the contents of <span class="tt">rhs</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">rhs</td><td>Bitmap to move. </td></tr>
+    <tr><td class="paramname">rhs</td><td>Bitmap to move from. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Invalidation</dt><dd>All sub-bitmaps, references or iterators to pixel data previously associated with <span class="tt">rhs</span> stay valid, but are now associated with <span class="tt">*this</span>. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> is left empty after the move. </dd></dl>
 
 </div>
 </div>
@@ -501,9 +524,9 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#ae187a1b92a248f6e52a98a16cc496a7a">bitmap</a> &amp; tr::bitmap::operator= </td>
+          <td class="memname"><a class="el" href="#aa24e12c4175917cdbe7925f7594739c9">bitmap</a> &amp; tr::bitmap::operator= </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="#ae187a1b92a248f6e52a98a16cc496a7a">bitmap</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="#aa24e12c4175917cdbe7925f7594739c9">bitmap</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -514,7 +537,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Bitmaps are not copyable. </p>
+<p>Bitmaps are not implicitly copy-assignable. </p>
 
 </div>
 </div>
@@ -528,9 +551,9 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#ae187a1b92a248f6e52a98a16cc496a7a">bitmap</a> &amp; tr::bitmap::operator= </td>
+          <td class="memname"><a class="el" href="#aa24e12c4175917cdbe7925f7594739c9">bitmap</a> &amp; tr::bitmap::operator= </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#ae187a1b92a248f6e52a98a16cc496a7a">bitmap</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#aa24e12c4175917cdbe7925f7594739c9">bitmap</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -541,188 +564,17 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Moves a bitmap. </p>
-<p><span class="tt">rhs</span> is left in an invalid state after the move as per the class description. </p><dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">rhs</td><td>Bitmap to move. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
-
-</div>
-</div>
-<a id="a9fc7da8cd928d6b201cf7c1a6e63c62c" name="a9fc7da8cd928d6b201cf7c1a6e63c62c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9fc7da8cd928d6b201cf7c1a6e63c62c">&#9670;&#160;</a></span>operator sub_bitmap()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">tr::bitmap::operator <a class="el" href="classtr_1_1sub__bitmap.html">sub_bitmap</a> </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Creates a sub-bitmap spanning the entire bitmap. </p>
-<dl class="section return"><dt>Returns</dt><dd>Sub-bitmap spanning the entire bitmap. </dd></dl>
-
-</div>
-</div>
-<a id="aadc5d7bc9dbef9d08a12e52db6116dbd" name="aadc5d7bc9dbef9d08a12e52db6116dbd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aadc5d7bc9dbef9d08a12e52db6116dbd">&#9670;&#160;</a></span>sub()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtr_1_1sub__bitmap.html">sub_bitmap</a> tr::bitmap::sub </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structtr_1_1rectangle.html">rectangle</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>region</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Creates a sub-bitmap of the bitmap. </p>
+<p>Replaces the contents of the bitmap with those moved from <span class="tt">rhs</span>. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">region</td><td>Region of the bitmap to create a sub-bitmap of. </td></tr>
+    <tr><td class="paramname">rhs</td><td>Bitmap to move from. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Sub-bitmap spanning a region of the bitmap. </dd></dl>
-
-</div>
-</div>
-<a id="aac2aec8c3d74cbdf6451c7a68e02397f" name="aac2aec8c3d74cbdf6451c7a68e02397f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aac2aec8c3d74cbdf6451c7a68e02397f">&#9670;&#160;</a></span>valid()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool tr::bitmap::valid </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets whether the bitmap is in a valid state. </p>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the bitmap is in a valid state, <span class="tt">false</span> otherwise. </dd></dl>
-
-</div>
-</div>
-<a id="a147ad036113474db0070d2bfe7d4b1dc" name="a147ad036113474db0070d2bfe7d4b1dc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a147ad036113474db0070d2bfe7d4b1dc">&#9670;&#160;</a></span>size()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">glm::ivec2 tr::bitmap::size </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets the size of the bitmap. </p>
-<dl class="section return"><dt>Returns</dt><dd>Size of the bitmap. </dd></dl>
-
-</div>
-</div>
-<a id="ade6e099b959931b6ec5b53b5703320bc" name="ade6e099b959931b6ec5b53b5703320bc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ade6e099b959931b6ec5b53b5703320bc">&#9670;&#160;</a></span>format()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a> tr::bitmap::format </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets the format of the bitmap. </p>
-<dl class="section return"><dt>Returns</dt><dd>Format of the bitmap. </dd></dl>
-
-</div>
-</div>
-<a id="a8e06bc86c0a5e25a9071a9746fc430ea" name="a8e06bc86c0a5e25a9071a9746fc430ea"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8e06bc86c0a5e25a9071a9746fc430ea">&#9670;&#160;</a></span>pitch()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int tr::bitmap::pitch </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets the pitch of the bitmap. </p>
-<dl class="section return"><dt>Returns</dt><dd>Pitch of the bitmap. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd></dd></dl>
+<p>All sub-bitmaps, references or iterators to pixel data previously associated with <span class="tt">*this</span> are invalidated.</p>
+<p>All sub-bitmaps, references or iterators to pixel data previously associated with <span class="tt">rhs</span> stay valid, but are now associated with <span class="tt">*this</span>. </p><dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> is left empty after the move. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
 
 </div>
 </div>
@@ -753,13 +605,14 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets mutable access to a pixel of the bitmap. </p>
+<p>Returns a mutable proxy to a pixel of the bitmap. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x,y</td><td>Position of the pixel within the bitmap. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The pixel must be within the bounds of the bitmap. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference to a pixel of the bitmap. </dd></dl>
 
 </div>
@@ -787,13 +640,14 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets mutable access to a pixel of the bitmap. </p>
+<p>Returns a mutable proxy to a pixel of the bitmap. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">pos</td><td>Position of the pixel within the bitmap. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The pixel must be within the bounds of the bitmap. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference to a pixel of the bitmap. </dd></dl>
 
 </div>
@@ -825,13 +679,14 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets immutable access to a pixel of the bitmap. </p>
+<p>Returns an immutable proxy to a pixel of the bitmap. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">x,y</td><td>Position of the bitmap within the bitmap. </td></tr>
+    <tr><td class="paramname">x,y</td><td>Position of the pixel within the bitmap. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The pixel must be within the bounds of the bitmap. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference to a pixel of the bitmap. </dd></dl>
 
 </div>
@@ -859,13 +714,14 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets immutable access to a pixel of the bitmap. </p>
+<p>Returns an immutable proxy to a pixel of the bitmap. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">pos</td><td>Position of the pixel within the bitmap. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The pixel must be within the bounds of the bitmap. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference to a pixel of the bitmap. </dd></dl>
 
 </div>
@@ -893,8 +749,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the raw data of the bitmap. </p>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the data of the bitmap. </dd></dl>
+<p>Returns a pointer to the raw data of the bitmap. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the raw data of the bitmap. </dd></dl>
 
 </div>
 </div>
@@ -921,8 +777,36 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the raw data of the bitmap. </p>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the data of the bitmap. </dd></dl>
+<p>Returns a pointer to the raw data of the bitmap. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the raw data of the bitmap. </dd></dl>
+
+</div>
+</div>
+<a id="a9fc7da8cd928d6b201cf7c1a6e63c62c" name="a9fc7da8cd928d6b201cf7c1a6e63c62c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fc7da8cd928d6b201cf7c1a6e63c62c">&#9670;&#160;</a></span>operator sub_bitmap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::bitmap::operator <a class="el" href="classtr_1_1sub__bitmap.html">sub_bitmap</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a sub-bitmap spanning the entire bitmap. </p>
+<dl class="section return"><dt>Returns</dt><dd>Sub-bitmap spanning the entire bitmap. </dd></dl>
 
 </div>
 </div>
@@ -949,7 +833,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets a mutable iterator to the beginning of the bitmap. </p>
+<p>Returns a mutable iterator to the beginning of the bitmap. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the beginning of the bitmap. </dd></dl>
 
 </div>
@@ -977,7 +861,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets an immutable iterator to the beginning of the bitmap. </p>
+<p>Returns an immutable iterator to the beginning of the bitmap. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the beginning of the bitmap. </dd></dl>
 
 </div>
@@ -1005,7 +889,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets an immutable iterator to the beginning of the bitmap. </p>
+<p>Returns an immutable iterator to the beginning of the bitmap. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the beginning of the bitmap. </dd></dl>
 
 </div>
@@ -1033,7 +917,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets a mutable iterator to one past the end of the bitmap. </p>
+<p>Returns a mutable iterator to one past the end of the bitmap. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the end of the bitmap. </dd></dl>
 
 </div>
@@ -1061,7 +945,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets an immutable iterator to one past the end of the bitmap. </p>
+<p>Returns an immutable iterator to one past the end of the bitmap. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the end of the bitmap. </dd></dl>
 
 </div>
@@ -1089,7 +973,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets an immutable iterator to one past the end of the bitmap. </p>
+<p>Returns an immutable iterator to one past the end of the bitmap. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the end of the bitmap. </dd></dl>
 
 </div>
@@ -1129,6 +1013,7 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The target region must be entirely within the bounds of the bitmap. </dd></dl>
 
 </div>
 </div>
@@ -1167,6 +1052,154 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The target region must be entirely within the bounds of the bitmap. </dd></dl>
+
+</div>
+</div>
+<a id="a77c6e1ba3269e4bb7b8bdd986cfb8400" name="a77c6e1ba3269e4bb7b8bdd986cfb8400"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77c6e1ba3269e4bb7b8bdd986cfb8400">&#9670;&#160;</a></span>empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tr::bitmap::empty </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks whether the bitmap has no pixels. </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the bitmap has no pixels, <span class="tt">false</span> otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a147ad036113474db0070d2bfe7d4b1dc" name="a147ad036113474db0070d2bfe7d4b1dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a147ad036113474db0070d2bfe7d4b1dc">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::ivec2 tr::bitmap::size </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the size of the bitmap. </p>
+<dl class="section return"><dt>Returns</dt><dd>Size of the bitmap. </dd></dl>
+
+</div>
+</div>
+<a id="ade6e099b959931b6ec5b53b5703320bc" name="ade6e099b959931b6ec5b53b5703320bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade6e099b959931b6ec5b53b5703320bc">&#9670;&#160;</a></span>format()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a> tr::bitmap::format </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the format of the bitmap. </p>
+<dl class="section return"><dt>Returns</dt><dd>Format of the bitmap. </dd></dl>
+
+</div>
+</div>
+<a id="a8e06bc86c0a5e25a9071a9746fc430ea" name="a8e06bc86c0a5e25a9071a9746fc430ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e06bc86c0a5e25a9071a9746fc430ea">&#9670;&#160;</a></span>pitch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tr::bitmap::pitch </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the pitch of the bitmap. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pitch of the bitmap. </dd></dl>
+
+</div>
+</div>
+<a id="aadc5d7bc9dbef9d08a12e52db6116dbd" name="aadc5d7bc9dbef9d08a12e52db6116dbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aadc5d7bc9dbef9d08a12e52db6116dbd">&#9670;&#160;</a></span>sub()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtr_1_1sub__bitmap.html">sub_bitmap</a> tr::bitmap::sub </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structtr_1_1rectangle.html">rectangle</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>region</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a sub-bitmap of the bitmap. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">region</td><td>Region of the bitmap to create a sub-bitmap of. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">region</span> must be entirely within the bounds of the bitmap. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Sub-bitmap spanning a region of the bitmap. </dd></dl>
 
 </div>
 </div>
@@ -1186,12 +1219,19 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Saves the bitmap to a .png file. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>Path to the bitmap file. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classtr_1_1bitmap__save__error.html" title="Bitmap saving error.">bitmap_save_error</a></td><td>If saving the bitmap to file failed. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>

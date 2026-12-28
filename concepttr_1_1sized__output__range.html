@@ -122,16 +122,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('concepttr_1_1s
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::sized_output_range Concept Reference</div></div>
+  <div class="headertitle"><div class="title">tr::sized_output_range Concept Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__meta.html">Metaprogramming</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Sized output range type.  
+<p>Concept checking for a sized output range type.  
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Sized output range type. </p>
+<div class="textblock"><p>Concept checking for a sized output range type. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
+    <tr><td class="paramname">Target</td><td>Type to check for being a sized output range. </td></tr>
     <tr><td class="paramname">Element</td><td>Required output type. </td></tr>
   </table>
   </dd>
@@ -139,7 +140,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('concepttr_1_1s
 </div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Target, <span class="keyword">typename</span> Element&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="concepttr_1_1sized__output__range.html">sized_output_range</a> = std::ranges::sized_range&lt;Target&gt; &amp;&amp; std::output_iterator&lt;std::ranges::iterator_t&lt;Target&gt;, Element&gt;</div>
-<div class="ttc" id="aconcepttr_1_1sized__output__range_html"><div class="ttname"><a href="concepttr_1_1sized__output__range.html">tr::sized_output_range</a></div><div class="ttdoc">Sized output range type.</div><div class="ttdef"><b>Definition</b> range_concepts.hpp:14</div></div>
+<div class="ttc" id="aconcepttr_1_1sized__output__range_html"><div class="ttname"><a href="concepttr_1_1sized__output__range.html">tr::sized_output_range</a></div><div class="ttdoc">Concept checking for a sized output range type.</div><div class="ttdef"><b>Definition</b> range_concepts.hpp:16</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

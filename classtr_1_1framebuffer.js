@@ -17,10 +17,9 @@ var classtr_1_1framebuffer =
     [ "framebuffer", "classtr_1_1framebuffer.html#a077af05724e4b34877da7aae8d0797da", null ],
     [ "operator=", "classtr_1_1framebuffer.html#aa62d160111698cc6d7b8721026b2daf2", null ],
     [ "operator=", "classtr_1_1framebuffer.html#aed6f4f7482ffeb5458d3cc196b0cca06", null ],
-    [ "context", "classtr_1_1framebuffer.html#af9301b17ab0ad50658a86b10afb39c45", null ],
     [ "attach", "classtr_1_1framebuffer.html#a727364c010b0625db73f97df29982cca", null ],
     [ "detach", "classtr_1_1framebuffer.html#ab88cc4218f24de1cb985d5acc20cd652", null ],
-    [ "valid", "classtr_1_1framebuffer.html#a5a4974c052b8f0e329fbb57fb97672b5", null ],
     [ "set_label", "classtr_1_1framebuffer.html#a60f64afb5ac12218adc055b8534dff60", null ],
+    [ "context", "classtr_1_1framebuffer.html#af9301b17ab0ad50658a86b10afb39c45", null ],
     [ "label", "classtr_1_1framebuffer.html#abe2d2e9fbea303d5f91295ae5c7314cf", null ]
 ];

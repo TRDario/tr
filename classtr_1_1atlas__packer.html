@@ -122,32 +122,39 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1atl
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::atlas_packer Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::atlas_packer Class Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Skyline rectangle packer for atlas textures.  
+<p>Skyline rectangle packer intended for use in atlas textures.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Skyline rectangle packer for atlas textures. </p>
-<dl class="section note"><dt>Note</dt><dd>The packer does not keep track of texture information and assumes it is of constant size or growing. </dd>
-<dd>
-All entries are given a pixel of leeway in both dimensions to prevent filtering bleed. </dd></dl>
+<div class="textblock"><p>Skyline rectangle packer intended for use in atlas textures. </p>
+<p><span class="tt"><a class="el" href="classtr_1_1atlas__packer.html" title="Skyline rectangle packer intended for use in atlas textures.">tr::atlas_packer</a></span> is a minimal packer object intended to be used in tandem with other objects (rectangle map, sized texture) to build an atlas. The packer does not keep track of any information besides the points of the silhouette. In order to ensure the results of the algorithm are valid, the texture size passed into <span class="tt"><a class="el" href="#a3e01066c16d3ab2747da835c6cb4c9e5" title="Attempts to insert a rectangle.">try_insert()</a></span> must always be equal to or greater than its value during a previous call. That is to say, the algorithm expects that the atlas texture can only ever grow, not shrink.</p>
+<p>The packing algorithm leaves all entries with a unit of leeway in both dimensions to prevent filtering bleed. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:a20c0efcdab640618f2aa902bc34a52c7" id="r_a20c0efcdab640618f2aa902bc34a52c7"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a20c0efcdab640618f2aa902bc34a52c7">atlas_packer</a> ()</td></tr>
-<tr class="memdesc:a20c0efcdab640618f2aa902bc34a52c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates an empty packer.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Manipulation</div></td></tr>
-<tr class="memitem:a1a2c6b7e6fd4a7cf5ecc639b098acea1" id="r_a1a2c6b7e6fd4a7cf5ecc639b098acea1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1a2c6b7e6fd4a7cf5ecc639b098acea1">clear</a> ()</td></tr>
-<tr class="memdesc:a1a2c6b7e6fd4a7cf5ecc639b098acea1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears the packer.  <br /></td></tr>
+<tr class="memdesc:a20c0efcdab640618f2aa902bc34a52c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an empty packer.  <br /></td></tr>
+<tr class="memitem:a7d8d46bea5bccab73fd095a1bffa31dd" id="r_a7d8d46bea5bccab73fd095a1bffa31dd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7d8d46bea5bccab73fd095a1bffa31dd">atlas_packer</a> (const atlas_packer &amp;rhs)=default</td></tr>
+<tr class="memdesc:a7d8d46bea5bccab73fd095a1bffa31dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an atlas packer by copying the contents of another atlas packer.  <br /></td></tr>
+<tr class="memitem:adbbb23f0900b23e4ebc08ba9adfe138b" id="r_adbbb23f0900b23e4ebc08ba9adfe138b"><td class="memItemLeft"><a class="el" href="#a20c0efcdab640618f2aa902bc34a52c7">atlas_packer</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#adbbb23f0900b23e4ebc08ba9adfe138b">operator=</a> (const <a class="el" href="#a20c0efcdab640618f2aa902bc34a52c7">atlas_packer</a> &amp;rhs)=default</td></tr>
+<tr class="memdesc:adbbb23f0900b23e4ebc08ba9adfe138b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the contents of the atlas packer with a copy of those of another atlas packer.  <br /></td></tr>
+<tr class="memitem:a9923564f6fed4dbcdd30146d6fb5412f" id="r_a9923564f6fed4dbcdd30146d6fb5412f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9923564f6fed4dbcdd30146d6fb5412f">atlas_packer</a> (atlas_packer &amp;&amp;rhs)</td></tr>
+<tr class="memdesc:a9923564f6fed4dbcdd30146d6fb5412f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an atlas packer by moving the contents of another atlas packer.  <br /></td></tr>
+<tr class="memitem:a9ba7f79ea98844833acb2595b730b274" id="r_a9ba7f79ea98844833acb2595b730b274"><td class="memItemLeft"><a class="el" href="#a20c0efcdab640618f2aa902bc34a52c7">atlas_packer</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9ba7f79ea98844833acb2595b730b274">operator=</a> (<a class="el" href="#a20c0efcdab640618f2aa902bc34a52c7">atlas_packer</a> &amp;&amp;rhs)</td></tr>
+<tr class="memdesc:a9ba7f79ea98844833acb2595b730b274"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the contents of the atlas packer with those moved from another atlas packer.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Modifiers</div></td></tr>
+<tr class="memitem:ae3a709cd024358272f890170ba795117" id="r_ae3a709cd024358272f890170ba795117"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae3a709cd024358272f890170ba795117">clear</a> () noexcept</td></tr>
+<tr class="memdesc:ae3a709cd024358272f890170ba795117"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears the packer.  <br /></td></tr>
 <tr class="memitem:a3e01066c16d3ab2747da835c6cb4c9e5" id="r_a3e01066c16d3ab2747da835c6cb4c9e5"><td class="memItemLeft">std::optional&lt; glm::u16vec2 &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3e01066c16d3ab2747da835c6cb4c9e5">try_insert</a> (glm::u16vec2 size, glm::u16vec2 texture_size)</td></tr>
 <tr class="memdesc:a3e01066c16d3ab2747da835c6cb4c9e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attempts to insert a rectangle.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a20c0efcdab640618f2aa902bc34a52c7" name="a20c0efcdab640618f2aa902bc34a52c7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a20c0efcdab640618f2aa902bc34a52c7">&#9670;&#160;</a></span>atlas_packer()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a20c0efcdab640618f2aa902bc34a52c7">&#9670;&#160;</a></span>atlas_packer() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -169,16 +176,153 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Creates an empty packer. </p>
+<p>Constructs an empty packer. </p>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+
+</div>
+</div>
+<a id="a7d8d46bea5bccab73fd095a1bffa31dd" name="a7d8d46bea5bccab73fd095a1bffa31dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d8d46bea5bccab73fd095a1bffa31dd">&#9670;&#160;</a></span>atlas_packer() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::atlas_packer::atlas_packer </td>
+          <td>(</td>
+          <td class="paramtype">const atlas_packer &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs an atlas packer by copying the contents of another atlas packer. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Atlas packer to copy from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Complexity</dt><dd>At most linear time with respect to the number of insertions into <span class="tt">rhs</span>. </dd></dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+
+</div>
+</div>
+<a id="a9923564f6fed4dbcdd30146d6fb5412f" name="a9923564f6fed4dbcdd30146d6fb5412f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9923564f6fed4dbcdd30146d6fb5412f">&#9670;&#160;</a></span>atlas_packer() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::atlas_packer::atlas_packer </td>
+          <td>(</td>
+          <td class="paramtype">atlas_packer &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs an atlas packer by moving the contents of another atlas packer. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Atlas packer to move from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, <span class="tt">*this</span> and <span class="tt">rhs</span> are left in a valid, but unspecified state (basic exception guarantee). </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> is left in a default-constructed state after the move. </dd></dl>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a1a2c6b7e6fd4a7cf5ecc639b098acea1" name="a1a2c6b7e6fd4a7cf5ecc639b098acea1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1a2c6b7e6fd4a7cf5ecc639b098acea1">&#9670;&#160;</a></span>clear()</h2>
+<a id="adbbb23f0900b23e4ebc08ba9adfe138b" name="adbbb23f0900b23e4ebc08ba9adfe138b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbbb23f0900b23e4ebc08ba9adfe138b">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a20c0efcdab640618f2aa902bc34a52c7">atlas_packer</a> &amp; tr::atlas_packer::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a20c0efcdab640618f2aa902bc34a52c7">atlas_packer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replaces the contents of the atlas packer with a copy of those of another atlas packer. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Atlas packer to copy from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Complexity</dt><dd>At most linear time with respect to the number of insertions into <span class="tt">rhs</span>. </dd></dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, <span class="tt">*this</span> is left in a valid, but unspecified state (basic exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a9ba7f79ea98844833acb2595b730b274" name="a9ba7f79ea98844833acb2595b730b274"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ba7f79ea98844833acb2595b730b274">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a20c0efcdab640618f2aa902bc34a52c7">atlas_packer</a> &amp; tr::atlas_packer::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a20c0efcdab640618f2aa902bc34a52c7">atlas_packer</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replaces the contents of the atlas packer with those moved from another atlas packer. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Atlas packer to move from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, <span class="tt">*this</span> and <span class="tt">rhs</span> are left in a valid, but unspecified state (basic exception guarantee). </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> is left in a default-constructed state after the move. </dd></dl>
+
+</div>
+</div>
+<a id="ae3a709cd024358272f890170ba795117" name="ae3a709cd024358272f890170ba795117"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3a709cd024358272f890170ba795117">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void tr::atlas_packer::clear </td>
@@ -187,9 +331,15 @@ Public Member Functions</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Clears the packer. </p>
+<p>This resets the minimum texture size expectation of <span class="tt"><a class="el" href="#a3e01066c16d3ab2747da835c6cb4c9e5" title="Attempts to insert a rectangle.">try_insert()</a></span> back to (0, 0). </p>
 
 </div>
 </div>
@@ -228,6 +378,8 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">texture_size</span> must be equal to or greater than its value on the previous <span class="tt"><a class="el" href="#a3e01066c16d3ab2747da835c6cb4c9e5" title="Attempts to insert a rectangle.">try_insert()</a></span> call. When calling for the first time after construction or clearing, it may be any value, including (0, 0). </dd></dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, <span class="tt">*this</span> is left in a valid, but unspecified state (basic exception guarantee). </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Position of the top-left corner of the rectangle, if found. </dd></dl>
 
 </div>

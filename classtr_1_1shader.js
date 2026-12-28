@@ -1,8 +1,9 @@
 var classtr_1_1shader =
 [
+    [ "shader", "classtr_1_1shader.html#a787f0b35e8bd69081b2f1ca573269eba", null ],
+    [ "shader", "classtr_1_1shader.html#a96b055ecaaafbe2ac95c24cba9cc68dd", null ],
     [ "operator=", "classtr_1_1shader.html#a93300faa1eee8e2ca3df656f33a0ffb3", null ],
     [ "operator=", "classtr_1_1shader.html#a0bf5e6ef498bba7466e9616d63a68083", null ],
-    [ "context", "classtr_1_1shader.html#aed161fd903dcab2771cbbe17e1d9fa12", null ],
     [ "set_uniform", "classtr_1_1shader.html#a51c6f7ea2d0ad2a008f2aecf0342a6a3", null ],
     [ "set_uniform", "classtr_1_1shader.html#a7067ec594b9a41ef610d4a7ca71b0ee3", null ],
     [ "set_uniform", "classtr_1_1shader.html#a9d5165ee172d5f0d23a6104f87a83ba8", null ],
@@ -47,13 +48,11 @@ var classtr_1_1shader =
     [ "set_uniform", "classtr_1_1shader.html#ae178e2ab041f84bdaeb76c4f6c9061fb", null ],
     [ "set_uniform", "classtr_1_1shader.html#a02971882b8e8d0b4898e74dde509d0eb", null ],
     [ "set_sampler_uniform", "classtr_1_1shader.html#a1475ccd45052746cb2075a1f64b3ba55", null ],
-    [ "set_image_uniform", "classtr_1_1shader.html#a56556129d0b198db1e3e73f9c5acdd40", null ],
-    [ "set_storage_buffer", "classtr_1_1shader.html#a0cc2f17714a8015d98eea01eeea129ae", null ],
-    [ "set_storage_buffer", "classtr_1_1shader.html#a73bf56c0deaf16f1b744e075faf26050", null ],
-    [ "set_storage_buffer", "classtr_1_1shader.html#a2d33966234ecd1998a2e71c6877d8f22", null ],
-    [ "set_uniform_buffer", "classtr_1_1shader.html#a821a17187cf7914879dcd62967a309b1", null ],
-    [ "set_uniform_buffer", "classtr_1_1shader.html#aa4ba59093654baa4b71479dcf3931273", null ],
-    [ "valid", "classtr_1_1shader.html#a38d9b2452ce3b7ceee8603ac231b0985", null ],
+    [ "set_image_uniform", "classtr_1_1shader.html#afeafb7393ffd69b3591a0ac89996e58d", null ],
+    [ "set_storage_buffer", "classtr_1_1shader.html#ac44039fa7344c746e15487ef7a6bf2e2", null ],
+    [ "set_uniform_buffer", "classtr_1_1shader.html#a56a55f7bd4111132e4a382bb328f5e4e", null ],
     [ "set_label", "classtr_1_1shader.html#ae7b16bb3b7b2192a0cce6912b0a94edf", null ],
+    [ "empty", "classtr_1_1shader.html#a5141904b147618ce255b606fd50e8c4d", null ],
+    [ "context", "classtr_1_1shader.html#aed161fd903dcab2771cbbe17e1d9fa12", null ],
     [ "label", "classtr_1_1shader.html#acccb075cdc625ed4371ef0794abc1818", null ]
 ];

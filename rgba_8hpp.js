@@ -1,14 +1,13 @@
 var rgba_8hpp =
 [
-    [ "tr::rgba&lt; Element &gt;", "structtr_1_1rgba.html", "structtr_1_1rgba" ],
-    [ "tr::color_caster&lt; tr::rgba&lt; ElementFrom &gt;, tr::rgba&lt; ElementTo &gt; &gt;", "structtr_1_1color__caster_3_01tr_1_1rgba_3_01ElementFrom_01_4_00_01tr_1_1rgba_3_01ElementTo_01_4_01_4.html", null ],
-    [ "tr::color_caster&lt; tr::rgba&lt; ElementFrom &gt;, tr::rgb&lt; ElementTo &gt; &gt;", "structtr_1_1color__caster_3_01tr_1_1rgba_3_01ElementFrom_01_4_00_01tr_1_1rgb_3_01ElementTo_01_4_01_4.html", null ],
-    [ "tr::operator+", "namespacetr.html#a11f1ab6a871af87f2f4bcc64228ebe1d", null ],
-    [ "tr::operator+", "namespacetr.html#a13e44285407c38f2c0d7f7fa6c9538f7", null ],
-    [ "tr::operator-", "namespacetr.html#a9b8c7dd06fa62431b9b482d10ef6c84d", null ],
-    [ "tr::operator-", "namespacetr.html#aa5ecf9dea7a1bb60208dd23a926b4ecd", null ],
-    [ "tr::operator*", "namespacetr.html#aa7afae18e79e0575c8cb4233644cf847", null ],
-    [ "tr::operator*", "namespacetr.html#a78c1e20af9b85ae0ce250cb6d70254cd", null ],
-    [ "tr::operator/", "namespacetr.html#a7ebaac468df5d5990ed55d494bcd45ad", null ],
-    [ "tr::operator/", "namespacetr.html#a89a55d45f2bca65d419653e02595d571", null ]
+    [ "tr::operator==", "group__rgba.html#gab24760bfd7b6b03ba255425a5b3217be", null ],
+    [ "tr::operator+", "group__rgba.html#gaa44acaaaa2deb912380e7de9e75198d7", null ],
+    [ "tr::operator+", "group__rgba.html#ga16fdd8ae4b5027f5476e68db805b772d", null ],
+    [ "tr::operator-", "group__rgba.html#ga3dfcf70924d5fe62f55ccc04439ab0e8", null ],
+    [ "tr::operator-", "group__rgba.html#ga0640b3a5465b2e3f9bda69e05be14609", null ],
+    [ "tr::operator*", "group__rgba.html#gad90818c2bc80379dc1a3d6512b4e0bbc", null ],
+    [ "tr::operator*", "group__rgba.html#gacb2448ebb14835dd634fa76ac29b5279", null ],
+    [ "tr::operator/", "group__rgba.html#gae600a89aeb8b9f77940728249bb04f62", null ],
+    [ "tr::operator/", "group__rgba.html#ga971ff62159393105fa2aef534dc63765", null ],
+    [ "tr::get", "group__rgba.html#ga566687e527fa7aa2e9087dda4b8bc005", null ]
 ];

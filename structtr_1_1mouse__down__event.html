@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structtr_1_1mo
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::mouse_down_event Struct Reference</div></div>
+  <div class="headertitle"><div class="title">tr::mouse_down_event Struct Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__event.html">Events</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -133,19 +133,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structtr_1_1mo
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:aa53c8e5aa9f20f3dab27cb3b7945ef3c" id="r_aa53c8e5aa9f20f3dab27cb3b7945ef3c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa53c8e5aa9f20f3dab27cb3b7945ef3c">mouse_down_event</a> (<a class="el" href="classtr_1_1event__view.html">event_view</a> event) noexcept</td></tr>
-<tr class="memdesc:aa53c8e5aa9f20f3dab27cb3b7945ef3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a generic event into a mouse down event.  <br /></td></tr>
+<tr class="memdesc:aa53c8e5aa9f20f3dab27cb3b7945ef3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a mouse down event from an event view.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a2d4d4ed41eedf71c9c6b3ec4a71a055b" id="r_a2d4d4ed41eedf71c9c6b3ec4a71a055b"><td class="memItemLeft"><a class="el" href="classtr_1_1window__view.html">window_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2d4d4ed41eedf71c9c6b3ec4a71a055b">window</a></td></tr>
 <tr class="memdesc:a2d4d4ed41eedf71c9c6b3ec4a71a055b"><td class="mdescLeft">&#160;</td><td class="mdescRight">View to the window associated with the event.  <br /></td></tr>
-<tr class="memitem:aa6deae06d10404cfc22911d7c55f6a54" id="r_aa6deae06d10404cfc22911d7c55f6a54"><td class="memItemLeft"><a class="el" href="namespacetr.html#a4edd5ed4e6341a9436a505d8203fa820">mouse_button</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa6deae06d10404cfc22911d7c55f6a54">button</a></td></tr>
+<tr class="memitem:aa6deae06d10404cfc22911d7c55f6a54" id="r_aa6deae06d10404cfc22911d7c55f6a54"><td class="memItemLeft"><a class="el" href="group__mouse.html#ga4edd5ed4e6341a9436a505d8203fa820">mouse_button</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa6deae06d10404cfc22911d7c55f6a54">button</a></td></tr>
 <tr class="memdesc:aa6deae06d10404cfc22911d7c55f6a54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pressed mouse button.  <br /></td></tr>
 <tr class="memitem:a13fa366e15e9dc387938bbe0e5849aa9" id="r_a13fa366e15e9dc387938bbe0e5849aa9"><td class="memItemLeft"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a942cfbfc8bf5094139c2f52fba2b8b17">u8</a>&#160;</td><td class="memItemRight"><a class="el" href="#a13fa366e15e9dc387938bbe0e5849aa9">clicks</a></td></tr>
 <tr class="memdesc:a13fa366e15e9dc387938bbe0e5849aa9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of consecutive clicks.  <br /></td></tr>
-<tr class="memitem:a957e619f89b5a93eda682ce547988126" id="r_a957e619f89b5a93eda682ce547988126"><td class="memItemLeft">glm::vec2&#160;</td><td class="memItemRight"><a class="el" href="#a957e619f89b5a93eda682ce547988126">pos</a></td></tr>
-<tr class="memdesc:a957e619f89b5a93eda682ce547988126"><td class="mdescLeft">&#160;</td><td class="mdescRight">Position of the mouse.  <br /></td></tr>
+<tr class="memitem:a16631ebaefa6fddb644901992d086b50" id="r_a16631ebaefa6fddb644901992d086b50"><td class="memItemLeft">glm::vec2&#160;</td><td class="memItemRight"><a class="el" href="#a16631ebaefa6fddb644901992d086b50">position</a></td></tr>
+<tr class="memdesc:a16631ebaefa6fddb644901992d086b50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Position of the mouse in window units.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aa53c8e5aa9f20f3dab27cb3b7945ef3c" name="aa53c8e5aa9f20f3dab27cb3b7945ef3c"></a>
@@ -171,10 +172,10 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Converts a generic event into a mouse down event. </p>
+<p>Constructs a mouse down event from an event view. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">event</td><td>Event to convert. </td></tr>
+    <tr><td class="paramname">event</td><td>Event view to construct from. </td></tr>
   </table>
   </dd>
 </dl>
@@ -205,7 +206,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacetr.html#a4edd5ed4e6341a9436a505d8203fa820">mouse_button</a> tr::mouse_down_event::button</td>
+          <td class="memname"><a class="el" href="group__mouse.html#ga4edd5ed4e6341a9436a505d8203fa820">mouse_button</a> tr::mouse_down_event::button</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -230,19 +231,19 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a957e619f89b5a93eda682ce547988126" name="a957e619f89b5a93eda682ce547988126"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a957e619f89b5a93eda682ce547988126">&#9670;&#160;</a></span>pos</h2>
+<a id="a16631ebaefa6fddb644901992d086b50" name="a16631ebaefa6fddb644901992d086b50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16631ebaefa6fddb644901992d086b50">&#9670;&#160;</a></span>position</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">glm::vec2 tr::mouse_down_event::pos</td>
+          <td class="memname">glm::vec2 tr::mouse_down_event::position</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Position of the mouse. </p>
+<p>Position of the mouse in window units. </p>
 
 </div>
 </div>

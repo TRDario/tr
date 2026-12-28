@@ -122,15 +122,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structtr_1_1re
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::rectangle&lt; Rep &gt; Struct Template Reference</div></div>
+  <div class="headertitle"><div class="title">tr::rectangle&lt; Rep &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__math.html">Math and geometry</a> &raquo; <a class="el" href="group__rectangle.html">Rectangles</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Rectangle object.  
+<p>Rectangle in 2D space defined with a top-left corner and size.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;arithmetic Rep&gt;<br />
-struct tr::rectangle&lt; Rep &gt;</div><p>Rectangle object. </p>
+struct tr::rectangle&lt; Rep &gt;</div><p>Rectangle in 2D space defined with a top-left corner and size. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Rep</td><td>Representation type of the rectangle. </td></tr>
@@ -140,46 +140,126 @@ struct tr::rectangle&lt; Rep &gt;</div><p>Rectangle object. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Conversion operators</div></td></tr>
-<tr class="memitem:a51f95075776f34ef604cc06855ea2308" id="r_a51f95075776f34ef604cc06855ea2308"><td class="memTemplParams" colspan="2">template&lt;arithmetic TargetRep&gt; </td></tr>
-<tr class="memitem:a51f95075776f34ef604cc06855ea2308 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a51f95075776f34ef604cc06855ea2308">operator rectangle&lt; TargetRep &gt;</a> () const noexcept</td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Contains</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
+<tr class="memitem:adb8465ea98fc92f58d7e49500a174a19" id="r_adb8465ea98fc92f58d7e49500a174a19"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#adb8465ea98fc92f58d7e49500a174a19">rectangle</a> () noexcept</td></tr>
+<tr class="memdesc:adb8465ea98fc92f58d7e49500a174a19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a zero-size rectangle anchored at (0, 0).  <br /></td></tr>
+<tr class="memitem:af175f0faa3e92bf4accfe7f85b69d0a5" id="r_af175f0faa3e92bf4accfe7f85b69d0a5"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#af175f0faa3e92bf4accfe7f85b69d0a5">rectangle</a> (Rep width, Rep height) noexcept</td></tr>
+<tr class="memdesc:af175f0faa3e92bf4accfe7f85b69d0a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a rectangle anchored at (0, 0).  <br /></td></tr>
+<tr class="memitem:a8b8fac8f8da93b9e4718eef5f51f3ac1" id="r_a8b8fac8f8da93b9e4718eef5f51f3ac1"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a8b8fac8f8da93b9e4718eef5f51f3ac1">rectangle</a> (glm::tvec2&lt; Rep &gt; size) noexcept</td></tr>
+<tr class="memdesc:a8b8fac8f8da93b9e4718eef5f51f3ac1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a rectangle anchored at (0, 0).  <br /></td></tr>
+<tr class="memitem:a3edf2b5ddf6fcb0e55670c1fb898df6b" id="r_a3edf2b5ddf6fcb0e55670c1fb898df6b"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a3edf2b5ddf6fcb0e55670c1fb898df6b">rectangle</a> (Rep left, Rep top, Rep width, Rep height) noexcept</td></tr>
+<tr class="memdesc:a3edf2b5ddf6fcb0e55670c1fb898df6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a rectangle.  <br /></td></tr>
+<tr class="memitem:aad858d964b5cf0a8947289d5c0453acf" id="r_aad858d964b5cf0a8947289d5c0453acf"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#aad858d964b5cf0a8947289d5c0453acf">rectangle</a> (glm::tvec2&lt; Rep &gt; tl, glm::tvec2&lt; Rep &gt; size) noexcept</td></tr>
+<tr class="memdesc:aad858d964b5cf0a8947289d5c0453acf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a rectangle.  <br /></td></tr>
+<tr class="memitem:a8b35447a59a02a3718165378e812afba" id="r_a8b35447a59a02a3718165378e812afba"><td class="memTemplParams" colspan="2">template&lt;arithmetic RhsRep&gt; </td></tr>
+<tr class="memitem:a8b35447a59a02a3718165378e812afba template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a8b35447a59a02a3718165378e812afba">rectangle</a> (const rectangle&lt; RhsRep &gt; &amp;rhs) noexcept</td></tr>
+<tr class="memdesc:a8b35447a59a02a3718165378e812afba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a rectangle by copying from a rectangle of a different representation type.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
 <tr class="memitem:a97d0276520f7747c9385762064d9c6e5" id="r_a97d0276520f7747c9385762064d9c6e5"><td class="memTemplParams" colspan="2">template&lt;arithmetic RhsRep = Rep&gt; </td></tr>
 <tr class="memitem:a97d0276520f7747c9385762064d9c6e5 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a97d0276520f7747c9385762064d9c6e5">contains</a> (glm::tvec2&lt; RhsRep &gt; point) const noexcept</td></tr>
-<tr class="memdesc:a97d0276520f7747c9385762064d9c6e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determines whether a point is contained within the rectangle.  <br /></td></tr>
+<tr class="memdesc:a97d0276520f7747c9385762064d9c6e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether a point is contained within the rectangle.  <br /></td></tr>
 <tr class="memitem:aac73e7e38f6cb80bc1e3b0fc4c4a7720" id="r_aac73e7e38f6cb80bc1e3b0fc4c4a7720"><td class="memTemplParams" colspan="2">template&lt;arithmetic RhsRep = Rep&gt; </td></tr>
 <tr class="memitem:aac73e7e38f6cb80bc1e3b0fc4c4a7720 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#aac73e7e38f6cb80bc1e3b0fc4c4a7720">contains</a> (const rectangle&lt; RhsRep &gt; &amp;rectangle) const noexcept</td></tr>
-<tr class="memdesc:aac73e7e38f6cb80bc1e3b0fc4c4a7720"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determines whether another rectangle is contained entirely within the rectangle.  <br /></td></tr>
+<tr class="memdesc:aac73e7e38f6cb80bc1e3b0fc4c4a7720"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether another rectangle is contained entirely within the rectangle.  <br /></td></tr>
 <tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Operations</div></td></tr>
-<tr class="memitem:af4f8401e765bf16124193f3b8f41d0c2" id="r_af4f8401e765bf16124193f3b8f41d0c2"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rectangle.html">rectangle</a>&#160;</td><td class="memItemRight"><a class="el" href="#af4f8401e765bf16124193f3b8f41d0c2">canonical</a> () const noexcept</td></tr>
-<tr class="memdesc:af4f8401e765bf16124193f3b8f41d0c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the canonical representation of the rectangle.  <br /></td></tr>
+<tr class="memitem:af4f8401e765bf16124193f3b8f41d0c2" id="r_af4f8401e765bf16124193f3b8f41d0c2"><td class="memItemLeft">constexpr <a class="el" href="#adb8465ea98fc92f58d7e49500a174a19">rectangle</a>&#160;</td><td class="memItemRight"><a class="el" href="#af4f8401e765bf16124193f3b8f41d0c2">canonical</a> () const noexcept</td></tr>
+<tr class="memdesc:af4f8401e765bf16124193f3b8f41d0c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the canonical representation of the rectangle.  <br /></td></tr>
 <tr class="memitem:a913fa0c1f3f48c64330aa01bc14331d6" id="r_a913fa0c1f3f48c64330aa01bc14331d6"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rectangle__edges.html">rectangle_edges</a>&lt; Rep &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a913fa0c1f3f48c64330aa01bc14331d6">edges</a> () const noexcept</td></tr>
-<tr class="memdesc:a913fa0c1f3f48c64330aa01bc14331d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the edges of the rectangle.  <br /></td></tr>
+<tr class="memdesc:a913fa0c1f3f48c64330aa01bc14331d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the edges of the rectangle.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a97c15b23edcb8087a5a40c40eb0549b7" id="r_a97c15b23edcb8087a5a40c40eb0549b7"><td class="memItemLeft">glm::tvec2&lt; Rep &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a97c15b23edcb8087a5a40c40eb0549b7">tl</a> {}</td></tr>
-<tr class="memitem:aa6f031343b7bdc3cd7de67d6b62612d2" id="r_aa6f031343b7bdc3cd7de67d6b62612d2"><td class="memItemLeft">glm::tvec2&lt; Rep &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa6f031343b7bdc3cd7de67d6b62612d2">size</a> {}</td></tr>
+<tr class="memitem:a97c15b23edcb8087a5a40c40eb0549b7" id="r_a97c15b23edcb8087a5a40c40eb0549b7"><td class="memItemLeft">glm::tvec2&lt; Rep &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a97c15b23edcb8087a5a40c40eb0549b7">tl</a></td></tr>
+<tr class="memdesc:a97c15b23edcb8087a5a40c40eb0549b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Offset of the top-left corner of the rectangle.  <br /></td></tr>
+<tr class="memitem:aa6f031343b7bdc3cd7de67d6b62612d2" id="r_aa6f031343b7bdc3cd7de67d6b62612d2"><td class="memItemLeft">glm::tvec2&lt; Rep &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa6f031343b7bdc3cd7de67d6b62612d2">size</a></td></tr>
+<tr class="memdesc:aa6f031343b7bdc3cd7de67d6b62612d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size of the rectangle.  <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a51f95075776f34ef604cc06855ea2308" name="a51f95075776f34ef604cc06855ea2308"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a51f95075776f34ef604cc06855ea2308">&#9670;&#160;</a></span>operator rectangle&lt; TargetRep &gt;()</h2>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="adb8465ea98fc92f58d7e49500a174a19" name="adb8465ea98fc92f58d7e49500a174a19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb8465ea98fc92f58d7e49500a174a19">&#9670;&#160;</a></span>rectangle() <span class="overload">[1/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;arithmetic Rep&gt; </div>
-<div class="memtemplate">
-template&lt;arithmetic TargetRep&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structtr_1_1rectangle.html">tr::rectangle</a>&lt; Rep &gt;::operator <a class="el" href="structtr_1_1rectangle.html">rectangle</a>&lt; TargetRep &gt; </td>
+          <td class="memname"><a class="el" href="structtr_1_1rectangle.html">tr::rectangle</a>&lt; Rep &gt;::rectangle </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a zero-size rectangle anchored at (0, 0). </p>
+
+</div>
+</div>
+<a id="af175f0faa3e92bf4accfe7f85b69d0a5" name="af175f0faa3e92bf4accfe7f85b69d0a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af175f0faa3e92bf4accfe7f85b69d0a5">&#9670;&#160;</a></span>rectangle() <span class="overload">[2/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;arithmetic Rep&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtr_1_1rectangle.html">tr::rectangle</a>&lt; Rep &gt;::rectangle </td>
+          <td>(</td>
+          <td class="paramtype">Rep</td>          <td class="paramname"><span class="paramname"><em>width</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Rep</td>          <td class="paramname"><span class="paramname"><em>height</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a rectangle anchored at (0, 0). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">width</td><td>Width of the rectangle. </td></tr>
+    <tr><td class="paramname">height</td><td>Height of the rectangle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8b8fac8f8da93b9e4718eef5f51f3ac1" name="a8b8fac8f8da93b9e4718eef5f51f3ac1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b8fac8f8da93b9e4718eef5f51f3ac1">&#9670;&#160;</a></span>rectangle() <span class="overload">[3/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;arithmetic Rep&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtr_1_1rectangle.html">tr::rectangle</a>&lt; Rep &gt;::rectangle </td>
+          <td>(</td>
+          <td class="paramtype">glm::tvec2&lt; Rep &gt;</td>          <td class="paramname"><span class="paramname"><em>size</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
@@ -189,8 +269,152 @@ template&lt;arithmetic TargetRep&gt; </div>
 </table>
 </div><div class="memdoc">
 
+<p>Constructs a rectangle anchored at (0, 0). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>Size of the rectangle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
 </div>
 </div>
+<a id="a3edf2b5ddf6fcb0e55670c1fb898df6b" name="a3edf2b5ddf6fcb0e55670c1fb898df6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3edf2b5ddf6fcb0e55670c1fb898df6b">&#9670;&#160;</a></span>rectangle() <span class="overload">[4/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;arithmetic Rep&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtr_1_1rectangle.html">tr::rectangle</a>&lt; Rep &gt;::rectangle </td>
+          <td>(</td>
+          <td class="paramtype">Rep</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Rep</td>          <td class="paramname"><span class="paramname"><em>top</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Rep</td>          <td class="paramname"><span class="paramname"><em>width</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Rep</td>          <td class="paramname"><span class="paramname"><em>height</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a rectangle. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">left</td><td>X position of the left edge of the rectangle. </td></tr>
+    <tr><td class="paramname">top</td><td>Y position of the top edge of the rectangle. </td></tr>
+    <tr><td class="paramname">width</td><td>Width of the rectangle. </td></tr>
+    <tr><td class="paramname">height</td><td>Height of the rectangle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aad858d964b5cf0a8947289d5c0453acf" name="aad858d964b5cf0a8947289d5c0453acf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad858d964b5cf0a8947289d5c0453acf">&#9670;&#160;</a></span>rectangle() <span class="overload">[5/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;arithmetic Rep&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtr_1_1rectangle.html">tr::rectangle</a>&lt; Rep &gt;::rectangle </td>
+          <td>(</td>
+          <td class="paramtype">glm::tvec2&lt; Rep &gt;</td>          <td class="paramname"><span class="paramname"><em>tl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::tvec2&lt; Rep &gt;</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a rectangle. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">tl</td><td>Position of the top-left corner of the rectangle. </td></tr>
+    <tr><td class="paramname">size</td><td>Size of the rectangle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8b35447a59a02a3718165378e812afba" name="a8b35447a59a02a3718165378e812afba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b35447a59a02a3718165378e812afba">&#9670;&#160;</a></span>rectangle() <span class="overload">[6/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;arithmetic Rep&gt; </div>
+<div class="memtemplate">
+template&lt;arithmetic RhsRep&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtr_1_1rectangle.html">tr::rectangle</a>&lt; Rep &gt;::rectangle </td>
+          <td>(</td>
+          <td class="paramtype">const rectangle&lt; RhsRep &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a rectangle by copying from a rectangle of a different representation type. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">RhsRep</td><td>Representation type of the right-hand side rectangle. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Rectangle to copy from. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a97d0276520f7747c9385762064d9c6e5" name="a97d0276520f7747c9385762064d9c6e5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a97d0276520f7747c9385762064d9c6e5">&#9670;&#160;</a></span>contains() <span class="overload">[1/2]</span></h2>
 
@@ -218,7 +442,7 @@ template&lt;arithmetic RhsRep = Rep&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Determines whether a point is contained within the rectangle. </p>
+<p>Checks whether a point is contained within the rectangle. </p>
 <p>A point along the edges and corners of the rectangle is considered contained. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">PointRep</td><td>Representation type of the point. </td></tr>
@@ -251,7 +475,7 @@ template&lt;arithmetic RhsRep = Rep&gt; </div>
         <tr>
           <td class="memname">bool <a class="el" href="structtr_1_1rectangle.html">tr::rectangle</a>&lt; Rep &gt;::contains </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structtr_1_1rectangle.html">rectangle</a>&lt; RhsRep &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rectangle</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="#adb8465ea98fc92f58d7e49500a174a19">rectangle</a>&lt; RhsRep &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rectangle</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -262,7 +486,7 @@ template&lt;arithmetic RhsRep = Rep&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Determines whether another rectangle is contained entirely within the rectangle. </p>
+<p>Checks whether another rectangle is contained entirely within the rectangle. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">RhsRep</td><td>Representation type of the right-hand side rectangle. </td></tr>
@@ -275,7 +499,7 @@ template&lt;arithmetic RhsRep = Rep&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if <span class="tt"><a class="el" href="structtr_1_1rectangle.html" title="Rectangle object.">rectangle</a></span> is contained entirely within the rectangle, <span class="tt">false</span> otherwise. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if <span class="tt"><a class="el" href="structtr_1_1rectangle.html" title="Rectangle in 2D space defined with a top-left corner and size.">rectangle</a></span> is contained entirely within the rectangle, <span class="tt">false</span> otherwise. </dd></dl>
 
 </div>
 </div>
@@ -291,7 +515,7 @@ template&lt;arithmetic Rep&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structtr_1_1rectangle.html">rectangle</a> <a class="el" href="structtr_1_1rectangle.html">tr::rectangle</a>&lt; Rep &gt;::canonical </td>
+          <td class="memname"><a class="el" href="#adb8465ea98fc92f58d7e49500a174a19">rectangle</a> <a class="el" href="structtr_1_1rectangle.html">tr::rectangle</a>&lt; Rep &gt;::canonical </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -304,7 +528,7 @@ template&lt;arithmetic Rep&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the canonical representation of the rectangle. </p>
+<p>Returns the canonical representation of the rectangle. </p>
 <p>The canonical representation of a rectangle has a non-negative size. </p><dl class="section return"><dt>Returns</dt><dd>Canonical representation of the rectangle. </dd></dl>
 
 </div>
@@ -334,7 +558,7 @@ template&lt;arithmetic Rep&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the edges of the rectangle. </p>
+<p>Returns the edges of the rectangle. </p>
 <dl class="section return"><dt>Returns</dt><dd>Set of edges corresponding to the rectangle. </dd></dl>
 
 </div>
@@ -349,10 +573,12 @@ template&lt;arithmetic Rep&gt; </div>
 template&lt;arithmetic Rep&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">glm::tvec2&lt;Rep&gt; <a class="el" href="structtr_1_1rectangle.html">tr::rectangle</a>&lt; Rep &gt;::tl {}</td>
+          <td class="memname">glm::tvec2&lt;Rep&gt; <a class="el" href="structtr_1_1rectangle.html">tr::rectangle</a>&lt; Rep &gt;::tl</td>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Offset of the top-left corner of the rectangle. </p>
 
 </div>
 </div>
@@ -365,10 +591,12 @@ template&lt;arithmetic Rep&gt; </div>
 template&lt;arithmetic Rep&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">glm::tvec2&lt;Rep&gt; <a class="el" href="structtr_1_1rectangle.html">tr::rectangle</a>&lt; Rep &gt;::size {}</td>
+          <td class="memname">glm::tvec2&lt;Rep&gt; <a class="el" href="structtr_1_1rectangle.html">tr::rectangle</a>&lt; Rep &gt;::size</td>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Size of the rectangle. </p>
 
 </div>
 </div>

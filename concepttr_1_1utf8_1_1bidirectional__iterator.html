@@ -122,18 +122,24 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('concepttr_1_1u
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::utf8::bidirectional_iterator Concept Reference</div></div>
+  <div class="headertitle"><div class="title">tr::utf8::bidirectional_iterator Concept Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__utf8.html">UTF-8</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Supported bidirectional input iterator type.  
+<p>Concept checking for a valid UTF-8 bidirectional input iterator type.  
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Supported bidirectional input iterator type. </p>
+<div class="textblock"><p>Concept checking for a valid UTF-8 bidirectional input iterator type. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Target</td><td>Type to check for being a valid UTF-8 bidirectional input iterator type. </td></tr>
+  </table>
+  </dd>
+</dl>
 </div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Target&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="concepttr_1_1utf8_1_1bidirectional__iterator.html">bidirectional_iterator</a> = std::bidirectional_iterator&lt;Target&gt; &amp;&amp; std::same_as&lt;std::iter_value_t&lt;Target&gt;, <span class="keywordtype">char</span>&gt;</div>
-<div class="ttc" id="aconcepttr_1_1utf8_1_1bidirectional__iterator_html"><div class="ttname"><a href="concepttr_1_1utf8_1_1bidirectional__iterator.html">tr::utf8::bidirectional_iterator</a></div><div class="ttdoc">Supported bidirectional input iterator type.</div><div class="ttdef"><b>Definition</b> utf8.hpp:27</div></div>
+<div class="ttc" id="aconcepttr_1_1utf8_1_1bidirectional__iterator_html"><div class="ttname"><a href="concepttr_1_1utf8_1_1bidirectional__iterator.html">tr::utf8::bidirectional_iterator</a></div><div class="ttdoc">Concept checking for a valid UTF-8 bidirectional input iterator type.</div><div class="ttdef"><b>Definition</b> utf8.hpp:35</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

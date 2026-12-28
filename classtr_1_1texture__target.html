@@ -122,90 +122,82 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1tex
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::texture_target Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::texture_target Class Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__graphics.html">Graphics</a> &raquo; <a class="el" href="group__texture.html">Textures</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Two-dimensional texture rendering target.  
+<p>Container for a two-dimensional texture rendering target.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Two-dimensional texture rendering target. </p>
-<p><span class="tt"><a class="el" href="classtr_1_1texture__target.html" title="Two-dimensional texture rendering target.">tr::texture_target</a></span> bundles a <span class="tt"><a class="el" href="classtr_1_1texture.html" title="Container for a two-dimensional image texture accessable to shaders.">tr::texture</a></span> object together with a <span class="tt"><a class="el" href="classtr_1_1framebuffer.html" title="Container for a framebuffer object.">tr::framebuffer</a></span> object, modelling a texture that can be used as a rendering target and sampled at a later time.</p>
-<p>All caveats pertaining to the distinction between class instances and the underlying texture objects brought up in the class documentation of <span class="tt"><a class="el" href="classtr_1_1texture.html" title="Container for a two-dimensional image texture accessable to shaders.">tr::texture</a></span> holds for <span class="tt"><a class="el" href="classtr_1_1texture__target.html" title="Two-dimensional texture rendering target.">tr::texture_target</a></span> as well. Setting a render target of the texture to the graphics context and then moving it maintains the set render target, while overwriting it clears the set render target for that context.</p>
-<p><span class="tt"><a class="el" href="classtr_1_1texture__target.html" title="Two-dimensional texture rendering target.">tr::texture_target</a></span> has a notion of 'completeness'. An instance of the class may be constructed without allocating actual texture data. Such an instance is considered incomplete until the <span class="tt"><a class="el" href="#af32e9d88266ff60a4be6491bcc958e03" title="Allocates a texture and releases the previously held storage as a new texture.">allocate()</a></span> method is invoked. Incomplete textures may not be used for most actions.</p>
-<p>Every instance of <span class="tt"><a class="el" href="classtr_1_1texture__target.html" title="Two-dimensional texture rendering target.">tr::texture_target</a></span> is associated with a graphics context and cannot outlive its parent context.</p>
-<p>Moved-from instances of <span class="tt"><a class="el" href="classtr_1_1texture__target.html" title="Two-dimensional texture rendering target.">tr::texture_target</a></span> are left in a special 'invalid' state, distinct from the incomplete state. Invalid <span class="tt"><a class="el" href="classtr_1_1texture__target.html" title="Two-dimensional texture rendering target.">tr::texture_target</a></span> instances may not be interacted with besides moving a new value into them and checking for validity using <span class="tt"><a class="el" href="#ad8deb597b2126978b42e13de364e0665" title="Gets whether the texture target is in a valid state.">valid()</a></span>. </p>
+<div class="textblock"><p>Container for a two-dimensional texture rendering target. </p>
+<p><span class="tt"><a class="el" href="classtr_1_1texture__target.html" title="Container for a two-dimensional texture rendering target.">tr::texture_target</a></span> is an extension of <span class="tt"><a class="el" href="classtr_1_1texture.html" title="Container for a two-dimensional texture accessible to shaders.">tr::texture</a></span> that bundles it together with a <span class="tt"><a class="el" href="classtr_1_1framebuffer.html" title="Object representing a framebuffer object.">tr::framebuffer</a></span> object, modelling a texture that can be used as a rendering target and sampled at a later time.</p>
+<p>The texture object held in a <span class="tt"><a class="el" href="classtr_1_1texture__target.html" title="Container for a two-dimensional texture rendering target.">tr::texture_target</a></span> object may be 'empty', i.e. in a state where it is not associated with any actual texture data. Empty texture objects are in a valid state, but are not compatible with operations on textures that expect texture data. In the case of <span class="tt"><a class="el" href="classtr_1_1texture__target.html" title="Container for a two-dimensional texture rendering target.">tr::texture_target</a></span>, this includes obtaining a render target and rendering to it.</p>
+<p><span class="tt"><a class="el" href="classtr_1_1texture__target.html" title="Container for a two-dimensional texture rendering target.">tr::texture_target</a></span> objects are associated with a graphics context and are not allowed to outlive their parent context. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:ac5feae04c17323bab10a28771097f274" id="r_ac5feae04c17323bab10a28771097f274"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac5feae04c17323bab10a28771097f274">texture_target</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, std::string_view label={}) noexcept</td></tr>
-<tr class="memdesc:ac5feae04c17323bab10a28771097f274"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates an incomplete texture target.  <br /></td></tr>
-<tr class="memitem:a05e74eb645d19974849f0f9cd39df6e9" id="r_a05e74eb645d19974849f0f9cd39df6e9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a05e74eb645d19974849f0f9cd39df6e9">texture_target</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, glm::ivec2 size, mipmaps<a class="el" href="namespacetr.html#acc7c3ec65e91b3d9d879c9bca6e51ce6">mipmaps</a> mipmaps<a class="el" href="namespacetr.html#acc7c3ec65e91b3d9d879c9bca6e51ce6">mipmaps</a>=<a class="el" href="namespacetr.html#acc7c3ec65e91b3d9d879c9bca6e51ce6a075ae3d2fc31640504f814f60e5ef713">mipmaps::disabled</a>, <a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a> format=<a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a>, std::string_view label={})</td></tr>
-<tr class="memdesc:a05e74eb645d19974849f0f9cd39df6e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates an uninitialized texture target.  <br /></td></tr>
+<tr class="memdesc:ac5feae04c17323bab10a28771097f274"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an empty texture target.  <br /></td></tr>
+<tr class="memitem:afe5ea64c6f49a4708265c2e3b1ae57a4" id="r_afe5ea64c6f49a4708265c2e3b1ae57a4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afe5ea64c6f49a4708265c2e3b1ae57a4">texture_target</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, glm::ivec2 size, <a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a> format=<a class="el" href="group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a>, std::string_view label={})</td></tr>
+<tr class="memdesc:afe5ea64c6f49a4708265c2e3b1ae57a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an uninitialized texture target.  <br /></td></tr>
 <tr class="memitem:a957746e72e7f162d843b0df09ee25fb7" id="r_a957746e72e7f162d843b0df09ee25fb7"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a957746e72e7f162d843b0df09ee25fb7">texture_target</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, glm::ivec2 size, std::string_view label={})</td></tr>
-<tr class="memdesc:a957746e72e7f162d843b0df09ee25fb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates an uninitialized texture target.  <br /></td></tr>
-<tr class="memitem:ad8ec7b5d807fd76969e36a6d2e95e485" id="r_ad8ec7b5d807fd76969e36a6d2e95e485"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad8ec7b5d807fd76969e36a6d2e95e485">texture_target</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, <a class="el" href="classtr_1_1sub__bitmap.html">sub_bitmap</a> bitmap, mipmaps<a class="el" href="namespacetr.html#acc7c3ec65e91b3d9d879c9bca6e51ce6">mipmaps</a> mipmaps<a class="el" href="namespacetr.html#acc7c3ec65e91b3d9d879c9bca6e51ce6">mipmaps</a>=<a class="el" href="namespacetr.html#acc7c3ec65e91b3d9d879c9bca6e51ce6a075ae3d2fc31640504f814f60e5ef713">mipmaps::disabled</a>, std::optional&lt; <a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a> &gt; format=std::nullopt, std::string_view label={})</td></tr>
-<tr class="memdesc:ad8ec7b5d807fd76969e36a6d2e95e485"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a texture target with data uploaded from a bitmap.  <br /></td></tr>
+<tr class="memdesc:a957746e72e7f162d843b0df09ee25fb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an uninitialized texture target.  <br /></td></tr>
+<tr class="memitem:ac94b31b269b8ab6a495f910726b6f00e" id="r_ac94b31b269b8ab6a495f910726b6f00e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac94b31b269b8ab6a495f910726b6f00e">texture_target</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, <a class="el" href="classtr_1_1sub__bitmap.html">sub_bitmap</a> bitmap, std::optional&lt; <a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a> &gt; format=std::nullopt, std::string_view label={})</td></tr>
+<tr class="memdesc:ac94b31b269b8ab6a495f910726b6f00e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a texture target with data uploaded from a bitmap.  <br /></td></tr>
 <tr class="memitem:a0e92e90fe4404e15893e48028eb64967" id="r_a0e92e90fe4404e15893e48028eb64967"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0e92e90fe4404e15893e48028eb64967">texture_target</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, <a class="el" href="classtr_1_1sub__bitmap.html">sub_bitmap</a> bitmap, std::string_view label={})</td></tr>
 <tr class="memdesc:a0e92e90fe4404e15893e48028eb64967"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a texture target with data uploaded from a bitmap.  <br /></td></tr>
 <tr class="memitem:ad6836d4f1365bd80fa3295246a5655c1" id="r_ad6836d4f1365bd80fa3295246a5655c1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad6836d4f1365bd80fa3295246a5655c1">texture_target</a> (const texture_target &amp;)=delete</td></tr>
 <tr class="memdesc:ad6836d4f1365bd80fa3295246a5655c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Texture targets are not copyable.  <br /></td></tr>
-<tr class="memitem:acb47c0bcd627384520b1ac83bfddb2a9" id="r_acb47c0bcd627384520b1ac83bfddb2a9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acb47c0bcd627384520b1ac83bfddb2a9">texture_target</a> (texture_target &amp;&amp;rhs) noexcept=default</td></tr>
-<tr class="memdesc:acb47c0bcd627384520b1ac83bfddb2a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves a texture target.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Assignment operators</div></td></tr>
 <tr class="memitem:a321e1ba57b16e027892bf8b877204784" id="r_a321e1ba57b16e027892bf8b877204784"><td class="memItemLeft"><a class="el" href="#ac5feae04c17323bab10a28771097f274">texture_target</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a321e1ba57b16e027892bf8b877204784">operator=</a> (const <a class="el" href="#ac5feae04c17323bab10a28771097f274">texture_target</a> &amp;) noexcept=delete</td></tr>
 <tr class="memdesc:a321e1ba57b16e027892bf8b877204784"><td class="mdescLeft">&#160;</td><td class="mdescRight">Texture targets are not copyable.  <br /></td></tr>
-<tr class="memitem:a3fcd68e30374d1fcd073bcdfbaa792cc" id="r_a3fcd68e30374d1fcd073bcdfbaa792cc"><td class="memItemLeft"><a class="el" href="#ac5feae04c17323bab10a28771097f274">texture_target</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a3fcd68e30374d1fcd073bcdfbaa792cc">operator=</a> (<a class="el" href="#ac5feae04c17323bab10a28771097f274">texture_target</a> &amp;&amp;rhs)=default</td></tr>
-<tr class="memdesc:a3fcd68e30374d1fcd073bcdfbaa792cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves a texture target.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">View</div></td></tr>
-<tr class="memitem:a241355b833c97cc6a22ca4b50e460871" id="r_a241355b833c97cc6a22ca4b50e460871"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a241355b833c97cc6a22ca4b50e460871">operator mutable_texture_view</a> () noexcept</td></tr>
-<tr class="memdesc:a241355b833c97cc6a22ca4b50e460871"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a mutable view to the texture.  <br /></td></tr>
-<tr class="memitem:abf7d4a134efb80bd325f1c7568f72fec" id="r_abf7d4a134efb80bd325f1c7568f72fec"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abf7d4a134efb80bd325f1c7568f72fec">operator texture_view</a> () const noexcept</td></tr>
-<tr class="memdesc:abf7d4a134efb80bd325f1c7568f72fec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a view to the texture.  <br /></td></tr>
+<tr class="memitem:acb47c0bcd627384520b1ac83bfddb2a9" id="r_acb47c0bcd627384520b1ac83bfddb2a9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acb47c0bcd627384520b1ac83bfddb2a9">texture_target</a> (texture_target &amp;&amp;rhs) noexcept=default</td></tr>
+<tr class="memdesc:acb47c0bcd627384520b1ac83bfddb2a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a texture target by transferring ownership from another <span class="tt"><a class="el" href="classtr_1_1texture__target.html" title="Container for a two-dimensional texture rendering target.">tr::texture_target</a></span>.  <br /></td></tr>
+<tr class="memitem:aeaeda35f6dffad087be2de71c5ab9c67" id="r_aeaeda35f6dffad087be2de71c5ab9c67"><td class="memItemLeft"><a class="el" href="#ac5feae04c17323bab10a28771097f274">texture_target</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aeaeda35f6dffad087be2de71c5ab9c67">operator=</a> (<a class="el" href="#ac5feae04c17323bab10a28771097f274">texture_target</a> &amp;&amp;rhs) noexcept=default</td></tr>
+<tr class="memdesc:aeaeda35f6dffad087be2de71c5ab9c67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the currently held texture target and replaces it with one moved from another <span class="tt"><a class="el" href="classtr_1_1texture__target.html" title="Container for a two-dimensional texture rendering target.">tr::texture_target</a></span>.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Element access</div></td></tr>
 <tr class="memitem:ae91c4e3a68db4161510794e195a9a9fa" id="r_ae91c4e3a68db4161510794e195a9a9fa"><td class="memItemLeft"><a class="el" href="classtr_1_1mutable__texture__view.html">mutable_texture_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae91c4e3a68db4161510794e195a9a9fa">view</a> () noexcept</td></tr>
-<tr class="memdesc:ae91c4e3a68db4161510794e195a9a9fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a mutable view to the texture.  <br /></td></tr>
+<tr class="memdesc:ae91c4e3a68db4161510794e195a9a9fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a mutable view to the texture.  <br /></td></tr>
 <tr class="memitem:aefcb17a4d3c8db0a695596f6072fcd64" id="r_aefcb17a4d3c8db0a695596f6072fcd64"><td class="memItemLeft"><a class="el" href="classtr_1_1texture__view.html">texture_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#aefcb17a4d3c8db0a695596f6072fcd64">view</a> () const noexcept</td></tr>
-<tr class="memdesc:aefcb17a4d3c8db0a695596f6072fcd64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a view to the texture.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Render target</div></td></tr>
-<tr class="memitem:ab0d16d73a8dbb2c87b9eff5cf6de9e6c" id="r_ab0d16d73a8dbb2c87b9eff5cf6de9e6c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab0d16d73a8dbb2c87b9eff5cf6de9e6c">operator render_target</a> () noexcept</td></tr>
-<tr class="memdesc:ab0d16d73a8dbb2c87b9eff5cf6de9e6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a render target spanning the texture.  <br /></td></tr>
+<tr class="memdesc:aefcb17a4d3c8db0a695596f6072fcd64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a view to the texture.  <br /></td></tr>
 <tr class="memitem:a2b7508759c336477897e42a52e806bb1" id="r_a2b7508759c336477897e42a52e806bb1"><td class="memItemLeft"><a class="el" href="classtr_1_1render__target.html">render_target</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2b7508759c336477897e42a52e806bb1">target</a> () noexcept</td></tr>
-<tr class="memdesc:a2b7508759c336477897e42a52e806bb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a render target spanning the texture.  <br /></td></tr>
-<tr id="pub-methods-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Context</div></td></tr>
-<tr class="memitem:a8da415738003c7ea3f9fa4c591baac8a" id="r_a8da415738003c7ea3f9fa4c591baac8a"><td class="memItemLeft"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8da415738003c7ea3f9fa4c591baac8a">context</a> () const noexcept</td></tr>
-<tr class="memdesc:a8da415738003c7ea3f9fa4c591baac8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a reference to the graphics context the texture target is on.  <br /></td></tr>
-<tr id="pub-methods-5" class="groupHeader"><td colspan="2"><div class="groupHeader">State</div></td></tr>
-<tr class="memitem:ad8deb597b2126978b42e13de364e0665" id="r_ad8deb597b2126978b42e13de364e0665"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad8deb597b2126978b42e13de364e0665">valid</a> () const noexcept</td></tr>
-<tr class="memdesc:ad8deb597b2126978b42e13de364e0665"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the texture target is in a valid state.  <br /></td></tr>
-<tr class="memitem:a4ce4df898894d44a52d948d67463ec61" id="r_a4ce4df898894d44a52d948d67463ec61"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4ce4df898894d44a52d948d67463ec61">complete</a> () const noexcept</td></tr>
-<tr class="memdesc:a4ce4df898894d44a52d948d67463ec61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the texture target is complete.  <br /></td></tr>
-<tr class="memitem:a8d2652a204bdd419eb0d316df85879e5" id="r_a8d2652a204bdd419eb0d316df85879e5"><td class="memItemLeft">glm::ivec2&#160;</td><td class="memItemRight"><a class="el" href="#a8d2652a204bdd419eb0d316df85879e5">size</a> () const noexcept</td></tr>
-<tr class="memdesc:a8d2652a204bdd419eb0d316df85879e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the size of the texture target.  <br /></td></tr>
-<tr id="pub-methods-6" class="groupHeader"><td colspan="2"><div class="groupHeader">Allocation</div></td></tr>
-<tr class="memitem:af32e9d88266ff60a4be6491bcc958e03" id="r_af32e9d88266ff60a4be6491bcc958e03"><td class="memItemLeft"><a class="el" href="classtr_1_1texture.html">texture</a>&#160;</td><td class="memItemRight"><a class="el" href="#af32e9d88266ff60a4be6491bcc958e03">allocate</a> (glm::ivec2 size, mipmaps<a class="el" href="namespacetr.html#acc7c3ec65e91b3d9d879c9bca6e51ce6">mipmaps</a> mipmaps<a class="el" href="namespacetr.html#acc7c3ec65e91b3d9d879c9bca6e51ce6">mipmaps</a>=<a class="el" href="namespacetr.html#acc7c3ec65e91b3d9d879c9bca6e51ce6a075ae3d2fc31640504f814f60e5ef713">mipmaps::disabled</a>, <a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a> format=<a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a>)</td></tr>
-<tr class="memdesc:af32e9d88266ff60a4be6491bcc958e03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates a texture and releases the previously held storage as a new texture.  <br /></td></tr>
-<tr id="pub-methods-7" class="groupHeader"><td colspan="2"><div class="groupHeader">Attributes</div></td></tr>
-<tr class="memitem:a3202d209f6a0b4fdc3cbb42ca350ccb4" id="r_a3202d209f6a0b4fdc3cbb42ca350ccb4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3202d209f6a0b4fdc3cbb42ca350ccb4">set_filtering</a> (min_filter<a class="el" href="namespacetr.html#a9b0a51b975f6e11e760cb82c40c9b40e">min_filter</a> min_filter<a class="el" href="namespacetr.html#a9b0a51b975f6e11e760cb82c40c9b40e">min_filter</a>, mag_filter<a class="el" href="namespacetr.html#a26ba47c29e07f3ca8eb9cdf73a06a424">mag_filter</a> mag_filter<a class="el" href="namespacetr.html#a26ba47c29e07f3ca8eb9cdf73a06a424">mag_filter</a>) noexcept</td></tr>
-<tr class="memdesc:a3202d209f6a0b4fdc3cbb42ca350ccb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the filters used by the texture sampler.  <br /></td></tr>
-<tr class="memitem:a74f80a10063043171c178cc9a363edc7" id="r_a74f80a10063043171c178cc9a363edc7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a74f80a10063043171c178cc9a363edc7">set_wrap</a> (wrap<a class="el" href="namespacetr.html#a3e4670572d9d0189d10f4f474d1ebfa3">wrap</a> wrap<a class="el" href="namespacetr.html#a3e4670572d9d0189d10f4f474d1ebfa3">wrap</a>) noexcept</td></tr>
-<tr class="memdesc:a74f80a10063043171c178cc9a363edc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the wrapping used by the texture sampler.  <br /></td></tr>
+<tr class="memdesc:a2b7508759c336477897e42a52e806bb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a render target spanning the texture.  <br /></td></tr>
+<tr class="memitem:a241355b833c97cc6a22ca4b50e460871" id="r_a241355b833c97cc6a22ca4b50e460871"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a241355b833c97cc6a22ca4b50e460871">operator mutable_texture_view</a> () noexcept</td></tr>
+<tr class="memdesc:a241355b833c97cc6a22ca4b50e460871"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a mutable view to the texture.  <br /></td></tr>
+<tr class="memitem:abf7d4a134efb80bd325f1c7568f72fec" id="r_abf7d4a134efb80bd325f1c7568f72fec"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abf7d4a134efb80bd325f1c7568f72fec">operator texture_view</a> () const noexcept</td></tr>
+<tr class="memdesc:abf7d4a134efb80bd325f1c7568f72fec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a view to the texture.  <br /></td></tr>
+<tr class="memitem:ab0d16d73a8dbb2c87b9eff5cf6de9e6c" id="r_ab0d16d73a8dbb2c87b9eff5cf6de9e6c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab0d16d73a8dbb2c87b9eff5cf6de9e6c">operator render_target</a> () noexcept</td></tr>
+<tr class="memdesc:ab0d16d73a8dbb2c87b9eff5cf6de9e6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a render target spanning the texture.  <br /></td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Modifiers</div></td></tr>
+<tr class="memitem:af4616c2e1a1f61e9a490cc791aaf05c5" id="r_af4616c2e1a1f61e9a490cc791aaf05c5"><td class="memItemLeft"><a class="el" href="classtr_1_1texture.html">texture</a>&#160;</td><td class="memItemRight"><a class="el" href="#af4616c2e1a1f61e9a490cc791aaf05c5">allocate</a> (glm::ivec2 size, <a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a> format=<a class="el" href="group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a>)</td></tr>
+<tr class="memdesc:af4616c2e1a1f61e9a490cc791aaf05c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates the texture and releases the previously held storage.  <br /></td></tr>
+<tr class="memitem:afe6f279c4b2436cdf8de5c78d4989414" id="r_afe6f279c4b2436cdf8de5c78d4989414"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afe6f279c4b2436cdf8de5c78d4989414">set_filtering</a> (<a class="el" href="group__texture.html#ga9c791b2008b56360c2b6fe8d58415e54">texture_filter</a> min_filter, <a class="el" href="group__texture.html#ga9c791b2008b56360c2b6fe8d58415e54">texture_filter</a> mag_filter) noexcept</td></tr>
+<tr class="memdesc:afe6f279c4b2436cdf8de5c78d4989414"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the filters used by the texture sampler.  <br /></td></tr>
+<tr class="memitem:a74f80a10063043171c178cc9a363edc7" id="r_a74f80a10063043171c178cc9a363edc7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a74f80a10063043171c178cc9a363edc7">set_wrap</a> (wrap<a class="el" href="group__texture.html#ga3e4670572d9d0189d10f4f474d1ebfa3">wrap</a> wrap<a class="el" href="group__texture.html#ga3e4670572d9d0189d10f4f474d1ebfa3">wrap</a>) noexcept</td></tr>
+<tr class="memdesc:a74f80a10063043171c178cc9a363edc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the wrapping configuration used by the texture sampler.  <br /></td></tr>
 <tr class="memitem:a0c1a1c32b440c566eafdc1072096e2d5" id="r_a0c1a1c32b440c566eafdc1072096e2d5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0c1a1c32b440c566eafdc1072096e2d5">set_border_color</a> (<a class="el" href="structtr_1_1rgba.html">rgba</a>&lt; float &gt; color) noexcept</td></tr>
-<tr class="memdesc:a0c1a1c32b440c566eafdc1072096e2d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the border color of the texture sampler (used when <span class="tt">wrap::BORDER_CLAMP</span> is in use).  <br /></td></tr>
-<tr id="pub-methods-8" class="groupHeader"><td colspan="2"><div class="groupHeader">Clearing &amp; setting</div></td></tr>
+<tr class="memdesc:a0c1a1c32b440c566eafdc1072096e2d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the border color of the texture sampler (used when <span class="tt"><a class="el" href="group__texture.html#gga3e4670572d9d0189d10f4f474d1ebfa3aa8fbbfeb574348ac12eead0ed558749e" title="Texture border color wrapping.">wrap::border_clamp</a></span> is in use).  <br /></td></tr>
 <tr class="memitem:a2526bbe6a7519c9da563ccb05f649dcd" id="r_a2526bbe6a7519c9da563ccb05f649dcd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2526bbe6a7519c9da563ccb05f649dcd">clear</a> (<a class="el" href="structtr_1_1rgba.html">rgba</a>&lt; float &gt; color={0, 0, 0, 0}) noexcept</td></tr>
-<tr class="memdesc:a2526bbe6a7519c9da563ccb05f649dcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears the texture target.  <br /></td></tr>
+<tr class="memdesc:a2526bbe6a7519c9da563ccb05f649dcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears the texture.  <br /></td></tr>
 <tr class="memitem:aee45c7dd52cbec0a8c22d7776f79d8d8" id="r_aee45c7dd52cbec0a8c22d7776f79d8d8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aee45c7dd52cbec0a8c22d7776f79d8d8">clear_region</a> (<a class="el" href="structtr_1_1rectangle.html">rectangle</a>&lt; int &gt; region, <a class="el" href="structtr_1_1rgba.html">rgba</a>&lt; float &gt; color={0, 0, 0, 0}) noexcept</td></tr>
-<tr class="memdesc:aee45c7dd52cbec0a8c22d7776f79d8d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears a region of the texture target.  <br /></td></tr>
+<tr class="memdesc:aee45c7dd52cbec0a8c22d7776f79d8d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears a region of the texture.  <br /></td></tr>
 <tr class="memitem:ad16f04dfde21114bfab01890e5d8ec77" id="r_ad16f04dfde21114bfab01890e5d8ec77"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad16f04dfde21114bfab01890e5d8ec77">copy_region</a> (glm::ivec2 tl, <a class="el" href="classtr_1_1texture__view.html">texture_view</a> src, <a class="el" href="structtr_1_1rectangle.html">rectangle</a>&lt; int &gt; region) noexcept</td></tr>
 <tr class="memdesc:ad16f04dfde21114bfab01890e5d8ec77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies a region from another texture.  <br /></td></tr>
 <tr class="memitem:a39ae0ab8a4c1bf3ac6c2a3821f0bf66e" id="r_a39ae0ab8a4c1bf3ac6c2a3821f0bf66e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a39ae0ab8a4c1bf3ac6c2a3821f0bf66e">set_region</a> (glm::ivec2 tl, <a class="el" href="classtr_1_1sub__bitmap.html">sub_bitmap</a> bitmap) noexcept</td></tr>
-<tr class="memdesc:a39ae0ab8a4c1bf3ac6c2a3821f0bf66e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a region of the texture target.  <br /></td></tr>
-<tr id="pub-methods-9" class="groupHeader"><td colspan="2"><div class="groupHeader">Label</div></td></tr>
-<tr class="memitem:ab532c84a4ae909878d3e03661ee507a0" id="r_ab532c84a4ae909878d3e03661ee507a0"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ab532c84a4ae909878d3e03661ee507a0">label</a> () const</td></tr>
-<tr class="memdesc:ab532c84a4ae909878d3e03661ee507a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the debug label of the texture target.  <br /></td></tr>
+<tr class="memdesc:a39ae0ab8a4c1bf3ac6c2a3821f0bf66e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a region of the texture.  <br /></td></tr>
 <tr class="memitem:a76393f0a5203ebcc11f6071fc7590b66" id="r_a76393f0a5203ebcc11f6071fc7590b66"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a76393f0a5203ebcc11f6071fc7590b66">set_label</a> (std::string_view label)</td></tr>
-<tr class="memdesc:a76393f0a5203ebcc11f6071fc7590b66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the debug label of the texture target.  <br /></td></tr>
+<tr class="memdesc:a76393f0a5203ebcc11f6071fc7590b66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the label of the texture target.  <br /></td></tr>
+<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
+<tr class="memitem:a8da415738003c7ea3f9fa4c591baac8a" id="r_a8da415738003c7ea3f9fa4c591baac8a"><td class="memItemLeft"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8da415738003c7ea3f9fa4c591baac8a">context</a> () const noexcept</td></tr>
+<tr class="memdesc:a8da415738003c7ea3f9fa4c591baac8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the graphics context the texture target is on.  <br /></td></tr>
+<tr class="memitem:a15a5946edbcce7f6766af8f7181a6156" id="r_a15a5946edbcce7f6766af8f7181a6156"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a15a5946edbcce7f6766af8f7181a6156">empty</a> () const noexcept</td></tr>
+<tr class="memdesc:a15a5946edbcce7f6766af8f7181a6156"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the texture target has an associated image.  <br /></td></tr>
+<tr class="memitem:a8d2652a204bdd419eb0d316df85879e5" id="r_a8d2652a204bdd419eb0d316df85879e5"><td class="memItemLeft">glm::ivec2&#160;</td><td class="memItemRight"><a class="el" href="#a8d2652a204bdd419eb0d316df85879e5">size</a> () const noexcept</td></tr>
+<tr class="memdesc:a8d2652a204bdd419eb0d316df85879e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the size of the texture target.  <br /></td></tr>
+<tr class="memitem:a9f4ef32180a7917374003ab6036190f0" id="r_a9f4ef32180a7917374003ab6036190f0"><td class="memItemLeft"><a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9f4ef32180a7917374003ab6036190f0">format</a> () const noexcept</td></tr>
+<tr class="memdesc:a9f4ef32180a7917374003ab6036190f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the pixel format of the texture target.  <br /></td></tr>
+<tr class="memitem:ab532c84a4ae909878d3e03661ee507a0" id="r_ab532c84a4ae909878d3e03661ee507a0"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ab532c84a4ae909878d3e03661ee507a0">label</a> () const</td></tr>
+<tr class="memdesc:ab532c84a4ae909878d3e03661ee507a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the label of the texture target.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ac5feae04c17323bab10a28771097f274" name="ac5feae04c17323bab10a28771097f274"></a>
@@ -235,7 +227,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Creates an incomplete texture target. </p>
+<p>Constructs an empty texture target. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">context</td><td>Graphics context to create the texture target on. </td></tr>
@@ -246,8 +238,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a05e74eb645d19974849f0f9cd39df6e9" name="a05e74eb645d19974849f0f9cd39df6e9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a05e74eb645d19974849f0f9cd39df6e9">&#9670;&#160;</a></span>texture_target() <span class="overload">[2/7]</span></h2>
+<a id="afe5ea64c6f49a4708265c2e3b1ae57a4" name="afe5ea64c6f49a4708265c2e3b1ae57a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe5ea64c6f49a4708265c2e3b1ae57a4">&#9670;&#160;</a></span>texture_target() <span class="overload">[2/7]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -268,12 +260,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#acc7c3ec65e91b3d9d879c9bca6e51ce6">mipmaps</a></td>          <td class="paramname"><span class="paramname"><em>mipmaps</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="namespacetr.html#acc7c3ec65e91b3d9d879c9bca6e51ce6a075ae3d2fc31640504f814f60e5ef713">mipmaps::disabled</a></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a></td>          <td class="paramname"><span class="paramname"><em>format</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a></span>, </td>
+          <td class="paramtype"><a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a></td>          <td class="paramname"><span class="paramname"><em>format</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -288,17 +275,17 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Allocates an uninitialized texture target. </p>
+<p>Constructs an uninitialized texture target. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">context</td><td>Graphics context to create the texture target on. </td></tr>
     <tr><td class="paramname">size</td><td>Size of the texture. </td></tr>
-    <tr><td class="paramname">mipmaps</td><td>Whether to generate mipmaps for the texture. </td></tr>
     <tr><td class="paramname">format</td><td>Pixel format of the texture. </td></tr>
     <tr><td class="paramname">label</td><td>Label of the texture target. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
@@ -334,7 +321,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Allocates an uninitialized texture target. </p>
+<p>Constructs an uninitialized texture target. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">context</td><td>Graphics context to create the texture target on. </td></tr>
@@ -343,11 +330,12 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
-<a id="ad8ec7b5d807fd76969e36a6d2e95e485" name="ad8ec7b5d807fd76969e36a6d2e95e485"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad8ec7b5d807fd76969e36a6d2e95e485">&#9670;&#160;</a></span>texture_target() <span class="overload">[4/7]</span></h2>
+<a id="ac94b31b269b8ab6a495f910726b6f00e" name="ac94b31b269b8ab6a495f910726b6f00e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac94b31b269b8ab6a495f910726b6f00e">&#9670;&#160;</a></span>texture_target() <span class="overload">[4/7]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -368,12 +356,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#acc7c3ec65e91b3d9d879c9bca6e51ce6">mipmaps</a></td>          <td class="paramname"><span class="paramname"><em>mipmaps</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="namespacetr.html#acc7c3ec65e91b3d9d879c9bca6e51ce6a075ae3d2fc31640504f814f60e5ef713">mipmaps::disabled</a></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::optional&lt; <a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>format</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::nullopt</span>, </td>
+          <td class="paramtype">std::optional&lt; <a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>format</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::nullopt</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -393,12 +376,12 @@ Public Member Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">context</td><td>Graphics context to create the texture target on. </td></tr>
     <tr><td class="paramname">bitmap</td><td>Bitmap data to copy to the texture. </td></tr>
-    <tr><td class="paramname">mipmaps</td><td>Whether to generate mipmaps for the texture. </td></tr>
     <tr><td class="paramname">format</td><td>Pixel format of the texture. </td></tr>
     <tr><td class="paramname">label</td><td>Label of the texture target. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
@@ -443,6 +426,7 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
@@ -496,13 +480,15 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Moves a texture target. </p>
-<p><span class="tt">rhs</span> is left in an invalid state after the move as per the class description. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Constructs a texture target by transferring ownership from another <span class="tt"><a class="el" href="classtr_1_1texture__target.html" title="Container for a two-dimensional texture rendering target.">tr::texture_target</a></span>. </p>
+<dl class="section user"><dt>Invalidation</dt><dd>All texture views, render targets, and bindings previously associated with <span class="tt">rhs</span> remain valid, but are now associated with <span class="tt">*this</span>. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">rhs</td><td>Texture target to move from. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> is left empty after the move. </dd></dl>
 
 </div>
 </div>
@@ -534,8 +520,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a3fcd68e30374d1fcd073bcdfbaa792cc" name="a3fcd68e30374d1fcd073bcdfbaa792cc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3fcd68e30374d1fcd073bcdfbaa792cc">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+<a id="aeaeda35f6dffad087be2de71c5ab9c67" name="aeaeda35f6dffad087be2de71c5ab9c67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeaeda35f6dffad087be2de71c5ab9c67">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -552,75 +538,22 @@ Public Member Functions</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+<span class="mlabels"><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Moves a texture target. </p>
-<p><span class="tt">rhs</span> is left in an invalid state after the move as per the class description. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Destroys the currently held texture target and replaces it with one moved from another <span class="tt"><a class="el" href="classtr_1_1texture__target.html" title="Container for a two-dimensional texture rendering target.">tr::texture_target</a></span>. </p>
+<dl class="section user"><dt>Invalidation</dt><dd></dd></dl>
+<p>All texture views, render targets, and bindings previously associated with <span class="tt">*this</span> are invalidated.</p>
+<p>All texture views, render targets, and bindings previously associated with <span class="tt">rhs</span> remain valid, but are now associated with <span class="tt">*this</span>. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">rhs</td><td>Texture target to move from. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> is left empty after the move. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
-
-</div>
-</div>
-<a id="a241355b833c97cc6a22ca4b50e460871" name="a241355b833c97cc6a22ca4b50e460871"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a241355b833c97cc6a22ca4b50e460871">&#9670;&#160;</a></span>operator mutable_texture_view()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">tr::texture_target::operator <a class="el" href="classtr_1_1mutable__texture__view.html">mutable_texture_view</a> </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets a mutable view to the texture. </p>
-<dl class="section return"><dt>Returns</dt><dd>Mutable view to the texture. </dd></dl>
-
-</div>
-</div>
-<a id="abf7d4a134efb80bd325f1c7568f72fec" name="abf7d4a134efb80bd325f1c7568f72fec"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abf7d4a134efb80bd325f1c7568f72fec">&#9670;&#160;</a></span>operator texture_view()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">tr::texture_target::operator <a class="el" href="classtr_1_1texture__view.html">texture_view</a> </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets a view to the texture. </p>
-<dl class="section return"><dt>Returns</dt><dd>View to the texture. </dd></dl>
 
 </div>
 </div>
@@ -647,7 +580,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets a mutable view to the texture. </p>
+<p>Returns a mutable view to the texture. </p>
 <dl class="section return"><dt>Returns</dt><dd>Mutable view to the texture. </dd></dl>
 
 </div>
@@ -675,7 +608,92 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets a view to the texture. </p>
+<p>Returns a view to the texture. </p>
+<dl class="section return"><dt>Returns</dt><dd>View to the texture. </dd></dl>
+
+</div>
+</div>
+<a id="a2b7508759c336477897e42a52e806bb1" name="a2b7508759c336477897e42a52e806bb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b7508759c336477897e42a52e806bb1">&#9670;&#160;</a></span>target()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtr_1_1render__target.html">render_target</a> tr::texture_target::target </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a render target spanning the texture. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>The texture target must not be empty. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Render target spanning the texture. </dd></dl>
+
+</div>
+</div>
+<a id="a241355b833c97cc6a22ca4b50e460871" name="a241355b833c97cc6a22ca4b50e460871"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a241355b833c97cc6a22ca4b50e460871">&#9670;&#160;</a></span>operator mutable_texture_view()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::texture_target::operator <a class="el" href="classtr_1_1mutable__texture__view.html">mutable_texture_view</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a mutable view to the texture. </p>
+<dl class="section return"><dt>Returns</dt><dd>Mutable view to the texture. </dd></dl>
+
+</div>
+</div>
+<a id="abf7d4a134efb80bd325f1c7568f72fec" name="abf7d4a134efb80bd325f1c7568f72fec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf7d4a134efb80bd325f1c7568f72fec">&#9670;&#160;</a></span>operator texture_view()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::texture_target::operator <a class="el" href="classtr_1_1texture__view.html">texture_view</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a view to the texture. </p>
 <dl class="section return"><dt>Returns</dt><dd>View to the texture. </dd></dl>
 
 </div>
@@ -703,153 +721,14 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Creates a render target spanning the texture. </p>
+<p>Returns a render target spanning the texture. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>The texture target must not be empty. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Render target spanning the texture. </dd></dl>
 
 </div>
 </div>
-<a id="a2b7508759c336477897e42a52e806bb1" name="a2b7508759c336477897e42a52e806bb1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2b7508759c336477897e42a52e806bb1">&#9670;&#160;</a></span>target()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtr_1_1render__target.html">render_target</a> tr::texture_target::target </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Creates a render target spanning the texture. </p>
-<dl class="section return"><dt>Returns</dt><dd>Render target spanning the texture. </dd></dl>
-
-</div>
-</div>
-<a id="a8da415738003c7ea3f9fa4c591baac8a" name="a8da415738003c7ea3f9fa4c591baac8a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8da415738003c7ea3f9fa4c591baac8a">&#9670;&#160;</a></span>context()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp; tr::texture_target::context </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets a reference to the graphics context the texture target is on. </p>
-<dl class="section return"><dt>Returns</dt><dd>Reference to the graphics context the texture target is on. </dd></dl>
-
-</div>
-</div>
-<a id="ad8deb597b2126978b42e13de364e0665" name="ad8deb597b2126978b42e13de364e0665"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad8deb597b2126978b42e13de364e0665">&#9670;&#160;</a></span>valid()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool tr::texture_target::valid </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets whether the texture target is in a valid state. </p>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the texture target is in a valid state, <span class="tt">false</span> if it is in an invalid state. </dd></dl>
-
-</div>
-</div>
-<a id="a4ce4df898894d44a52d948d67463ec61" name="a4ce4df898894d44a52d948d67463ec61"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4ce4df898894d44a52d948d67463ec61">&#9670;&#160;</a></span>complete()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool tr::texture_target::complete </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets whether the texture target is complete. </p>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the texture target is complete, <span class="tt">false</span> otherwise. </dd></dl>
-
-</div>
-</div>
-<a id="a8d2652a204bdd419eb0d316df85879e5" name="a8d2652a204bdd419eb0d316df85879e5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8d2652a204bdd419eb0d316df85879e5">&#9670;&#160;</a></span>size()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">glm::ivec2 tr::texture_target::size </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets the size of the texture target. </p>
-<dl class="section return"><dt>Returns</dt><dd>Size of the texture target. </dd></dl>
-
-</div>
-</div>
-<a id="af32e9d88266ff60a4be6491bcc958e03" name="af32e9d88266ff60a4be6491bcc958e03"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af32e9d88266ff60a4be6491bcc958e03">&#9670;&#160;</a></span>allocate()</h2>
+<a id="af4616c2e1a1f61e9a490cc791aaf05c5" name="af4616c2e1a1f61e9a490cc791aaf05c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4616c2e1a1f61e9a490cc791aaf05c5">&#9670;&#160;</a></span>allocate()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -862,31 +741,28 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#acc7c3ec65e91b3d9d879c9bca6e51ce6">mipmaps</a></td>          <td class="paramname"><span class="paramname"><em>mipmaps</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="namespacetr.html#acc7c3ec65e91b3d9d879c9bca6e51ce6a075ae3d2fc31640504f814f60e5ef713">mipmaps::disabled</a></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a></td>          <td class="paramname"><span class="paramname"><em>format</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a></td>          <td class="paramname"><span class="paramname"><em>format</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4">pixel_format::rgba32</a></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Allocates a texture and releases the previously held storage as a new texture. </p>
+<p>Allocates the texture and releases the previously held storage. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">size</td><td>Size of the texture. </td></tr>
-    <tr><td class="paramname">mipmaps</td><td>Whether to generate mipmaps for the texture. </td></tr>
     <tr><td class="paramname">format</td><td>Pixel format of the texture. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Previously held storage as a new texture. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>Both components of <span class="tt">size</span> must be greater than 0. </dd></dl>
+<dl class="section user"><dt>Invalidation</dt><dd>All texture views, render targets, and bindings previously associated with <span class="tt">*this</span> are invalidated. </dd></dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Texture holding the previously held storage (may be empty). </dd></dl>
 
 </div>
 </div>
-<a id="a3202d209f6a0b4fdc3cbb42ca350ccb4" name="a3202d209f6a0b4fdc3cbb42ca350ccb4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3202d209f6a0b4fdc3cbb42ca350ccb4">&#9670;&#160;</a></span>set_filtering()</h2>
+<a id="afe6f279c4b2436cdf8de5c78d4989414" name="afe6f279c4b2436cdf8de5c78d4989414"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe6f279c4b2436cdf8de5c78d4989414">&#9670;&#160;</a></span>set_filtering()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -897,12 +773,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">void tr::texture_target::set_filtering </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#a9b0a51b975f6e11e760cb82c40c9b40e">min_filter</a></td>          <td class="paramname"><span class="paramname"><em>min_filter</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__texture.html#ga9c791b2008b56360c2b6fe8d58415e54">texture_filter</a></td>          <td class="paramname"><span class="paramname"><em>min_filter</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#a26ba47c29e07f3ca8eb9cdf73a06a424">mag_filter</a></td>          <td class="paramname"><span class="paramname"><em>mag_filter</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group__texture.html#ga9c791b2008b56360c2b6fe8d58415e54">texture_filter</a></td>          <td class="paramname"><span class="paramname"><em>mag_filter</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -935,7 +811,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">void tr::texture_target::set_wrap </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#a3e4670572d9d0189d10f4f474d1ebfa3">wrap</a></td>          <td class="paramname"><span class="paramname"><em>wrap</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="group__texture.html#ga3e4670572d9d0189d10f4f474d1ebfa3">wrap</a></td>          <td class="paramname"><span class="paramname"><em>wrap</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -946,10 +822,10 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sets the wrapping used by the texture sampler. </p>
+<p>Sets the wrapping configuration used by the texture sampler. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">wrap</td><td>Wrapping type to use. </td></tr>
+    <tr><td class="paramname">wrap</td><td>Wrapping configuration to use. </td></tr>
   </table>
   </dd>
 </dl>
@@ -979,7 +855,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sets the border color of the texture sampler (used when <span class="tt">wrap::BORDER_CLAMP</span> is in use). </p>
+<p>Sets the border color of the texture sampler (used when <span class="tt"><a class="el" href="group__texture.html#gga3e4670572d9d0189d10f4f474d1ebfa3aa8fbbfeb574348ac12eead0ed558749e" title="Texture border color wrapping.">wrap::border_clamp</a></span> is in use). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">color</td><td>Border color to use. </td></tr>
@@ -1012,7 +888,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Clears the texture target. </p>
+<p>Clears the texture. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">color</td><td>Color to clear the texture to. </td></tr>
@@ -1049,7 +925,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Clears a region of the texture target. </p>
+<p>Clears a region of the texture. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">region</td><td>Region of the texture to clear. </td></tr>
@@ -1057,6 +933,7 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The target region must be entirely within the bounds of the destination texture. </dd></dl>
 
 </div>
 </div>
@@ -1101,6 +978,8 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">src</span> must not be empty.</dd></dl>
+<p>The target region must be entirely within the bounds of the destination texture. </p>
 
 </div>
 </div>
@@ -1131,14 +1010,153 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sets a region of the texture target. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Sets a region of the texture. </p>
+<p>If <span class="tt"><a class="el" href="classtr_1_1bitmap.html" title="Container managing a two-dimensional bitmap image.">bitmap</a></span> is empty, this function does nothing. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">tl</td><td>Top-left corner of the copied region within the target texture. </td></tr>
     <tr><td class="paramname">bitmap</td><td>Bitmap data to copy to the texture. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The target region must be entirely within the bounds of the destination texture. </dd></dl>
+
+</div>
+</div>
+<a id="a76393f0a5203ebcc11f6071fc7590b66" name="a76393f0a5203ebcc11f6071fc7590b66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76393f0a5203ebcc11f6071fc7590b66">&#9670;&#160;</a></span>set_label()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tr::texture_target::set_label </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>label</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the label of the texture target. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">label</td><td>Label of the texture target. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+
+</div>
+</div>
+<a id="a8da415738003c7ea3f9fa4c591baac8a" name="a8da415738003c7ea3f9fa4c591baac8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8da415738003c7ea3f9fa4c591baac8a">&#9670;&#160;</a></span>context()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp; tr::texture_target::context </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a reference to the graphics context the texture target is on. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the graphics context the texture target is on. </dd></dl>
+
+</div>
+</div>
+<a id="a15a5946edbcce7f6766af8f7181a6156" name="a15a5946edbcce7f6766af8f7181a6156"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15a5946edbcce7f6766af8f7181a6156">&#9670;&#160;</a></span>empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tr::texture_target::empty </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks whether the texture target has an associated image. </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the texture target has an associated image, <span class="tt">false</span> otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a8d2652a204bdd419eb0d316df85879e5" name="a8d2652a204bdd419eb0d316df85879e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d2652a204bdd419eb0d316df85879e5">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::ivec2 tr::texture_target::size </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the size of the texture target. </p>
+<dl class="section return"><dt>Returns</dt><dd>Size of the texture target. </dd></dl>
+
+</div>
+</div>
+<a id="a9f4ef32180a7917374003ab6036190f0" name="a9f4ef32180a7917374003ab6036190f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f4ef32180a7917374003ab6036190f0">&#9670;&#160;</a></span>format()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a> tr::texture_target::format </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the pixel format of the texture target. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pixel format of the texture target. </dd></dl>
 
 </div>
 </div>
@@ -1165,33 +1183,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the debug label of the texture target. </p>
-<dl class="section return"><dt>Returns</dt><dd>Debug label of the texture target. </dd></dl>
-
-</div>
-</div>
-<a id="a76393f0a5203ebcc11f6071fc7590b66" name="a76393f0a5203ebcc11f6071fc7590b66"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a76393f0a5203ebcc11f6071fc7590b66">&#9670;&#160;</a></span>set_label()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void tr::texture_target::set_label </td>
-          <td>(</td>
-          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>label</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Sets the debug label of the texture target. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">label</td><td>Debug label of the texture target. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Returns the label of the texture target. </p>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Label of the texture target. </dd></dl>
 
 </div>
 </div>

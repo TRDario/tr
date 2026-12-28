@@ -126,19 +126,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('binary__io_8hp
 </div><!--header-->
 <div class="contents">
 
-<p>Provides an interface for reading and writing binary data.  
+<p>Provides an interface for reading and writing objects in a portable and compact binary format.  
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Provides an interface for reading and writing binary data. </p>
+<div class="textblock"><p>Provides an interface for reading and writing objects in a portable and compact binary format. </p>
 </div>
 <p><a href="binary__io_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:tr_3A_3Abinary_5Freader_3C_20Out_20_3E" id="r_tr_3A_3Abinary_5Freader_3C_20Out_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtr_1_1binary__reader.html">tr::binary_reader&lt; Out &gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interface for custom readers for use in read_binary.  <a href="structtr_1_1binary__reader.html#details">More...</a><br /></td></tr>
-<tr class="memitem:tr_3A_3Abinary_5Fwriter_3C_20In_20_3E" id="r_tr_3A_3Abinary_5Fwriter_3C_20In_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtr_1_1binary__writer.html">tr::binary_writer&lt; In &gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interface for custom writers for use in write_binary.  <a href="structtr_1_1binary__writer.html#details">More...</a><br /></td></tr>
+<tr class="memitem:tr_3A_3Abinary_5Fread_5Ferror" id="r_tr_3A_3Abinary_5Fread_5Ferror"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1binary__read__error.html">tr::binary_read_error</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error thrown when a binary read fails.  <a href="classtr_1_1binary__read__error.html#details">More...</a><br /></td></tr>
+<tr class="memitem:tr_3A_3Abinary_5Fwrite_5Ferror" id="r_tr_3A_3Abinary_5Fwrite_5Ferror"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1binary__write__error.html">tr::binary_write_error</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error thrown when a binary write fails.  <a href="classtr_1_1binary__write__error.html#details">More...</a><br /></td></tr>
+<tr class="memitem:tr_3A_3Abinary_5Freader_3C_20Output_20_3E" id="r_tr_3A_3Abinary_5Freader_3C_20Output_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtr_1_1binary__reader.html">tr::binary_reader&lt; Output &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interface for custom readers for use in <span class="tt"><a class="el" href="group__binary__io.html#ga2d58666309f828f5efe68cf0606725cf" title="Reads objects encoded in a binary format from a source.">tr::read_binary()</a></span>.  <a href="structtr_1_1binary__reader.html#details">More...</a><br /></td></tr>
+<tr class="memitem:tr_3A_3Abinary_5Fwriter_3C_20Input_20_3E" id="r_tr_3A_3Abinary_5Fwriter_3C_20Input_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtr_1_1binary__writer.html">tr::binary_writer&lt; Input &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interface for custom writers for use in <span class="tt"><a class="el" href="group__binary__io.html#gaba485a3ab3f899f7ce003202841a69a1" title="Writes an object encoded in a binary format to a sink.">tr::write_binary()</a></span>.  <a href="structtr_1_1binary__writer.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -147,47 +151,32 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-concepts" class="groupheader"><a id="concepts" name="concepts"></a>
 Concepts</h2></td></tr>
-<tr class="memitem:tr_3A_3Abinary_5Freadable" id="r_tr_3A_3Abinary_5Freadable"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concepttr_1_1binary__readable.html">tr::binary_readable</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type able to be read with read_binary. <br /></td></tr>
-<tr class="memitem:tr_3A_3Abinary_5Fconstructible" id="r_tr_3A_3Abinary_5Fconstructible"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concepttr_1_1binary__constructible.html">tr::binary_constructible</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type able to be constructed with read_binary. <br /></td></tr>
-<tr class="memitem:tr_3A_3Abinary_5Fwritable" id="r_tr_3A_3Abinary_5Fwritable"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concepttr_1_1binary__writable.html">tr::binary_writable</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type able to be read with a stream write_binary. <br /></td></tr>
+<tr class="memitem:tr_3A_3Abinary_5Freadable_5Fwith" id="r_tr_3A_3Abinary_5Freadable_5Fwith"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concepttr_1_1binary__readable__with.html">tr::binary_readable_with</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concept checking for a type readable with <span class="tt"><a class="el" href="group__binary__io.html#ga2d58666309f828f5efe68cf0606725cf" title="Reads objects encoded in a binary format from a source.">tr::read_binary()</a></span> using a source of type <span class="tt">Source</span>. <br /></td></tr>
+<tr class="memitem:tr_3A_3Abinary_5Fconstructible_5Fwith" id="r_tr_3A_3Abinary_5Fconstructible_5Fwith"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concepttr_1_1binary__constructible__with.html">tr::binary_constructible_with</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concept checking for a type constructible with <span class="tt"><a class="el" href="group__binary__io.html#ga2d58666309f828f5efe68cf0606725cf" title="Reads objects encoded in a binary format from a source.">tr::read_binary()</a></span> using a source of type <span class="tt">Source</span>. <br /></td></tr>
+<tr class="memitem:tr_3A_3Abinary_5Fwritable_5Fwith" id="r_tr_3A_3Abinary_5Fwritable_5Fwith"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concepttr_1_1binary__writable__with.html">tr::binary_writable_with</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concept checking for a type writable with <span class="tt"><a class="el" href="group__binary__io.html#gaba485a3ab3f899f7ce003202841a69a1" title="Writes an object encoded in a binary format to a sink.">tr::write_binary()</a></span> using a sink of type <span class="tt">Sink</span>. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr id="func-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Binary IO</div></td></tr>
-<tr class="memitem:a50d72bfc725edabbbeb3fd7dea54cc93" id="r_a50d72bfc725edabbbeb3fd7dea54cc93"><td class="memTemplParams" colspan="2">template&lt;binary_readable Out&gt; </td></tr>
-<tr class="memitem:a50d72bfc725edabbbeb3fd7dea54cc93 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a50d72bfc725edabbbeb3fd7dea54cc93">tr::read_binary</a> (std::istream &amp;is, Out &amp;out)</td></tr>
-<tr class="memdesc:a50d72bfc725edabbbeb3fd7dea54cc93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads binary data from a stream.  <br /></td></tr>
-<tr class="memitem:a1dd5d0d7db29b72d5e6685258f63850e" id="r_a1dd5d0d7db29b72d5e6685258f63850e"><td class="memTemplParams" colspan="2">template&lt;binary_readable Out, <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> Size&gt; </td></tr>
-<tr class="memitem:a1dd5d0d7db29b72d5e6685258f63850e template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a1dd5d0d7db29b72d5e6685258f63850e">tr::read_binary</a> (std::istream &amp;is, std::span&lt; Out, Size &gt; out)</td></tr>
-<tr class="memdesc:a1dd5d0d7db29b72d5e6685258f63850e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads binary data from a stream.  <br /></td></tr>
-<tr class="memitem:a9327dc313cd950663c0bc6708fb4a62d" id="r_a9327dc313cd950663c0bc6708fb4a62d"><td class="memTemplParams" colspan="2">template&lt;typename... Outs&gt; <br />
-requires (sizeof...(Outs) &gt;= 2 &amp;&amp; (binary_readable&lt;Outs&gt; &amp;&amp; ...))</td></tr>
-<tr class="memitem:a9327dc313cd950663c0bc6708fb4a62d template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a9327dc313cd950663c0bc6708fb4a62d">tr::read_binary</a> (std::istream &amp;is, Outs &amp;&amp;... outs)</td></tr>
-<tr class="memdesc:a9327dc313cd950663c0bc6708fb4a62d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads binary data from a stream.  <br /></td></tr>
-<tr class="memitem:a3df05c3088b1af8e42df2771d9fdc9ec" id="r_a3df05c3088b1af8e42df2771d9fdc9ec"><td class="memTemplParams" colspan="2">template&lt;binary_constructible Out&gt; </td></tr>
-<tr class="memitem:a3df05c3088b1af8e42df2771d9fdc9ec template"><td class="memItemLeft">Out&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a3df05c3088b1af8e42df2771d9fdc9ec">tr::read_binary</a> (std::istream &amp;is)</td></tr>
-<tr class="memdesc:a3df05c3088b1af8e42df2771d9fdc9ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads binary data from a stream.  <br /></td></tr>
-<tr class="memitem:a232a461e6b885218468a9b4f4e3e3e63" id="r_a232a461e6b885218468a9b4f4e3e3e63"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a232a461e6b885218468a9b4f4e3e3e63">tr::read_binary_magic</a> (std::istream &amp;is, std::string_view magic)</td></tr>
-<tr class="memdesc:a232a461e6b885218468a9b4f4e3e3e63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks for magic bytes from a stream.  <br /></td></tr>
-<tr class="memitem:a773c81727b467a21e5f7204baf85bd58" id="r_a773c81727b467a21e5f7204baf85bd58"><td class="memTemplParams" colspan="2">template&lt;typename Iterator&gt; <br />
-requires std::output_iterator&lt;Iterator, char&gt; || std::output_iterator&lt;Iterator, signed char&gt; || std::output_iterator&lt;Iterator,<br class="typebreak" />
- unsigned char&gt; || std::output_iterator&lt;Iterator, std::byte&gt;</td></tr>
-<tr class="memitem:a773c81727b467a21e5f7204baf85bd58 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a773c81727b467a21e5f7204baf85bd58">tr::flush_binary</a> (std::istream &amp;is, Iterator out)</td></tr>
-<tr class="memdesc:a773c81727b467a21e5f7204baf85bd58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flushes the rest of the stream into an output iterator.  <br /></td></tr>
-<tr class="memitem:a4f19e4853df2996880d06b0e9806bcef" id="r_a4f19e4853df2996880d06b0e9806bcef"><td class="memItemLeft">std::vector&lt; std::byte &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a4f19e4853df2996880d06b0e9806bcef">tr::flush_binary</a> (std::istream &amp;is)</td></tr>
-<tr class="memdesc:a4f19e4853df2996880d06b0e9806bcef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flushes the rest of the stream into a vector of bytes.  <br /></td></tr>
-<tr class="memitem:aa260e2b0da215d5585e8ee8a9d9f5c5a" id="r_aa260e2b0da215d5585e8ee8a9d9f5c5a"><td class="memTemplParams" colspan="2">template&lt;binary_writable In&gt; </td></tr>
-<tr class="memitem:aa260e2b0da215d5585e8ee8a9d9f5c5a template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#aa260e2b0da215d5585e8ee8a9d9f5c5a">tr::write_binary</a> (std::ostream &amp;os, const In &amp;in)</td></tr>
-<tr class="memdesc:aa260e2b0da215d5585e8ee8a9d9f5c5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes binary data to a stream.  <br /></td></tr>
-<tr class="memitem:a564dc00a3e8bd7ed3ddd92661684f3f0" id="r_a564dc00a3e8bd7ed3ddd92661684f3f0"><td class="memTemplParams" colspan="2">template&lt;binary_writable... Ins&gt; <br />
-requires (sizeof...(Ins) &gt;= 2)</td></tr>
-<tr class="memitem:a564dc00a3e8bd7ed3ddd92661684f3f0 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a564dc00a3e8bd7ed3ddd92661684f3f0">tr::write_binary</a> (std::ostream &amp;os, const Ins &amp;... ins)</td></tr>
-<tr class="memdesc:a564dc00a3e8bd7ed3ddd92661684f3f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes binary data to a stream.  <br /></td></tr>
-<tr class="memitem:a28b063bbda74084a48b104d089479462" id="r_a28b063bbda74084a48b104d089479462"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a28b063bbda74084a48b104d089479462">tr::write_binary_magic</a> (std::ostream &amp;os, std::string_view magic)</td></tr>
-<tr class="memdesc:a28b063bbda74084a48b104d089479462"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes magic bytes to a stream.  <br /></td></tr>
+<tr class="memitem:ga2d58666309f828f5efe68cf0606725cf" id="r_ga2d58666309f828f5efe68cf0606725cf"><td class="memTemplParams" colspan="2">template&lt;binary_source Source, binary_readable_with&lt; Source &gt;... Outputs&gt; <br />
+requires (sizeof...(Outputs) &gt;= 1)</td></tr>
+<tr class="memitem:ga2d58666309f828f5efe68cf0606725cf template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="group__binary__io.html#ga2d58666309f828f5efe68cf0606725cf">tr::read_binary</a> (Source &amp;&amp;source, Outputs &amp;&amp;... outputs)</td></tr>
+<tr class="memdesc:ga2d58666309f828f5efe68cf0606725cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads objects encoded in a binary format from a source.  <br /></td></tr>
+<tr class="memitem:ga983e97f5028645cef9dae93061ad607f" id="r_ga983e97f5028645cef9dae93061ad607f"><td class="memTemplParams" colspan="2">template&lt;typename Output, binary_source Source&gt; <br />
+requires binary_constructible_with&lt;Output, Source&gt;</td></tr>
+<tr class="memitem:ga983e97f5028645cef9dae93061ad607f template"><td class="memItemLeft">constexpr Output&#160;</td><td class="memItemRight"><a class="el" href="group__binary__io.html#ga983e97f5028645cef9dae93061ad607f">tr::read_binary</a> (Source &amp;&amp;source)</td></tr>
+<tr class="memdesc:ga983e97f5028645cef9dae93061ad607f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads an object encoded in a binary format from a source.  <br /></td></tr>
+<tr class="memitem:ga6141dd7756a3059a8b70d6d3923f2634" id="r_ga6141dd7756a3059a8b70d6d3923f2634"><td class="memTemplParams" colspan="2">template&lt;binary_source Source, <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> Size&gt; </td></tr>
+<tr class="memitem:ga6141dd7756a3059a8b70d6d3923f2634 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__binary__io.html#ga6141dd7756a3059a8b70d6d3923f2634">tr::check_binary_magic</a> (Source &amp;&amp;source, const char(&amp;magic)[Size])</td></tr>
+<tr class="memdesc:ga6141dd7756a3059a8b70d6d3923f2634"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks for magic bytes.  <br /></td></tr>
+<tr class="memitem:gaba485a3ab3f899f7ce003202841a69a1" id="r_gaba485a3ab3f899f7ce003202841a69a1"><td class="memTemplParams" colspan="2">template&lt;binary_sink Sink, binary_writable_with&lt; Sink &gt;... Inputs&gt; </td></tr>
+<tr class="memitem:gaba485a3ab3f899f7ce003202841a69a1 template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="group__binary__io.html#gaba485a3ab3f899f7ce003202841a69a1">tr::write_binary</a> (Sink &amp;&amp;sink, Inputs &amp;&amp;... inputs)</td></tr>
+<tr class="memdesc:gaba485a3ab3f899f7ce003202841a69a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes an object encoded in a binary format to a sink.  <br /></td></tr>
+<tr class="memitem:ga949a83515158a7fdb33dbe87b9d66381" id="r_ga949a83515158a7fdb33dbe87b9d66381"><td class="memTemplParams" colspan="2">template&lt;binary_sink Sink&gt; </td></tr>
+<tr class="memitem:ga949a83515158a7fdb33dbe87b9d66381 template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="group__binary__io.html#ga949a83515158a7fdb33dbe87b9d66381">tr::write_binary_magic</a> (Sink &amp;&amp;sink, std::string_view magic)</td></tr>
+<tr class="memdesc:ga949a83515158a7fdb33dbe87b9d66381"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes magic bytes to a sink.  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

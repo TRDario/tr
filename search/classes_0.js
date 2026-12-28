@@ -4,7 +4,7 @@ var searchData=
   ['angle_3c_20std_3a_3acommon_5ftype_5ft_3c_20lhsrep_2c_20rhsrep_20_3e_20_3e_1',['angle&lt; std::common_type_t&lt; LhsRep, RhsRep &gt; &gt;',['../classtr_1_1angle.html',1,'tr']]],
   ['application_2',['application',['../classtr_1_1application.html',1,'tr']]],
   ['application_5fmetadata_3',['application_metadata',['../structtr_1_1application__metadata.html',1,'tr']]],
-  ['apply_5fresult_3c_20target_2c_20tuplelike_20_3e_4',['apply_result&lt; Target, TupleLike &gt;',['../structtr_1_1apply__result_3_01Target_00_01TupleLike_01_4.html',1,'tr']]],
+  ['apply_5fresult_3c_20callable_2c_20tuplelike_20_3e_4',['apply_result&lt; Callable, TupleLike &gt;',['../structtr_1_1apply__result_3_01Callable_00_01TupleLike_01_4.html',1,'tr']]],
   ['atlas_5fentries_5',['atlas_entries',['../classtr_1_1atlas__entries.html',1,'tr']]],
   ['atlas_5fentries_3c_20key_2c_20value_2c_20boost_3a_3ahash_3c_20key_20_3e_2c_20std_3a_3aequal_5fto_3c_20key_20_3e_20_3e_6',['atlas_entries&lt; Key, Value, boost::hash&lt; Key &gt;, std::equal_to&lt; Key &gt; &gt;',['../classtr_1_1atlas__entries.html',1,'tr']]],
   ['atlas_5fpacker_7',['atlas_packer',['../classtr_1_1atlas__packer.html',1,'tr']]],

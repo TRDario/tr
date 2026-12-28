@@ -17,7 +17,7 @@ var classtr_1_1pointer__iterator =
     [ "operator--", "classtr_1_1pointer__iterator.html#aa8b95351b7b10adc7043bb27027a32ab", null ],
     [ "operator+=", "classtr_1_1pointer__iterator.html#aa64d741f8f344363e14946ef1837f551", null ],
     [ "operator-=", "classtr_1_1pointer__iterator.html#a2401b4f03ef12dfc4e056f1f4317820f", null ],
-    [ "base", "classtr_1_1pointer__iterator.html#a2b620f83a0b058af270a50d746954900", null ],
+    [ "base", "classtr_1_1pointer__iterator.html#a43643acf580318c27b3b3e7f45c12976", null ],
     [ "operator<=>", "classtr_1_1pointer__iterator.html#a5ff176a2863e9a33f0867f57a5830977", null ],
     [ "operator==", "classtr_1_1pointer__iterator.html#aa8067bd14b8f0e58eed96faf86265f75", null ],
     [ "operator+", "classtr_1_1pointer__iterator.html#a243fea8bccff67f0d2a1b8853e6c1072", null ],

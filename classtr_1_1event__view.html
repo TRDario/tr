@@ -122,38 +122,39 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1eve
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::event_view Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::event_view Class Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__event.html">Events</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>View to a generic event.  
+<p>Non-owning view to a generic event.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>View to a generic event. </p>
-<p><span class="tt"><a class="el" href="classtr_1_1event__view.html" title="View to a generic event.">tr::event_view</a></span> represents a view to a generic system event. It is designed to be cheap to pass around and copy. </p>
+<div class="textblock"><p>Non-owning view to a generic event. </p>
+<p><span class="tt"><a class="el" href="classtr_1_1event__view.html" title="Non-owning view to a generic event.">tr::event_view</a></span> represents a view to a generic system event. It is designed to be cheap to pass around and copy. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:a8321df57a52c4be5173f9e102d508d58" id="r_a8321df57a52c4be5173f9e102d508d58"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8321df57a52c4be5173f9e102d508d58">event_view</a> (const event_view &amp;rhs) noexcept=default</td></tr>
 <tr class="memdesc:a8321df57a52c4be5173f9e102d508d58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event views are trivially copyable.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Assignment operators</div></td></tr>
 <tr class="memitem:a57422499dd6909ce329c047bdfba761b" id="r_a57422499dd6909ce329c047bdfba761b"><td class="memItemLeft"><a class="el" href="#a8321df57a52c4be5173f9e102d508d58">event_view</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a57422499dd6909ce329c047bdfba761b">operator=</a> (const <a class="el" href="#a8321df57a52c4be5173f9e102d508d58">event_view</a> &amp;rhs) noexcept=default</td></tr>
 <tr class="memdesc:a57422499dd6909ce329c047bdfba761b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event views are trivially copyable.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Alternatives</div></td></tr>
-<tr class="memitem:a4feb83925085f278ad53948b3c5ba47d" id="r_a4feb83925085f278ad53948b3c5ba47d"><td class="memTemplParams" colspan="2">template&lt;event_type Alternative&gt; </td></tr>
-<tr class="memitem:a4feb83925085f278ad53948b3c5ba47d template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4feb83925085f278ad53948b3c5ba47d">is</a> () const noexcept</td></tr>
-<tr class="memdesc:a4feb83925085f278ad53948b3c5ba47d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the event holds an alternative of a specific type.  <br /></td></tr>
-<tr class="memitem:a9f9096ae57daee2efeae7bd232c6f57b" id="r_a9f9096ae57daee2efeae7bd232c6f57b"><td class="memTemplParams" colspan="2">template&lt;event_type Alternative&gt; </td></tr>
-<tr class="memitem:a9f9096ae57daee2efeae7bd232c6f57b template"><td class="memItemLeft">std::optional&lt; Alternative &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9f9096ae57daee2efeae7bd232c6f57b">get_if</a> () const noexcept</td></tr>
-<tr class="memdesc:a9f9096ae57daee2efeae7bd232c6f57b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an alternative of the event if it holds it.  <br /></td></tr>
-<tr class="memitem:a7852894e2e151068559e07cc14ffd4d3" id="r_a7852894e2e151068559e07cc14ffd4d3"><td class="memTemplParams" colspan="2">template&lt;event_type Alternative&gt; </td></tr>
-<tr class="memitem:a7852894e2e151068559e07cc14ffd4d3 template"><td class="memItemLeft">Alternative&#160;</td><td class="memItemRight"><a class="el" href="#a7852894e2e151068559e07cc14ffd4d3">get</a> () const noexcept</td></tr>
-<tr class="memdesc:a7852894e2e151068559e07cc14ffd4d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an alternative of the event.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Visiting</div></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Visitation</div></td></tr>
 <tr class="memitem:a7cba699cf727d974abaca67a924a57a5" id="r_a7cba699cf727d974abaca67a924a57a5"><td class="memTemplParams" colspan="2">template&lt;event_view_visitor Visitor&gt; </td></tr>
 <tr class="memitem:a7cba699cf727d974abaca67a924a57a5 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a7cba699cf727d974abaca67a924a57a5">visit</a> (Visitor &amp;&amp;visitor) const noexcept(nothrow_event_view_visitor&lt; Visitor &gt;)</td></tr>
-<tr class="memdesc:a7cba699cf727d974abaca67a924a57a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Visits the event.  <br /></td></tr>
+<tr class="memdesc:a7cba699cf727d974abaca67a924a57a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies a visitor on the event view.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
+Observers</h2></td></tr>
+<tr class="memitem:a4feb83925085f278ad53948b3c5ba47d" id="r_a4feb83925085f278ad53948b3c5ba47d"><td class="memTemplParams" colspan="2">template&lt;event_type Alternative&gt; </td></tr>
+<tr class="memitem:a4feb83925085f278ad53948b3c5ba47d template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4feb83925085f278ad53948b3c5ba47d">is</a> () const noexcept</td></tr>
+<tr class="memdesc:a4feb83925085f278ad53948b3c5ba47d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether a specific alternative is held in the event view.  <br /></td></tr>
+<tr class="memitem:a9f9096ae57daee2efeae7bd232c6f57b" id="r_a9f9096ae57daee2efeae7bd232c6f57b"><td class="memTemplParams" colspan="2">template&lt;event_type Alternative&gt; </td></tr>
+<tr class="memitem:a9f9096ae57daee2efeae7bd232c6f57b template"><td class="memItemLeft">std::optional&lt; Alternative &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9f9096ae57daee2efeae7bd232c6f57b">get_if</a> () const noexcept</td></tr>
+<tr class="memdesc:a9f9096ae57daee2efeae7bd232c6f57b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attempts to return a specific alternative stored in the event view.  <br /></td></tr>
+<tr class="memitem:a7852894e2e151068559e07cc14ffd4d3" id="r_a7852894e2e151068559e07cc14ffd4d3"><td class="memTemplParams" colspan="2">template&lt;event_type Alternative&gt; </td></tr>
+<tr class="memitem:a7852894e2e151068559e07cc14ffd4d3 template"><td class="memItemLeft">Alternative&#160;</td><td class="memItemRight"><a class="el" href="#a7852894e2e151068559e07cc14ffd4d3">get</a> () const noexcept</td></tr>
+<tr class="memdesc:a7852894e2e151068559e07cc14ffd4d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an alternative of the event view.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a8321df57a52c4be5173f9e102d508d58" name="a8321df57a52c4be5173f9e102d508d58"></a>
@@ -180,6 +181,12 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Event views are trivially copyable. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Event view to copy from. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -208,6 +215,12 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Event views are trivially copyable. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Event view to copy from. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -236,14 +249,14 @@ template&lt;event_type Alternative&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Checks whether the event holds an alternative of a specific type. </p>
+<p>Checks whether a specific alternative is held in the event view. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Alternative</td><td>Event type. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Whether the event holds an event of type <span class="tt">Alternative</span>. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the event view is holding <span class="tt">Alternative</span>, <span class="tt">false</span> otherwise. </dd></dl>
 
 </div>
 </div>
@@ -272,14 +285,14 @@ template&lt;event_type Alternative&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Gets an alternative of the event if it holds it. </p>
+<p>Attempts to return a specific alternative stored in the event view. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Alternative</td><td>Event type. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Alternative held by the event if it exists, <span class="tt">std::nullopt</span> otherwise. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Alternative stored in the event view, or an empty optional if it is not held. </dd></dl>
 
 </div>
 </div>
@@ -308,15 +321,15 @@ template&lt;event_type Alternative&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Gets an alternative of the event. </p>
+<p>Returns an alternative of the event view. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Event</td><td>Event type. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd>The event must hold an event of type <span class="tt">Alternative</span>. </dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>Alternative held by the event. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The event view must hold an event of type <span class="tt">Alternative</span>. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Alternative held by the event view. </dd></dl>
 
 </div>
 </div>
@@ -345,20 +358,20 @@ template&lt;event_view_visitor Visitor&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Visits the event. </p>
+<p>Applies a visitor on the event view. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Visitor</td><td>Event visitor type. </td></tr>
+    <tr><td class="paramname">Visitor</td><td>Type of the applied visitor. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">visitor</td><td>Event visitor. </td></tr>
+    <tr><td class="paramname">visitor</td><td>Visitor to apply. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Result returned by the visitor. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Result of the visit, if any. </dd></dl>
 
 </div>
 </div>

@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1atl
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::atlas_entries&lt; Key, Value, Hash, Pred &gt; Class Template Reference</div></div>
+  <div class="headertitle"><div class="title">tr::atlas_entries&lt; Key, Value, Hash, Pred &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__containers.html">Containers</a> &raquo; <a class="el" href="group__atlas__entries.html">Atlas entries</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1atl
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename Key, atlas_entries_value_type Value = rectangle&lt;u16&gt;, hasher&lt; Key &gt; Hash = boost::hash&lt;Key&gt;, equality_predicate&lt; Key &gt; Pred = std::equal_to&lt;Key&gt;&gt;<br />
 class tr::atlas_entries&lt; Key, Value, Hash, Pred &gt;</div><p>Atlas packer combined with a list of entries. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
+<p><span class="tt"><a class="el" href="classtr_1_1atlas__entries.html" title="Atlas packer combined with a list of entries.">tr::atlas_entries</a></span> is designed to be used in tandem with a sized texture to build a proper atlas. As such, it does not hold information about texture size within itself, and expects it to be passed in to <span class="tt"><a class="el" href="#a4885db56d6d04cd05e4e3aca9062385e" title="Attempts to insert a rectangle and returns the top-left corner of the rectangle if successful.">try_insert()</a></span>. In order to ensure the results of the algorithm are valid, the texture size passed into <span class="tt"><a class="el" href="#a4885db56d6d04cd05e4e3aca9062385e" title="Attempts to insert a rectangle and returns the top-left corner of the rectangle if successful.">try_insert()</a></span> must always be equal to or greater than its value during a previous call. That is to say, the algorithm expects that the atlas texture can only ever grow, not shrink. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Key</td><td>Entry key type. </td></tr>
     <tr><td class="paramname">Value</td><td>Entry value type. </td></tr>
@@ -143,30 +143,38 @@ class tr::atlas_entries&lt; Key, Value, Hash, Pred &gt;</div><p>Atlas packer com
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:a5e34722ce56242b27fcbc0d55f6b34ab" id="r_a5e34722ce56242b27fcbc0d55f6b34ab"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5e34722ce56242b27fcbc0d55f6b34ab">atlas_entries</a> ()=default</td></tr>
-<tr class="memdesc:a5e34722ce56242b27fcbc0d55f6b34ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates an empty atlas.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Status</div></td></tr>
-<tr class="memitem:a980e0453bcbe3c3289a296fbf89d7fb8" id="r_a980e0453bcbe3c3289a296fbf89d7fb8"><td class="memTemplParams" colspan="2">template&lt;hash_keylike&lt; Key, Hash, Pred &gt; Keylike&gt; </td></tr>
-<tr class="memitem:a980e0453bcbe3c3289a296fbf89d7fb8 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a980e0453bcbe3c3289a296fbf89d7fb8">contains</a> (Keylike &amp;&amp;key) const</td></tr>
-<tr class="memdesc:a980e0453bcbe3c3289a296fbf89d7fb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the atlas contains a key.  <br /></td></tr>
-<tr class="memitem:a5fa437038c39850bd81c81bf43211161" id="r_a5fa437038c39850bd81c81bf43211161"><td class="memItemLeft"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5fa437038c39850bd81c81bf43211161">entries</a> () const noexcept</td></tr>
-<tr class="memdesc:a5fa437038c39850bd81c81bf43211161"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the number of entries in the atlas.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Access</div></td></tr>
-<tr class="memitem:a7af288bdb974722d631de34534bf2879" id="r_a7af288bdb974722d631de34534bf2879"><td class="memTemplParams" colspan="2">template&lt;hash_keylike&lt; Key, Hash, Pred &gt; Keylike&gt; </td></tr>
-<tr class="memitem:a7af288bdb974722d631de34534bf2879 template"><td class="memItemLeft">const Value &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7af288bdb974722d631de34534bf2879">operator[]</a> (Keylike &amp;&amp;key) const</td></tr>
-<tr class="memdesc:a7af288bdb974722d631de34534bf2879"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a rectangle associated with a certain key.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Manipulation</div></td></tr>
-<tr class="memitem:ae9a4a9b7e81c685332702216292a69a9" id="r_ae9a4a9b7e81c685332702216292a69a9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae9a4a9b7e81c685332702216292a69a9">clear</a> ()</td></tr>
-<tr class="memdesc:ae9a4a9b7e81c685332702216292a69a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears the packer.  <br /></td></tr>
+<tr class="memdesc:a5e34722ce56242b27fcbc0d55f6b34ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an empty atlas.  <br /></td></tr>
+<tr class="memitem:a2b8d15ff3572ff3f42d80306c7df7504" id="r_a2b8d15ff3572ff3f42d80306c7df7504"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2b8d15ff3572ff3f42d80306c7df7504">atlas_entries</a> (const atlas_entries &amp;rhs)=default</td></tr>
+<tr class="memdesc:a2b8d15ff3572ff3f42d80306c7df7504"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an atlas by copying the contents of another atlas.  <br /></td></tr>
+<tr class="memitem:a73e7abad65d54c6d7f17639421d38fd5" id="r_a73e7abad65d54c6d7f17639421d38fd5"><td class="memItemLeft"><a class="el" href="#a5e34722ce56242b27fcbc0d55f6b34ab">atlas_entries</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a73e7abad65d54c6d7f17639421d38fd5">operator=</a> (const <a class="el" href="#a5e34722ce56242b27fcbc0d55f6b34ab">atlas_entries</a> &amp;rhs)=default</td></tr>
+<tr class="memdesc:a73e7abad65d54c6d7f17639421d38fd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the contents of the atlas with a copy of those of another atlas.  <br /></td></tr>
+<tr class="memitem:a19834623b656c14f34ba3922e68e202f" id="r_a19834623b656c14f34ba3922e68e202f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a19834623b656c14f34ba3922e68e202f">atlas_entries</a> (atlas_entries &amp;&amp;rhs)=default</td></tr>
+<tr class="memdesc:a19834623b656c14f34ba3922e68e202f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an atlas by moving the contents of another atlas.  <br /></td></tr>
+<tr class="memitem:a0630b4f1526ff89de3b97fe4b7bbaba8" id="r_a0630b4f1526ff89de3b97fe4b7bbaba8"><td class="memItemLeft"><a class="el" href="#a5e34722ce56242b27fcbc0d55f6b34ab">atlas_entries</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a0630b4f1526ff89de3b97fe4b7bbaba8">operator=</a> (<a class="el" href="#a5e34722ce56242b27fcbc0d55f6b34ab">atlas_entries</a> &amp;&amp;rhs)=default</td></tr>
+<tr class="memdesc:a0630b4f1526ff89de3b97fe4b7bbaba8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the contents of the atlas with those moved from another atlas.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Capacity</div></td></tr>
+<tr class="memitem:a8f2c643598ff1fd68c1ec1e28e342630" id="r_a8f2c643598ff1fd68c1ec1e28e342630"><td class="memItemLeft"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8f2c643598ff1fd68c1ec1e28e342630">size</a> () const noexcept</td></tr>
+<tr class="memdesc:a8f2c643598ff1fd68c1ec1e28e342630"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of entries in the atlas.  <br /></td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Modifiers</div></td></tr>
+<tr class="memitem:a8d6a5a2f400517f2f72a8fa999dd680e" id="r_a8d6a5a2f400517f2f72a8fa999dd680e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8d6a5a2f400517f2f72a8fa999dd680e">clear</a> () noexcept</td></tr>
+<tr class="memdesc:a8d6a5a2f400517f2f72a8fa999dd680e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears the packer.  <br /></td></tr>
 <tr class="memitem:a4885db56d6d04cd05e4e3aca9062385e" id="r_a4885db56d6d04cd05e4e3aca9062385e"><td class="memTemplParams" colspan="2">template&lt;hash_keylike&lt; Key, Hash, Pred &gt; Keylike, typename... Args&gt; <br />
 requires std::constructible_from&lt;Value, <a class="el" href="structtr_1_1rectangle.html">tr::rectangle</a>&lt;<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a6991e9925796abf87530c4ec24b82bb8">u16</a>&gt;, Args...&gt;</td></tr>
 <tr class="memitem:a4885db56d6d04cd05e4e3aca9062385e template"><td class="memItemLeft">std::optional&lt; glm::u16vec2 &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4885db56d6d04cd05e4e3aca9062385e">try_insert</a> (Keylike &amp;&amp;key, glm::u16vec2 size, glm::u16vec2 texture_size, Args &amp;&amp;... extra_args)</td></tr>
-<tr class="memdesc:a4885db56d6d04cd05e4e3aca9062385e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tries to insert a rectangle and returns the top-left corner of the rectangle if successful.  <br /></td></tr>
+<tr class="memdesc:a4885db56d6d04cd05e4e3aca9062385e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attempts to insert a rectangle and returns the top-left corner of the rectangle if successful.  <br /></td></tr>
+<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Lookup</div></td></tr>
+<tr class="memitem:a980e0453bcbe3c3289a296fbf89d7fb8" id="r_a980e0453bcbe3c3289a296fbf89d7fb8"><td class="memTemplParams" colspan="2">template&lt;hash_keylike&lt; Key, Hash, Pred &gt; Keylike&gt; </td></tr>
+<tr class="memitem:a980e0453bcbe3c3289a296fbf89d7fb8 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a980e0453bcbe3c3289a296fbf89d7fb8">contains</a> (Keylike &amp;&amp;key) const</td></tr>
+<tr class="memdesc:a980e0453bcbe3c3289a296fbf89d7fb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the atlas contains a key.  <br /></td></tr>
+<tr class="memitem:a7af288bdb974722d631de34534bf2879" id="r_a7af288bdb974722d631de34534bf2879"><td class="memTemplParams" colspan="2">template&lt;hash_keylike&lt; Key, Hash, Pred &gt; Keylike&gt; </td></tr>
+<tr class="memitem:a7af288bdb974722d631de34534bf2879 template"><td class="memItemLeft">const Value &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7af288bdb974722d631de34534bf2879">operator[]</a> (Keylike &amp;&amp;key) const</td></tr>
+<tr class="memdesc:a7af288bdb974722d631de34534bf2879"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a rectangle associated with a certain key.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a5e34722ce56242b27fcbc0d55f6b34ab" name="a5e34722ce56242b27fcbc0d55f6b34ab"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5e34722ce56242b27fcbc0d55f6b34ab">&#9670;&#160;</a></span>atlas_entries()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e34722ce56242b27fcbc0d55f6b34ab">&#9670;&#160;</a></span>atlas_entries() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -190,57 +198,49 @@ template&lt;typename Key, atlas_entries_value_type Value = rectangle&lt;u16&gt;,
 </table>
 </div><div class="memdoc">
 
-<p>Creates an empty atlas. </p>
+<p>Constructs an empty atlas. </p>
 
 </div>
 </div>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a980e0453bcbe3c3289a296fbf89d7fb8" name="a980e0453bcbe3c3289a296fbf89d7fb8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a980e0453bcbe3c3289a296fbf89d7fb8">&#9670;&#160;</a></span>contains()</h2>
+<a id="a2b8d15ff3572ff3f42d80306c7df7504" name="a2b8d15ff3572ff3f42d80306c7df7504"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b8d15ff3572ff3f42d80306c7df7504">&#9670;&#160;</a></span>atlas_entries() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename Key, atlas_entries_value_type Value = rectangle&lt;u16&gt;, hasher&lt; Key &gt; Hash = boost::hash&lt;Key&gt;, equality_predicate&lt; Key &gt; Pred = std::equal_to&lt;Key&gt;&gt; </div>
-<div class="memtemplate">
-template&lt;hash_keylike&lt; Key, Hash, Pred &gt; Keylike&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool <a class="el" href="classtr_1_1atlas__entries.html">tr::atlas_entries</a>&lt; Key, Value, Hash, Pred &gt;::contains </td>
+          <td class="memname"><a class="el" href="classtr_1_1atlas__entries.html">tr::atlas_entries</a>&lt; Key, Value, Hash, Pred &gt;::atlas_entries </td>
           <td>(</td>
-          <td class="paramtype">Keylike &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
-          <td> const</td>
+          <td class="paramtype">const atlas_entries&lt; Key, Value, Hash, Pred &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel default">default</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets whether the atlas contains a key. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">Keylike</td><td>Type compatible with the atlas hasher and key equality predicate. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Constructs an atlas by copying the contents of another atlas. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">key</td><td>Key to look up in the atlas. </td></tr>
+    <tr><td class="paramname">rhs</td><td>Atlas to copy from. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if a value associated with <span class="tt">key</span> existed, <span class="tt">false</span> otherwise. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>At most linear time with respect to the number of elements in <span class="tt">rhs</span>. </dd></dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
-<a id="a5fa437038c39850bd81c81bf43211161" name="a5fa437038c39850bd81c81bf43211161"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5fa437038c39850bd81c81bf43211161">&#9670;&#160;</a></span>entries()</h2>
+<a id="a19834623b656c14f34ba3922e68e202f" name="a19834623b656c14f34ba3922e68e202f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19834623b656c14f34ba3922e68e202f">&#9670;&#160;</a></span>atlas_entries() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -251,7 +251,120 @@ template&lt;typename Key, atlas_entries_value_type Value = rectangle&lt;u16&gt;,
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="el" href="classtr_1_1atlas__entries.html">tr::atlas_entries</a>&lt; Key, Value, Hash, Pred &gt;::entries </td>
+          <td class="memname"><a class="el" href="classtr_1_1atlas__entries.html">tr::atlas_entries</a>&lt; Key, Value, Hash, Pred &gt;::atlas_entries </td>
+          <td>(</td>
+          <td class="paramtype">atlas_entries&lt; Key, Value, Hash, Pred &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs an atlas by moving the contents of another atlas. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Atlas to move from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, <span class="tt">*this</span> and <span class="tt">rhs</span> are left in a valid, but unspecified state (basic exception guarantee). </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> is left empty after the move. </dd></dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a73e7abad65d54c6d7f17639421d38fd5" name="a73e7abad65d54c6d7f17639421d38fd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73e7abad65d54c6d7f17639421d38fd5">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, atlas_entries_value_type Value = rectangle&lt;u16&gt;, hasher&lt; Key &gt; Hash = boost::hash&lt;Key&gt;, equality_predicate&lt; Key &gt; Pred = std::equal_to&lt;Key&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a5e34722ce56242b27fcbc0d55f6b34ab">atlas_entries</a> &amp; <a class="el" href="classtr_1_1atlas__entries.html">tr::atlas_entries</a>&lt; Key, Value, Hash, Pred &gt;::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a5e34722ce56242b27fcbc0d55f6b34ab">atlas_entries</a>&lt; Key, Value, Hash, Pred &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replaces the contents of the atlas with a copy of those of another atlas. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Atlas to copy from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Complexity</dt><dd>At most linear time with respect to the number of elements in <span class="tt">rhs</span>. </dd></dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, <span class="tt">*this</span> is left in a valid, but unspecified state (basic exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a0630b4f1526ff89de3b97fe4b7bbaba8" name="a0630b4f1526ff89de3b97fe4b7bbaba8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0630b4f1526ff89de3b97fe4b7bbaba8">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, atlas_entries_value_type Value = rectangle&lt;u16&gt;, hasher&lt; Key &gt; Hash = boost::hash&lt;Key&gt;, equality_predicate&lt; Key &gt; Pred = std::equal_to&lt;Key&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a5e34722ce56242b27fcbc0d55f6b34ab">atlas_entries</a> &amp; <a class="el" href="classtr_1_1atlas__entries.html">tr::atlas_entries</a>&lt; Key, Value, Hash, Pred &gt;::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a5e34722ce56242b27fcbc0d55f6b34ab">atlas_entries</a>&lt; Key, Value, Hash, Pred &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replaces the contents of the atlas with those moved from another atlas. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Atlas packer to move from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, <span class="tt">*this</span> and <span class="tt">rhs</span> are left in a valid, but unspecified state (basic exception guarantee). </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> is left empty after the move. </dd></dl>
+
+</div>
+</div>
+<a id="a8f2c643598ff1fd68c1ec1e28e342630" name="a8f2c643598ff1fd68c1ec1e28e342630"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f2c643598ff1fd68c1ec1e28e342630">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, atlas_entries_value_type Value = rectangle&lt;u16&gt;, hasher&lt; Key &gt; Hash = boost::hash&lt;Key&gt;, equality_predicate&lt; Key &gt; Pred = std::equal_to&lt;Key&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="el" href="classtr_1_1atlas__entries.html">tr::atlas_entries</a>&lt; Key, Value, Hash, Pred &gt;::size </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -264,58 +377,13 @@ template&lt;typename Key, atlas_entries_value_type Value = rectangle&lt;u16&gt;,
 </table>
 </div><div class="memdoc">
 
-<p>Gets the number of entries in the atlas. </p>
+<p>Returns the number of entries in the atlas. </p>
 <dl class="section return"><dt>Returns</dt><dd>Number of entries in the atlas. </dd></dl>
 
 </div>
 </div>
-<a id="a7af288bdb974722d631de34534bf2879" name="a7af288bdb974722d631de34534bf2879"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7af288bdb974722d631de34534bf2879">&#9670;&#160;</a></span>operator[]()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename Key, atlas_entries_value_type Value = rectangle&lt;u16&gt;, hasher&lt; Key &gt; Hash = boost::hash&lt;Key&gt;, equality_predicate&lt; Key &gt; Pred = std::equal_to&lt;Key&gt;&gt; </div>
-<div class="memtemplate">
-template&lt;hash_keylike&lt; Key, Hash, Pred &gt; Keylike&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">const Value &amp; <a class="el" href="classtr_1_1atlas__entries.html">tr::atlas_entries</a>&lt; Key, Value, Hash, Pred &gt;::operator[] </td>
-          <td>(</td>
-          <td class="paramtype">Keylike &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets a rectangle associated with a certain key. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">Keylike</td><td>Type compatible with the atlas hasher and key equality predicate. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">key</td><td>Key to look up in the atlas. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">key</span> must be present in the atlas. </dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>Constant reference to the value associated with <span class="tt">key</span>. </dd></dl>
-
-</div>
-</div>
-<a id="ae9a4a9b7e81c685332702216292a69a9" name="ae9a4a9b7e81c685332702216292a69a9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae9a4a9b7e81c685332702216292a69a9">&#9670;&#160;</a></span>clear()</h2>
+<a id="a8d6a5a2f400517f2f72a8fa999dd680e" name="a8d6a5a2f400517f2f72a8fa999dd680e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d6a5a2f400517f2f72a8fa999dd680e">&#9670;&#160;</a></span>clear()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -334,7 +402,7 @@ template&lt;typename Key, atlas_entries_value_type Value = rectangle&lt;u16&gt;,
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -385,7 +453,7 @@ requires std::constructible_from&lt;Value, <a class="el" href="structtr_1_1recta
 </table>
 </div><div class="memdoc">
 
-<p>Tries to insert a rectangle and returns the top-left corner of the rectangle if successful. </p>
+<p>Attempts to insert a rectangle and returns the top-left corner of the rectangle if successful. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Keylike</td><td>Type compatible with the atlas hasher and key equality predicate. </td></tr>
@@ -402,7 +470,100 @@ requires std::constructible_from&lt;Value, <a class="el" href="structtr_1_1recta
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">texture_size</span> must be equal to or greater than its value on the previous <span class="tt"><a class="el" href="#a4885db56d6d04cd05e4e3aca9062385e" title="Attempts to insert a rectangle and returns the top-left corner of the rectangle if successful.">try_insert()</a></span> call. When calling for the first time after construction or clearing, it may be any value, including (0, 0). </dd></dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, <span class="tt">*this</span> is left in a valid, but unspecified state (basic exception guarantee). </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Position of the top-left corner of the rectangle, if found. </dd></dl>
+
+</div>
+</div>
+<a id="a980e0453bcbe3c3289a296fbf89d7fb8" name="a980e0453bcbe3c3289a296fbf89d7fb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a980e0453bcbe3c3289a296fbf89d7fb8">&#9670;&#160;</a></span>contains()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, atlas_entries_value_type Value = rectangle&lt;u16&gt;, hasher&lt; Key &gt; Hash = boost::hash&lt;Key&gt;, equality_predicate&lt; Key &gt; Pred = std::equal_to&lt;Key&gt;&gt; </div>
+<div class="memtemplate">
+template&lt;hash_keylike&lt; Key, Hash, Pred &gt; Keylike&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classtr_1_1atlas__entries.html">tr::atlas_entries</a>&lt; Key, Value, Hash, Pred &gt;::contains </td>
+          <td>(</td>
+          <td class="paramtype">Keylike &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks whether the atlas contains a key. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Keylike</td><td>Type compatible with the atlas hasher and key equality predicate. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>Key to look up in the atlas. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if a value associated with <span class="tt">key</span> existed, <span class="tt">false</span> otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a7af288bdb974722d631de34534bf2879" name="a7af288bdb974722d631de34534bf2879"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7af288bdb974722d631de34534bf2879">&#9670;&#160;</a></span>operator[]()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, atlas_entries_value_type Value = rectangle&lt;u16&gt;, hasher&lt; Key &gt; Hash = boost::hash&lt;Key&gt;, equality_predicate&lt; Key &gt; Pred = std::equal_to&lt;Key&gt;&gt; </div>
+<div class="memtemplate">
+template&lt;hash_keylike&lt; Key, Hash, Pred &gt; Keylike&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const Value &amp; <a class="el" href="classtr_1_1atlas__entries.html">tr::atlas_entries</a>&lt; Key, Value, Hash, Pred &gt;::operator[] </td>
+          <td>(</td>
+          <td class="paramtype">Keylike &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a rectangle associated with a certain key. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Keylike</td><td>Type compatible with the atlas hasher and key equality predicate. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>Key to look up in the atlas. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">key</span> must be present in the atlas. </dd></dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Constant reference to the value associated with <span class="tt">key</span>. </dd></dl>
 
 </div>
 </div>

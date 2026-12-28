@@ -122,49 +122,52 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1tim
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::timer_query Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::timer_query Class Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__graphics.html">Graphics</a> &raquo; <a class="el" href="group__timer__query.html">Timer queries</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Object holding a graphics driver timer query.  
+<p>Object representing a graphics driver timer query object.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Object holding a graphics driver timer query. </p>
+<div class="textblock"><p>Object representing a graphics driver timer query object. </p>
 <p>Wrapping a sequence of graphics instructions with a timer query's <span class="tt"><a class="el" href="#adf7168538a7213ce8ef393d80a89a6a9" title="Marks the beginning of a queried section of graphics instructions.">begin()</a></span> and <span class="tt"><a class="el" href="#a095f56b8a66a44e7d13ca367c08b45c4" title="Marks the end of a queried section of graphics instructions.">end()</a></span> allows measuring the total time needed to execute said commands on the GPU side.</p>
-<p>Every instance of <span class="tt"><a class="el" href="classtr_1_1timer__query.html" title="Object holding a graphics driver timer query.">tr::timer_query</a></span> is associated with a graphics context and cannot outlive its parent context.</p>
-<p>Moved-from instances of <span class="tt"><a class="el" href="classtr_1_1timer__query.html" title="Object holding a graphics driver timer query.">tr::timer_query</a></span> are left in a special 'invalid' state. Invalid <span class="tt"><a class="el" href="classtr_1_1timer__query.html" title="Object holding a graphics driver timer query.">tr::timer_query</a></span> instances may not be interacted with besides moving a new value into them and checking for validity using <span class="tt"><a class="el" href="#afe9b8d4ea88f7c427039c9b6ed31d0bd" title="Gets whether the timer query is in a valid state.">valid()</a></span>.</p>
-<p><span class="tt"><a class="el" href="classtr_1_1timer__query.html" title="Object holding a graphics driver timer query.">tr::timer_query</a></span> instances may be labeled and are formattable. Example format output: <span class="tt">"My query" (OpenGL ID: 5)</span>. </p>
+<p><span class="tt"><a class="el" href="classtr_1_1timer__query.html" title="Object representing a graphics driver timer query object.">tr::timer_query</a></span> objects manage timer query objects. No two <span class="tt"><a class="el" href="classtr_1_1timer__query.html" title="Object representing a graphics driver timer query object.">tr::timer_query</a></span> objects may represent the same timer query.</p>
+<p><span class="tt"><a class="el" href="classtr_1_1timer__query.html" title="Object representing a graphics driver timer query object.">tr::timer_query</a></span> objects are associated with a graphics context and are not allowed to outlive their parent context. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:a91d23abe126b5405cee70fc3f7052b86" id="r_a91d23abe126b5405cee70fc3f7052b86"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a91d23abe126b5405cee70fc3f7052b86">timer_query</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context) noexcept</td></tr>
 <tr class="memdesc:a91d23abe126b5405cee70fc3f7052b86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a timer query.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Context</div></td></tr>
-<tr class="memitem:a7604c7485b1aab947e1afe5ccdc0a8d0" id="r_a7604c7485b1aab947e1afe5ccdc0a8d0"><td class="memItemLeft"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7604c7485b1aab947e1afe5ccdc0a8d0">context</a> () const noexcept</td></tr>
-<tr class="memdesc:a7604c7485b1aab947e1afe5ccdc0a8d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a reference to the graphics context the timer query is on.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Validity</div></td></tr>
-<tr class="memitem:afe9b8d4ea88f7c427039c9b6ed31d0bd" id="r_afe9b8d4ea88f7c427039c9b6ed31d0bd"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afe9b8d4ea88f7c427039c9b6ed31d0bd">valid</a> () const noexcept</td></tr>
-<tr class="memdesc:afe9b8d4ea88f7c427039c9b6ed31d0bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the timer query is in a valid state.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Markers</div></td></tr>
+<tr class="memitem:a4c214320ec13b4e726ed0d0ba0261661" id="r_a4c214320ec13b4e726ed0d0ba0261661"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4c214320ec13b4e726ed0d0ba0261661">timer_query</a> (const timer_query &amp;)=delete</td></tr>
+<tr class="memdesc:a4c214320ec13b4e726ed0d0ba0261661"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timer queries are not copyable.  <br /></td></tr>
+<tr class="memitem:a1302710b8d06caa3595a562c6cf324ee" id="r_a1302710b8d06caa3595a562c6cf324ee"><td class="memItemLeft"><a class="el" href="#a91d23abe126b5405cee70fc3f7052b86">timer_query</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a1302710b8d06caa3595a562c6cf324ee">operator=</a> (const <a class="el" href="#a91d23abe126b5405cee70fc3f7052b86">timer_query</a> &amp;)=delete</td></tr>
+<tr class="memdesc:a1302710b8d06caa3595a562c6cf324ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timer queries are not copyable.  <br /></td></tr>
+<tr class="memitem:ad783aef2ca789a49b3b77e636687682c" id="r_ad783aef2ca789a49b3b77e636687682c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad783aef2ca789a49b3b77e636687682c">timer_query</a> (timer_query &amp;&amp;rhs) noexcept=default</td></tr>
+<tr class="memdesc:ad783aef2ca789a49b3b77e636687682c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a timer query by transferring ownership from another <span class="tt"><a class="el" href="classtr_1_1timer__query.html" title="Object representing a graphics driver timer query object.">tr::timer_query</a></span>.  <br /></td></tr>
+<tr class="memitem:a8ad4c1bfe7ecf799af90c9f9410a6a9b" id="r_a8ad4c1bfe7ecf799af90c9f9410a6a9b"><td class="memItemLeft"><a class="el" href="#a91d23abe126b5405cee70fc3f7052b86">timer_query</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8ad4c1bfe7ecf799af90c9f9410a6a9b">operator=</a> (<a class="el" href="#a91d23abe126b5405cee70fc3f7052b86">timer_query</a> &amp;&amp;rhs) noexcept=default</td></tr>
+<tr class="memdesc:a8ad4c1bfe7ecf799af90c9f9410a6a9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the currently held timer query and replaces it with one moved from another <span class="tt"><a class="el" href="classtr_1_1timer__query.html" title="Object representing a graphics driver timer query object.">tr::timer_query</a></span>.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Markers</div></td></tr>
 <tr class="memitem:adf7168538a7213ce8ef393d80a89a6a9" id="r_adf7168538a7213ce8ef393d80a89a6a9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adf7168538a7213ce8ef393d80a89a6a9">begin</a> () noexcept</td></tr>
 <tr class="memdesc:adf7168538a7213ce8ef393d80a89a6a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the beginning of a queried section of graphics instructions.  <br /></td></tr>
 <tr class="memitem:a095f56b8a66a44e7d13ca367c08b45c4" id="r_a095f56b8a66a44e7d13ca367c08b45c4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a095f56b8a66a44e7d13ca367c08b45c4">end</a> () noexcept</td></tr>
 <tr class="memdesc:a095f56b8a66a44e7d13ca367c08b45c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the end of a queried section of graphics instructions.  <br /></td></tr>
-<tr id="pub-methods-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Value</div></td></tr>
-<tr class="memitem:ae2ce883718e628b45f077a0d72acdeaa" id="r_ae2ce883718e628b45f077a0d72acdeaa"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae2ce883718e628b45f077a0d72acdeaa">has_value</a> () const noexcept</td></tr>
-<tr class="memdesc:ae2ce883718e628b45f077a0d72acdeaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the timer query holds a value.  <br /></td></tr>
-<tr class="memitem:a60ad56d59ef5673fea05038cdffcf32d" id="r_a60ad56d59ef5673fea05038cdffcf32d"><td class="memItemLeft"><a class="el" href="namespacetr_1_1aliases_1_1chrono__aliases.html#afe24d78ac5137aa0cc0f5e66dd1d5336">nsecs</a>&lt; <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a25fc9dc929a869962cd82ed1a0be0342">i64</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a60ad56d59ef5673fea05038cdffcf32d">value</a> () const noexcept</td></tr>
-<tr class="memdesc:a60ad56d59ef5673fea05038cdffcf32d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the value held by a timer query.  <br /></td></tr>
-<tr id="pub-methods-5" class="groupHeader"><td colspan="2"><div class="groupHeader">Label</div></td></tr>
-<tr class="memitem:a90c0cdd578ee4e94cdbd37996be1344b" id="r_a90c0cdd578ee4e94cdbd37996be1344b"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a90c0cdd578ee4e94cdbd37996be1344b">label</a> () const</td></tr>
-<tr class="memdesc:a90c0cdd578ee4e94cdbd37996be1344b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the debug label of the timer query.  <br /></td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Modifiers</div></td></tr>
 <tr class="memitem:abd83ac0595498f293bc539b0527b110c" id="r_abd83ac0595498f293bc539b0527b110c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abd83ac0595498f293bc539b0527b110c">set_label</a> (std::string_view label) noexcept</td></tr>
-<tr class="memdesc:abd83ac0595498f293bc539b0527b110c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the debug label of the timer query.  <br /></td></tr>
+<tr class="memdesc:abd83ac0595498f293bc539b0527b110c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the label of the timer query.  <br /></td></tr>
+<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
+<tr class="memitem:a7604c7485b1aab947e1afe5ccdc0a8d0" id="r_a7604c7485b1aab947e1afe5ccdc0a8d0"><td class="memItemLeft"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7604c7485b1aab947e1afe5ccdc0a8d0">context</a> () const noexcept</td></tr>
+<tr class="memdesc:a7604c7485b1aab947e1afe5ccdc0a8d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the graphics context the timer query is on.  <br /></td></tr>
+<tr class="memitem:ae2ce883718e628b45f077a0d72acdeaa" id="r_ae2ce883718e628b45f077a0d72acdeaa"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae2ce883718e628b45f077a0d72acdeaa">has_value</a> () const noexcept</td></tr>
+<tr class="memdesc:ae2ce883718e628b45f077a0d72acdeaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether the timer query holds a value.  <br /></td></tr>
+<tr class="memitem:a60ad56d59ef5673fea05038cdffcf32d" id="r_a60ad56d59ef5673fea05038cdffcf32d"><td class="memItemLeft"><a class="el" href="namespacetr_1_1aliases_1_1chrono__aliases.html#afe24d78ac5137aa0cc0f5e66dd1d5336">nsecs</a>&lt; <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a25fc9dc929a869962cd82ed1a0be0342">i64</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a60ad56d59ef5673fea05038cdffcf32d">value</a> () const noexcept</td></tr>
+<tr class="memdesc:a60ad56d59ef5673fea05038cdffcf32d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the value held by a timer query.  <br /></td></tr>
+<tr class="memitem:a90c0cdd578ee4e94cdbd37996be1344b" id="r_a90c0cdd578ee4e94cdbd37996be1344b"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a90c0cdd578ee4e94cdbd37996be1344b">label</a> () const</td></tr>
+<tr class="memdesc:a90c0cdd578ee4e94cdbd37996be1344b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the label of the timer query.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a91d23abe126b5405cee70fc3f7052b86" name="a91d23abe126b5405cee70fc3f7052b86"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a91d23abe126b5405cee70fc3f7052b86">&#9670;&#160;</a></span>timer_query()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a91d23abe126b5405cee70fc3f7052b86">&#9670;&#160;</a></span>timer_query() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -196,9 +199,70 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a4c214320ec13b4e726ed0d0ba0261661" name="a4c214320ec13b4e726ed0d0ba0261661"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c214320ec13b4e726ed0d0ba0261661">&#9670;&#160;</a></span>timer_query() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::timer_query::timer_query </td>
+          <td>(</td>
+          <td class="paramtype">const timer_query &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Timer queries are not copyable. </p>
+
+</div>
+</div>
+<a id="ad783aef2ca789a49b3b77e636687682c" name="ad783aef2ca789a49b3b77e636687682c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad783aef2ca789a49b3b77e636687682c">&#9670;&#160;</a></span>timer_query() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::timer_query::timer_query </td>
+          <td>(</td>
+          <td class="paramtype">timer_query &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a timer query by transferring ownership from another <span class="tt"><a class="el" href="classtr_1_1timer__query.html" title="Object representing a graphics driver timer query object.">tr::timer_query</a></span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Timer query to move from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> is left in a default-constructed state after the move. </dd></dl>
+
+</div>
+</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a7604c7485b1aab947e1afe5ccdc0a8d0" name="a7604c7485b1aab947e1afe5ccdc0a8d0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7604c7485b1aab947e1afe5ccdc0a8d0">&#9670;&#160;</a></span>context()</h2>
+<a id="a1302710b8d06caa3595a562c6cf324ee" name="a1302710b8d06caa3595a562c6cf324ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1302710b8d06caa3595a562c6cf324ee">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -207,26 +271,25 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp; tr::timer_query::context </td>
+          <td class="memname"><a class="el" href="#a91d23abe126b5405cee70fc3f7052b86">timer_query</a> &amp; tr::timer_query::operator= </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
+          <td class="paramtype">const <a class="el" href="#a91d23abe126b5405cee70fc3f7052b86">timer_query</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets a reference to the graphics context the timer query is on. </p>
-<dl class="section return"><dt>Returns</dt><dd>Reference to the graphics context the timer query is on. </dd></dl>
+<p>Timer queries are not copyable. </p>
 
 </div>
 </div>
-<a id="afe9b8d4ea88f7c427039c9b6ed31d0bd" name="afe9b8d4ea88f7c427039c9b6ed31d0bd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afe9b8d4ea88f7c427039c9b6ed31d0bd">&#9670;&#160;</a></span>valid()</h2>
+<a id="a8ad4c1bfe7ecf799af90c9f9410a6a9b" name="a8ad4c1bfe7ecf799af90c9f9410a6a9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ad4c1bfe7ecf799af90c9f9410a6a9b">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -235,21 +298,28 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool tr::timer_query::valid </td>
+          <td class="memname"><a class="el" href="#a91d23abe126b5405cee70fc3f7052b86">timer_query</a> &amp; tr::timer_query::operator= </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
+          <td class="paramtype"><a class="el" href="#a91d23abe126b5405cee70fc3f7052b86">timer_query</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets whether the timer query is in a valid state. </p>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the timer query is in a valid state, <span class="tt">false</span> if it is in an invalid state. </dd></dl>
+<p>Destroys the currently held timer query and replaces it with one moved from another <span class="tt"><a class="el" href="classtr_1_1timer__query.html" title="Object representing a graphics driver timer query object.">tr::timer_query</a></span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Timer query to move from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> is left in a default-constructed state after the move. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
 
 </div>
 </div>
@@ -309,6 +379,67 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="abd83ac0595498f293bc539b0527b110c" name="abd83ac0595498f293bc539b0527b110c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd83ac0595498f293bc539b0527b110c">&#9670;&#160;</a></span>set_label()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tr::timer_query::set_label </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>label</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the label of the timer query. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">label</td><td>Label of the timer query. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7604c7485b1aab947e1afe5ccdc0a8d0" name="a7604c7485b1aab947e1afe5ccdc0a8d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7604c7485b1aab947e1afe5ccdc0a8d0">&#9670;&#160;</a></span>context()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp; tr::timer_query::context </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a reference to the graphics context the timer query is on. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the graphics context the timer query is on. </dd></dl>
+
+</div>
+</div>
 <a id="ae2ce883718e628b45f077a0d72acdeaa" name="ae2ce883718e628b45f077a0d72acdeaa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae2ce883718e628b45f077a0d72acdeaa">&#9670;&#160;</a></span>has_value()</h2>
 
@@ -332,8 +463,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets whether the timer query holds a value. </p>
-<dl class="section return"><dt>Returns</dt><dd>True if the timer query holds a value, false otherwise. </dd></dl>
+<p>Check whether the timer query holds a value. </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the timer query holds a value, <span class="tt">false</span> otherwise. </dd></dl>
 
 </div>
 </div>
@@ -360,8 +491,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the value held by a timer query. </p>
-<dl class="section note"><dt>Note</dt><dd>If necessary, this function will wait for the value to become available. If you wish to prevent blocking, check if <span class="tt"><a class="el" href="#ae2ce883718e628b45f077a0d72acdeaa" title="Gets whether the timer query holds a value.">has_value()</a></span> returns <span class="tt">true</span> first. </dd></dl>
+<p>Returns the value held by a timer query. </p>
+<dl class="section note"><dt>Note</dt><dd>If necessary, this function will wait for the value to become available. If you wish to prevent blocking, check if <span class="tt"><a class="el" href="#ae2ce883718e628b45f077a0d72acdeaa" title="Check whether the timer query holds a value.">has_value()</a></span> returns <span class="tt">true</span> first. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Measured time value held by the timer query. </dd></dl>
 
 </div>
@@ -389,41 +520,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the debug label of the timer query. </p>
-<dl class="section return"><dt>Returns</dt><dd>Debug label of the timer query. </dd></dl>
-
-</div>
-</div>
-<a id="abd83ac0595498f293bc539b0527b110c" name="abd83ac0595498f293bc539b0527b110c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abd83ac0595498f293bc539b0527b110c">&#9670;&#160;</a></span>set_label()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void tr::timer_query::set_label </td>
-          <td>(</td>
-          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>label</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Sets the debug label of the timer query. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">label</td><td>Debug label of the timer query. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Returns the label of the timer query. </p>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Label of the timer query. </dd></dl>
 
 </div>
 </div>

@@ -122,16 +122,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('concepttr_1_1v
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::variant_visitor Concept Reference</div></div>
+  <div class="headertitle"><div class="title">tr::variant_visitor Concept Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__wrappers.html">Wrappers</a> &raquo; <a class="el" href="group__variant.html">Variants</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Concept denoting a visitor applicable to a single variant.  
+<p>Concept checking for a visitor applicable to a single variant.  
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Concept denoting a visitor applicable to a single variant. </p>
+<div class="textblock"><p>Concept checking for a visitor applicable to a single variant. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
+    <tr><td class="paramname">Target</td><td>Type to check for being a visitor. </td></tr>
     <tr><td class="paramname">Alternatives</td><td>Qualified alternatives of the variant. </td></tr>
   </table>
   </dd>
@@ -139,8 +140,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('concepttr_1_1v
 </div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Target, <span class="keyword">typename</span>... Alternatives&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="concepttr_1_1variant__visitor.html">variant_visitor</a> = (std::invocable&lt;Target, Alternatives&gt; &amp;&amp; ...) &amp;&amp; <a class="code hl_concept" href="concepttr_1_1all__same.html">all_same&lt;std::invoke_result_t&lt;Target, Alternatives&gt;</a>...&gt;</div>
-<div class="ttc" id="aconcepttr_1_1all__same_html"><div class="ttname"><a href="concepttr_1_1all__same.html">tr::all_same</a></div><div class="ttdoc">Concept denoting a parameter pack of identical types.</div><div class="ttdef"><b>Definition</b> pack_traits.hpp:33</div></div>
-<div class="ttc" id="aconcepttr_1_1variant__visitor_html"><div class="ttname"><a href="concepttr_1_1variant__visitor.html">tr::variant_visitor</a></div><div class="ttdoc">Concept denoting a visitor applicable to a single variant.</div><div class="ttdef"><b>Definition</b> variant.hpp:17</div></div>
+<div class="ttc" id="aconcepttr_1_1all__same_html"><div class="ttname"><a href="concepttr_1_1all__same.html">tr::all_same</a></div><div class="ttdoc">Concept checking that every element of Targets is the same type.</div><div class="ttdef"><b>Definition</b> pack_traits.hpp:39</div></div>
+<div class="ttc" id="aconcepttr_1_1variant__visitor_html"><div class="ttname"><a href="concepttr_1_1variant__visitor.html">tr::variant_visitor</a></div><div class="ttdoc">Concept checking for a visitor applicable to a single variant.</div><div class="ttdef"><b>Definition</b> variant.hpp:23</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

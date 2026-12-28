@@ -140,163 +140,162 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('logger_8hpp_so
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacetr.html">tr</a></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>{</div>
-<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="classtr_1_1logger.html">   18</a></span>    <span class="keyword">class </span>logger</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    {</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>      <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classtr_1_1logger.html#aa7bb301f9a3e03d8ff9bc8b4a6623e70">   26</a></span>        <span class="keyword">static</span> logger&amp; <a class="code hl_function" href="classtr_1_1logger.html#aa7bb301f9a3e03d8ff9bc8b4a6623e70">instance</a>();</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classtr_1_1logger.html#a99f79687566eb18ddbcd72c6cb3ae8b8">   34</a></span>        <a class="code hl_enumeration" href="namespacetr.html#af80aef48811e46f90a915d32219add20">log_level</a> <a class="code hl_function" href="classtr_1_1logger.html#a99f79687566eb18ddbcd72c6cb3ae8b8">min_level</a>() const noexcept;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classtr_1_1logger.html#a957e36fbfbbe261ee218e44fc5328018">   38</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classtr_1_1logger.html#a957e36fbfbbe261ee218e44fc5328018">set_min_level</a>(<a class="code hl_enumeration" href="namespacetr.html#af80aef48811e46f90a915d32219add20">log_level</a> level) noexcept;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classtr_1_1logger.html#a4350e0dc4e4855296492d30b311a3773">   46</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classtr_1_1logger.html#a4350e0dc4e4855296492d30b311a3773">register_sink</a>(std::shared_ptr&lt;<a class="code hl_class" href="classtr_1_1log__sink.html">log_sink</a>&gt; sink);</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="classtr_1_1logger.html#a5d33b984babe491aea2ec6822c1497de">   49</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classtr_1_1logger.html#a5d33b984babe491aea2ec6822c1497de">clear_sinks</a>() noexcept;</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        template &lt;typename... Args&gt;</div>
-<div class="foldopen" id="foldopen00063" data-start="{" data-end="}">
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classtr_1_1logger.html#a74b5c74aa8005e241856aa848fb960ec">   63</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classtr_1_1logger.html#a74b5c74aa8005e241856aa848fb960ec">log</a>(<a class="code hl_enumeration" href="namespacetr.html#af80aef48811e46f90a915d32219add20">log_level</a> level, std::string_view source, std::format_string&lt;Args...&gt; fmt, Args&amp;&amp;... args)</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        {</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            <a class="code hl_define" href="macro_8hpp.html#a9524128b336bcd23aef93fde1b1bed05">TR_ASSERT</a>(level &lt; <a class="code hl_enumvalue" href="namespacetr.html#af80aef48811e46f90a915d32219add20a3262d48df5d75e3452f0f16b313b7808">log_level::off</a>, <span class="stringliteral">&quot;Tried to log a message with an invalid log level.&quot;</span>);</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            <span class="keywordflow">if</span> (level &lt; m_min_level) {</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>                <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            }</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            <a class="code hl_typedef" href="namespacetr.html#a4d681c14ee065f1812f6873bcd1e7850">inplace_string&lt;log_message::max_length&gt;</a> message;</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            std::format_to_n(std::back_inserter(message), <a class="code hl_variable" href="structtr_1_1log__message.html#aba126d0c467b88fb0fbd4ddd77ae77d1">log_message::max_length</a>, fmt, std::forward&lt;Args&gt;(args)...);</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            <span class="keywordflow">if</span> (m_message_queue.try_emplace_back(<a class="code hl_function" href="namespacetr.html#ac45fedac45bd7da2557d89a637e770af">localtime</a>(std::time(<span class="keyword">nullptr</span>)), level, source, message)) {</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>                m_sent_messages.fetch_add(1, std::memory_order_release);</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>                m_sent_messages.notify_one();</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            }</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        }</div>
+<div class="foldopen" id="foldopen00019" data-start="{" data-end="};">
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="classtr_1_1logger.html">   19</a></span>    <span class="keyword">class </span>logger</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    {</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>      <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="classtr_1_1logger.html#aa7bb301f9a3e03d8ff9bc8b4a6623e70">   29</a></span>        <span class="keyword">static</span> logger&amp; <a class="code hl_function" href="classtr_1_1logger.html#aa7bb301f9a3e03d8ff9bc8b4a6623e70">instance</a>();</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="classtr_1_1logger.html#a99f79687566eb18ddbcd72c6cb3ae8b8">   37</a></span>        [[nodiscard]] <a class="code hl_enumeration" href="group__logger.html#gaf80aef48811e46f90a915d32219add20">log_level</a> <a class="code hl_function" href="classtr_1_1logger.html#a99f79687566eb18ddbcd72c6cb3ae8b8">min_level</a>() const noexcept;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classtr_1_1logger.html#a957e36fbfbbe261ee218e44fc5328018">   41</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classtr_1_1logger.html#a957e36fbfbbe261ee218e44fc5328018">set_min_level</a>(<a class="code hl_enumeration" href="group__logger.html#gaf80aef48811e46f90a915d32219add20">log_level</a> level) noexcept;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        template &lt;typename... Args&gt;</div>
+<div class="foldopen" id="foldopen00053" data-start="{" data-end="}">
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classtr_1_1logger.html#a679afc47d06dfd046977bd1ed8fa697a">   53</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classtr_1_1logger.html#a679afc47d06dfd046977bd1ed8fa697a">log</a>(<a class="code hl_enumeration" href="group__logger.html#gaf80aef48811e46f90a915d32219add20">log_level</a> level, std::string_view source, std::format_string&lt;Args...&gt; format_string, Args&amp;&amp;... args)</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>            <a class="code hl_define" href="group__meta.html#ga9524128b336bcd23aef93fde1b1bed05">TR_ASSERT</a>(level &lt; <a class="code hl_enumvalue" href="group__logger.html#ggaf80aef48811e46f90a915d32219add20a3262d48df5d75e3452f0f16b313b7808">log_level::off</a>, <span class="stringliteral">&quot;Tried to log a message with an invalid log level.&quot;</span>);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>            <span class="keywordflow">if</span> (level &lt; m_min_level) {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            }</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            <a class="code hl_typedef" href="group__inplace__string.html#ga4d681c14ee065f1812f6873bcd1e7850">inplace_string&lt;log_message::max_length&gt;</a> message;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            std::format_to_n(std::back_inserter(message), <a class="code hl_variable" href="structtr_1_1log__message.html#aba126d0c467b88fb0fbd4ddd77ae77d1">log_message::max_length</a>, format_string, std::forward&lt;Args&gt;(args)...);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            <span class="keywordflow">if</span> (m_message_queue.try_emplace_back(<a class="code hl_function" href="group__chrono.html#gac45fedac45bd7da2557d89a637e770af">localtime</a>(std::time(<span class="keyword">nullptr</span>)), level, source, message)) {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>                m_sent_messages.fetch_add(1, std::memory_order_release);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>                m_sent_messages.notify_one();</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            }</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        }</div>
 </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classtr_1_1logger.html#ac17cb66fa524807b931a9b0dc0038710">   80</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classtr_1_1logger.html#ac17cb66fa524807b931a9b0dc0038710">flush</a>();</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span></div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>      <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <a class="code hl_enumeration" href="namespacetr.html#af80aef48811e46f90a915d32219add20">log_level</a> m_min_level;</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        std::vector&lt;std::shared_ptr&lt;log_sink&gt;&gt; m_sinks;</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        std::mutex m_sink_mutex;</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span></div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        <a class="code hl_class" href="classtr_1_1lock__free__queue.html">lock_free_queue&lt;log_message, 4096&gt;</a> m_message_queue;</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        std::atomic&lt;usize&gt; m_sent_messages;</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        std::atomic&lt;usize&gt; m_processed_messages;</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        std::jthread m_dispatcher_thread;</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        <span class="comment">//</span></div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        logger();</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        ~logger() noexcept;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="comment">//</span></div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span></div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        <span class="keywordtype">void</span> dispatch_to_sinks(const <a class="code hl_struct" href="structtr_1_1log__message.html">log_message</a>&amp; message) noexcept;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classtr_1_1logger.html#a4350e0dc4e4855296492d30b311a3773">   76</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classtr_1_1logger.html#a4350e0dc4e4855296492d30b311a3773">register_sink</a>(std::shared_ptr&lt;log_sink&gt; sink);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="classtr_1_1logger.html#ac17cb66fa524807b931a9b0dc0038710">   81</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classtr_1_1logger.html#ac17cb66fa524807b931a9b0dc0038710">flush</a>();</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="classtr_1_1logger.html#a5d33b984babe491aea2ec6822c1497de">   84</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classtr_1_1logger.html#a5d33b984babe491aea2ec6822c1497de">clear_sinks</a>() noexcept;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>      private:</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <a class="code hl_enumeration" href="group__logger.html#gaf80aef48811e46f90a915d32219add20">log_level</a> m_min_level;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        std::vector&lt;std::shared_ptr&lt;<a class="code hl_class" href="classtr_1_1log__sink.html">log_sink</a>&gt;&gt; m_sinks;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        std::mutex m_sink_mutex;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <a class="code hl_class" href="classtr_1_1lock__free__queue.html">lock_free_queue</a>&lt;<a class="code hl_struct" href="structtr_1_1log__message.html">log_message</a>, 4096&gt; m_message_queue;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        std::atomic&lt;<a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&gt; m_sent_messages;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        std::atomic&lt;<a class="code hl_typedef" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&gt; m_processed_messages;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        std::jthread m_dispatcher_thread;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        logger();</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        ~logger() noexcept;</div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span></div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keywordtype">void</span> dispatcher_thread(std::stop_token stoken) noexcept;</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    };</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <span class="keywordtype">void</span> dispatch_to_sinks(const <a class="code hl_struct" href="structtr_1_1log__message.html">log_message</a>&amp; message) noexcept;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        <span class="keywordtype">void</span> dispatcher_thread(std::stop_token stoken) noexcept;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    };</div>
 </div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>} <span class="comment">// namespace tr</span></div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span></div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="preprocessor">#ifdef TR_ENABLE_LOG_TRACE</span></div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span><span class="preprocessor">#define TR_LOG_TRACE(source, fmt, ...)                                                                                                     \</span></div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span><span class="preprocessor">    do {                                                                                                                                   \</span></div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="preprocessor">        ::tr::logger&amp; logger{::tr::logger::instance()};                                                                                    \</span></div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="preprocessor">        if (logger.min_level() &lt;= ::tr::log_level::trace) {                                                                                \</span></div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span><span class="preprocessor">            logger.log(::tr::log_level::trace, source, fmt __VA_OPT__(, ) __VA_ARGS__);                                                    \</span></div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span><span class="preprocessor">        }                                                                                                                                  \</span></div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="preprocessor">    } while (0)</span></div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno"><a class="line" href="logger_8hpp.html#a994dd5a24c559fb1b8422f664e5a8a7a">  144</a></span><span class="preprocessor">#define TR_LOG_TRACE(source, fmt, ...) void(0)</span></div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span></div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span><span class="preprocessor">#ifdef TR_ENABLE_LOG_DEBUG</span></div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span><span class="preprocessor">#define TR_LOG_DEBUG(source, fmt, ...)                                                                                                     \</span></div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span><span class="preprocessor">    do {                                                                                                                                   \</span></div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span><span class="preprocessor">        ::tr::logger&amp; logger{::tr::logger::instance()};                                                                                    \</span></div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span><span class="preprocessor">        if (logger.min_level() &lt;= ::tr::log_level::debug) {                                                                                \</span></div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span><span class="preprocessor">            logger.log(::tr::log_level::debug, source, fmt __VA_OPT__(, ) __VA_ARGS__);                                                    \</span></div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span><span class="preprocessor">        }                                                                                                                                  \</span></div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span><span class="preprocessor">    } while (0)</span></div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno"><a class="line" href="logger_8hpp.html#a91e2fbce8dac30af481ba36fdf6b6e0f">  165</a></span><span class="preprocessor">#define TR_LOG_DEBUG(source, fmt, ...) void(0)</span></div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span></div>
-<div class="foldopen" id="foldopen00173" data-start="" data-end="">
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno"><a class="line" href="logger_8hpp.html#a77e8cc408a37e4cee28dc4e6c5d012a0">  173</a></span><span class="preprocessor">#define TR_LOG_INFO(source, fmt, ...)                                                                                                      \</span></div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><span class="preprocessor">    do {                                                                                                                                   \</span></div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="preprocessor">        ::tr::logger&amp; logger{::tr::logger::instance()};                                                                                    \</span></div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span><span class="preprocessor">        if (logger.min_level() &lt;= ::tr::log_level::info) {                                                                                 \</span></div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span><span class="preprocessor">            logger.log(::tr::log_level::info, source, fmt __VA_OPT__(, ) __VA_ARGS__);                                                     \</span></div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><span class="preprocessor">        }                                                                                                                                  \</span></div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><span class="preprocessor">    } while (0)</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>} <span class="comment">// namespace tr</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span></div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="preprocessor">#ifdef TR_ENABLE_LOG_TRACE</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span><span class="preprocessor">#define TR_LOG_TRACE(source, fmt, ...)                                                                                                     \</span></div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span><span class="preprocessor">    do {                                                                                                                                   \</span></div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="preprocessor">        ::tr::logger&amp; logger{::tr::logger::instance()};                                                                                    \</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="preprocessor">        if (logger.min_level() &lt;= ::tr::log_level::trace) {                                                                                \</span></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span><span class="preprocessor">            logger.log(::tr::log_level::trace, source, fmt __VA_OPT__(, ) __VA_ARGS__);                                                    \</span></div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span><span class="preprocessor">        }                                                                                                                                  \</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="preprocessor">    } while (0)</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno"><a class="line" href="group__logger.html#ga994dd5a24c559fb1b8422f664e5a8a7a">  155</a></span><span class="preprocessor">#define TR_LOG_TRACE(source, fmt, ...) void(0)</span></div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span><span class="preprocessor">#ifdef TR_ENABLE_LOG_DEBUG</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span><span class="preprocessor">#define TR_LOG_DEBUG(source, fmt, ...)                                                                                                     \</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span><span class="preprocessor">    do {                                                                                                                                   \</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span><span class="preprocessor">        ::tr::logger&amp; logger{::tr::logger::instance()};                                                                                    \</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span><span class="preprocessor">        if (logger.min_level() &lt;= ::tr::log_level::debug) {                                                                                \</span></div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span><span class="preprocessor">            logger.log(::tr::log_level::debug, source, fmt __VA_OPT__(, ) __VA_ARGS__);                                                    \</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><span class="preprocessor">        }                                                                                                                                  \</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="preprocessor">    } while (0)</span></div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="group__logger.html#ga91e2fbce8dac30af481ba36fdf6b6e0f">  177</a></span><span class="preprocessor">#define TR_LOG_DEBUG(source, fmt, ...) void(0)</span></div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span></div>
+<div class="foldopen" id="foldopen00187" data-start="" data-end="">
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno"><a class="line" href="group__logger.html#ga77e8cc408a37e4cee28dc4e6c5d012a0">  187</a></span><span class="preprocessor">#define TR_LOG_INFO(source, fmt, ...)                                                                                                      \</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span><span class="preprocessor">    do {                                                                                                                                   \</span></div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span><span class="preprocessor">        ::tr::logger&amp; logger{::tr::logger::instance()};                                                                                    \</span></div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span><span class="preprocessor">        if (logger.min_level() &lt;= ::tr::log_level::info) {                                                                                 \</span></div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span><span class="preprocessor">            logger.log(::tr::log_level::info, source, fmt __VA_OPT__(, ) __VA_ARGS__);                                                     \</span></div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span><span class="preprocessor">        }                                                                                                                                  \</span></div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span><span class="preprocessor">    } while (0)</span></div>
 </div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span></div>
-<div class="foldopen" id="foldopen00186" data-start="" data-end="">
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno"><a class="line" href="logger_8hpp.html#af63c6ffc5832c76c7d31529ed2660017">  186</a></span><span class="preprocessor">#define TR_LOG_WARNING(source, fmt, ...)                                                                                                   \</span></div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span><span class="preprocessor">    do {                                                                                                                                   \</span></div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span><span class="preprocessor">        ::tr::logger&amp; logger{::tr::logger::instance()};                                                                                    \</span></div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span><span class="preprocessor">        if (logger.min_level() &lt;= ::tr::log_level::warning) {                                                                              \</span></div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span><span class="preprocessor">            logger.log(::tr::log_level::warning, source, fmt __VA_OPT__(, ) __VA_ARGS__);                                                  \</span></div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span><span class="preprocessor">        }                                                                                                                                  \</span></div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span><span class="preprocessor">    } while (0)</span></div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span></div>
+<div class="foldopen" id="foldopen00202" data-start="" data-end="">
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="group__logger.html#gaf63c6ffc5832c76c7d31529ed2660017">  202</a></span><span class="preprocessor">#define TR_LOG_WARNING(source, fmt, ...)                                                                                                   \</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span><span class="preprocessor">    do {                                                                                                                                   \</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span><span class="preprocessor">        ::tr::logger&amp; logger{::tr::logger::instance()};                                                                                    \</span></div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span><span class="preprocessor">        if (logger.min_level() &lt;= ::tr::log_level::warning) {                                                                              \</span></div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span><span class="preprocessor">            logger.log(::tr::log_level::warning, source, fmt __VA_OPT__(, ) __VA_ARGS__);                                                  \</span></div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span><span class="preprocessor">        }                                                                                                                                  \</span></div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span><span class="preprocessor">    } while (0)</span></div>
 </div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span></div>
-<div class="foldopen" id="foldopen00199" data-start="" data-end="">
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno"><a class="line" href="logger_8hpp.html#ac9eb0731094d9f199b4ebca3c63c7af0">  199</a></span><span class="preprocessor">#define TR_LOG_ERROR(source, fmt, ...)                                                                                                     \</span></div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span><span class="preprocessor">    do {                                                                                                                                   \</span></div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span><span class="preprocessor">        ::tr::logger&amp; logger{::tr::logger::instance()};                                                                                    \</span></div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span><span class="preprocessor">        if (logger.min_level() &lt;= ::tr::log_level::error) {                                                                                \</span></div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span><span class="preprocessor">            logger.log(::tr::log_level::error, source, fmt __VA_OPT__(, ) __VA_ARGS__);                                                    \</span></div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span><span class="preprocessor">        }                                                                                                                                  \</span></div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span><span class="preprocessor">    } while (0)</span></div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span></div>
+<div class="foldopen" id="foldopen00217" data-start="" data-end="">
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno"><a class="line" href="group__logger.html#gac9eb0731094d9f199b4ebca3c63c7af0">  217</a></span><span class="preprocessor">#define TR_LOG_ERROR(source, fmt, ...)                                                                                                     \</span></div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span><span class="preprocessor">    do {                                                                                                                                   \</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span><span class="preprocessor">        ::tr::logger&amp; logger{::tr::logger::instance()};                                                                                    \</span></div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span><span class="preprocessor">        if (logger.min_level() &lt;= ::tr::log_level::error) {                                                                                \</span></div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span><span class="preprocessor">            logger.log(::tr::log_level::error, source, fmt __VA_OPT__(, ) __VA_ARGS__);                                                    \</span></div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span><span class="preprocessor">        }                                                                                                                                  \</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span><span class="preprocessor">    } while (0)</span></div>
 </div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span></div>
-<div class="foldopen" id="foldopen00212" data-start="" data-end="">
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno"><a class="line" href="logger_8hpp.html#a8d93e3229c3b87ab40925869e2e868ed">  212</a></span><span class="preprocessor">#define TR_LOG_FATAL(source, fmt, ...)                                                                                                     \</span></div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span><span class="preprocessor">    do {                                                                                                                                   \</span></div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span><span class="preprocessor">        ::tr::logger&amp; logger{::tr::logger::instance()};                                                                                    \</span></div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span><span class="preprocessor">        if (logger.min_level() &lt;= ::tr::log_level::fatal) {                                                                                \</span></div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span><span class="preprocessor">            logger.log(::tr::log_level::fatal, source, fmt __VA_OPT__(, ) __VA_ARGS__);                                                    \</span></div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span><span class="preprocessor">        }                                                                                                                                  \</span></div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span><span class="preprocessor">    } while (0)</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span></div>
+<div class="foldopen" id="foldopen00232" data-start="" data-end="">
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno"><a class="line" href="group__logger.html#ga8d93e3229c3b87ab40925869e2e868ed">  232</a></span><span class="preprocessor">#define TR_LOG_FATAL(source, fmt, ...)                                                                                                     \</span></div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span><span class="preprocessor">    do {                                                                                                                                   \</span></div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span><span class="preprocessor">        ::tr::logger&amp; logger{::tr::logger::instance()};                                                                                    \</span></div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span><span class="preprocessor">        if (logger.min_level() &lt;= ::tr::log_level::fatal) {                                                                                \</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span><span class="preprocessor">            logger.log(::tr::log_level::fatal, source, fmt __VA_OPT__(, ) __VA_ARGS__);                                                    \</span></div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span><span class="preprocessor">        }                                                                                                                                  \</span></div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span><span class="preprocessor">    } while (0)</span></div>
 </div>
 <div class="ttc" id="achrono_8hpp_html"><div class="ttname"><a href="chrono_8hpp.html">chrono.hpp</a></div><div class="ttdoc">Provides miscellaneous chrono utilities.</div></div>
-<div class="ttc" id="aclasstr_1_1lock__free__queue_html"><div class="ttname"><a href="classtr_1_1lock__free__queue.html">tr::lock_free_queue</a></div><div class="ttdoc">Lock-free inplace queue intended for use in multi-threaded, high-performance environments.</div><div class="ttdef"><b>Definition</b> lock_free_queue.hpp:25</div></div>
-<div class="ttc" id="aclasstr_1_1log__sink_html"><div class="ttname"><a href="classtr_1_1log__sink.html">tr::log_sink</a></div><div class="ttdoc">Interface for sinks recieving log messages.</div><div class="ttdef"><b>Definition</b> log_sink.hpp:18</div></div>
+<div class="ttc" id="aclasstr_1_1lock__free__queue_html"><div class="ttname"><a href="classtr_1_1lock__free__queue.html">tr::lock_free_queue</a></div><div class="ttdoc">Lock-free inplace queue intended for use in multi-threaded, high-performance environments.</div><div class="ttdef"><b>Definition</b> lock_free_queue.hpp:22</div></div>
+<div class="ttc" id="aclasstr_1_1log__sink_html"><div class="ttname"><a href="classtr_1_1log__sink.html">tr::log_sink</a></div><div class="ttdoc">Interface for sinks receiving log messages.</div><div class="ttdef"><b>Definition</b> log_sink.hpp:19</div></div>
 <div class="ttc" id="aclasstr_1_1logger_html_a4350e0dc4e4855296492d30b311a3773"><div class="ttname"><a href="classtr_1_1logger.html#a4350e0dc4e4855296492d30b311a3773">tr::logger::register_sink</a></div><div class="ttdeci">void register_sink(std::shared_ptr&lt; log_sink &gt; sink)</div><div class="ttdoc">Registers a sink to the logger.</div></div>
 <div class="ttc" id="aclasstr_1_1logger_html_a5d33b984babe491aea2ec6822c1497de"><div class="ttname"><a href="classtr_1_1logger.html#a5d33b984babe491aea2ec6822c1497de">tr::logger::clear_sinks</a></div><div class="ttdeci">void clear_sinks() noexcept</div><div class="ttdoc">Clears all sinks from the logger.</div></div>
-<div class="ttc" id="aclasstr_1_1logger_html_a74b5c74aa8005e241856aa848fb960ec"><div class="ttname"><a href="classtr_1_1logger.html#a74b5c74aa8005e241856aa848fb960ec">tr::logger::log</a></div><div class="ttdeci">void log(log_level level, std::string_view source, std::format_string&lt; Args... &gt; fmt, Args &amp;&amp;... args)</div><div class="ttdoc">Logs a message to the logger.</div><div class="ttdef"><b>Definition</b> logger.hpp:63</div></div>
+<div class="ttc" id="aclasstr_1_1logger_html_a679afc47d06dfd046977bd1ed8fa697a"><div class="ttname"><a href="classtr_1_1logger.html#a679afc47d06dfd046977bd1ed8fa697a">tr::logger::log</a></div><div class="ttdeci">void log(log_level level, std::string_view source, std::format_string&lt; Args... &gt; format_string, Args &amp;&amp;... args)</div><div class="ttdoc">Logs a message to the logger.</div><div class="ttdef"><b>Definition</b> logger.hpp:53</div></div>
 <div class="ttc" id="aclasstr_1_1logger_html_a957e36fbfbbe261ee218e44fc5328018"><div class="ttname"><a href="classtr_1_1logger.html#a957e36fbfbbe261ee218e44fc5328018">tr::logger::set_min_level</a></div><div class="ttdeci">void set_min_level(log_level level) noexcept</div><div class="ttdoc">Sets the minimum handled log level.</div></div>
-<div class="ttc" id="aclasstr_1_1logger_html_a99f79687566eb18ddbcd72c6cb3ae8b8"><div class="ttname"><a href="classtr_1_1logger.html#a99f79687566eb18ddbcd72c6cb3ae8b8">tr::logger::min_level</a></div><div class="ttdeci">log_level min_level() const noexcept</div><div class="ttdoc">Gets the minimum handled log level.</div></div>
-<div class="ttc" id="aclasstr_1_1logger_html_aa7bb301f9a3e03d8ff9bc8b4a6623e70"><div class="ttname"><a href="classtr_1_1logger.html#aa7bb301f9a3e03d8ff9bc8b4a6623e70">tr::logger::instance</a></div><div class="ttdeci">static logger &amp; instance()</div><div class="ttdoc">Gets a reference to the logger instance.</div></div>
+<div class="ttc" id="aclasstr_1_1logger_html_a99f79687566eb18ddbcd72c6cb3ae8b8"><div class="ttname"><a href="classtr_1_1logger.html#a99f79687566eb18ddbcd72c6cb3ae8b8">tr::logger::min_level</a></div><div class="ttdeci">log_level min_level() const noexcept</div><div class="ttdoc">Returns the minimum handled log level.</div></div>
+<div class="ttc" id="aclasstr_1_1logger_html_aa7bb301f9a3e03d8ff9bc8b4a6623e70"><div class="ttname"><a href="classtr_1_1logger.html#aa7bb301f9a3e03d8ff9bc8b4a6623e70">tr::logger::instance</a></div><div class="ttdeci">static logger &amp; instance()</div><div class="ttdoc">Returns a reference to the logger instance.</div></div>
 <div class="ttc" id="aclasstr_1_1logger_html_ac17cb66fa524807b931a9b0dc0038710"><div class="ttname"><a href="classtr_1_1logger.html#ac17cb66fa524807b931a9b0dc0038710">tr::logger::flush</a></div><div class="ttdeci">void flush()</div><div class="ttdoc">Flushes all pending log messages to the registered sinks and flushes the sinks afterwards.</div></div>
+<div class="ttc" id="agroup__chrono_html_gac45fedac45bd7da2557d89a637e770af"><div class="ttname"><a href="group__chrono.html#gac45fedac45bd7da2557d89a637e770af">tr::localtime</a></div><div class="ttdeci">std::tm localtime(std::time_t time) noexcept</div><div class="ttdoc">Converts time since epoch into calendar time expressed in local time and returns it.</div></div>
+<div class="ttc" id="agroup__inplace__string_html_ga4d681c14ee065f1812f6873bcd1e7850"><div class="ttname"><a href="group__inplace__string.html#ga4d681c14ee065f1812f6873bcd1e7850">tr::inplace_string</a></div><div class="ttdeci">basic_inplace_string&lt; char, Capacity &gt; inplace_string</div><div class="ttdoc">Inplace-allocated, fixed-capacity 8-bit character string.</div><div class="ttdef"><b>Definition</b> inplace_string.hpp:575</div></div>
+<div class="ttc" id="agroup__logger_html_gaf80aef48811e46f90a915d32219add20"><div class="ttname"><a href="group__logger.html#gaf80aef48811e46f90a915d32219add20">tr::log_level</a></div><div class="ttdeci">log_level</div><div class="ttdoc">Logging level or threshold.</div><div class="ttdef"><b>Definition</b> log_level.hpp:14</div></div>
+<div class="ttc" id="agroup__logger_html_ggaf80aef48811e46f90a915d32219add20a3262d48df5d75e3452f0f16b313b7808"><div class="ttname"><a href="group__logger.html#ggaf80aef48811e46f90a915d32219add20a3262d48df5d75e3452f0f16b313b7808">tr::log_level::off</a></div><div class="ttdeci">@ off</div><div class="ttdoc">Turns off all logging when used with tr::logger().set_min_level().</div><div class="ttdef"><b>Definition</b> log_level.hpp:34</div></div>
+<div class="ttc" id="agroup__meta_html_ga9524128b336bcd23aef93fde1b1bed05"><div class="ttname"><a href="group__meta.html#ga9524128b336bcd23aef93fde1b1bed05">TR_ASSERT</a></div><div class="ttdeci">#define TR_ASSERT(condition, fmt,...)</div><div class="ttdoc">Custom assertion macro.</div><div class="ttdef"><b>Definition</b> macro.hpp:120</div></div>
 <div class="ttc" id="ainplace__string_8hpp_html"><div class="ttname"><a href="inplace__string_8hpp.html">inplace_string.hpp</a></div><div class="ttdoc">Provides tr::basic_inplace_string.</div></div>
 <div class="ttc" id="alock__free__queue_8hpp_html"><div class="ttname"><a href="lock__free__queue_8hpp.html">lock_free_queue.hpp</a></div><div class="ttdoc">Provides tr::lock_free_queue.</div></div>
 <div class="ttc" id="alog__level_8hpp_html"><div class="ttname"><a href="log__level_8hpp.html">log_level.hpp</a></div><div class="ttdoc">Provides tr::log_level and related functions.</div></div>
 <div class="ttc" id="alog__message_8hpp_html"><div class="ttname"><a href="log__message_8hpp.html">log_message.hpp</a></div><div class="ttdoc">Provides tr::log_message.</div></div>
 <div class="ttc" id="alog__sink_8hpp_html"><div class="ttname"><a href="log__sink_8hpp.html">log_sink.hpp</a></div><div class="ttdoc">Provides the tr::log_sink interface and common implementations.</div></div>
-<div class="ttc" id="amacro_8hpp_html_a9524128b336bcd23aef93fde1b1bed05"><div class="ttname"><a href="macro_8hpp.html#a9524128b336bcd23aef93fde1b1bed05">TR_ASSERT</a></div><div class="ttdeci">#define TR_ASSERT(condition, fmt,...)</div><div class="ttdoc">Custom assertion macro.</div><div class="ttdef"><b>Definition</b> macro.hpp:104</div></div>
-<div class="ttc" id="anamespacetr_html"><div class="ttname"><a href="namespacetr.html">tr</a></div><div class="ttdoc">Namespace containing all tr functionality.</div><div class="ttdef"><b>Definition</b> audio_buffer.hpp:10</div></div>
-<div class="ttc" id="anamespacetr_html_a4d681c14ee065f1812f6873bcd1e7850"><div class="ttname"><a href="namespacetr.html#a4d681c14ee065f1812f6873bcd1e7850">tr::inplace_string</a></div><div class="ttdeci">basic_inplace_string&lt; char, Capacity &gt; inplace_string</div><div class="ttdoc">Basic 8-bit character inplace string alias.</div><div class="ttdef"><b>Definition</b> inplace_string.hpp:535</div></div>
-<div class="ttc" id="anamespacetr_html_ac45fedac45bd7da2557d89a637e770af"><div class="ttname"><a href="namespacetr.html#ac45fedac45bd7da2557d89a637e770af">tr::localtime</a></div><div class="ttdeci">std::tm localtime(std::time_t time) noexcept</div><div class="ttdoc">Cross-platform, thread-safe localtime.</div></div>
-<div class="ttc" id="anamespacetr_html_af80aef48811e46f90a915d32219add20"><div class="ttname"><a href="namespacetr.html#af80aef48811e46f90a915d32219add20">tr::log_level</a></div><div class="ttdeci">log_level</div><div class="ttdoc">Logging levels.</div><div class="ttdef"><b>Definition</b> log_level.hpp:13</div></div>
-<div class="ttc" id="anamespacetr_html_af80aef48811e46f90a915d32219add20a3262d48df5d75e3452f0f16b313b7808"><div class="ttname"><a href="namespacetr.html#af80aef48811e46f90a915d32219add20a3262d48df5d75e3452f0f16b313b7808">tr::log_level::off</a></div><div class="ttdeci">@ off</div><div class="ttdoc">When used.</div><div class="ttdef"><b>Definition</b> log_level.hpp:33</div></div>
+<div class="ttc" id="anamespacetr_1_1aliases_1_1integer__aliases_html_a401704cad707ec504dfeae361641bb9b"><div class="ttname"><a href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">tr::aliases::integer_aliases::usize</a></div><div class="ttdeci">std::size_t usize</div><div class="ttdoc">Unsigned size integer.</div><div class="ttdef"><b>Definition</b> integer.hpp:34</div></div>
+<div class="ttc" id="anamespacetr_html"><div class="ttname"><a href="namespacetr.html">tr</a></div><div class="ttdoc">Namespace containing all tr functionality.</div><div class="ttdef"><b>Definition</b> audio_buffer.hpp:9</div></div>
 <div class="ttc" id="aranges_8hpp_html"><div class="ttname"><a href="ranges_8hpp.html">ranges.hpp</a></div><div class="ttdoc">Provides miscellaneous range utilities.</div></div>
-<div class="ttc" id="astructtr_1_1log__message_html"><div class="ttname"><a href="structtr_1_1log__message.html">tr::log_message</a></div><div class="ttdoc">Structure containing logging message information.</div><div class="ttdef"><b>Definition</b> log_message.hpp:14</div></div>
-<div class="ttc" id="astructtr_1_1log__message_html_aba126d0c467b88fb0fbd4ddd77ae77d1"><div class="ttname"><a href="structtr_1_1log__message.html#aba126d0c467b88fb0fbd4ddd77ae77d1">tr::log_message::max_length</a></div><div class="ttdeci">static constexpr usize max_length</div><div class="ttdoc">Maximum log message length.</div><div class="ttdef"><b>Definition</b> log_message.hpp:16</div></div>
+<div class="ttc" id="astructtr_1_1log__message_html"><div class="ttname"><a href="structtr_1_1log__message.html">tr::log_message</a></div><div class="ttdoc">Structure containing logging message information.</div><div class="ttdef"><b>Definition</b> log_message.hpp:15</div></div>
+<div class="ttc" id="astructtr_1_1log__message_html_aba126d0c467b88fb0fbd4ddd77ae77d1"><div class="ttname"><a href="structtr_1_1log__message.html#aba126d0c467b88fb0fbd4ddd77ae77d1">tr::log_message::max_length</a></div><div class="ttdeci">static constexpr usize max_length</div><div class="ttdoc">Maximum log message length.</div><div class="ttdef"><b>Definition</b> log_message.hpp:17</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

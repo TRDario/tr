@@ -50,10 +50,7 @@ var NAVTREE =
       ] ]
     ] ],
     [ "LLDB Formatters", "md_pages_2lldb.html", null ],
-    [ "tr Localization File Format (.tloc)", "md_pages_2tloc.html", [
-      [ "Example", "md_pages_2tloc.html#autotoc_md21", null ],
-      [ "EBNF Grammar", "md_pages_2tloc.html#autotoc_md22", null ]
-    ] ],
+    [ "Topics", "topics.html", "topics" ],
     [ "Namespaces", "namespaces.html", [
       [ "Namespace List", "namespaces.html", "namespaces_dup" ],
       [ "Namespace Members", "namespacemembers.html", [
@@ -90,26 +87,20 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"access_8hpp.html",
-"classtr_1_1audio__device__list__view__iterator.html#afb46fa7b5dd18767004fc7b621aa422f",
-"classtr_1_1basic__inplace__string.html#ac463abe60f335e4b25b9a9bcffbdbcfb",
-"classtr_1_1bitmap__view.html#a21e9cd9896d5f607b3676d684f09febe",
-"classtr_1_1dynamic__vertex__buffer.html#a2eb1309838c8a6f8793f212e34225902",
-"classtr_1_1handle.html#a910a15649c951d1dea2b857d16764a71",
-"classtr_1_1logger.html#a5d33b984babe491aea2ec6822c1497de",
-"classtr_1_1ping__pong__target.html#af90814eb95d30aa39710790115c00cef",
-"classtr_1_1shader.html#ac7e8c8090b3ac2b043bd4ed6a40bac53",
-"classtr_1_1sub__bitmap.html#a4a84ace19f3eb086e9a07b2017070329",
-"classtr_1_1ttfont__load__error.html#ac0114182e89caf72086af2e947925de8",
-"classtr_1_1vertex__format.html#ade79ee851d5da576dace7698f8ca5f29",
-"file__dialog_8hpp.html",
-"namespacetr.html#a19f738e135eba68b366cb13b0a337f00",
-"namespacetr.html#ab26a1cc766f2ea8553b4d41663e20d90",
-"namespacetr_1_1aliases_1_1chrono__aliases.html#adbd43724ed6e1464d7e9601c4353aa20",
-"namespacetr_1_1utf8.html#afc54d9bcc1d16f44b80af8837b8ccb15",
-"structtr_1_1benchmark_1_1measurement.html#a5a98b2798448477fc542ba4e7fc034f2",
-"structtr_1_1line__segment.html#a4df43c7bad0dfbb9b9cac7b73d8895a1",
-"structtr_1_1rgb.html#a62719c31cae640d326b6c3e4596bdf36"
+"alignment_8hpp.html",
+"classtr_1_1audio__source.html#a1370efd5b4072c87084dd987f74f1ecb",
+"classtr_1_1basic__zstring__view__zspan.html#a5b4380363010a4d19ba70cb85bd02f17",
+"classtr_1_1file__binary__source.html#aed6abf5683dc370625c56860ca1d8c82",
+"classtr_1_1inplace__vector.html#aed1602b2ac71a7622c683ccc69217526",
+"classtr_1_1shader.html#acccb075cdc625ed4371ef0794abc1818",
+"classtr_1_1unique__handle.html#a9873ae54682d6d3e60350d4e65734f36",
+"functions_b.html",
+"group__hash__map.html#ga1098181b4002211010878c6b66dccab3",
+"group__math.html#gac2f5d86d70e5feb75ebfa7b50223081f",
+"keyboard_8hpp_source.html",
+"namespacetr_1_1literals_1_1angle__literals.html#a3db8f9ff004ac5cca1f20bc099a79796",
+"structstd_1_1formatter_3_01tr_1_1localization__script__error_01_4.html#a71ccc49e30ea1ca5f861c80a147c1397",
+"structtr_1_1localization__script__expected__equals__or__opening__brace.html#a6c6894a7f8cbef016dc33df588d7befa"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

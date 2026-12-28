@@ -122,19 +122,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('concepttr_1_1a
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::all_same Concept Reference</div></div>
+  <div class="headertitle"><div class="title">tr::all_same Concept Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__meta.html">Metaprogramming</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Concept denoting a parameter pack of identical types.  
+<p>Concept checking that every element of <span class="tt">Targets</span> is the same type.  
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Concept denoting a parameter pack of identical types. </p>
+<div class="textblock"><p>Concept checking that every element of <span class="tt">Targets</span> is the same type. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Targets</td><td>Types to check for equality. </td></tr>
+  </table>
+  </dd>
+</dl>
 </div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span>... Targets&gt;</div>
-<div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="concepttr_1_1all__same.html">all_same</a> = (std::same_as&lt;<a class="code hl_typedef" href="namespacetr.html#ae4d9b0c48adadd7a5bcb2b1fb6b182da">pack_front_t</a>&lt;Targets...&gt;, Targets&gt; &amp;&amp; ...)</div>
-<div class="ttc" id="aconcepttr_1_1all__same_html"><div class="ttname"><a href="concepttr_1_1all__same.html">tr::all_same</a></div><div class="ttdoc">Concept denoting a parameter pack of identical types.</div><div class="ttdef"><b>Definition</b> pack_traits.hpp:33</div></div>
-<div class="ttc" id="anamespacetr_html_ae4d9b0c48adadd7a5bcb2b1fb6b182da"><div class="ttname"><a href="namespacetr.html#ae4d9b0c48adadd7a5bcb2b1fb6b182da">tr::pack_front_t</a></div><div class="ttdeci">pack_index_t&lt; 0, Pack... &gt; pack_front_t</div><div class="ttdoc">Gets the type at the front of of parameter pack Pack.</div><div class="ttdef"><b>Definition</b> pack_traits.hpp:22</div></div>
+<div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="concepttr_1_1all__same.html">all_same</a> = (std::same_as&lt;<a class="code hl_typedef" href="group__meta.html#gae4d9b0c48adadd7a5bcb2b1fb6b182da">pack_front_t</a>&lt;Targets...&gt;, Targets&gt; &amp;&amp; ...)</div>
+<div class="ttc" id="aconcepttr_1_1all__same_html"><div class="ttname"><a href="concepttr_1_1all__same.html">tr::all_same</a></div><div class="ttdoc">Concept checking that every element of Targets is the same type.</div><div class="ttdef"><b>Definition</b> pack_traits.hpp:39</div></div>
+<div class="ttc" id="agroup__meta_html_gae4d9b0c48adadd7a5bcb2b1fb6b182da"><div class="ttname"><a href="group__meta.html#gae4d9b0c48adadd7a5bcb2b1fb6b182da">tr::pack_front_t</a></div><div class="ttdeci">pack_index_t&lt; 0, Pack... &gt; pack_front_t</div><div class="ttdoc">Returns the type at the front of of parameter pack Pack.</div><div class="ttdef"><b>Definition</b> pack_traits.hpp:24</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

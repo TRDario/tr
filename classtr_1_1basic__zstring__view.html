@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1bas
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::basic_zstring_view&lt; CharT, Traits &gt; Class Template Reference</div></div>
+  <div class="headertitle"><div class="title">tr::basic_zstring_view&lt; CharT, Traits &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__containers.html">Containers</a> &raquo; <a class="el" href="group__zstring__view.html">NUL-terminated string views</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -148,6 +148,7 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
+<tr id="pub-types-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Container traits</div></td></tr>
 <tr class="memitem:a6bcbad483e40c1dcc43381293f35a5b4" id="r_a6bcbad483e40c1dcc43381293f35a5b4"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a6bcbad483e40c1dcc43381293f35a5b4">traits_type</a> = Traits</td></tr>
 <tr class="memdesc:a6bcbad483e40c1dcc43381293f35a5b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Character traits used by the string.  <br /></td></tr>
 <tr class="memitem:a535103f157466eaa9f9b179034bc6536" id="r_a535103f157466eaa9f9b179034bc6536"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a535103f157466eaa9f9b179034bc6536">size_type</a> = <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a></td></tr>
@@ -167,7 +168,7 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:acdd7c08ec5e62a5bd2c547d22a60fd07" id="r_acdd7c08ec5e62a5bd2c547d22a60fd07"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a> () noexcept=default</td></tr>
 <tr class="memdesc:acdd7c08ec5e62a5bd2c547d22a60fd07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an empty string view.  <br /></td></tr>
 <tr class="memitem:ab4874bbd51cc59d0bca837bb1bb71df5" id="r_ab4874bbd51cc59d0bca837bb1bb71df5"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#ab4874bbd51cc59d0bca837bb1bb71df5">basic_zstring_view</a> (const CharT *ptr) noexcept</td></tr>
@@ -179,47 +180,39 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:acac079a9a65745e7f5f55fbd6781bdae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a string view from an iterator to another string view.  <br /></td></tr>
 <tr class="memitem:aaf1837224dd7524a65ae728b4c7b4bea" id="r_aaf1837224dd7524a65ae728b4c7b4bea"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#aaf1837224dd7524a65ae728b4c7b4bea">basic_zstring_view</a> (const basic_zstring_view &amp;rhs) noexcept=default</td></tr>
 <tr class="memdesc:aaf1837224dd7524a65ae728b4c7b4bea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trivially copies a string view.  <br /></td></tr>
-<tr class="memitem:ab0831d7c1cfcbf52149c1279a38988ce" id="r_ab0831d7c1cfcbf52149c1279a38988ce"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#ab0831d7c1cfcbf52149c1279a38988ce">basic_zstring_view</a> (basic_zstring_view &amp;&amp;rhs) noexcept=default</td></tr>
-<tr class="memdesc:ab0831d7c1cfcbf52149c1279a38988ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trivially moves a string view.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Assignment operators</div></td></tr>
 <tr class="memitem:a4292ecc34bb0fe44f0c57f97dbd82981" id="r_a4292ecc34bb0fe44f0c57f97dbd82981"><td class="memItemLeft">constexpr <a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a4292ecc34bb0fe44f0c57f97dbd82981">operator=</a> (const <a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a> &amp;rhs) noexcept=default</td></tr>
 <tr class="memdesc:a4292ecc34bb0fe44f0c57f97dbd82981"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trivially copies a string view.  <br /></td></tr>
-<tr class="memitem:af19815c4f00ac5d64617bc00177d6618" id="r_af19815c4f00ac5d64617bc00177d6618"><td class="memItemLeft">constexpr <a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#af19815c4f00ac5d64617bc00177d6618">operator=</a> (<a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a> &amp;&amp;rhs) noexcept=default</td></tr>
-<tr class="memdesc:af19815c4f00ac5d64617bc00177d6618"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trivially moves a string view.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Conversion operators</div></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Element access</div></td></tr>
+<tr class="memitem:a53fcbeac796a6c8fd914f186d0c1b40d" id="r_a53fcbeac796a6c8fd914f186d0c1b40d"><td class="memItemLeft">constexpr <a class="el" href="#a728530456616811652c6d6af00f2f54f">const_reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a53fcbeac796a6c8fd914f186d0c1b40d">operator[]</a> (<a class="el" href="#a535103f157466eaa9f9b179034bc6536">size_type</a> index) const noexcept</td></tr>
+<tr class="memdesc:a53fcbeac796a6c8fd914f186d0c1b40d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a character in the string.  <br /></td></tr>
+<tr class="memitem:a5c13fcafe49d462e8cf0bd6a8c082030" id="r_a5c13fcafe49d462e8cf0bd6a8c082030"><td class="memItemLeft">constexpr <a class="el" href="#a728530456616811652c6d6af00f2f54f">const_reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5c13fcafe49d462e8cf0bd6a8c082030">at</a> (<a class="el" href="#a535103f157466eaa9f9b179034bc6536">size_type</a> index) const noexcept</td></tr>
+<tr class="memdesc:a5c13fcafe49d462e8cf0bd6a8c082030"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a character in the string.  <br /></td></tr>
+<tr class="memitem:ab57aedfadffdac27f187679180a382a8" id="r_ab57aedfadffdac27f187679180a382a8"><td class="memItemLeft">constexpr <a class="el" href="#a728530456616811652c6d6af00f2f54f">const_reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab57aedfadffdac27f187679180a382a8">front</a> () const noexcept</td></tr>
+<tr class="memdesc:ab57aedfadffdac27f187679180a382a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the first character in the string.  <br /></td></tr>
+<tr class="memitem:aacb5cffc8042f40b4ff720aa62bb92d6" id="r_aacb5cffc8042f40b4ff720aa62bb92d6"><td class="memItemLeft">constexpr <a class="el" href="#a31d58faa65a6cddabe24288560b8eb73">const_pointer</a>&#160;</td><td class="memItemRight"><a class="el" href="#aacb5cffc8042f40b4ff720aa62bb92d6">data</a> () const noexcept</td></tr>
+<tr class="memdesc:aacb5cffc8042f40b4ff720aa62bb92d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer to the raw data of the string.  <br /></td></tr>
+<tr class="memitem:a90076bb40522088c9be4f3fd7a2079a7" id="r_a90076bb40522088c9be4f3fd7a2079a7"><td class="memItemLeft">constexpr <a class="el" href="#a31d58faa65a6cddabe24288560b8eb73">const_pointer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a90076bb40522088c9be4f3fd7a2079a7">c_str</a> () const noexcept</td></tr>
+<tr class="memdesc:a90076bb40522088c9be4f3fd7a2079a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer to the raw C-string.  <br /></td></tr>
 <tr class="memitem:a364bbbc20f21e46cd8db2b22daaba6ac" id="r_a364bbbc20f21e46cd8db2b22daaba6ac"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a364bbbc20f21e46cd8db2b22daaba6ac">operator std::basic_string_view&lt; CharT, Traits &gt;</a> () const noexcept</td></tr>
 <tr class="memdesc:a364bbbc20f21e46cd8db2b22daaba6ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the view into a standard string view.  <br /></td></tr>
-<tr class="memitem:aad9e1524ee6ac9edca54077b1edd73df" id="r_aad9e1524ee6ac9edca54077b1edd73df"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aad9e1524ee6ac9edca54077b1edd73df">operator std::filesystem::path</a> () const noexcept</td></tr>
-<tr class="memdesc:aad9e1524ee6ac9edca54077b1edd73df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the view into a standard path.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Comparison operators</div></td></tr>
-<tr class="memitem:adde01a6fe10edb496ae2f44039f80730" id="r_adde01a6fe10edb496ae2f44039f80730"><td class="memItemLeft">constexpr std::strong_ordering&#160;</td><td class="memItemRight"><a class="el" href="#adde01a6fe10edb496ae2f44039f80730">operator&lt;=&gt;</a> (this <a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a> lhs, std::type_identity_t&lt; <a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a> &gt; rhs) noexcept</td></tr>
-<tr class="memdesc:adde01a6fe10edb496ae2f44039f80730"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares NUL-terminated string views.  <br /></td></tr>
-<tr class="memitem:a39163a8516af84786b9d5f5488cc6d67" id="r_a39163a8516af84786b9d5f5488cc6d67"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a39163a8516af84786b9d5f5488cc6d67">operator==</a> (this <a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a> lhs, std::type_identity_t&lt; <a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a> &gt; rhs) noexcept</td></tr>
-<tr class="memdesc:a39163a8516af84786b9d5f5488cc6d67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares NUL-terminated string views for equality.  <br /></td></tr>
-<tr id="pub-methods-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Iterators</div></td></tr>
+<tr class="memitem:a9f42a3bf889c6e8333115e342d053ddb" id="r_a9f42a3bf889c6e8333115e342d053ddb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9f42a3bf889c6e8333115e342d053ddb">operator std::filesystem::path</a> () const</td></tr>
+<tr class="memdesc:a9f42a3bf889c6e8333115e342d053ddb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the view into a standard path.  <br /></td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Iterators</div></td></tr>
 <tr class="memitem:a170a58744af23de4200a94a02894ce1c" id="r_a170a58744af23de4200a94a02894ce1c"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1basic__zstring__view_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a170a58744af23de4200a94a02894ce1c">begin</a> () const noexcept</td></tr>
-<tr class="memdesc:a170a58744af23de4200a94a02894ce1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator to the beginning of the string.  <br /></td></tr>
+<tr class="memdesc:a170a58744af23de4200a94a02894ce1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an iterator to the beginning of the string.  <br /></td></tr>
 <tr class="memitem:a11f5f3d0fcb6c8429b9f5494f6108280" id="r_a11f5f3d0fcb6c8429b9f5494f6108280"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1basic__zstring__view_1_1end__sentinel.html">end_sentinel</a>&#160;</td><td class="memItemRight"><a class="el" href="#a11f5f3d0fcb6c8429b9f5494f6108280">end</a> () const noexcept</td></tr>
-<tr class="memdesc:a11f5f3d0fcb6c8429b9f5494f6108280"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator sentinel to the end of the string.  <br /></td></tr>
-<tr id="pub-methods-5" class="groupHeader"><td colspan="2"><div class="groupHeader">Access</div></td></tr>
-<tr class="memitem:a53fcbeac796a6c8fd914f186d0c1b40d" id="r_a53fcbeac796a6c8fd914f186d0c1b40d"><td class="memItemLeft">constexpr <a class="el" href="#a728530456616811652c6d6af00f2f54f">const_reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a53fcbeac796a6c8fd914f186d0c1b40d">operator[]</a> (<a class="el" href="#a535103f157466eaa9f9b179034bc6536">size_type</a> index) const noexcept</td></tr>
-<tr class="memdesc:a53fcbeac796a6c8fd914f186d0c1b40d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accesses a specific character.  <br /></td></tr>
-<tr class="memitem:a5c13fcafe49d462e8cf0bd6a8c082030" id="r_a5c13fcafe49d462e8cf0bd6a8c082030"><td class="memItemLeft">constexpr <a class="el" href="#a728530456616811652c6d6af00f2f54f">const_reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5c13fcafe49d462e8cf0bd6a8c082030">at</a> (<a class="el" href="#a535103f157466eaa9f9b179034bc6536">size_type</a> index) const noexcept</td></tr>
-<tr class="memdesc:a5c13fcafe49d462e8cf0bd6a8c082030"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accesses a specific character.  <br /></td></tr>
-<tr class="memitem:ab57aedfadffdac27f187679180a382a8" id="r_ab57aedfadffdac27f187679180a382a8"><td class="memItemLeft">constexpr <a class="el" href="#a728530456616811652c6d6af00f2f54f">const_reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab57aedfadffdac27f187679180a382a8">front</a> () const noexcept</td></tr>
-<tr class="memdesc:ab57aedfadffdac27f187679180a382a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accesses the first character in the string.  <br /></td></tr>
-<tr class="memitem:aacb5cffc8042f40b4ff720aa62bb92d6" id="r_aacb5cffc8042f40b4ff720aa62bb92d6"><td class="memItemLeft">constexpr <a class="el" href="#a31d58faa65a6cddabe24288560b8eb73">const_pointer</a>&#160;</td><td class="memItemRight"><a class="el" href="#aacb5cffc8042f40b4ff720aa62bb92d6">data</a> () const noexcept</td></tr>
-<tr class="memdesc:aacb5cffc8042f40b4ff720aa62bb92d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a pointer to the raw data of the string.  <br /></td></tr>
-<tr class="memitem:a90076bb40522088c9be4f3fd7a2079a7" id="r_a90076bb40522088c9be4f3fd7a2079a7"><td class="memItemLeft">constexpr <a class="el" href="#a31d58faa65a6cddabe24288560b8eb73">const_pointer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a90076bb40522088c9be4f3fd7a2079a7">c_str</a> () const noexcept</td></tr>
-<tr class="memdesc:a90076bb40522088c9be4f3fd7a2079a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a pointer to the raw C-string.  <br /></td></tr>
-<tr id="pub-methods-6" class="groupHeader"><td colspan="2"><div class="groupHeader">Length</div></td></tr>
+<tr class="memdesc:a11f5f3d0fcb6c8429b9f5494f6108280"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an iterator sentinel to the end of the string.  <br /></td></tr>
+<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Capacity</div></td></tr>
 <tr class="memitem:a3a2c86f5b0eaa0e806fa18e9f2ca4d70" id="r_a3a2c86f5b0eaa0e806fa18e9f2ca4d70"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a3a2c86f5b0eaa0e806fa18e9f2ca4d70">empty</a> () const noexcept</td></tr>
-<tr class="memdesc:a3a2c86f5b0eaa0e806fa18e9f2ca4d70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the string view is empty.  <br /></td></tr>
-<tr id="pub-methods-7" class="groupHeader"><td colspan="2"><div class="groupHeader">Sub-strings</div></td></tr>
-<tr class="memitem:a08cd03c64779989a896a4ec23e9f46c6" id="r_a08cd03c64779989a896a4ec23e9f46c6"><td class="memItemLeft">constexpr <a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#a08cd03c64779989a896a4ec23e9f46c6">substr</a> (<a class="el" href="#a535103f157466eaa9f9b179034bc6536">size_type</a> pos=0) const noexcept</td></tr>
-<tr class="memdesc:a08cd03c64779989a896a4ec23e9f46c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a sub-string view.  <br /></td></tr>
+<tr class="memdesc:a3a2c86f5b0eaa0e806fa18e9f2ca4d70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the string view is empty.  <br /></td></tr>
+<tr class="memitem:adb701d7d10179a9e610bd38cb64f4eb8" id="r_adb701d7d10179a9e610bd38cb64f4eb8"><td class="memItemLeft">constexpr <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="#adb701d7d10179a9e610bd38cb64f4eb8">length</a> () const noexcept</td></tr>
+<tr class="memdesc:adb701d7d10179a9e610bd38cb64f4eb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the length of the string view.  <br /></td></tr>
+<tr id="pub-methods-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Modifiers</div></td></tr>
 <tr class="memitem:a63a734c515d1fa6a5d0d9c82aabee6fb" id="r_a63a734c515d1fa6a5d0d9c82aabee6fb"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#a63a734c515d1fa6a5d0d9c82aabee6fb">remove_prefix</a> (<a class="el" href="#a535103f157466eaa9f9b179034bc6536">size_type</a> n) noexcept</td></tr>
 <tr class="memdesc:a63a734c515d1fa6a5d0d9c82aabee6fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves the start of the view forward.  <br /></td></tr>
+<tr id="pub-methods-5" class="groupHeader"><td colspan="2"><div class="groupHeader">Operations</div></td></tr>
+<tr class="memitem:a08cd03c64779989a896a4ec23e9f46c6" id="r_a08cd03c64779989a896a4ec23e9f46c6"><td class="memItemLeft">constexpr <a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#a08cd03c64779989a896a4ec23e9f46c6">substr</a> (<a class="el" href="#a535103f157466eaa9f9b179034bc6536">size_type</a> pos=0) const noexcept</td></tr>
+<tr class="memdesc:a08cd03c64779989a896a4ec23e9f46c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a sub-string view.  <br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a6bcbad483e40c1dcc43381293f35a5b4" name="a6bcbad483e40c1dcc43381293f35a5b4"></a>
@@ -368,7 +361,7 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="acdd7c08ec5e62a5bd2c547d22a60fd07" name="acdd7c08ec5e62a5bd2c547d22a60fd07"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acdd7c08ec5e62a5bd2c547d22a60fd07">&#9670;&#160;</a></span>basic_zstring_view() <span class="overload">[1/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#acdd7c08ec5e62a5bd2c547d22a60fd07">&#9670;&#160;</a></span>basic_zstring_view() <span class="overload">[1/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -397,7 +390,7 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 </div>
 </div>
 <a id="ab4874bbd51cc59d0bca837bb1bb71df5" name="ab4874bbd51cc59d0bca837bb1bb71df5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab4874bbd51cc59d0bca837bb1bb71df5">&#9670;&#160;</a></span>basic_zstring_view() <span class="overload">[2/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4874bbd51cc59d0bca837bb1bb71df5">&#9670;&#160;</a></span>basic_zstring_view() <span class="overload">[2/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -432,7 +425,7 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 </div>
 </div>
 <a id="a772a9391543969c39931b86f25d8f67d" name="a772a9391543969c39931b86f25d8f67d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a772a9391543969c39931b86f25d8f67d">&#9670;&#160;</a></span>basic_zstring_view() <span class="overload">[3/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a772a9391543969c39931b86f25d8f67d">&#9670;&#160;</a></span>basic_zstring_view() <span class="overload">[3/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -475,7 +468,7 @@ template&lt;typename Allocator&gt; </div>
 </div>
 </div>
 <a id="acac079a9a65745e7f5f55fbd6781bdae" name="acac079a9a65745e7f5f55fbd6781bdae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acac079a9a65745e7f5f55fbd6781bdae">&#9670;&#160;</a></span>basic_zstring_view() <span class="overload">[4/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#acac079a9a65745e7f5f55fbd6781bdae">&#9670;&#160;</a></span>basic_zstring_view() <span class="overload">[4/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -510,7 +503,7 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 </div>
 </div>
 <a id="aaf1837224dd7524a65ae728b4c7b4bea" name="aaf1837224dd7524a65ae728b4c7b4bea"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaf1837224dd7524a65ae728b4c7b4bea">&#9670;&#160;</a></span>basic_zstring_view() <span class="overload">[5/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf1837224dd7524a65ae728b4c7b4bea">&#9670;&#160;</a></span>basic_zstring_view() <span class="overload">[5/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -544,44 +537,9 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 
 </div>
 </div>
-<a id="ab0831d7c1cfcbf52149c1279a38988ce" name="ab0831d7c1cfcbf52149c1279a38988ce"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab0831d7c1cfcbf52149c1279a38988ce">&#9670;&#160;</a></span>basic_zstring_view() <span class="overload">[6/6]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::basic_zstring_view </td>
-          <td>(</td>
-          <td class="paramtype">basic_zstring_view&lt; CharT, Traits &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Trivially moves a string view. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">rhs</td><td>String view to move. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a4292ecc34bb0fe44f0c57f97dbd82981" name="a4292ecc34bb0fe44f0c57f97dbd82981"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4292ecc34bb0fe44f0c57f97dbd82981">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a4292ecc34bb0fe44f0c57f97dbd82981">&#9670;&#160;</a></span>operator=()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -616,8 +574,8 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 
 </div>
 </div>
-<a id="af19815c4f00ac5d64617bc00177d6618" name="af19815c4f00ac5d64617bc00177d6618"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af19815c4f00ac5d64617bc00177d6618">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+<a id="a53fcbeac796a6c8fd914f186d0c1b40d" name="a53fcbeac796a6c8fd914f186d0c1b40d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53fcbeac796a6c8fd914f186d0c1b40d">&#9670;&#160;</a></span>operator[]()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -628,27 +586,156 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a> &amp; <a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::operator= </td>
+          <td class="memname"><a class="el" href="#a728530456616811652c6d6af00f2f54f">const_reference</a> <a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::operator[] </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a>&lt; CharT, Traits &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
-          <td></td>
+          <td class="paramtype"><a class="el" href="#a535103f157466eaa9f9b179034bc6536">size_type</a></td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Trivially moves a string view. </p>
+<p>Returns a character in the string. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">rhs</td><td>String view to move. </td></tr>
+    <tr><td class="paramname">index</td><td>Index of the character within the string. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">index &lt; <a class="el" href="#adb701d7d10179a9e610bd38cb64f4eb8" title="Returns the length of the string view.">length()</a></span>. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to a character within the string. </dd></dl>
+
+</div>
+</div>
+<a id="a5c13fcafe49d462e8cf0bd6a8c082030" name="a5c13fcafe49d462e8cf0bd6a8c082030"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c13fcafe49d462e8cf0bd6a8c082030">&#9670;&#160;</a></span>at()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a728530456616811652c6d6af00f2f54f">const_reference</a> <a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::at </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a535103f157466eaa9f9b179034bc6536">size_type</a></td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a character in the string. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>Index of the character within the string. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">index &lt; <a class="el" href="#adb701d7d10179a9e610bd38cb64f4eb8" title="Returns the length of the string view.">length()</a></span>. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to a character within the string. </dd></dl>
+
+</div>
+</div>
+<a id="ab57aedfadffdac27f187679180a382a8" name="ab57aedfadffdac27f187679180a382a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab57aedfadffdac27f187679180a382a8">&#9670;&#160;</a></span>front()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a728530456616811652c6d6af00f2f54f">const_reference</a> <a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::front </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the first character in the string. </p>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">!this-&gt;<a class="el" href="#a3a2c86f5b0eaa0e806fa18e9f2ca4d70" title="Checks whether the string view is empty.">empty()</a></span>. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the first character in the string. </dd></dl>
+
+</div>
+</div>
+<a id="aacb5cffc8042f40b4ff720aa62bb92d6" name="aacb5cffc8042f40b4ff720aa62bb92d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacb5cffc8042f40b4ff720aa62bb92d6">&#9670;&#160;</a></span>data()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a31d58faa65a6cddabe24288560b8eb73">const_pointer</a> <a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::data </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a pointer to the raw data of the string. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the first character in the string. </dd></dl>
+
+</div>
+</div>
+<a id="a90076bb40522088c9be4f3fd7a2079a7" name="a90076bb40522088c9be4f3fd7a2079a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90076bb40522088c9be4f3fd7a2079a7">&#9670;&#160;</a></span>c_str()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a31d58faa65a6cddabe24288560b8eb73">const_pointer</a> <a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::c_str </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a pointer to the raw C-string. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the first character in the string. </dd></dl>
 
 </div>
 </div>
@@ -682,8 +769,8 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 
 </div>
 </div>
-<a id="aad9e1524ee6ac9edca54077b1edd73df" name="aad9e1524ee6ac9edca54077b1edd73df"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aad9e1524ee6ac9edca54077b1edd73df">&#9670;&#160;</a></span>operator std::filesystem::path()</h2>
+<a id="a9f42a3bf889c6e8333115e342d053ddb" name="a9f42a3bf889c6e8333115e342d053ddb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f42a3bf889c6e8333115e342d053ddb">&#9670;&#160;</a></span>operator std::filesystem::path()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -702,93 +789,14 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>Converts the view into a standard path. </p>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Standard path equivalent to <span class="tt">*this</span>. </dd></dl>
-
-</div>
-</div>
-<a id="adde01a6fe10edb496ae2f44039f80730" name="adde01a6fe10edb496ae2f44039f80730"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adde01a6fe10edb496ae2f44039f80730">&#9670;&#160;</a></span>operator&lt;=&gt;()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::strong_ordering <a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::operator&lt;=&gt; </td>
-          <td>(</td>
-          <td class="paramtype">this <a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a>&lt; CharT, Traits &gt;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::type_identity_t&lt; <a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a>&lt; CharT, Traits &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Compares NUL-terminated string views. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">rhs</td><td>Second string view. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Ordering of the string views. </dd></dl>
-
-</div>
-</div>
-<a id="a39163a8516af84786b9d5f5488cc6d67" name="a39163a8516af84786b9d5f5488cc6d67"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a39163a8516af84786b9d5f5488cc6d67">&#9670;&#160;</a></span>operator==()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool <a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::operator== </td>
-          <td>(</td>
-          <td class="paramtype">this <a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a>&lt; CharT, Traits &gt;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::type_identity_t&lt; <a class="el" href="#acdd7c08ec5e62a5bd2c547d22a60fd07">basic_zstring_view</a>&lt; CharT, Traits &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Compares NUL-terminated string views for equality. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">rhs</td><td>Second string view. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Whether the string views are equal. </dd></dl>
 
 </div>
 </div>
@@ -817,7 +825,7 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 </table>
 </div><div class="memdoc">
 
-<p>Gets an iterator to the beginning of the string. </p>
+<p>Returns an iterator to the beginning of the string. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator to the beginning of the string. </dd></dl>
 
 </div>
@@ -847,170 +855,8 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 </table>
 </div><div class="memdoc">
 
-<p>Gets an iterator sentinel to the end of the string. </p>
+<p>Returns an iterator sentinel to the end of the string. </p>
 <dl class="section return"><dt>Returns</dt><dd>Iterator sentinel to the end of the string. </dd></dl>
-
-</div>
-</div>
-<a id="a53fcbeac796a6c8fd914f186d0c1b40d" name="a53fcbeac796a6c8fd914f186d0c1b40d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a53fcbeac796a6c8fd914f186d0c1b40d">&#9670;&#160;</a></span>operator[]()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#a728530456616811652c6d6af00f2f54f">const_reference</a> <a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::operator[] </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#a535103f157466eaa9f9b179034bc6536">size_type</a></td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Accesses a specific character. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">index</td><td>Index of the character within the string. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Reference to a character within the string. </dd></dl>
-
-</div>
-</div>
-<a id="a5c13fcafe49d462e8cf0bd6a8c082030" name="a5c13fcafe49d462e8cf0bd6a8c082030"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5c13fcafe49d462e8cf0bd6a8c082030">&#9670;&#160;</a></span>at()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#a728530456616811652c6d6af00f2f54f">const_reference</a> <a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::at </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#a535103f157466eaa9f9b179034bc6536">size_type</a></td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Accesses a specific character. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">index</td><td>Index of the character within the string. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Reference to a character within the string. </dd></dl>
-
-</div>
-</div>
-<a id="ab57aedfadffdac27f187679180a382a8" name="ab57aedfadffdac27f187679180a382a8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab57aedfadffdac27f187679180a382a8">&#9670;&#160;</a></span>front()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#a728530456616811652c6d6af00f2f54f">const_reference</a> <a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::front </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Accesses the first character in the string. </p>
-<dl class="section return"><dt>Returns</dt><dd>Reference to the first character in the string. </dd></dl>
-
-</div>
-</div>
-<a id="aacb5cffc8042f40b4ff720aa62bb92d6" name="aacb5cffc8042f40b4ff720aa62bb92d6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aacb5cffc8042f40b4ff720aa62bb92d6">&#9670;&#160;</a></span>data()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#a31d58faa65a6cddabe24288560b8eb73">const_pointer</a> <a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::data </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets a pointer to the raw data of the string. </p>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the first character in the string. </dd></dl>
-
-</div>
-</div>
-<a id="a90076bb40522088c9be4f3fd7a2079a7" name="a90076bb40522088c9be4f3fd7a2079a7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a90076bb40522088c9be4f3fd7a2079a7">&#9670;&#160;</a></span>c_str()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#a31d58faa65a6cddabe24288560b8eb73">const_pointer</a> <a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::c_str </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets a pointer to the raw C-string. </p>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the first character in the string. </dd></dl>
 
 </div>
 </div>
@@ -1039,8 +885,74 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 </table>
 </div><div class="memdoc">
 
-<p>Gets whether the string view is empty. </p>
+<p>Checks whether the string view is empty. </p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the view points to <span class="tt">nullptr</span> or an empty string, <span class="tt">false</span> otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="adb701d7d10179a9e610bd38cb64f4eb8" name="adb701d7d10179a9e610bd38cb64f4eb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb701d7d10179a9e610bd38cb64f4eb8">&#9670;&#160;</a></span>length()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::length </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the length of the string view. </p>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the length of the string view. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Length of the string view. </dd></dl>
+
+</div>
+</div>
+<a id="a63a734c515d1fa6a5d0d9c82aabee6fb" name="a63a734c515d1fa6a5d0d9c82aabee6fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63a734c515d1fa6a5d0d9c82aabee6fb">&#9670;&#160;</a></span>remove_prefix()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::remove_prefix </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a535103f157466eaa9f9b179034bc6536">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Moves the start of the view forward. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>Number of characters to move the start of the view forward by. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -1077,41 +989,6 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Sub-string starting at <span class="tt">pos</span>. </dd></dl>
-
-</div>
-</div>
-<a id="a63a734c515d1fa6a5d0d9c82aabee6fb" name="a63a734c515d1fa6a5d0d9c82aabee6fb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a63a734c515d1fa6a5d0d9c82aabee6fb">&#9670;&#160;</a></span>remove_prefix()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::remove_prefix </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#a535103f157466eaa9f9b179034bc6536">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Moves the start of the view forward. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">n</td><td>Number of characters to move the start of the view forward by. </td></tr>
-  </table>
-  </dd>
-</dl>
 
 </div>
 </div>

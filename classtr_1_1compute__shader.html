@@ -122,16 +122,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1com
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::compute_shader Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::compute_shader Class Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__graphics.html">Graphics</a> &raquo; <a class="el" href="group__shader.html">Shaders</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Compute shader program.  
+<p>Object representing a compute shader program.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Compute shader program. </p>
-<p>A compute shader is a shader program that is executed to compute arbitrary information independently of the regular shader pipeline.</p>
-<p>Everything brought up in the description of <span class="tt"><a class="el" href="classtr_1_1shader.html" title="Base shader program class.">tr::shader</a></span> applies to this class as well. </p>
+<div class="textblock"><p>Object representing a compute shader program. </p>
+<p>Shader programs are small programs run on the GPU during a step of the graphics pipeline. tr allows the creation and use of custom vertex, fragment, and compute shader programs written in the OpenGL shading language (GLSL). A compute shader is a shader program that is executed to compute arbitrary information independently of the regular shader pipeline.</p>
+<p><span class="tt"><a class="el" href="classtr_1_1compute__shader.html" title="Object representing a compute shader program.">tr::compute_shader</a></span> objects manage compute shader program objects. No two <span class="tt"><a class="el" href="classtr_1_1compute__shader.html" title="Object representing a compute shader program.">tr::compute_shader</a></span> objects may represent the same compute shader program.</p>
+<p><span class="tt"><a class="el" href="classtr_1_1compute__shader.html" title="Object representing a compute shader program.">tr::compute_shader</a></span> objects may be 'empty', i.e. in a state where they do not actually represent any compute shader programs. Most operations are not allowed on empty <span class="tt"><a class="el" href="classtr_1_1compute__shader.html" title="Object representing a compute shader program.">tr::compute_shader</a></span> objects.</p>
+<p>Non-empty <span class="tt"><a class="el" href="classtr_1_1compute__shader.html" title="Object representing a compute shader program.">tr::compute_shader</a></span> objects are associated with a graphics context and are not allowed to outlive their parent context. </p>
 </div><div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Inheritance diagram for tr::compute_shader:</div>
 <div id="dynsection-0-summary" class="dynsummary">
 </div>
@@ -139,21 +141,32 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1com
  <div class="center">
   <img src="classtr_1_1compute__shader.png" usemap="#tr_3A_3Acompute_5Fshader_map" alt=""/>
   <map id="tr_3A_3Acompute_5Fshader_map" name="tr_3A_3Acompute_5Fshader_map">
-<area href="classtr_1_1shader.html" title="Base shader program class." alt="tr::shader" shape="rect" coords="0,0,119,24"/>
+<area href="classtr_1_1shader.html" title="Object representing a shader program." alt="tr::shader" shape="rect" coords="0,0,119,24"/>
   </map>
 </div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:acb1d79698126a12981da7bfc9d17d681" id="r_acb1d79698126a12981da7bfc9d17d681"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acb1d79698126a12981da7bfc9d17d681">compute_shader</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, <a class="el" href="namespacetr.html#af4536441b49fec056af6a2432b30afff">zstring_view</a> source, std::string_view label={})</td></tr>
-<tr class="memdesc:acb1d79698126a12981da7bfc9d17d681"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a compute shader from source code.  <br /></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
+<tr class="memitem:acb1d79698126a12981da7bfc9d17d681" id="r_acb1d79698126a12981da7bfc9d17d681"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acb1d79698126a12981da7bfc9d17d681">compute_shader</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, <a class="el" href="group__zstring__view.html#gaf4536441b49fec056af6a2432b30afff">zstring_view</a> source, std::string_view label={})</td></tr>
+<tr class="memdesc:acb1d79698126a12981da7bfc9d17d681"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a compute shader.  <br /></td></tr>
+<tr class="memitem:a6663829f063a33d6a45be72d61426a00" id="r_a6663829f063a33d6a45be72d61426a00"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6663829f063a33d6a45be72d61426a00">compute_shader</a> (const compute_shader &amp;)=delete</td></tr>
+<tr class="memdesc:a6663829f063a33d6a45be72d61426a00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute shaders are not copyable.  <br /></td></tr>
+<tr class="memitem:a637ade02c746aa670b87518e729b5055" id="r_a637ade02c746aa670b87518e729b5055"><td class="memItemLeft"><a class="el" href="#acb1d79698126a12981da7bfc9d17d681">compute_shader</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a637ade02c746aa670b87518e729b5055">operator=</a> (const <a class="el" href="#acb1d79698126a12981da7bfc9d17d681">compute_shader</a> &amp;)=delete</td></tr>
+<tr class="memdesc:a637ade02c746aa670b87518e729b5055"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute shaders are not copyable.  <br /></td></tr>
+<tr class="memitem:af7a478d85d12060fefa7c94a3a0efe12" id="r_af7a478d85d12060fefa7c94a3a0efe12"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af7a478d85d12060fefa7c94a3a0efe12">compute_shader</a> (compute_shader &amp;&amp;rhs) noexcept=default</td></tr>
+<tr class="memdesc:af7a478d85d12060fefa7c94a3a0efe12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a compute shader by transferring ownership from another <span class="tt"><a class="el" href="classtr_1_1compute__shader.html" title="Object representing a compute shader program.">tr::compute_shader</a></span>.  <br /></td></tr>
+<tr class="memitem:a127c73c25954df78ef350e30c0876de7" id="r_a127c73c25954df78ef350e30c0876de7"><td class="memItemLeft"><a class="el" href="#acb1d79698126a12981da7bfc9d17d681">compute_shader</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a127c73c25954df78ef350e30c0876de7">operator=</a> (<a class="el" href="#acb1d79698126a12981da7bfc9d17d681">compute_shader</a> &amp;&amp;rhs) noexcept=default</td></tr>
+<tr class="memdesc:a127c73c25954df78ef350e30c0876de7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the currently held compute shader and replaces it with one moved from another <span class="tt"><a class="el" href="classtr_1_1compute__shader.html" title="Object representing a compute shader program.">tr::compute_shader</a></span>.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classtr_1_1shader"><td colspan="2" class="dyn-inherit"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classtr_1_1shader.html">tr::shader</a></td></tr>
-<tr class="memitem:a93300faa1eee8e2ca3df656f33a0ffb3 inherit pub_methods_classtr_1_1shader" id="r_a93300faa1eee8e2ca3df656f33a0ffb3"><td class="memItemLeft"><a class="el" href="classtr_1_1shader.html">shader</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a93300faa1eee8e2ca3df656f33a0ffb3">operator=</a> (const <a class="el" href="classtr_1_1shader.html">shader</a> &amp;)=delete</td></tr>
+<tr class="memitem:a787f0b35e8bd69081b2f1ca573269eba inherit pub_methods_classtr_1_1shader" id="r_a787f0b35e8bd69081b2f1ca573269eba"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a787f0b35e8bd69081b2f1ca573269eba">shader</a> (const shader &amp;)=delete</td></tr>
+<tr class="memdesc:a787f0b35e8bd69081b2f1ca573269eba inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shaders are not copyable.  <br /></td></tr>
+<tr class="memitem:a93300faa1eee8e2ca3df656f33a0ffb3 inherit pub_methods_classtr_1_1shader" id="r_a93300faa1eee8e2ca3df656f33a0ffb3"><td class="memItemLeft"><a class="el" href="classtr_1_1shader.html#a787f0b35e8bd69081b2f1ca573269eba">shader</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a93300faa1eee8e2ca3df656f33a0ffb3">operator=</a> (const <a class="el" href="classtr_1_1shader.html#a787f0b35e8bd69081b2f1ca573269eba">shader</a> &amp;)=delete</td></tr>
 <tr class="memdesc:a93300faa1eee8e2ca3df656f33a0ffb3 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shaders are not copyable.  <br /></td></tr>
-<tr class="memitem:a0bf5e6ef498bba7466e9616d63a68083 inherit pub_methods_classtr_1_1shader" id="r_a0bf5e6ef498bba7466e9616d63a68083"><td class="memItemLeft"><a class="el" href="classtr_1_1shader.html">shader</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a0bf5e6ef498bba7466e9616d63a68083">operator=</a> (<a class="el" href="classtr_1_1shader.html">shader</a> &amp;&amp;rhs) noexcept=default</td></tr>
-<tr class="memdesc:a0bf5e6ef498bba7466e9616d63a68083 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves a shader.  <br /></td></tr>
-<tr class="memitem:aed161fd903dcab2771cbbe17e1d9fa12 inherit pub_methods_classtr_1_1shader" id="r_aed161fd903dcab2771cbbe17e1d9fa12"><td class="memItemLeft"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#aed161fd903dcab2771cbbe17e1d9fa12">context</a> () const noexcept</td></tr>
-<tr class="memdesc:aed161fd903dcab2771cbbe17e1d9fa12 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a reference to the graphics context the shader is on.  <br /></td></tr>
+<tr class="memitem:a96b055ecaaafbe2ac95c24cba9cc68dd inherit pub_methods_classtr_1_1shader" id="r_a96b055ecaaafbe2ac95c24cba9cc68dd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a96b055ecaaafbe2ac95c24cba9cc68dd">shader</a> (shader &amp;&amp;rhs) noexcept=default</td></tr>
+<tr class="memdesc:a96b055ecaaafbe2ac95c24cba9cc68dd inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a shader by transferring ownership from another <span class="tt"><a class="el" href="classtr_1_1shader.html" title="Object representing a shader program.">tr::shader</a></span>.  <br /></td></tr>
+<tr class="memitem:a0bf5e6ef498bba7466e9616d63a68083 inherit pub_methods_classtr_1_1shader" id="r_a0bf5e6ef498bba7466e9616d63a68083"><td class="memItemLeft"><a class="el" href="classtr_1_1shader.html#a787f0b35e8bd69081b2f1ca573269eba">shader</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a0bf5e6ef498bba7466e9616d63a68083">operator=</a> (<a class="el" href="classtr_1_1shader.html#a787f0b35e8bd69081b2f1ca573269eba">shader</a> &amp;&amp;rhs) noexcept=default</td></tr>
+<tr class="memdesc:a0bf5e6ef498bba7466e9616d63a68083 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the currently held shader and replaces it with one moved from another <span class="tt"><a class="el" href="classtr_1_1shader.html" title="Object representing a shader program.">tr::shader</a></span>.  <br /></td></tr>
 <tr class="memitem:a51c6f7ea2d0ad2a008f2aecf0342a6a3 inherit pub_methods_classtr_1_1shader" id="r_a51c6f7ea2d0ad2a008f2aecf0342a6a3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a51c6f7ea2d0ad2a008f2aecf0342a6a3">set_uniform</a> (int index, bool value) noexcept</td></tr>
 <tr class="memdesc:a51c6f7ea2d0ad2a008f2aecf0342a6a3 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a boolean uniform.  <br /></td></tr>
 <tr class="memitem:a7067ec594b9a41ef610d4a7ca71b0ee3 inherit pub_methods_classtr_1_1shader" id="r_a7067ec594b9a41ef610d4a7ca71b0ee3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a7067ec594b9a41ef610d4a7ca71b0ee3">set_uniform</a> (int index, int value) noexcept</td></tr>
@@ -231,7 +244,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a63a0b4b2f6dce626ad1316079a2997c4 inherit pub_methods_classtr_1_1shader" id="r_a63a0b4b2f6dce626ad1316079a2997c4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a63a0b4b2f6dce626ad1316079a2997c4">set_uniform</a> (int index, const glm::mat3x4 &amp;value) noexcept</td></tr>
 <tr class="memdesc:a63a0b4b2f6dce626ad1316079a2997c4 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a mat3x4 uniform.  <br /></td></tr>
 <tr class="memitem:a638f0e2f8bee4b7ed6fcb9c39cd367d5 inherit pub_methods_classtr_1_1shader" id="r_a638f0e2f8bee4b7ed6fcb9c39cd367d5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a638f0e2f8bee4b7ed6fcb9c39cd367d5">set_uniform</a> (int index, std::span&lt; const glm::mat3x4 &gt; value) noexcept</td></tr>
-<tr class="memdesc:a638f0e2f8bee4b7ed6fcb9c39cd367d5 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a mat3x4 uniform.  <br /></td></tr>
+<tr class="memdesc:a638f0e2f8bee4b7ed6fcb9c39cd367d5 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a mat3x4 array uniform.  <br /></td></tr>
 <tr class="memitem:a46037b6ea0e2837c8932fd43ad643701 inherit pub_methods_classtr_1_1shader" id="r_a46037b6ea0e2837c8932fd43ad643701"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a46037b6ea0e2837c8932fd43ad643701">set_uniform</a> (int index, const glm::mat4x2 &amp;value) noexcept</td></tr>
 <tr class="memdesc:a46037b6ea0e2837c8932fd43ad643701 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a mat4x2 uniform.  <br /></td></tr>
 <tr class="memitem:acc2a40be9849a597fb783dcd4ab84b75 inherit pub_methods_classtr_1_1shader" id="r_acc2a40be9849a597fb783dcd4ab84b75"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#acc2a40be9849a597fb783dcd4ab84b75">set_uniform</a> (int index, std::span&lt; const glm::mat4x2 &gt; value) noexcept</td></tr>
@@ -242,31 +255,24 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a02971882b8e8d0b4898e74dde509d0eb inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a mat4x3 array uniform.  <br /></td></tr>
 <tr class="memitem:a1475ccd45052746cb2075a1f64b3ba55 inherit pub_methods_classtr_1_1shader" id="r_a1475ccd45052746cb2075a1f64b3ba55"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a1475ccd45052746cb2075a1f64b3ba55">set_sampler_uniform</a> (int index, <a class="el" href="classtr_1_1texture__view.html">texture_view</a> texture)</td></tr>
 <tr class="memdesc:a1475ccd45052746cb2075a1f64b3ba55 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a texture sampler uniform.  <br /></td></tr>
-<tr class="memitem:a56556129d0b198db1e3e73f9c5acdd40 inherit pub_methods_classtr_1_1shader" id="r_a56556129d0b198db1e3e73f9c5acdd40"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a56556129d0b198db1e3e73f9c5acdd40">set_image_uniform</a> (int index, <a class="el" href="classtr_1_1mutable__texture__view.html">mutable_texture_view</a> texture, access<a class="el" href="namespacetr.html#a237d040341dd8a174a37871b9c3bc20a">access</a> access<a class="el" href="namespacetr.html#a237d040341dd8a174a37871b9c3bc20a">access</a>)</td></tr>
-<tr class="memdesc:a56556129d0b198db1e3e73f9c5acdd40 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a texture image uniform.  <br /></td></tr>
-<tr class="memitem:a0cc2f17714a8015d98eea01eeea129ae inherit pub_methods_classtr_1_1shader" id="r_a0cc2f17714a8015d98eea01eeea129ae"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a0cc2f17714a8015d98eea01eeea129ae">set_storage_buffer</a> (unsigned int index, <a class="el" href="classtr_1_1untyped__shader__buffer.html">untyped_shader_buffer</a> &amp;buffer) noexcept</td></tr>
-<tr class="memdesc:a0cc2f17714a8015d98eea01eeea129ae inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a shader storage buffer.  <br /></td></tr>
-<tr class="memitem:a73bf56c0deaf16f1b744e075faf26050 inherit pub_methods_classtr_1_1shader" id="r_a73bf56c0deaf16f1b744e075faf26050"><td class="memTemplParams" colspan="2">template&lt;typename Header, typename ArrayElement&gt; </td></tr>
-<tr class="memitem:a73bf56c0deaf16f1b744e075faf26050 inherit pub_methods_classtr_1_1shader template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a73bf56c0deaf16f1b744e075faf26050">set_storage_buffer</a> (unsigned int index, <a class="el" href="classtr_1_1shader__buffer.html">shader_buffer</a>&lt; Header, ArrayElement &gt; &amp;buffer) noexcept</td></tr>
-<tr class="memdesc:a73bf56c0deaf16f1b744e075faf26050 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a shader storage buffer.  <br /></td></tr>
-<tr class="memitem:a2d33966234ecd1998a2e71c6877d8f22 inherit pub_methods_classtr_1_1shader" id="r_a2d33966234ecd1998a2e71c6877d8f22"><td class="memTemplParams" colspan="2">template&lt;typename Element&gt; </td></tr>
-<tr class="memitem:a2d33966234ecd1998a2e71c6877d8f22 inherit pub_methods_classtr_1_1shader template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a2d33966234ecd1998a2e71c6877d8f22">set_storage_buffer</a> (unsigned int index, <a class="el" href="classtr_1_1shader__array.html">shader_array</a>&lt; Element &gt; &amp;buffer) noexcept</td></tr>
-<tr class="memdesc:a2d33966234ecd1998a2e71c6877d8f22 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a shader storage buffer.  <br /></td></tr>
-<tr class="memitem:a821a17187cf7914879dcd62967a309b1 inherit pub_methods_classtr_1_1shader" id="r_a821a17187cf7914879dcd62967a309b1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a821a17187cf7914879dcd62967a309b1">set_uniform_buffer</a> (unsigned int index, const <a class="el" href="classtr_1_1untyped__uniform__buffer.html">untyped_uniform_buffer</a> &amp;buffer) noexcept</td></tr>
-<tr class="memdesc:a821a17187cf7914879dcd62967a309b1 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a uniform storage buffer.  <br /></td></tr>
-<tr class="memitem:aa4ba59093654baa4b71479dcf3931273 inherit pub_methods_classtr_1_1shader" id="r_aa4ba59093654baa4b71479dcf3931273"><td class="memTemplParams" colspan="2">template&lt;typename Object&gt; </td></tr>
-<tr class="memitem:aa4ba59093654baa4b71479dcf3931273 inherit pub_methods_classtr_1_1shader template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#aa4ba59093654baa4b71479dcf3931273">set_uniform_buffer</a> (unsigned int index, const <a class="el" href="classtr_1_1uniform__buffer.html">uniform_buffer</a>&lt; Object &gt; &amp;buffer) noexcept</td></tr>
-<tr class="memdesc:aa4ba59093654baa4b71479dcf3931273 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a uniform storage buffer.  <br /></td></tr>
-<tr class="memitem:a38d9b2452ce3b7ceee8603ac231b0985 inherit pub_methods_classtr_1_1shader" id="r_a38d9b2452ce3b7ceee8603ac231b0985"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a38d9b2452ce3b7ceee8603ac231b0985">valid</a> () const noexcept</td></tr>
-<tr class="memdesc:a38d9b2452ce3b7ceee8603ac231b0985 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the shader is in a valid state.  <br /></td></tr>
+<tr class="memitem:afeafb7393ffd69b3591a0ac89996e58d inherit pub_methods_classtr_1_1shader" id="r_afeafb7393ffd69b3591a0ac89996e58d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#afeafb7393ffd69b3591a0ac89996e58d">set_image_uniform</a> (int index, <a class="el" href="classtr_1_1mutable__texture__view.html">mutable_texture_view</a> texture, <a class="el" href="group__sysgfx.html#ga8d2c9735baa71dd032d7a830475c41f3">image_access</a> access)</td></tr>
+<tr class="memdesc:afeafb7393ffd69b3591a0ac89996e58d inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a texture image uniform.  <br /></td></tr>
+<tr class="memitem:ac44039fa7344c746e15487ef7a6bf2e2 inherit pub_methods_classtr_1_1shader" id="r_ac44039fa7344c746e15487ef7a6bf2e2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#ac44039fa7344c746e15487ef7a6bf2e2">set_storage_buffer</a> (unsigned int index, <a class="el" href="classtr_1_1sized__graphics__buffer__view.html">sized_graphics_buffer_view</a> buffer) noexcept</td></tr>
+<tr class="memdesc:ac44039fa7344c746e15487ef7a6bf2e2 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a shader storage buffer.  <br /></td></tr>
+<tr class="memitem:a56a55f7bd4111132e4a382bb328f5e4e inherit pub_methods_classtr_1_1shader" id="r_a56a55f7bd4111132e4a382bb328f5e4e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a56a55f7bd4111132e4a382bb328f5e4e">set_uniform_buffer</a> (unsigned int index, <a class="el" href="classtr_1_1graphics__buffer__view.html">graphics_buffer_view</a> buffer) noexcept</td></tr>
+<tr class="memdesc:a56a55f7bd4111132e4a382bb328f5e4e inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a uniform storage buffer.  <br /></td></tr>
 <tr class="memitem:ae7b16bb3b7b2192a0cce6912b0a94edf inherit pub_methods_classtr_1_1shader" id="r_ae7b16bb3b7b2192a0cce6912b0a94edf"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#ae7b16bb3b7b2192a0cce6912b0a94edf">set_label</a> (std::string_view label) noexcept</td></tr>
-<tr class="memdesc:ae7b16bb3b7b2192a0cce6912b0a94edf inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the debug label of the shader.  <br /></td></tr>
+<tr class="memdesc:ae7b16bb3b7b2192a0cce6912b0a94edf inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the label of the shader.  <br /></td></tr>
+<tr class="memitem:a5141904b147618ce255b606fd50e8c4d inherit pub_methods_classtr_1_1shader" id="r_a5141904b147618ce255b606fd50e8c4d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#a5141904b147618ce255b606fd50e8c4d">empty</a> () const noexcept</td></tr>
+<tr class="memdesc:a5141904b147618ce255b606fd50e8c4d inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the <span class="tt"><a class="el" href="classtr_1_1shader.html" title="Object representing a shader program.">tr::shader</a></span> represents a shader program.  <br /></td></tr>
+<tr class="memitem:aed161fd903dcab2771cbbe17e1d9fa12 inherit pub_methods_classtr_1_1shader" id="r_aed161fd903dcab2771cbbe17e1d9fa12"><td class="memItemLeft"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#aed161fd903dcab2771cbbe17e1d9fa12">context</a> () const noexcept</td></tr>
+<tr class="memdesc:aed161fd903dcab2771cbbe17e1d9fa12 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the graphics context the shader is on.  <br /></td></tr>
 <tr class="memitem:acccb075cdc625ed4371ef0794abc1818 inherit pub_methods_classtr_1_1shader" id="r_acccb075cdc625ed4371ef0794abc1818"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1shader.html#acccb075cdc625ed4371ef0794abc1818">label</a> () const</td></tr>
-<tr class="memdesc:acccb075cdc625ed4371ef0794abc1818 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the debug label of the shader.  <br /></td></tr>
+<tr class="memdesc:acccb075cdc625ed4371ef0794abc1818 inherit pub_methods_classtr_1_1shader"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the label of the shader.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="acb1d79698126a12981da7bfc9d17d681" name="acb1d79698126a12981da7bfc9d17d681"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acb1d79698126a12981da7bfc9d17d681">&#9670;&#160;</a></span>compute_shader()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#acb1d79698126a12981da7bfc9d17d681">&#9670;&#160;</a></span>compute_shader() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -282,7 +288,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#af4536441b49fec056af6a2432b30afff">zstring_view</a></td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__zstring__view.html#gaf4536441b49fec056af6a2432b30afff">zstring_view</a></td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -297,7 +303,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Creates a compute shader from source code. </p>
+<p>Constructs a compute shader. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">context</td><td>Graphics context to create the compute shader on. </td></tr>
@@ -312,6 +318,134 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+
+</div>
+</div>
+<a id="a6663829f063a33d6a45be72d61426a00" name="a6663829f063a33d6a45be72d61426a00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6663829f063a33d6a45be72d61426a00">&#9670;&#160;</a></span>compute_shader() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::compute_shader::compute_shader </td>
+          <td>(</td>
+          <td class="paramtype">const compute_shader &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compute shaders are not copyable. </p>
+
+</div>
+</div>
+<a id="af7a478d85d12060fefa7c94a3a0efe12" name="af7a478d85d12060fefa7c94a3a0efe12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7a478d85d12060fefa7c94a3a0efe12">&#9670;&#160;</a></span>compute_shader() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::compute_shader::compute_shader </td>
+          <td>(</td>
+          <td class="paramtype">compute_shader &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a compute shader by transferring ownership from another <span class="tt"><a class="el" href="classtr_1_1compute__shader.html" title="Object representing a compute shader program.">tr::compute_shader</a></span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Compute shader to move from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Invalidation</dt><dd>All bindings previously associated with <span class="tt">rhs</span> remain valid, but are now associated with <span class="tt">*this</span>. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> is left empty after the move. </dd></dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a637ade02c746aa670b87518e729b5055" name="a637ade02c746aa670b87518e729b5055"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a637ade02c746aa670b87518e729b5055">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#acb1d79698126a12981da7bfc9d17d681">compute_shader</a> &amp; tr::compute_shader::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#acb1d79698126a12981da7bfc9d17d681">compute_shader</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compute shaders are not copyable. </p>
+
+</div>
+</div>
+<a id="a127c73c25954df78ef350e30c0876de7" name="a127c73c25954df78ef350e30c0876de7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a127c73c25954df78ef350e30c0876de7">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#acb1d79698126a12981da7bfc9d17d681">compute_shader</a> &amp; tr::compute_shader::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#acb1d79698126a12981da7bfc9d17d681">compute_shader</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Destroys the currently held compute shader and replaces it with one moved from another <span class="tt"><a class="el" href="classtr_1_1compute__shader.html" title="Object representing a compute shader program.">tr::compute_shader</a></span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Compute shader to move from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Invalidation</dt><dd></dd></dl>
+<p>All bindings previously associated with <span class="tt">*this</span> are invalidated.</p>
+<p>All bindings previously associated with <span class="tt">rhs</span> remain valid, but are now associated with <span class="tt">*this</span>. </p><dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> is left empty after the move. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
 
 </div>
 </div>

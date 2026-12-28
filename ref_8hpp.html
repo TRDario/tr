@@ -126,17 +126,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ref_8hpp.html'
 </div><!--header-->
 <div class="contents">
 
-<p>Provides <span class="tt"><a class="el" href="classtr_1_1ref.html" title="Alternative reference wrapper.">tr::ref</a></span>.  
+<p>Provides <span class="tt"><a class="el" href="classtr_1_1ref.html" title="std::reference_wrapper alternative.">tr::ref</a></span>.  
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Provides <span class="tt"><a class="el" href="classtr_1_1ref.html" title="Alternative reference wrapper.">tr::ref</a></span>. </p>
+<div class="textblock"><p>Provides <span class="tt"><a class="el" href="classtr_1_1ref.html" title="std::reference_wrapper alternative.">tr::ref</a></span>. </p>
 </div>
 <p><a href="ref_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:tr_3A_3Aref_3C_20Value_20_3E" id="r_tr_3A_3Aref_3C_20Value_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1ref.html">tr::ref&lt; Value &gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alternative reference wrapper.  <a href="classtr_1_1ref.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">std::reference_wrapper</span> alternative.  <a href="classtr_1_1ref.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -145,10 +145,12 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr id="func-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Overloaded operators</div></td></tr>
-<tr class="memitem:a0e523e39c387e34d61a52abf81a74d70" id="r_a0e523e39c387e34d61a52abf81a74d70"><td class="memTemplParams" colspan="2">template&lt;typename Value&gt; </td></tr>
-<tr class="memitem:a0e523e39c387e34d61a52abf81a74d70 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a0e523e39c387e34d61a52abf81a74d70">tr::operator==</a> (const <a class="el" href="classtr_1_1ref.html">ref</a>&lt; Value &gt; &amp;lhs, const Value &amp;rhs) noexcept</td></tr>
-<tr class="memdesc:a0e523e39c387e34d61a52abf81a74d70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares whether two references point to the same object.  <br /></td></tr>
+<tr class="memitem:ga72e807290ebf7d1c13bb785fa07739d1" id="r_ga72e807290ebf7d1c13bb785fa07739d1"><td class="memTemplParams" colspan="2">template&lt;typename Value&gt; </td></tr>
+<tr class="memitem:ga72e807290ebf7d1c13bb785fa07739d1 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__ref.html#ga72e807290ebf7d1c13bb785fa07739d1">tr::operator==</a> (<a class="el" href="classtr_1_1ref.html">ref</a>&lt; Value &gt; lhs, std::type_identity_t&lt; <a class="el" href="classtr_1_1ref.html">ref</a>&lt; Value &gt; &gt; rhs) noexcept</td></tr>
+<tr class="memdesc:ga72e807290ebf7d1c13bb785fa07739d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether two references point to the same object.  <br /></td></tr>
+<tr class="memitem:gaffda2dd11fc5adc3d7e9a82c9888a430" id="r_gaffda2dd11fc5adc3d7e9a82c9888a430"><td class="memTemplParams" colspan="2">template&lt;typename Value&gt; </td></tr>
+<tr class="memitem:gaffda2dd11fc5adc3d7e9a82c9888a430 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group__ref.html#gaffda2dd11fc5adc3d7e9a82c9888a430">tr::operator==</a> (<a class="el" href="classtr_1_1ref.html">ref</a>&lt; Value &gt; lhs, const std::type_identity_t&lt; Value &gt; &amp;rhs) noexcept</td></tr>
+<tr class="memdesc:gaffda2dd11fc5adc3d7e9a82c9888a430"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether two references point to the same object.  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

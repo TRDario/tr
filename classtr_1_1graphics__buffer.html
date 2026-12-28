@@ -7,7 +7,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=11" />
   <meta name="generator" content="Doxygen 1.18.0" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>tr: tr::graphics_buffer Class Reference</title>
+  <title>tr: tr::graphics_buffer&lt; Element &gt; Class Template Reference</title>
   <link href="tabs.css" rel="stylesheet" type="text/css" />
   <script type="text/javascript" src="jquery.js"></script>
   <script type="text/javascript" src="dynsections.js"></script>
@@ -122,320 +122,476 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1gra
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::graphics_buffer Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::graphics_buffer&lt; Element &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__graphics.html">Graphics</a> &raquo; <a class="el" href="group__buffer.html">Buffers</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Base class for buffers living on a graphics context.  
+<p>Object managing a typed buffer on the graphics device.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Base class for buffers living on a graphics context. </p>
-<dl class="section note"><dt>Note</dt><dd><span class="tt"><a class="el" href="classtr_1_1graphics__buffer.html" title="Base class for buffers living on a graphics context.">tr::graphics_buffer</a></span> isn't intended to be directly instanced, it is merely documented because some buffers inherit methods from it.</dd></dl>
-<p>Every instance of <span class="tt"><a class="el" href="classtr_1_1graphics__buffer.html" title="Base class for buffers living on a graphics context.">tr::graphics_buffer</a></span> is associated with a graphics context and cannot outlive its parent context.</p>
-<p>Moved-from instances of <span class="tt"><a class="el" href="classtr_1_1graphics__buffer.html" title="Base class for buffers living on a graphics context.">tr::graphics_buffer</a></span> are left in a special 'invalid' state. Invalid <span class="tt"><a class="el" href="classtr_1_1graphics__buffer.html" title="Base class for buffers living on a graphics context.">tr::graphics_buffer</a></span> instances may not be interacted with besides moving a new value into them and checking for validity using <span class="tt"><a class="el" href="#ab3a7924563ab5b21ec88e5004dd17d6a" title="Gets whether the buffer is in a valid state.">valid()</a></span>. </p>
-</div><div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Inheritance diagram for tr::graphics_buffer:</div>
-<div id="dynsection-0-summary" class="dynsummary">
-</div>
-<div id="dynsection-0-content" class="dyncontent hidden">
- <div class="center">
-  <img src="classtr_1_1graphics__buffer.png" usemap="#tr_3A_3Agraphics_5Fbuffer_map" alt=""/>
-  <map id="tr_3A_3Agraphics_5Fbuffer_map" name="tr_3A_3Agraphics_5Fbuffer_map">
-<area href="classtr_1_1dynamic__index__buffer.html" title="Dynamic index buffer." alt="tr::dynamic_index_buffer" shape="rect" coords="0,56,258,80"/>
-<area href="classtr_1_1static__index__buffer.html" title="Static, immutable index buffer." alt="tr::static_index_buffer" shape="rect" coords="268,56,526,80"/>
-<area href="classtr_1_1untyped__dynamic__vertex__buffer.html" title="Untyped dynamic vertex buffer class." alt="tr::untyped_dynamic_vertex_buffer" shape="rect" coords="536,56,794,80"/>
-<area href="classtr_1_1untyped__shader__buffer.html" title="Untyped shader-accessible GPU buffer." alt="tr::untyped_shader_buffer" shape="rect" coords="938,56,1196,80"/>
-<area href="classtr_1_1untyped__static__vertex__buffer.html" title="Static, immutable untyped vertex buffer." alt="tr::untyped_static_vertex_buffer" shape="rect" coords="1340,56,1598,80"/>
-<area href="classtr_1_1untyped__uniform__buffer.html" title="Untyped shader uniform buffer." alt="tr::untyped_uniform_buffer" shape="rect" coords="1608,56,1866,80"/>
-<area href="classtr_1_1dynamic__vertex__buffer.html" title="Typed dynamic vertex buffer class." alt="tr::dynamic_vertex_buffer&lt; Element &gt;" shape="rect" coords="536,112,794,136"/>
-<area href="classtr_1_1shader__array.html" title="Typed shader-accessible GPU array." alt="tr::shader_array&lt; Element &gt;" shape="rect" coords="804,112,1062,136"/>
-<area href="classtr_1_1shader__buffer.html" title="Typed shader-accessible GPU buffer." alt="tr::shader_buffer&lt; Header, ArrayElement &gt;" shape="rect" coords="1072,112,1330,136"/>
-<area href="classtr_1_1static__vertex__buffer.html" title="Static, immutable typed vertex buffer." alt="tr::static_vertex_buffer&lt; Element &gt;" shape="rect" coords="1340,112,1598,136"/>
-<area href="classtr_1_1uniform__buffer.html" title="Typed shader uniform buffer." alt="tr::uniform_buffer&lt; Object &gt;" shape="rect" coords="1608,112,1866,136"/>
-  </map>
-</div></div>
-<table class="memberdecls">
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename Element&gt;<br />
+requires std::is_standard_layout_v&lt;Element&gt;<br />
+class tr::graphics_buffer&lt; Element &gt;</div><p>Object managing a typed buffer on the graphics device. </p>
+<p>Graphics buffers represent a memory allocation on the graphics device. Such allocations are primarily intended for use in graphical operations and do not model a standard container by default. When that is required, graphics buffers may be mapped to allow CPU-side access to their content. Empty buffers cannot be mapped, and only one map may be associated with a buffer at any time.</p>
+<p><span class="tt"><a class="el" href="classtr_1_1graphics__buffer.html" title="Object managing a typed buffer on the graphics device.">tr::graphics_buffer</a></span> is the typed version of <span class="tt"><a class="el" href="classtr_1_1basic__graphics__buffer.html" title="Object managing a buffer on the graphics device.">tr::basic_graphics_buffer</a></span>.</p>
+<p>Graphics buffers may be empty, i.e. in a state where they are not associated with a graphics device memory allocation. They remain mostly usable in this state, other than mapping.</p>
+<p><span class="tt"><a class="el" href="classtr_1_1graphics__buffer.html" title="Object managing a typed buffer on the graphics device.">tr::graphics_buffer</a></span> objects are associated with a graphics context and are not allowed to outlive their parent context. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Element</td><td>Type of the elements of the buffer. </td></tr>
+  </table>
+  </dd>
+</dl>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr id="pub-types-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Container traits</div></td></tr>
+<tr class="memitem:a4bb6c7c48361049aba7d689341dee35a" id="r_a4bb6c7c48361049aba7d689341dee35a"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a4bb6c7c48361049aba7d689341dee35a">element_type</a> = Element</td></tr>
+<tr class="memdesc:a4bb6c7c48361049aba7d689341dee35a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Element type used by the buffer.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
-<tr class="memitem:a23d4b85623be22559d9d05de8404502e" id="r_a23d4b85623be22559d9d05de8404502e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a23d4b85623be22559d9d05de8404502e">graphics_buffer</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, std::string_view label={}) noexcept</td></tr>
-<tr class="memdesc:a23d4b85623be22559d9d05de8404502e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an empty graphics buffer.  <br /></td></tr>
-<tr class="memitem:a1d51a30b92cee925f336974d0c484e6f" id="r_a1d51a30b92cee925f336974d0c484e6f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1d51a30b92cee925f336974d0c484e6f">graphics_buffer</a> (const graphics_buffer &amp;)=delete</td></tr>
-<tr class="memdesc:a1d51a30b92cee925f336974d0c484e6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Graphics buffers are not copyable.  <br /></td></tr>
-<tr class="memitem:a4e69c632c90f3cf91b20c428d2ed90a4" id="r_a4e69c632c90f3cf91b20c428d2ed90a4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4e69c632c90f3cf91b20c428d2ed90a4">graphics_buffer</a> (graphics_buffer &amp;&amp;rhs) noexcept=default</td></tr>
-<tr class="memdesc:a4e69c632c90f3cf91b20c428d2ed90a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves a graphics buffer.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Assignment operators</div></td></tr>
-<tr class="memitem:a98f35d3a06fc5ade101280dd5e73668b" id="r_a98f35d3a06fc5ade101280dd5e73668b"><td class="memItemLeft"><a class="el" href="#a23d4b85623be22559d9d05de8404502e">graphics_buffer</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a98f35d3a06fc5ade101280dd5e73668b">operator=</a> (const <a class="el" href="#a23d4b85623be22559d9d05de8404502e">graphics_buffer</a> &amp;)=delete</td></tr>
-<tr class="memdesc:a98f35d3a06fc5ade101280dd5e73668b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Graphics buffers are not copyable.  <br /></td></tr>
-<tr class="memitem:abb6d17d441363f277dbc5b634c433542" id="r_abb6d17d441363f277dbc5b634c433542"><td class="memItemLeft"><a class="el" href="#a23d4b85623be22559d9d05de8404502e">graphics_buffer</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#abb6d17d441363f277dbc5b634c433542">operator=</a> (<a class="el" href="#a23d4b85623be22559d9d05de8404502e">graphics_buffer</a> &amp;&amp;rhs) noexcept=default</td></tr>
-<tr class="memdesc:abb6d17d441363f277dbc5b634c433542"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves a graphics buffer.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Context</div></td></tr>
-<tr class="memitem:a2c5c352444ab4d10ed3add4a8cd03f9a" id="r_a2c5c352444ab4d10ed3add4a8cd03f9a"><td class="memItemLeft"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a2c5c352444ab4d10ed3add4a8cd03f9a">context</a> () const noexcept</td></tr>
-<tr class="memdesc:a2c5c352444ab4d10ed3add4a8cd03f9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a reference to the graphics context the buffer is on.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">State</div></td></tr>
-<tr class="memitem:ab3a7924563ab5b21ec88e5004dd17d6a" id="r_ab3a7924563ab5b21ec88e5004dd17d6a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab3a7924563ab5b21ec88e5004dd17d6a">valid</a> () const noexcept</td></tr>
-<tr class="memdesc:ab3a7924563ab5b21ec88e5004dd17d6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the buffer is in a valid state.  <br /></td></tr>
-<tr id="pub-methods-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Label</div></td></tr>
-<tr class="memitem:ada4364c0295af892b869f2be3ed62777" id="r_ada4364c0295af892b869f2be3ed62777"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ada4364c0295af892b869f2be3ed62777">label</a> () const</td></tr>
-<tr class="memdesc:ada4364c0295af892b869f2be3ed62777"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the label of the buffer.  <br /></td></tr>
-<tr class="memitem:ab5e025d8fb771727e580f881a1e65fac" id="r_ab5e025d8fb771727e580f881a1e65fac"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab5e025d8fb771727e580f881a1e65fac">set_label</a> (std::string_view label) noexcept</td></tr>
-<tr class="memdesc:ab5e025d8fb771727e580f881a1e65fac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the label of the buffer.  <br /></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Element access</div></td></tr>
+<tr class="memitem:a63825fb4b90163980df678d4284da1dc" id="r_a63825fb4b90163980df678d4284da1dc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a63825fb4b90163980df678d4284da1dc">operator graphics_buffer_view</a> () const noexcept</td></tr>
+<tr class="memdesc:a63825fb4b90163980df678d4284da1dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a view to the buffer.  <br /></td></tr>
+<tr class="memitem:aac2fa4dd2a68fd15a7e6982030d3e451" id="r_aac2fa4dd2a68fd15a7e6982030d3e451"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aac2fa4dd2a68fd15a7e6982030d3e451">operator sized_graphics_buffer_view</a> () const noexcept</td></tr>
+<tr class="memdesc:aac2fa4dd2a68fd15a7e6982030d3e451"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a sized view to the buffer.  <br /></td></tr>
+<tr class="memitem:a2bf0d355d7550870b2c8500a5a32c34c" id="r_a2bf0d355d7550870b2c8500a5a32c34c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2bf0d355d7550870b2c8500a5a32c34c">operator vertex_buffer_view</a> () const noexcept</td></tr>
+<tr class="memdesc:a2bf0d355d7550870b2c8500a5a32c34c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a vertex buffer view to the buffer.  <br /></td></tr>
+<tr class="memitem:aab2b2fdfba17132b74a72d064fa91395" id="r_aab2b2fdfba17132b74a72d064fa91395"><td class="memItemLeft">vertex_buffer_view&#160;</td><td class="memItemRight"><a class="el" href="#aab2b2fdfba17132b74a72d064fa91395">vertex_buffer_view</a> (<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> offset) const noexcept</td></tr>
+<tr class="memdesc:aab2b2fdfba17132b74a72d064fa91395"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a vertex buffer view to the buffer.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Modifiers</div></td></tr>
+<tr class="memitem:a704734b3ba5245c694871bee97128964" id="r_a704734b3ba5245c694871bee97128964"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a704734b3ba5245c694871bee97128964">allocate</a> (<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> size, <a class="el" href="group__buffer.html#gaf0f3bc735613b60e48e02e2be387e2cc">graphics_buffer_storage_attribute</a> attributes)</td></tr>
+<tr class="memdesc:a704734b3ba5245c694871bee97128964"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates a new storage for the buffer.  <br /></td></tr>
+<tr class="memitem:a03482320aaa7a42ed5b774a0961f27ad" id="r_a03482320aaa7a42ed5b774a0961f27ad"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a03482320aaa7a42ed5b774a0961f27ad">upload</a> (std::span&lt; const <a class="el" href="#a4bb6c7c48361049aba7d689341dee35a">element_type</a> &gt; data, <a class="el" href="group__buffer.html#gaf0f3bc735613b60e48e02e2be387e2cc">graphics_buffer_storage_attribute</a> attributes)</td></tr>
+<tr class="memdesc:a03482320aaa7a42ed5b774a0961f27ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates a new storage for the buffer and uploads initial data into it.  <br /></td></tr>
+<tr class="memitem:a59540dc80448d9d8eae8ff03d660e600" id="r_a59540dc80448d9d8eae8ff03d660e600"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a59540dc80448d9d8eae8ff03d660e600">invalidate</a> () noexcept</td></tr>
+<tr class="memdesc:a59540dc80448d9d8eae8ff03d660e600"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invalidates the data of the buffer when it is no longer needed.  <br /></td></tr>
+<tr class="memitem:a45b0203b07e99d76b2d73275a6af6129" id="r_a45b0203b07e99d76b2d73275a6af6129"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a45b0203b07e99d76b2d73275a6af6129">upload_region</a> (<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> offset, std::span&lt; const <a class="el" href="#a4bb6c7c48361049aba7d689341dee35a">element_type</a> &gt; data) noexcept</td></tr>
+<tr class="memdesc:a45b0203b07e99d76b2d73275a6af6129"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uploads data to a region of the buffer.  <br /></td></tr>
+<tr class="memitem:adb151d61a0c78fcc8c06d502aaf9fda9" id="r_adb151d61a0c78fcc8c06d502aaf9fda9"><td class="memItemLeft"><a class="el" href="classtr_1_1graphics__buffer__map.html">graphics_buffer_map</a>&lt; <a class="el" href="#a4bb6c7c48361049aba7d689341dee35a">element_type</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#adb151d61a0c78fcc8c06d502aaf9fda9">map</a> (<a class="el" href="group__buffer.html#gaa7dd9b3aa5786aad59f7ea79db5ed65b">graphics_buffer_map_attribute</a> attributes)</td></tr>
+<tr class="memdesc:adb151d61a0c78fcc8c06d502aaf9fda9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps the buffer to CPU memory.  <br /></td></tr>
+<tr class="memitem:a8fbf104f3e9f47dfc78bd06d219cb858" id="r_a8fbf104f3e9f47dfc78bd06d219cb858"><td class="memItemLeft"><a class="el" href="classtr_1_1graphics__buffer__map.html">graphics_buffer_map</a>&lt; <a class="el" href="#a4bb6c7c48361049aba7d689341dee35a">element_type</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8fbf104f3e9f47dfc78bd06d219cb858">map_region</a> (<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> offset, <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> size, <a class="el" href="group__buffer.html#gaa7dd9b3aa5786aad59f7ea79db5ed65b">graphics_buffer_map_attribute</a> attributes)</td></tr>
+<tr class="memdesc:a8fbf104f3e9f47dfc78bd06d219cb858"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps a region of the buffer to CPU memory.  <br /></td></tr>
+<tr class="memitem:aa33bbbdeb9decce710f4b2ba0fd0c517" id="r_aa33bbbdeb9decce710f4b2ba0fd0c517"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa33bbbdeb9decce710f4b2ba0fd0c517">set_label</a> (std::string_view label) noexcept</td></tr>
+<tr class="memdesc:aa33bbbdeb9decce710f4b2ba0fd0c517"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the label of the buffer.  <br /></td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
+<tr class="memitem:a4713161bfb414c361c60ed4e0934bf66" id="r_a4713161bfb414c361c60ed4e0934bf66"><td class="memItemLeft"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a4713161bfb414c361c60ed4e0934bf66">context</a> () const noexcept</td></tr>
+<tr class="memdesc:a4713161bfb414c361c60ed4e0934bf66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the graphics context the buffer is on.  <br /></td></tr>
+<tr class="memitem:a1ba4d30ef04da1e51aa810599c4d8f06" id="r_a1ba4d30ef04da1e51aa810599c4d8f06"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1ba4d30ef04da1e51aa810599c4d8f06">empty</a> () const noexcept</td></tr>
+<tr class="memdesc:a1ba4d30ef04da1e51aa810599c4d8f06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the buffer is empty.  <br /></td></tr>
+<tr class="memitem:ada7ea8bc0fd779b73ade4a4eb03d7dc0" id="r_ada7ea8bc0fd779b73ade4a4eb03d7dc0"><td class="memItemLeft"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="#ada7ea8bc0fd779b73ade4a4eb03d7dc0">size</a> () const noexcept</td></tr>
+<tr class="memdesc:ada7ea8bc0fd779b73ade4a4eb03d7dc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of elements in the buffer.  <br /></td></tr>
+<tr class="memitem:adc532b0ccadf128552bdd602ac0e2261" id="r_adc532b0ccadf128552bdd602ac0e2261"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adc532b0ccadf128552bdd602ac0e2261">mapped</a> () const noexcept</td></tr>
+<tr class="memdesc:adc532b0ccadf128552bdd602ac0e2261"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the buffer is mapped.  <br /></td></tr>
+<tr class="memitem:a4ad08ac77f20e50536098f20088c50b6" id="r_a4ad08ac77f20e50536098f20088c50b6"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a4ad08ac77f20e50536098f20088c50b6">label</a> () const</td></tr>
+<tr class="memdesc:a4ad08ac77f20e50536098f20088c50b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the label of the buffer.  <br /></td></tr>
 </table>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a23d4b85623be22559d9d05de8404502e" name="a23d4b85623be22559d9d05de8404502e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a23d4b85623be22559d9d05de8404502e">&#9670;&#160;</a></span>graphics_buffer() <span class="overload">[1/3]</span></h2>
+<a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
+<a id="a4bb6c7c48361049aba7d689341dee35a" name="a4bb6c7c48361049aba7d689341dee35a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bb6c7c48361049aba7d689341dee35a">&#9670;&#160;</a></span>element_type</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">tr::graphics_buffer::graphics_buffer </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>context</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>label</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+          <td class="memname">using <a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::element_type = Element</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel explicit">explicit</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p>Constructs an empty graphics buffer. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">context</td><td>Graphics context to create the buffer on. </td></tr>
-    <tr><td class="paramname">label</td><td>Label of the buffer. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a1d51a30b92cee925f336974d0c484e6f" name="a1d51a30b92cee925f336974d0c484e6f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1d51a30b92cee925f336974d0c484e6f">&#9670;&#160;</a></span>graphics_buffer() <span class="overload">[2/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">tr::graphics_buffer::graphics_buffer </td>
-          <td>(</td>
-          <td class="paramtype">const graphics_buffer &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Graphics buffers are not copyable. </p>
-
-</div>
-</div>
-<a id="a4e69c632c90f3cf91b20c428d2ed90a4" name="a4e69c632c90f3cf91b20c428d2ed90a4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4e69c632c90f3cf91b20c428d2ed90a4">&#9670;&#160;</a></span>graphics_buffer() <span class="overload">[3/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">tr::graphics_buffer::graphics_buffer </td>
-          <td>(</td>
-          <td class="paramtype">graphics_buffer &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Moves a graphics buffer. </p>
-<p><span class="tt">rhs</span> is left in an invalid state after the move as per the class description. </p><dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">rhs</td><td>Graphics buffer to move. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Element type used by the buffer. </p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a98f35d3a06fc5ade101280dd5e73668b" name="a98f35d3a06fc5ade101280dd5e73668b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a98f35d3a06fc5ade101280dd5e73668b">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+<a id="a63825fb4b90163980df678d4284da1dc" name="a63825fb4b90163980df678d4284da1dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63825fb4b90163980df678d4284da1dc">&#9670;&#160;</a></span>operator graphics_buffer_view()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a23d4b85623be22559d9d05de8404502e">graphics_buffer</a> &amp; tr::graphics_buffer::operator= </td>
+          <td class="memname"><a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::operator <a class="el" href="classtr_1_1graphics__buffer__view.html">graphics_buffer_view</a> </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="#a23d4b85623be22559d9d05de8404502e">graphics_buffer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Graphics buffers are not copyable. </p>
+<p>Returns a view to the buffer. </p>
+<dl class="section return"><dt>Returns</dt><dd>View to the buffer. </dd></dl>
 
 </div>
 </div>
-<a id="abb6d17d441363f277dbc5b634c433542" name="abb6d17d441363f277dbc5b634c433542"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abb6d17d441363f277dbc5b634c433542">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+<a id="aac2fa4dd2a68fd15a7e6982030d3e451" name="aac2fa4dd2a68fd15a7e6982030d3e451"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac2fa4dd2a68fd15a7e6982030d3e451">&#9670;&#160;</a></span>operator sized_graphics_buffer_view()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a23d4b85623be22559d9d05de8404502e">graphics_buffer</a> &amp; tr::graphics_buffer::operator= </td>
+          <td class="memname"><a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::operator <a class="el" href="classtr_1_1sized__graphics__buffer__view.html">sized_graphics_buffer_view</a> </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a23d4b85623be22559d9d05de8404502e">graphics_buffer</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
-          <td></td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Moves a graphics buffer. </p>
-<p><span class="tt">rhs</span> is left in an invalid state after the move as per the class description. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Returns a sized view to the buffer. </p>
+<dl class="section return"><dt>Returns</dt><dd>Sized view to the buffer. </dd></dl>
+
+</div>
+</div>
+<a id="a2bf0d355d7550870b2c8500a5a32c34c" name="a2bf0d355d7550870b2c8500a5a32c34c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bf0d355d7550870b2c8500a5a32c34c">&#9670;&#160;</a></span>operator vertex_buffer_view()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::operator <a class="el" href="#aab2b2fdfba17132b74a72d064fa91395">vertex_buffer_view</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a vertex buffer view to the buffer. </p>
+<dl class="section return"><dt>Returns</dt><dd>Vertex buffer view to the buffer. </dd></dl>
+
+</div>
+</div>
+<a id="aab2b2fdfba17132b74a72d064fa91395" name="aab2b2fdfba17132b74a72d064fa91395"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab2b2fdfba17132b74a72d064fa91395">&#9670;&#160;</a></span>vertex_buffer_view()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">vertex_buffer_view <a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::vertex_buffer_view </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a vertex buffer view to the buffer. </p>
+<dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">rhs</td><td>Graphics buffer to move. </td></tr>
+    <tr><td class="paramname">offset</td><td>Starting offset within the buffer. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">offset</span> must be within the bounds of the buffer. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Vertex buffer view to the buffer. </dd></dl>
 
 </div>
 </div>
-<a id="a2c5c352444ab4d10ed3add4a8cd03f9a" name="a2c5c352444ab4d10ed3add4a8cd03f9a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2c5c352444ab4d10ed3add4a8cd03f9a">&#9670;&#160;</a></span>context()</h2>
+<a id="a704734b3ba5245c694871bee97128964" name="a704734b3ba5245c694871bee97128964"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a704734b3ba5245c694871bee97128964">&#9670;&#160;</a></span>allocate()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp; tr::graphics_buffer::context </td>
+          <td class="memname">void <a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::allocate </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
+          <td class="paramtype"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a></td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__buffer.html#gaf0f3bc735613b60e48e02e2be387e2cc">graphics_buffer_storage_attribute</a></td>          <td class="paramname"><span class="paramname"><em>attributes</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets a reference to the graphics context the buffer is on. </p>
-<dl class="section return"><dt>Returns</dt><dd>Reference to the graphics context the buffer is on. </dd></dl>
+<p>Allocates a new storage for the buffer. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>Size of the buffer. </td></tr>
+    <tr><td class="paramname">attributes</td><td>Attributes of the buffer storage. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The buffer must not be mapped. </dd></dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
-<a id="ab3a7924563ab5b21ec88e5004dd17d6a" name="ab3a7924563ab5b21ec88e5004dd17d6a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab3a7924563ab5b21ec88e5004dd17d6a">&#9670;&#160;</a></span>valid()</h2>
+<a id="a03482320aaa7a42ed5b774a0961f27ad" name="a03482320aaa7a42ed5b774a0961f27ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03482320aaa7a42ed5b774a0961f27ad">&#9670;&#160;</a></span>upload()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool tr::graphics_buffer::valid </td>
+          <td class="memname">void <a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::upload </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="#a4bb6c7c48361049aba7d689341dee35a">element_type</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__buffer.html#gaf0f3bc735613b60e48e02e2be387e2cc">graphics_buffer_storage_attribute</a></td>          <td class="paramname"><span class="paramname"><em>attributes</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets whether the buffer is in a valid state. </p>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the buffer is in a valid state, <span class="tt">false</span> if it is in an invalid state. </dd></dl>
+<p>Allocates a new storage for the buffer and uploads initial data into it. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>Data to upload into the buffer. </td></tr>
+    <tr><td class="paramname">attributes</td><td>Attributes of the buffer storage. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The buffer must not be mapped. </dd></dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
-<a id="ada4364c0295af892b869f2be3ed62777" name="ada4364c0295af892b869f2be3ed62777"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ada4364c0295af892b869f2be3ed62777">&#9670;&#160;</a></span>label()</h2>
+<a id="a59540dc80448d9d8eae8ff03d660e600" name="a59540dc80448d9d8eae8ff03d660e600"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59540dc80448d9d8eae8ff03d660e600">&#9670;&#160;</a></span>invalidate()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::string tr::graphics_buffer::label </td>
+          <td class="memname">void <a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::invalidate </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
+          <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the label of the buffer. </p>
-<dl class="section return"><dt>Returns</dt><dd>Label of the buffer, or "&lt;unnamed&gt;". </dd></dl>
+<p>Invalidates the data of the buffer when it is no longer needed. </p>
+<p>This may allow the graphics driver to optimize for performance by allocating a fresh block of memory for the buffer. This does not invalidate any views or bindings. </p><dl class="section pre"><dt>Precondition</dt><dd>The buffer must not be mapped. </dd></dl>
 
 </div>
 </div>
-<a id="ab5e025d8fb771727e580f881a1e65fac" name="ab5e025d8fb771727e580f881a1e65fac"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab5e025d8fb771727e580f881a1e65fac">&#9670;&#160;</a></span>set_label()</h2>
+<a id="a45b0203b07e99d76b2d73275a6af6129" name="a45b0203b07e99d76b2d73275a6af6129"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45b0203b07e99d76b2d73275a6af6129">&#9670;&#160;</a></span>upload_region()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void tr::graphics_buffer::set_label </td>
+          <td class="memname">void <a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::upload_region </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="#a4bb6c7c48361049aba7d689341dee35a">element_type</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Uploads data to a region of the buffer. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">offset</td><td>Starting offset within the buffer. </td></tr>
+    <tr><td class="paramname">data</td><td>Data to upload into the buffer. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The entire region from <span class="tt">offset</span> to <span class="tt">offset + data.size()</span> must be within the bounds of the buffer.</dd></dl>
+<p>The buffer must not be mapped. </p>
+
+</div>
+</div>
+<a id="adb151d61a0c78fcc8c06d502aaf9fda9" name="adb151d61a0c78fcc8c06d502aaf9fda9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb151d61a0c78fcc8c06d502aaf9fda9">&#9670;&#160;</a></span>map()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtr_1_1graphics__buffer__map.html">graphics_buffer_map</a>&lt; <a class="el" href="#a4bb6c7c48361049aba7d689341dee35a">element_type</a> &gt; <a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::map </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__buffer.html#gaa7dd9b3aa5786aad59f7ea79db5ed65b">graphics_buffer_map_attribute</a></td>          <td class="paramname"><span class="paramname"><em>attributes</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Maps the buffer to CPU memory. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">attributes</td><td>Attributes of the map. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The buffer must not be empty.</dd></dl>
+<p>The buffer must not already be mapped.</p>
+<p><span class="tt">attributes</span> must be compatible with the storage attributes of the buffer. </p><dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Map of the buffer in CPU memory. </dd></dl>
+
+</div>
+</div>
+<a id="a8fbf104f3e9f47dfc78bd06d219cb858" name="a8fbf104f3e9f47dfc78bd06d219cb858"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fbf104f3e9f47dfc78bd06d219cb858">&#9670;&#160;</a></span>map_region()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtr_1_1graphics__buffer__map.html">graphics_buffer_map</a>&lt; <a class="el" href="#a4bb6c7c48361049aba7d689341dee35a">element_type</a> &gt; <a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::map_region </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a></td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__buffer.html#gaa7dd9b3aa5786aad59f7ea79db5ed65b">graphics_buffer_map_attribute</a></td>          <td class="paramname"><span class="paramname"><em>attributes</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Maps a region of the buffer to CPU memory. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">offset</td><td>Offset to the beginning of the mapped region. </td></tr>
+    <tr><td class="paramname">attributes</td><td>Attributes of the map. </td></tr>
+    <tr><td class="paramname">size</td><td>Size of the mapped region. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The buffer must not be empty.</dd></dl>
+<p><span class="tt">size</span> must be greater than 0 and the entire region from <span class="tt">offset</span> to <span class="tt">offset + size</span> must be within the bounds of the buffer.</p>
+<p>The buffer must not already be mapped.</p>
+<p><span class="tt">attributes</span> must be compatible with the storage attributes of the buffer. </p><dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Map of a region of the buffer in CPU memory. </dd></dl>
+
+</div>
+</div>
+<a id="aa33bbbdeb9decce710f4b2ba0fd0c517" name="aa33bbbdeb9decce710f4b2ba0fd0c517"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa33bbbdeb9decce710f4b2ba0fd0c517">&#9670;&#160;</a></span>set_label()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::set_label </td>
           <td>(</td>
           <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>label</em></span></td><td>)</td>
           <td></td>
@@ -443,7 +599,7 @@ Public Member Functions</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -455,6 +611,157 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a4713161bfb414c361c60ed4e0934bf66" name="a4713161bfb414c361c60ed4e0934bf66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4713161bfb414c361c60ed4e0934bf66">&#9670;&#160;</a></span>context()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp; <a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::context </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a reference to the graphics context the buffer is on. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the graphics context the buffer is on. </dd></dl>
+
+</div>
+</div>
+<a id="a1ba4d30ef04da1e51aa810599c4d8f06" name="a1ba4d30ef04da1e51aa810599c4d8f06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ba4d30ef04da1e51aa810599c4d8f06">&#9670;&#160;</a></span>empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::empty </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks whether the buffer is empty. </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the buffer is empty, <span class="tt">false</span> otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="ada7ea8bc0fd779b73ade4a4eb03d7dc0" name="ada7ea8bc0fd779b73ade4a4eb03d7dc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada7ea8bc0fd779b73ade4a4eb03d7dc0">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::size </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the number of elements in the buffer. </p>
+<dl class="section return"><dt>Returns</dt><dd>Number of elements in the buffer. </dd></dl>
+
+</div>
+</div>
+<a id="adc532b0ccadf128552bdd602ac0e2261" name="adc532b0ccadf128552bdd602ac0e2261"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc532b0ccadf128552bdd602ac0e2261">&#9670;&#160;</a></span>mapped()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::mapped </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks whether the buffer is mapped. </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the buffer is mapped, <span class="tt">false</span> otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a4ad08ac77f20e50536098f20088c50b6" name="a4ad08ac77f20e50536098f20088c50b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ad08ac77f20e50536098f20088c50b6">&#9670;&#160;</a></span>label()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Element&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string <a class="el" href="classtr_1_1graphics__buffer.html">tr::graphics_buffer</a>&lt; Element &gt;::label </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the label of the buffer. </p>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Label of the buffer, or "&lt;unnamed&gt;". </dd></dl>
 
 </div>
 </div>

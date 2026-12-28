@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1utf
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::utf8::indexed_iterator Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::utf8::indexed_iterator Class Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__utf8.html">UTF-8</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -143,7 +143,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1utf
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:a1f68e38d8c80edcf625dd39808698948" id="r_a1f68e38d8c80edcf625dd39808698948"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a1f68e38d8c80edcf625dd39808698948">value_type</a> = <a class="el" href="namespacetr.html#aeffe1b14b7778ab5180bec7c14f372b9">codepoint</a></td></tr>
+<tr id="pub-types-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Iterator traits</div></td></tr>
+<tr class="memitem:a1f68e38d8c80edcf625dd39808698948" id="r_a1f68e38d8c80edcf625dd39808698948"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a1f68e38d8c80edcf625dd39808698948">value_type</a> = <a class="el" href="group__utf8.html#gaeffe1b14b7778ab5180bec7c14f372b9">codepoint</a></td></tr>
 <tr class="memdesc:a1f68e38d8c80edcf625dd39808698948"><td class="mdescLeft">&#160;</td><td class="mdescRight">Value type used by the iterator.  <br /></td></tr>
 <tr class="memitem:aa8351684fba9dab4d6339ca34142bc6d" id="r_aa8351684fba9dab4d6339ca34142bc6d"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#aa8351684fba9dab4d6339ca34142bc6d">difference_type</a> = <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a0cfca98bbeed1e31ae9ef0344fb39389">ssize</a></td></tr>
 <tr class="memdesc:aa8351684fba9dab4d6339ca34142bc6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Difference type used by the iterator.  <br /></td></tr>
@@ -154,31 +155,35 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:a1524c40d0dfb1b1a6b9be41be7269dea" id="r_a1524c40d0dfb1b1a6b9be41be7269dea"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a1524c40d0dfb1b1a6b9be41be7269dea">indexed_iterator</a> () noexcept=default</td></tr>
-<tr class="memdesc:a1524c40d0dfb1b1a6b9be41be7269dea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default-constructs an indexed codepoint iterator.  <br /></td></tr>
+<tr class="memdesc:a1524c40d0dfb1b1a6b9be41be7269dea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a singular indexed codepoint iterator.  <br /></td></tr>
 <tr class="memitem:a52dd2c12e7453f7ac5438be9a8298fc4" id="r_a52dd2c12e7453f7ac5438be9a8298fc4"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a52dd2c12e7453f7ac5438be9a8298fc4">indexed_iterator</a> (const char *ptr, <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a0cfca98bbeed1e31ae9ef0344fb39389">ssize</a> index) noexcept</td></tr>
 <tr class="memdesc:a52dd2c12e7453f7ac5438be9a8298fc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an indexed codepoint iterator.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Conversion operators</div></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Element access</div></td></tr>
 <tr class="memitem:ac685a2c4cdc8f470461be4419c87c9e3" id="r_ac685a2c4cdc8f470461be4419c87c9e3"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#ac685a2c4cdc8f470461be4419c87c9e3">operator iterator</a> () const noexcept</td></tr>
 <tr class="memdesc:ac685a2c4cdc8f470461be4419c87c9e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the operator to an unindexed codepoint iterator.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Other operators</div></td></tr>
-<tr class="memitem:a9d87727471f3774343193fc4eaa08eef" id="r_a9d87727471f3774343193fc4eaa08eef"><td class="memItemLeft">constexpr <a class="el" href="namespacetr.html#aeffe1b14b7778ab5180bec7c14f372b9">codepoint</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9d87727471f3774343193fc4eaa08eef">operator*</a> () const noexcept</td></tr>
+<tr class="memitem:a3d722457dbf6ea7aa77a92199290f263" id="r_a3d722457dbf6ea7aa77a92199290f263"><td class="memItemLeft">constexpr const char *&#160;</td><td class="memItemRight"><a class="el" href="#a3d722457dbf6ea7aa77a92199290f263">base</a> () const noexcept</td></tr>
+<tr class="memdesc:a3d722457dbf6ea7aa77a92199290f263"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a const char pointer to the beginning of the iterator's UTF-8 character.  <br /></td></tr>
+<tr class="memitem:a09be138e9d6a620668ff5a4b97f4df8c" id="r_a09be138e9d6a620668ff5a4b97f4df8c"><td class="memItemLeft">constexpr <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a0cfca98bbeed1e31ae9ef0344fb39389">ssize</a>&#160;</td><td class="memItemRight"><a class="el" href="#a09be138e9d6a620668ff5a4b97f4df8c">index</a> () const noexcept</td></tr>
+<tr class="memdesc:a09be138e9d6a620668ff5a4b97f4df8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the index of the iterator.  <br /></td></tr>
+<tr class="memitem:aec41afd62c20aa017c2ebaed29351d9a" id="r_aec41afd62c20aa017c2ebaed29351d9a"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1iterator__interface.html#aec41afd62c20aa017c2ebaed29351d9a">operator-&gt;</a> () const noexcept(noexcept(*base()))</td></tr>
+<tr class="memdesc:aec41afd62c20aa017c2ebaed29351d9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized pointer dereferencing operator.  <br /></td></tr>
+<tr class="memitem:a41b475644dedff39f9a727a63a230d27" id="r_a41b475644dedff39f9a727a63a230d27"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1iterator__interface.html#a41b475644dedff39f9a727a63a230d27">operator[]</a> (Difference diff) const noexcept(noexcept(*(base()+diff)))</td></tr>
+<tr class="memdesc:a41b475644dedff39f9a727a63a230d27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized subscripting operator.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
+Operators</h2></td></tr>
+<tr class="memitem:a9d87727471f3774343193fc4eaa08eef" id="r_a9d87727471f3774343193fc4eaa08eef"><td class="memItemLeft">constexpr <a class="el" href="group__utf8.html#gaeffe1b14b7778ab5180bec7c14f372b9">codepoint</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9d87727471f3774343193fc4eaa08eef">operator*</a> () const noexcept</td></tr>
 <tr class="memdesc:a9d87727471f3774343193fc4eaa08eef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dereferences the iterator.  <br /></td></tr>
 <tr class="memitem:a4422493544d3337ba6820fdeb071b070" id="r_a4422493544d3337ba6820fdeb071b070"><td class="memItemLeft">constexpr <a class="el" href="#a1524c40d0dfb1b1a6b9be41be7269dea">indexed_iterator</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a4422493544d3337ba6820fdeb071b070">operator++</a> () noexcept</td></tr>
 <tr class="memdesc:a4422493544d3337ba6820fdeb071b070"><td class="mdescLeft">&#160;</td><td class="mdescRight">Increments the iterator.  <br /></td></tr>
 <tr class="memitem:a15bd652d034fa2dd266f2008056171df" id="r_a15bd652d034fa2dd266f2008056171df"><td class="memItemLeft">constexpr <a class="el" href="#a1524c40d0dfb1b1a6b9be41be7269dea">indexed_iterator</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a15bd652d034fa2dd266f2008056171df">operator--</a> () noexcept</td></tr>
 <tr class="memdesc:a15bd652d034fa2dd266f2008056171df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decrements the iterator.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Unwrapping</div></td></tr>
-<tr class="memitem:a3d722457dbf6ea7aa77a92199290f263" id="r_a3d722457dbf6ea7aa77a92199290f263"><td class="memItemLeft">constexpr const char *&#160;</td><td class="memItemRight"><a class="el" href="#a3d722457dbf6ea7aa77a92199290f263">base</a> () const noexcept</td></tr>
-<tr class="memdesc:a3d722457dbf6ea7aa77a92199290f263"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a const char pointer to the beginning of the iterator's UTF-8 character.  <br /></td></tr>
-<tr class="memitem:a09be138e9d6a620668ff5a4b97f4df8c" id="r_a09be138e9d6a620668ff5a4b97f4df8c"><td class="memItemLeft">constexpr <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a0cfca98bbeed1e31ae9ef0344fb39389">ssize</a>&#160;</td><td class="memItemRight"><a class="el" href="#a09be138e9d6a620668ff5a4b97f4df8c">index</a> () const noexcept</td></tr>
-<tr class="memdesc:a09be138e9d6a620668ff5a4b97f4df8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the index of the iterator.  <br /></td></tr>
-<tr class="inherit_header pub_methods_classtr_1_1iterator__interface"><td colspan="2" class="dyn-inherit"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classtr_1_1iterator__interface.html">tr::iterator_interface&lt; indexed_iterator &gt;</a></td></tr>
-<tr class="memitem:aec41afd62c20aa017c2ebaed29351d9a inherit pub_methods_classtr_1_1iterator__interface" id="r_aec41afd62c20aa017c2ebaed29351d9a"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1iterator__interface.html#aec41afd62c20aa017c2ebaed29351d9a">operator-&gt;</a> () const noexcept(noexcept(*base()))</td></tr>
-<tr class="memdesc:aec41afd62c20aa017c2ebaed29351d9a inherit pub_methods_classtr_1_1iterator__interface"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized pointer dereferencing operator.  <br /></td></tr>
-<tr class="memitem:a41b475644dedff39f9a727a63a230d27 inherit pub_methods_classtr_1_1iterator__interface" id="r_a41b475644dedff39f9a727a63a230d27"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1iterator__interface.html#a41b475644dedff39f9a727a63a230d27">operator[]</a> (Difference diff) const noexcept(noexcept(*(base()+diff)))</td></tr>
-<tr class="memdesc:a41b475644dedff39f9a727a63a230d27 inherit pub_methods_classtr_1_1iterator__interface"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized subscripting operator.  <br /></td></tr>
+<tr class="memitem:ab0fc2e656e9f4438733f713a42e2d336" id="r_ab0fc2e656e9f4438733f713a42e2d336"><td class="memItemLeft">constexpr friend auto&#160;</td><td class="memItemRight"><a class="el" href="#ab0fc2e656e9f4438733f713a42e2d336">operator&lt;=&gt;</a> (<a class="el" href="#a1524c40d0dfb1b1a6b9be41be7269dea">indexed_iterator</a> lhs, <a class="el" href="#a1524c40d0dfb1b1a6b9be41be7269dea">indexed_iterator</a> rhs) noexcept</td></tr>
+<tr class="memdesc:ab0fc2e656e9f4438733f713a42e2d336"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares iterators.  <br /></td></tr>
+<tr class="memitem:a4abd2065b7d848a1fdba2486b635bc49" id="r_a4abd2065b7d848a1fdba2486b635bc49"><td class="memItemLeft">constexpr friend bool&#160;</td><td class="memItemRight"><a class="el" href="#a4abd2065b7d848a1fdba2486b635bc49">operator==</a> (<a class="el" href="#a1524c40d0dfb1b1a6b9be41be7269dea">indexed_iterator</a> lhs, <a class="el" href="#a1524c40d0dfb1b1a6b9be41be7269dea">indexed_iterator</a> rhs) noexcept</td></tr>
+<tr class="memdesc:a4abd2065b7d848a1fdba2486b635bc49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks iterators for equality.  <br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a1f68e38d8c80edcf625dd39808698948" name="a1f68e38d8c80edcf625dd39808698948"></a>
@@ -188,7 +193,7 @@ Public Member Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#a1f68e38d8c80edcf625dd39808698948">tr::utf8::indexed_iterator::value_type</a> = <a class="el" href="namespacetr.html#aeffe1b14b7778ab5180bec7c14f372b9">codepoint</a></td>
+          <td class="memname">using <a class="el" href="#a1f68e38d8c80edcf625dd39808698948">tr::utf8::indexed_iterator::value_type</a> = <a class="el" href="group__utf8.html#gaeffe1b14b7778ab5180bec7c14f372b9">codepoint</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -269,7 +274,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Default-constructs an indexed codepoint iterator. </p>
+<p>Constructs a singular indexed codepoint iterator. </p>
 
 </div>
 </div>
@@ -312,34 +317,6 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="ac685a2c4cdc8f470461be4419c87c9e3" name="ac685a2c4cdc8f470461be4419c87c9e3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac685a2c4cdc8f470461be4419c87c9e3">&#9670;&#160;</a></span>operator iterator()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">tr::utf8::indexed_iterator::operator <a class="el" href="classtr_1_1utf8_1_1iterator.html">iterator</a> </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Converts the operator to an unindexed codepoint iterator. </p>
-<dl class="section return"><dt>Returns</dt><dd>Unindexed equivalent of <span class="tt">*this</span>. </dd></dl>
-
-</div>
-</div>
 <a id="a9d87727471f3774343193fc4eaa08eef" name="a9d87727471f3774343193fc4eaa08eef"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9d87727471f3774343193fc4eaa08eef">&#9670;&#160;</a></span>operator*()</h2>
 
@@ -350,7 +327,7 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacetr.html#aeffe1b14b7778ab5180bec7c14f372b9">codepoint</a> tr::utf8::indexed_iterator::operator* </td>
+          <td class="memname"><a class="el" href="group__utf8.html#gaeffe1b14b7778ab5180bec7c14f372b9">codepoint</a> tr::utf8::indexed_iterator::operator* </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -424,6 +401,34 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ac685a2c4cdc8f470461be4419c87c9e3" name="ac685a2c4cdc8f470461be4419c87c9e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac685a2c4cdc8f470461be4419c87c9e3">&#9670;&#160;</a></span>operator iterator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::utf8::indexed_iterator::operator <a class="el" href="classtr_1_1utf8_1_1iterator.html">iterator</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Converts the operator to an unindexed codepoint iterator. </p>
+<dl class="section return"><dt>Returns</dt><dd>Unindexed equivalent of <span class="tt">*this</span>. </dd></dl>
+
+</div>
+</div>
 <a id="a3d722457dbf6ea7aa77a92199290f263" name="a3d722457dbf6ea7aa77a92199290f263"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3d722457dbf6ea7aa77a92199290f263">&#9670;&#160;</a></span>base()</h2>
 
@@ -447,7 +452,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets a const char pointer to the beginning of the iterator's UTF-8 character. </p>
+<p>Returns a const char pointer to the beginning of the iterator's UTF-8 character. </p>
 <dl class="section return"><dt>Returns</dt><dd>Const char pointer to the beginning of the iterator's UTF-8 character. </dd></dl>
 
 </div>
@@ -475,8 +480,85 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the index of the iterator. </p>
+<p>Returns the index of the iterator. </p>
 <dl class="section return"><dt>Returns</dt><dd>Index of the iterator. </dd></dl>
+
+</div>
+</div>
+<a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="ab0fc2e656e9f4438733f713a42e2d336" name="ab0fc2e656e9f4438733f713a42e2d336"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0fc2e656e9f4438733f713a42e2d336">&#9670;&#160;</a></span>operator&lt;=&gt;</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend auto operator&lt;=&gt; </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a1524c40d0dfb1b1a6b9be41be7269dea">indexed_iterator</a></td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a1524c40d0dfb1b1a6b9be41be7269dea">indexed_iterator</a></td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compares iterators. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lhs,rhs</td><td>Iterators to compare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Ordering of the iterators. </dd></dl>
+
+</div>
+</div>
+<a id="a4abd2065b7d848a1fdba2486b635bc49" name="a4abd2065b7d848a1fdba2486b635bc49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4abd2065b7d848a1fdba2486b635bc49">&#9670;&#160;</a></span>operator==</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend bool operator== </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a1524c40d0dfb1b1a6b9be41be7269dea">indexed_iterator</a></td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a1524c40d0dfb1b1a6b9be41be7269dea">indexed_iterator</a></td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks iterators for equality. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lhs,rhs</td><td>Iterators to compare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the iterators point to the same codepoint, <span class="tt">false</span> otherwise. </dd></dl>
 
 </div>
 </div>

@@ -122,14 +122,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('concepttr_1_1u
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::utf8::output_string Concept Reference</div></div>
+  <div class="headertitle"><div class="title">tr::utf8::output_string Concept Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__utf8.html">UTF-8</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Supported output string type.  
+<p>Concept checking for a valid UTF-8 output string type.  
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Supported output string type. </p>
+<div class="textblock"><p>Concept checking for a valid UTF-8 output string type. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Target</td><td>Type to check for being a valid UTF-8 output string type. </td></tr>
+  </table>
+  </dd>
+</dl>
 </div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Target&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="concepttr_1_1utf8_1_1output__string.html">output_string</a> = <span class="keyword">requires</span>(Target&amp; str, Target::iterator it, <span class="keyword">const</span> std::array&lt;char, 4&gt;&amp; chars) {</div>
@@ -140,7 +146,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('concepttr_1_1u
 <div class="line">        str.erase(it, it + 4);</div>
 <div class="line">        str.pop_back();</div>
 <div class="line">    }</div>
-<div class="ttc" id="aconcepttr_1_1utf8_1_1output__string_html"><div class="ttname"><a href="concepttr_1_1utf8_1_1output__string.html">tr::utf8::output_string</a></div><div class="ttdoc">Supported output string type.</div><div class="ttdef"><b>Definition</b> utf8.hpp:31</div></div>
+<div class="ttc" id="aconcepttr_1_1utf8_1_1output__string_html"><div class="ttname"><a href="concepttr_1_1utf8_1_1output__string.html">tr::utf8::output_string</a></div><div class="ttdoc">Concept checking for a valid UTF-8 output string type.</div><div class="ttdef"><b>Definition</b> utf8.hpp:41</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

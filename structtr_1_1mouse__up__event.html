@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structtr_1_1mo
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::mouse_up_event Struct Reference</div></div>
+  <div class="headertitle"><div class="title">tr::mouse_up_event Struct Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__event.html">Events</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -133,17 +133,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structtr_1_1mo
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:a678a7527f845154fcc054855513b5a6e" id="r_a678a7527f845154fcc054855513b5a6e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a678a7527f845154fcc054855513b5a6e">mouse_up_event</a> (<a class="el" href="classtr_1_1event__view.html">event_view</a> event) noexcept</td></tr>
-<tr class="memdesc:a678a7527f845154fcc054855513b5a6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a generic event into a mouse up event.  <br /></td></tr>
+<tr class="memdesc:a678a7527f845154fcc054855513b5a6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a mouse up event from an event view.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a516547eacad16a95804f3f88caa57b2b" id="r_a516547eacad16a95804f3f88caa57b2b"><td class="memItemLeft"><a class="el" href="classtr_1_1window__view.html">window_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#a516547eacad16a95804f3f88caa57b2b">window</a></td></tr>
 <tr class="memdesc:a516547eacad16a95804f3f88caa57b2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">View to the window associated with the event.  <br /></td></tr>
-<tr class="memitem:adddef1253846bbdc24f404d0a6fef253" id="r_adddef1253846bbdc24f404d0a6fef253"><td class="memItemLeft"><a class="el" href="namespacetr.html#a4edd5ed4e6341a9436a505d8203fa820">mouse_button</a>&#160;</td><td class="memItemRight"><a class="el" href="#adddef1253846bbdc24f404d0a6fef253">button</a></td></tr>
+<tr class="memitem:adddef1253846bbdc24f404d0a6fef253" id="r_adddef1253846bbdc24f404d0a6fef253"><td class="memItemLeft"><a class="el" href="group__mouse.html#ga4edd5ed4e6341a9436a505d8203fa820">mouse_button</a>&#160;</td><td class="memItemRight"><a class="el" href="#adddef1253846bbdc24f404d0a6fef253">button</a></td></tr>
 <tr class="memdesc:adddef1253846bbdc24f404d0a6fef253"><td class="mdescLeft">&#160;</td><td class="mdescRight">Released mouse button.  <br /></td></tr>
-<tr class="memitem:a82cae01fe3c7ca9436c116df1172412c" id="r_a82cae01fe3c7ca9436c116df1172412c"><td class="memItemLeft">glm::vec2&#160;</td><td class="memItemRight"><a class="el" href="#a82cae01fe3c7ca9436c116df1172412c">pos</a></td></tr>
-<tr class="memdesc:a82cae01fe3c7ca9436c116df1172412c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Position of the mouse.  <br /></td></tr>
+<tr class="memitem:accf13a27d14748e933bb1a59b00e51ba" id="r_accf13a27d14748e933bb1a59b00e51ba"><td class="memItemLeft">glm::vec2&#160;</td><td class="memItemRight"><a class="el" href="#accf13a27d14748e933bb1a59b00e51ba">position</a></td></tr>
+<tr class="memdesc:accf13a27d14748e933bb1a59b00e51ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Position of the mouse in window units.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a678a7527f845154fcc054855513b5a6e" name="a678a7527f845154fcc054855513b5a6e"></a>
@@ -169,10 +170,10 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Converts a generic event into a mouse up event. </p>
+<p>Constructs a mouse up event from an event view. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">event</td><td>Event to convert. </td></tr>
+    <tr><td class="paramname">event</td><td>Event view to construct from. </td></tr>
   </table>
   </dd>
 </dl>
@@ -203,7 +204,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacetr.html#a4edd5ed4e6341a9436a505d8203fa820">mouse_button</a> tr::mouse_up_event::button</td>
+          <td class="memname"><a class="el" href="group__mouse.html#ga4edd5ed4e6341a9436a505d8203fa820">mouse_button</a> tr::mouse_up_event::button</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -212,19 +213,19 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a82cae01fe3c7ca9436c116df1172412c" name="a82cae01fe3c7ca9436c116df1172412c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a82cae01fe3c7ca9436c116df1172412c">&#9670;&#160;</a></span>pos</h2>
+<a id="accf13a27d14748e933bb1a59b00e51ba" name="accf13a27d14748e933bb1a59b00e51ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accf13a27d14748e933bb1a59b00e51ba">&#9670;&#160;</a></span>position</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">glm::vec2 tr::mouse_up_event::pos</td>
+          <td class="memname">glm::vec2 tr::mouse_up_event::position</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Position of the mouse. </p>
+<p>Position of the mouse in window units. </p>
 
 </div>
 </div>

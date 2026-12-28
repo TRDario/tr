@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1poi
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::pointer_iterator&lt; Iterator, Pointer &gt; Class Template Reference</div></div>
+  <div class="headertitle"><div class="title">tr::pointer_iterator&lt; Iterator, Pointer &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__meta.html">Metaprogramming</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -152,6 +152,7 @@ class tr::pointer_iterator&lt; Iterator, Pointer &gt;</div><p>CRTP base class th
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
+<tr id="pub-types-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Iterator traits</div></td></tr>
 <tr class="memitem:abedc7f78949eefd4f592c5c97a5537ba" id="r_abedc7f78949eefd4f592c5c97a5537ba"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#abedc7f78949eefd4f592c5c97a5537ba">difference_type</a> = std::pointer_traits&lt;Pointer&gt;::difference_type</td></tr>
 <tr class="memdesc:abedc7f78949eefd4f592c5c97a5537ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Difference type used by the iterator.  <br /></td></tr>
 <tr class="memitem:af81146c759eb8933c1eb8e8361c70110" id="r_af81146c759eb8933c1eb8e8361c70110"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#af81146c759eb8933c1eb8e8361c70110">value_type</a> = std::pointer_traits&lt;Pointer&gt;::element_type</td></tr>
@@ -167,10 +168,6 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a7e87b96ceac626792bad66c8bf564689" id="r_a7e87b96ceac626792bad66c8bf564689"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a> () noexcept=default</td></tr>
-<tr class="memdesc:a7e87b96ceac626792bad66c8bf564689"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default-constructs an iterator.  <br /></td></tr>
-<tr class="memitem:a7833c041ea942dd098f702e778513f33" id="r_a7833c041ea942dd098f702e778513f33"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a7833c041ea942dd098f702e778513f33">pointer_iterator</a> (Pointer base) noexcept</td></tr>
-<tr class="memdesc:a7833c041ea942dd098f702e778513f33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an iterator.  <br /></td></tr>
 <tr class="memitem:a06fba97edc4605f2c5066ae05f4c1e9e" id="r_a06fba97edc4605f2c5066ae05f4c1e9e"><td class="memItemLeft">constexpr <a class="el" href="#a3cdb18e417791febeb42b9e212091d9e">reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a06fba97edc4605f2c5066ae05f4c1e9e">operator*</a> () const noexcept</td></tr>
 <tr class="memdesc:a06fba97edc4605f2c5066ae05f4c1e9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dereferences the iterator.  <br /></td></tr>
 <tr class="memitem:af724aa9147051e88c5211810c82329ae" id="r_af724aa9147051e88c5211810c82329ae"><td class="memItemLeft">constexpr <a class="el" href="#af421db3098980120634fb66f55c5412d">pointer</a>&#160;</td><td class="memItemRight"><a class="el" href="#af724aa9147051e88c5211810c82329ae">operator-&gt;</a> () const noexcept</td></tr>
@@ -189,8 +186,28 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aa64d741f8f344363e14946ef1837f551"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances the iterator.  <br /></td></tr>
 <tr class="memitem:a2401b4f03ef12dfc4e056f1f4317820f" id="r_a2401b4f03ef12dfc4e056f1f4317820f"><td class="memItemLeft">constexpr Iterator &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a2401b4f03ef12dfc4e056f1f4317820f">operator-=</a> (<a class="el" href="#abedc7f78949eefd4f592c5c97a5537ba">difference_type</a> diff) noexcept</td></tr>
 <tr class="memdesc:a2401b4f03ef12dfc4e056f1f4317820f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtracts from the iterator.  <br /></td></tr>
-<tr class="memitem:a2b620f83a0b058af270a50d746954900" id="r_a2b620f83a0b058af270a50d746954900"><td class="memItemLeft">Pointer&#160;</td><td class="memItemRight"><a class="el" href="#a2b620f83a0b058af270a50d746954900">base</a> () const noexcept</td></tr>
-<tr class="memdesc:a2b620f83a0b058af270a50d746954900"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unwraps the iterator.  <br /></td></tr>
+<tr class="memitem:a43643acf580318c27b3b3e7f45c12976" id="r_a43643acf580318c27b3b3e7f45c12976"><td class="memItemLeft">constexpr Pointer&#160;</td><td class="memItemRight"><a class="el" href="#a43643acf580318c27b3b3e7f45c12976">base</a> () const noexcept</td></tr>
+<tr class="memdesc:a43643acf580318c27b3b3e7f45c12976"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unwraps the iterator.  <br /></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
+<tr class="memitem:a7e87b96ceac626792bad66c8bf564689" id="r_a7e87b96ceac626792bad66c8bf564689"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a> () noexcept=default</td></tr>
+<tr class="memdesc:a7e87b96ceac626792bad66c8bf564689"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a singular iterator.  <br /></td></tr>
+<tr class="memitem:a7833c041ea942dd098f702e778513f33" id="r_a7833c041ea942dd098f702e778513f33"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a7833c041ea942dd098f702e778513f33">pointer_iterator</a> (Pointer base) noexcept</td></tr>
+<tr class="memdesc:a7833c041ea942dd098f702e778513f33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an iterator.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a5ff176a2863e9a33f0867f57a5830977" id="r_a5ff176a2863e9a33f0867f57a5830977"><td class="memItemLeft">constexpr std::strong_ordering&#160;</td><td class="memItemRight"><a class="el" href="#a5ff176a2863e9a33f0867f57a5830977">operator&lt;=&gt;</a> (<a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a> lhs, <a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a> rhs) noexcept=default</td></tr>
+<tr class="memdesc:a5ff176a2863e9a33f0867f57a5830977"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares two iterators.  <br /></td></tr>
+<tr class="memitem:aa8067bd14b8f0e58eed96faf86265f75" id="r_aa8067bd14b8f0e58eed96faf86265f75"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#aa8067bd14b8f0e58eed96faf86265f75">operator==</a> (<a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a> lhs, <a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a> rhs) noexcept=default</td></tr>
+<tr class="memdesc:aa8067bd14b8f0e58eed96faf86265f75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks two iterators for equality.  <br /></td></tr>
+<tr class="memitem:a243fea8bccff67f0d2a1b8853e6c1072" id="r_a243fea8bccff67f0d2a1b8853e6c1072"><td class="memItemLeft">constexpr Iterator&#160;</td><td class="memItemRight"><a class="el" href="#a243fea8bccff67f0d2a1b8853e6c1072">operator+</a> (const <a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a> &amp;it, <a class="el" href="#abedc7f78949eefd4f592c5c97a5537ba">pointer_iterator::difference_type</a> diff) noexcept</td></tr>
+<tr class="memdesc:a243fea8bccff67f0d2a1b8853e6c1072"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds to an iterator.  <br /></td></tr>
+<tr class="memitem:a3c89b2260d58b5956396d4e692e17695" id="r_a3c89b2260d58b5956396d4e692e17695"><td class="memItemLeft">constexpr Iterator&#160;</td><td class="memItemRight"><a class="el" href="#a3c89b2260d58b5956396d4e692e17695">operator+</a> (<a class="el" href="#abedc7f78949eefd4f592c5c97a5537ba">pointer_iterator::difference_type</a> diff, const <a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a> &amp;it) noexcept</td></tr>
+<tr class="memdesc:a3c89b2260d58b5956396d4e692e17695"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds to an iterator.  <br /></td></tr>
+<tr class="memitem:a885df5afa375cbfc2a26fc4252145c50" id="r_a885df5afa375cbfc2a26fc4252145c50"><td class="memItemLeft">constexpr Iterator&#160;</td><td class="memItemRight"><a class="el" href="#a885df5afa375cbfc2a26fc4252145c50">operator-</a> (const <a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a> &amp;it, <a class="el" href="#abedc7f78949eefd4f592c5c97a5537ba">pointer_iterator::difference_type</a> diff) noexcept</td></tr>
+<tr class="memdesc:a885df5afa375cbfc2a26fc4252145c50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtracts from an iterator.  <br /></td></tr>
+<tr class="memitem:ac6a7f0c420445efca881b2c6df04c841" id="r_ac6a7f0c420445efca881b2c6df04c841"><td class="memItemLeft">constexpr <a class="el" href="#abedc7f78949eefd4f592c5c97a5537ba">pointer_iterator::difference_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac6a7f0c420445efca881b2c6df04c841">operator-</a> (<a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a> lhs, std::type_identity_t&lt; <a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a> &gt; rhs) noexcept</td></tr>
+<tr class="memdesc:ac6a7f0c420445efca881b2c6df04c841"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the difference between two iterators.  <br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="abedc7f78949eefd4f592c5c97a5537ba" name="abedc7f78949eefd4f592c5c97a5537ba"></a>
@@ -327,7 +344,7 @@ template&lt;typename Iterator, typename Pointer&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Default-constructs an iterator. </p>
+<p>Constructs a singular iterator. </p>
 
 </div>
 </div>
@@ -655,8 +672,8 @@ template&lt;typename Iterator, typename Pointer&gt; </div>
 
 </div>
 </div>
-<a id="a2b620f83a0b058af270a50d746954900" name="a2b620f83a0b058af270a50d746954900"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2b620f83a0b058af270a50d746954900">&#9670;&#160;</a></span>base()</h2>
+<a id="a43643acf580318c27b3b3e7f45c12976" name="a43643acf580318c27b3b3e7f45c12976"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43643acf580318c27b3b3e7f45c12976">&#9670;&#160;</a></span>base()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -675,13 +692,257 @@ template&lt;typename Iterator, typename Pointer&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>Unwraps the iterator. </p>
 <dl class="section return"><dt>Returns</dt><dd>Base pointer. </dd></dl>
+
+</div>
+</div>
+<a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a5ff176a2863e9a33f0867f57a5830977" name="a5ff176a2863e9a33f0867f57a5830977"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ff176a2863e9a33f0867f57a5830977">&#9670;&#160;</a></span>operator&lt;=&gt;</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Iterator, typename Pointer&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::strong_ordering operator&lt;=&gt; </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a>&lt; Iterator, Pointer &gt;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a>&lt; Iterator, Pointer &gt;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compares two iterators. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lhs,rhs</td><td>Iterators to compare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Ordering of the iterators. </dd></dl>
+
+</div>
+</div>
+<a id="aa8067bd14b8f0e58eed96faf86265f75" name="aa8067bd14b8f0e58eed96faf86265f75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8067bd14b8f0e58eed96faf86265f75">&#9670;&#160;</a></span>operator==</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Iterator, typename Pointer&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator== </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a>&lt; Iterator, Pointer &gt;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a>&lt; Iterator, Pointer &gt;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks two iterators for equality. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lhs,rhs</td><td>Iterators to compare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the iterators are equal, <span class="tt">false</span> otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a243fea8bccff67f0d2a1b8853e6c1072" name="a243fea8bccff67f0d2a1b8853e6c1072"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a243fea8bccff67f0d2a1b8853e6c1072">&#9670;&#160;</a></span>operator+ <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Iterator, typename Pointer&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Iterator operator+ </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a>&lt; Iterator, Pointer &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>it</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a>&lt; Iterator, Pointer &gt;<a class="el" href="#abedc7f78949eefd4f592c5c97a5537ba">::difference_type</a></td>          <td class="paramname"><span class="paramname"><em>diff</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds to an iterator. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">it</td><td>Iterator to add to. </td></tr>
+    <tr><td class="paramname">diff</td><td>Amount of steps to advance by. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Copy of <span class="tt">it</span> advanced by <span class="tt">diff</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a3c89b2260d58b5956396d4e692e17695" name="a3c89b2260d58b5956396d4e692e17695"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c89b2260d58b5956396d4e692e17695">&#9670;&#160;</a></span>operator+ <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Iterator, typename Pointer&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Iterator operator+ </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a>&lt; Iterator, Pointer &gt;<a class="el" href="#abedc7f78949eefd4f592c5c97a5537ba">::difference_type</a></td>          <td class="paramname"><span class="paramname"><em>diff</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a>&lt; Iterator, Pointer &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>it</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds to an iterator. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">diff</td><td>Amount of steps to advance by. </td></tr>
+    <tr><td class="paramname">it</td><td>Iterator to add to. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Copy of <span class="tt">it</span> advanced by <span class="tt">diff</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a885df5afa375cbfc2a26fc4252145c50" name="a885df5afa375cbfc2a26fc4252145c50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a885df5afa375cbfc2a26fc4252145c50">&#9670;&#160;</a></span>operator- <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Iterator, typename Pointer&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Iterator operator- </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a>&lt; Iterator, Pointer &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>it</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a>&lt; Iterator, Pointer &gt;<a class="el" href="#abedc7f78949eefd4f592c5c97a5537ba">::difference_type</a></td>          <td class="paramname"><span class="paramname"><em>diff</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Subtracts from an iterator. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">it</td><td>Iterator to subtract from. </td></tr>
+    <tr><td class="paramname">diff</td><td>Amount of steps to subtract by. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Copy of <span class="tt">it</span> subtracted by <span class="tt">diff</span>. </dd></dl>
+
+</div>
+</div>
+<a id="ac6a7f0c420445efca881b2c6df04c841" name="ac6a7f0c420445efca881b2c6df04c841"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6a7f0c420445efca881b2c6df04c841">&#9670;&#160;</a></span>operator- <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Iterator, typename Pointer&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#abedc7f78949eefd4f592c5c97a5537ba">pointer_iterator::difference_type</a> operator- </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a>&lt; Iterator, Pointer &gt;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::type_identity_t&lt; <a class="el" href="#a7e87b96ceac626792bad66c8bf564689">pointer_iterator</a>&lt; Iterator, Pointer &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the difference between two iterators. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lhs,rhs</td><td>Iterators to get the difference between. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Distance between <span class="tt">lhs</span> and <span class="tt">rhs</span>. </dd></dl>
 
 </div>
 </div>

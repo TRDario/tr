@@ -1,0 +1,47 @@
+var group__zstring__view =
+[
+    [ "tr::literals::zstring_view_literals", "namespacetr_1_1literals_1_1zstring__view__literals.html", null ],
+    [ "tr::basic_zstring_view&lt; CharT, Traits &gt;", "classtr_1_1basic__zstring__view.html", [
+      [ "end_sentinel", "structtr_1_1basic__zstring__view_1_1end__sentinel.html", null ],
+      [ "iterator", "structtr_1_1basic__zstring__view_1_1iterator.html", [
+        [ "operator==", "structtr_1_1basic__zstring__view_1_1iterator.html#a0f3d1a13888fd155b1e289c6b1a93f04", null ]
+      ] ],
+      [ "traits_type", "classtr_1_1basic__zstring__view.html#a6bcbad483e40c1dcc43381293f35a5b4", null ],
+      [ "size_type", "classtr_1_1basic__zstring__view.html#a535103f157466eaa9f9b179034bc6536", null ],
+      [ "difference_type", "classtr_1_1basic__zstring__view.html#a0285872b9ba3bc6a55ca2e4283796eab", null ],
+      [ "value_type", "classtr_1_1basic__zstring__view.html#aa97443812851cb13b2da67da8985d724", null ],
+      [ "pointer", "classtr_1_1basic__zstring__view.html#ac8ad594fb6707793105378f56793e714", null ],
+      [ "const_pointer", "classtr_1_1basic__zstring__view.html#a31d58faa65a6cddabe24288560b8eb73", null ],
+      [ "reference", "classtr_1_1basic__zstring__view.html#a140d82262ce995dbef28e030dd01f00b", null ],
+      [ "const_reference", "classtr_1_1basic__zstring__view.html#a728530456616811652c6d6af00f2f54f", null ],
+      [ "basic_zstring_view", "classtr_1_1basic__zstring__view.html#acdd7c08ec5e62a5bd2c547d22a60fd07", null ],
+      [ "basic_zstring_view", "classtr_1_1basic__zstring__view.html#ab4874bbd51cc59d0bca837bb1bb71df5", null ],
+      [ "basic_zstring_view", "classtr_1_1basic__zstring__view.html#a772a9391543969c39931b86f25d8f67d", null ],
+      [ "basic_zstring_view", "classtr_1_1basic__zstring__view.html#acac079a9a65745e7f5f55fbd6781bdae", null ],
+      [ "basic_zstring_view", "classtr_1_1basic__zstring__view.html#aaf1837224dd7524a65ae728b4c7b4bea", null ],
+      [ "operator=", "classtr_1_1basic__zstring__view.html#a4292ecc34bb0fe44f0c57f97dbd82981", null ],
+      [ "operator[]", "classtr_1_1basic__zstring__view.html#a53fcbeac796a6c8fd914f186d0c1b40d", null ],
+      [ "at", "classtr_1_1basic__zstring__view.html#a5c13fcafe49d462e8cf0bd6a8c082030", null ],
+      [ "front", "classtr_1_1basic__zstring__view.html#ab57aedfadffdac27f187679180a382a8", null ],
+      [ "data", "classtr_1_1basic__zstring__view.html#aacb5cffc8042f40b4ff720aa62bb92d6", null ],
+      [ "c_str", "classtr_1_1basic__zstring__view.html#a90076bb40522088c9be4f3fd7a2079a7", null ],
+      [ "operator std::basic_string_view< CharT, Traits >", "classtr_1_1basic__zstring__view.html#a364bbbc20f21e46cd8db2b22daaba6ac", null ],
+      [ "operator std::filesystem::path", "classtr_1_1basic__zstring__view.html#a9f42a3bf889c6e8333115e342d053ddb", null ],
+      [ "begin", "classtr_1_1basic__zstring__view.html#a170a58744af23de4200a94a02894ce1c", null ],
+      [ "end", "classtr_1_1basic__zstring__view.html#a11f5f3d0fcb6c8429b9f5494f6108280", null ],
+      [ "empty", "classtr_1_1basic__zstring__view.html#a3a2c86f5b0eaa0e806fa18e9f2ca4d70", null ],
+      [ "length", "classtr_1_1basic__zstring__view.html#adb701d7d10179a9e610bd38cb64f4eb8", null ],
+      [ "remove_prefix", "classtr_1_1basic__zstring__view.html#a63a734c515d1fa6a5d0d9c82aabee6fb", null ],
+      [ "substr", "classtr_1_1basic__zstring__view.html#a08cd03c64779989a896a4ec23e9f46c6", null ]
+    ] ],
+    [ "std::formatter&lt; tr::basic_zstring_view&lt; CharT, Traits &gt;, CharT &gt;", "structstd_1_1formatter_3_01tr_1_1basic__zstring__view_3_01CharT_00_01Traits_01_4_00_01CharT_01_4.html", null ],
+    [ "tr::binary_writer&lt; tr::basic_zstring_view&lt; CharT, Traits &gt; &gt;", "structtr_1_1binary__writer_3_01tr_1_1basic__zstring__view_3_01CharT_00_01Traits_01_4_01_4.html", null ],
+    [ "tr::zstring_view", "group__zstring__view.html#gaf4536441b49fec056af6a2432b30afff", null ],
+    [ "tr::wzstring_view", "group__zstring__view.html#gab29d00b42d92d07c0e9a12b5a71f8642", null ],
+    [ "tr::operator<=>", "group__zstring__view.html#gac0aa763538989d714a428a7359eb235d", null ],
+    [ "tr::operator==", "group__zstring__view.html#gab1b2eeb1e8a7936d5d107b4be3c15c53", null ],
+    [ "tr::operator<<", "group__zstring__view.html#ga055a349159a749c1584d15a878c4c17a", null ],
+    [ "tr::operator/", "group__zstring__view.html#ga8f91fe304a9183adfd9946cdecfa23e9", null ],
+    [ "tr::operator/=", "group__zstring__view.html#gaec152ac722f7c4355ffebbe107b16593", null ],
+    [ "tr::operator+=", "group__zstring__view.html#ga8714b5e08136b617b4f739b78a3dd35b", null ]
+];

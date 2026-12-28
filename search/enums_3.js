@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['keycode_0',['keycode',['../namespacetr.html#a142886ba179e0da074221ab4a8b6a6ad',1,'tr']]],
-  ['keymod_1',['keymod',['../namespacetr.html#a8efaea616aca72ed620aeec3493fff11',1,'tr']]]
+  ['display_5fmode_0',['display_mode',['../group__window.html#ga58756b9f733f03b0a75b238d26a41262',1,'tr']]]
 ];

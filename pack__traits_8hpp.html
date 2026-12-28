@@ -141,18 +141,18 @@ Namespaces</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-concepts" class="groupheader"><a id="concepts" name="concepts"></a>
 Concepts</h2></td></tr>
 <tr class="memitem:tr_3A_3Aone_5Fof" id="r_tr_3A_3Aone_5Fof"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concepttr_1_1one__of.html">tr::one_of</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type contained within a list of types. <br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concept checking that <span class="tt">Target</span> is contained within <span class="tt">Accepted</span>. <br /></td></tr>
 <tr class="memitem:tr_3A_3Aall_5Fsame" id="r_tr_3A_3Aall_5Fsame"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concepttr_1_1all__same.html">tr::all_same</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concept denoting a parameter pack of identical types. <br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concept checking that every element of <span class="tt">Targets</span> is the same type. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
-<tr class="memitem:a56c3706c38d9207431366afcc9d2bf28" id="r_a56c3706c38d9207431366afcc9d2bf28"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> Index, typename... Pack&gt; </td></tr>
-<tr class="memitem:a56c3706c38d9207431366afcc9d2bf28 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a56c3706c38d9207431366afcc9d2bf28">tr::pack_index_t</a> = std::tuple_element_t&lt;Index, std::tuple&lt;Pack...&gt;&gt;</td></tr>
-<tr class="memdesc:a56c3706c38d9207431366afcc9d2bf28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the type at offset <span class="tt">I</span> of parameter pack <span class="tt">Ts</span>.  <br /></td></tr>
-<tr class="memitem:ae4d9b0c48adadd7a5bcb2b1fb6b182da" id="r_ae4d9b0c48adadd7a5bcb2b1fb6b182da"><td class="memTemplParams" colspan="2">template&lt;typename... Pack&gt; </td></tr>
-<tr class="memitem:ae4d9b0c48adadd7a5bcb2b1fb6b182da template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#ae4d9b0c48adadd7a5bcb2b1fb6b182da">tr::pack_front_t</a> = <a class="el" href="namespacetr.html#a56c3706c38d9207431366afcc9d2bf28">pack_index_t</a>&lt;0, Pack...&gt;</td></tr>
-<tr class="memdesc:ae4d9b0c48adadd7a5bcb2b1fb6b182da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the type at the front of of parameter pack <span class="tt">Pack</span>.  <br /></td></tr>
+<tr class="memitem:ga56c3706c38d9207431366afcc9d2bf28" id="r_ga56c3706c38d9207431366afcc9d2bf28"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> Index, typename... Pack&gt; </td></tr>
+<tr class="memitem:ga56c3706c38d9207431366afcc9d2bf28 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="group__meta.html#ga56c3706c38d9207431366afcc9d2bf28">tr::pack_index_t</a> = std::tuple_element_t&lt;Index, std::tuple&lt;Pack...&gt;&gt;</td></tr>
+<tr class="memdesc:ga56c3706c38d9207431366afcc9d2bf28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the type at offset <span class="tt">I</span> of parameter pack <span class="tt">Ts</span>.  <br /></td></tr>
+<tr class="memitem:gae4d9b0c48adadd7a5bcb2b1fb6b182da" id="r_gae4d9b0c48adadd7a5bcb2b1fb6b182da"><td class="memTemplParams" colspan="2">template&lt;typename... Pack&gt; </td></tr>
+<tr class="memitem:gae4d9b0c48adadd7a5bcb2b1fb6b182da template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="group__meta.html#gae4d9b0c48adadd7a5bcb2b1fb6b182da">tr::pack_front_t</a> = <a class="el" href="group__meta.html#ga56c3706c38d9207431366afcc9d2bf28">pack_index_t</a>&lt;0, Pack...&gt;</td></tr>
+<tr class="memdesc:gae4d9b0c48adadd7a5bcb2b1fb6b182da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the type at the front of of parameter pack <span class="tt">Pack</span>.  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

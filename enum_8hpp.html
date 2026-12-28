@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('enum_8hpp.html
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:tr_3A_3Aenum_5Fwrapper_3C_20Enum_20_3E" id="r_tr_3A_3Aenum_5Fwrapper_3C_20Enum_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1enum__wrapper.html">tr::enum_wrapper&lt; Enum &gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wraps an enum class to allow conversion to bool, used in <span class="tt"><a class="el" href="#ab698ab87c9e744246906751f19046ae4" title="Defines bitmask operators (&amp;, |, ^, ~) for enum class types.">TR_DEFINE_ENUM_BITMASK_OPERATORS</a></span>.  <a href="classtr_1_1enum__wrapper.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wrapper around an enumerator to allow conversion to bool.  <a href="classtr_1_1enum__wrapper.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -145,62 +145,11 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:ab698ab87c9e744246906751f19046ae4" id="r_ab698ab87c9e744246906751f19046ae4"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab698ab87c9e744246906751f19046ae4">TR_DEFINE_ENUM_BITMASK_OPERATORS</a>(type)</td></tr>
-<tr class="memdesc:ab698ab87c9e744246906751f19046ae4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines bitmask operators (&amp;, |, ^, ~) for enum class types.  <br /></td></tr>
-<tr class="memitem:a1b981fbf85d8879c6b8e9cb03c480efa" id="r_a1b981fbf85d8879c6b8e9cb03c480efa"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a1b981fbf85d8879c6b8e9cb03c480efa">TR_DEFINE_PRIVATE_ENUM_BITMASK_OPERATORS</a>(type)</td></tr>
-<tr class="memdesc:a1b981fbf85d8879c6b8e9cb03c480efa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines bitmask operators (&amp;, |, ^, ~) for private enum class types of classes.  <br /></td></tr>
+<tr class="memitem:gab698ab87c9e744246906751f19046ae4" id="r_gab698ab87c9e744246906751f19046ae4"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group__meta.html#gab698ab87c9e744246906751f19046ae4">TR_DEFINE_ENUM_BITMASK_OPERATORS</a>(type)</td></tr>
+<tr class="memdesc:gab698ab87c9e744246906751f19046ae4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines bitmask operators (&amp;, |, ^, ~) for enum class types.  <br /></td></tr>
+<tr class="memitem:ga1b981fbf85d8879c6b8e9cb03c480efa" id="r_ga1b981fbf85d8879c6b8e9cb03c480efa"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group__meta.html#ga1b981fbf85d8879c6b8e9cb03c480efa">TR_DEFINE_PRIVATE_ENUM_BITMASK_OPERATORS</a>(type)</td></tr>
+<tr class="memdesc:ga1b981fbf85d8879c6b8e9cb03c480efa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines bitmask operators (&amp;, |, ^, ~) for private enum class types of classes.  <br /></td></tr>
 </table>
-<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
-<a id="ab698ab87c9e744246906751f19046ae4" name="ab698ab87c9e744246906751f19046ae4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab698ab87c9e744246906751f19046ae4">&#9670;&#160;</a></span>TR_DEFINE_ENUM_BITMASK_OPERATORS</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define TR_DEFINE_ENUM_BITMASK_OPERATORS</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>type</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Defines bitmask operators (&amp;, |, ^, ~) for enum class types. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">type</td><td>Enumerator class type. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a1b981fbf85d8879c6b8e9cb03c480efa" name="a1b981fbf85d8879c6b8e9cb03c480efa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1b981fbf85d8879c6b8e9cb03c480efa">&#9670;&#160;</a></span>TR_DEFINE_PRIVATE_ENUM_BITMASK_OPERATORS</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define TR_DEFINE_PRIVATE_ENUM_BITMASK_OPERATORS</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>type</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Defines bitmask operators (&amp;, |, ^, ~) for private enum class types of classes. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">type</td><td>Private enumerator class type. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

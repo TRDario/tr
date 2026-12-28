@@ -1,7 +1,23 @@
 var searchData=
 [
-  ['wait_0',['wait',['../namespacetr.html#aa7a1fb973e2b89b37e78a95d4461171fa49256b9819abacbb8e6e031a03abe81b',1,'tr']]],
-  ['wait_5farrow_1',['wait_arrow',['../namespacetr.html#aa7a1fb973e2b89b37e78a95d4461171fa392f72ce825fc74a94f980e6efbfd8fb',1,'tr']]],
-  ['warning_2',['warning',['../namespacetr.html#af80aef48811e46f90a915d32219add20a7b83d3f08fa392b79e3f553b585971cd',1,'tr::warning'],['../namespacetr.html#a4d5881ba37a7337aca11853f1ae62da1a7b83d3f08fa392b79e3f553b585971cd',1,'tr::warning']]],
-  ['write_5fonly_3',['write_only',['../namespacetr.html#a237d040341dd8a174a37871b9c3bc20aa2629564984b808cf7e6cfc61a0286d69',1,'tr']]]
+  ['s_0',['s',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da03c7c0ace395d80182db07ae2c30f034',1,'tr']]],
+  ['scroll_5flock_1',['scroll_lock',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da52752d17cb8e9c551c3a736c45e1ddf1',1,'tr::scroll_lock'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6ada52752d17cb8e9c551c3a736c45e1ddf1',1,'tr::scroll_lock']]],
+  ['semicolon_2',['semicolon',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da77b7e24bb3642a4b9d3081d393785273',1,'tr']]],
+  ['shift_3',['shift',['../group__keyboard.html#gga8efaea616aca72ed620aeec3493fff11a2ab64f4ee279e5baf7ab7059b15e6d12',1,'tr']]],
+  ['size_5fall_4',['size_all',['../group__cursor.html#gga68876c8f69f7c6ee0b6292a04297acd7a73b43e61e539b955c7a047a5020a0ecc',1,'tr']]],
+  ['size_5fnesw_5',['size_nesw',['../group__cursor.html#gga68876c8f69f7c6ee0b6292a04297acd7a0ac60d4dc4726c84d20d7968465fa121',1,'tr']]],
+  ['size_5fns_6',['size_ns',['../group__cursor.html#gga68876c8f69f7c6ee0b6292a04297acd7accc573e23fb3be984600b29db6a9aebf',1,'tr']]],
+  ['size_5fnwse_7',['size_nwse',['../group__cursor.html#gga68876c8f69f7c6ee0b6292a04297acd7a45709386d286319e16a70ae137df6f29',1,'tr']]],
+  ['size_5fwe_8',['size_we',['../group__cursor.html#gga68876c8f69f7c6ee0b6292a04297acd7a6541b547b0abd7c981d22ee6eb35b5b5',1,'tr']]],
+  ['slash_9',['slash',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da9fbbaa4cc515bc46e0c12e82a31df736',1,'tr']]],
+  ['space_10',['space',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33daff2364a0be3d20e46cc69efb36afe9a5',1,'tr']]],
+  ['src_5falpha_11',['src_alpha',['../group__blending.html#ggad78867559889835099c2feb9da1e0426aff175e9d424fcb3eef837a773872fb9e',1,'tr']]],
+  ['src_5fcolor_12',['src_color',['../group__blending.html#ggad78867559889835099c2feb9da1e0426a3bbfc559ec491c8f1c2e45bb87255cf2',1,'tr']]],
+  ['stencil_13',['stencil',['../classtr_1_1framebuffer.html#a1c95ac79da562291ef7df23708286ab0a667f218c5ed2c9cf25734500472e7c4a',1,'tr::framebuffer']]],
+  ['stereo16_14',['stereo16',['../namespacetr.html#aadc8d482d8d35a661880c99bdd86069ead9c37a9391c91175a6c155b3803ec8b1',1,'tr']]],
+  ['stopped_15',['stopped',['../classtr_1_1audio__source.html#ade6190c1289d24318487c039dba70b47af0a0bfe6bc7d2c58d2989034f83183e0',1,'tr::audio_source']]],
+  ['strikethrough_16',['strikethrough',['../group__ttfont.html#ggaee6753fe7ad980521da36ce9ab20c41baae9a363b2dfa9181da7ffde8e37813b5',1,'tr']]],
+  ['string_17',['string',['../group__localization__script__error.html#gga358cbb7b209d738d608455b760766575ab45cffe084dd3d20d928bee85e7b0f21',1,'tr']]],
+  ['subtract_18',['subtract',['../group__blending.html#ggaead4294434ac2897c9ce8318a8216b18a97f415c180230ce76bafa74bc058ef5f',1,'tr']]],
+  ['symbol_19',['symbol',['../group__localization__script__error.html#gga358cbb7b209d738d608455b760766575a97bff26855a8bfa63e05d5477e794b24',1,'tr']]]
 ];

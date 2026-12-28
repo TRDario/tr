@@ -2,7 +2,7 @@ var classtr_1_1angle =
 [
     [ "angle", "classtr_1_1angle.html#aff7db063418e4ba84edb9c99ce760098", null ],
     [ "angle", "classtr_1_1angle.html#a270aa9e8dbfb0f6abd971d52b07f3f59", null ],
-    [ "operator angle< TargetRep >", "classtr_1_1angle.html#a076f8cafadfeb9696e2a3910f20a5ad5", null ],
+    [ "angle", "classtr_1_1angle.html#a131b2f1449d8b133bb61bc53e38275b3", null ],
     [ "operator+=", "classtr_1_1angle.html#a9fb23803823903c9a48ed15ee42cb4e8", null ],
     [ "operator-=", "classtr_1_1angle.html#af0e3ef7a4b58041899c6350fa0705ea5", null ],
     [ "operator*=", "classtr_1_1angle.html#abe6a873b740cbc96aa5a6a1204b50f1c", null ],

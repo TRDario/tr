@@ -122,51 +122,377 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1ttf
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::ttfont Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::ttfont Class Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__ttfont.html">TrueType fonts</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>TrueType font.  
+<p>Container managing a TrueType font.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>TrueType font. </p>
+<div class="textblock"><p>Container managing a TrueType font. </p>
+<p><span class="tt"><a class="el" href="classtr_1_1ttfont.html" title="Container managing a TrueType font.">tr::ttfont</a></span> objects manage TrueType fonts: instances of a typeface with a specific size, style, and outline. Such objects may be used to query information about the font, or used to render glyphs and text strings to bitmaps. Rendered glyphs are cached for future use until an attribute of the font is changed, so it is not recommended to change said attributes often.</p>
+<p><span class="tt"><a class="el" href="classtr_1_1ttfont.html" title="Container managing a TrueType font.">tr::ttfont</a></span> objects may be 'empty', i.e. in a state where they do not actually represent any font. Most operations are not allowed on empty <span class="tt"><a class="el" href="classtr_1_1ttfont.html" title="Container managing a TrueType font.">tr::ttfont</a></span> objects. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Font information</div></td></tr>
-<tr class="memitem:acedceaaa2fb6e406c19e4f7800fc5a9f" id="r_acedceaaa2fb6e406c19e4f7800fc5a9f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#acedceaaa2fb6e406c19e4f7800fc5a9f">ascent</a> () const noexcept</td></tr>
-<tr class="memdesc:acedceaaa2fb6e406c19e4f7800fc5a9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the ascent of the font.  <br /></td></tr>
-<tr class="memitem:a68553f86cb1e254b8362785388110ae3" id="r_a68553f86cb1e254b8362785388110ae3"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a68553f86cb1e254b8362785388110ae3">descent</a> () const noexcept</td></tr>
-<tr class="memdesc:a68553f86cb1e254b8362785388110ae3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the descent of the font.  <br /></td></tr>
-<tr class="memitem:a8616e249b00bbba6a188bc8b8b15c260" id="r_a8616e249b00bbba6a188bc8b8b15c260"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8616e249b00bbba6a188bc8b8b15c260">height</a> () const noexcept</td></tr>
-<tr class="memdesc:a8616e249b00bbba6a188bc8b8b15c260"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the height of the font.  <br /></td></tr>
-<tr class="memitem:af751d576357bb47fe13112c070ac234d" id="r_af751d576357bb47fe13112c070ac234d"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af751d576357bb47fe13112c070ac234d">line_skip</a> () const noexcept</td></tr>
-<tr class="memdesc:af751d576357bb47fe13112c070ac234d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the distance between two lines.  <br /></td></tr>
-<tr class="memitem:a2bfc5bf5b043f3098cd35e87e8180b86" id="r_a2bfc5bf5b043f3098cd35e87e8180b86"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2bfc5bf5b043f3098cd35e87e8180b86">contains</a> (<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a28316522024e2e46cd0a6469e745897e">u32</a> glyph) const noexcept</td></tr>
-<tr class="memdesc:a2bfc5bf5b043f3098cd35e87e8180b86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the font contains a glyph.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Manipulation</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
+<tr class="memitem:ad4ec8cbabadf4e1db1aa6fcd9da56b3b" id="r_ad4ec8cbabadf4e1db1aa6fcd9da56b3b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad4ec8cbabadf4e1db1aa6fcd9da56b3b">ttfont</a> () noexcept=default</td></tr>
+<tr class="memdesc:ad4ec8cbabadf4e1db1aa6fcd9da56b3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an empty font.  <br /></td></tr>
+<tr class="memitem:ae701304073620cd3aad63b1f351c4dc5" id="r_ae701304073620cd3aad63b1f351c4dc5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae701304073620cd3aad63b1f351c4dc5">ttfont</a> (const ttfont &amp;)=delete</td></tr>
+<tr class="memdesc:ae701304073620cd3aad63b1f351c4dc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fonts are not copyable.  <br /></td></tr>
+<tr class="memitem:ada4530cf303cb904d9287d4863cbe08a" id="r_ada4530cf303cb904d9287d4863cbe08a"><td class="memItemLeft"><a class="el" href="#ad4ec8cbabadf4e1db1aa6fcd9da56b3b">ttfont</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ada4530cf303cb904d9287d4863cbe08a">operator=</a> (const <a class="el" href="#ad4ec8cbabadf4e1db1aa6fcd9da56b3b">ttfont</a> &amp;)=delete</td></tr>
+<tr class="memdesc:ada4530cf303cb904d9287d4863cbe08a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fonts are not copyable.  <br /></td></tr>
+<tr class="memitem:aee385f50aadef66135b8a44118f05a3a" id="r_aee385f50aadef66135b8a44118f05a3a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aee385f50aadef66135b8a44118f05a3a">ttfont</a> (ttfont &amp;&amp;rhs) noexcept=default</td></tr>
+<tr class="memdesc:aee385f50aadef66135b8a44118f05a3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a font by moving the contents of <span class="tt">rhs</span>.  <br /></td></tr>
+<tr class="memitem:ab9bf8eb4d5e19dd3dc643fe03a899179" id="r_ab9bf8eb4d5e19dd3dc643fe03a899179"><td class="memItemLeft"><a class="el" href="#ad4ec8cbabadf4e1db1aa6fcd9da56b3b">ttfont</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab9bf8eb4d5e19dd3dc643fe03a899179">operator=</a> (<a class="el" href="#ad4ec8cbabadf4e1db1aa6fcd9da56b3b">ttfont</a> &amp;&amp;rhs) noexcept=default</td></tr>
+<tr class="memdesc:ab9bf8eb4d5e19dd3dc643fe03a899179"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the font with one moved from <span class="tt">rhs</span>.  <br /></td></tr>
+<tr class="memitem:a9fbe262cae1ea117cd1e1208b4645b79" id="r_a9fbe262cae1ea117cd1e1208b4645b79"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9fbe262cae1ea117cd1e1208b4645b79">~ttfont</a> () noexcept=default</td></tr>
+<tr class="memdesc:a9fbe262cae1ea117cd1e1208b4645b79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the font.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Modifiers</div></td></tr>
 <tr class="memitem:ae298103e686b0dce682c7ff107a7ac04" id="r_ae298103e686b0dce682c7ff107a7ac04"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae298103e686b0dce682c7ff107a7ac04">resize</a> (float size)</td></tr>
 <tr class="memdesc:ae298103e686b0dce682c7ff107a7ac04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resizes the font.  <br /></td></tr>
-<tr class="memitem:a1dfd06bde42820b182da7e6db8025e36" id="r_a1dfd06bde42820b182da7e6db8025e36"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1dfd06bde42820b182da7e6db8025e36">set_style</a> (<a class="el" href="namespacetr.html#aee6753fe7ad980521da36ce9ab20c41b">ttf_style</a> style) noexcept</td></tr>
+<tr class="memitem:a1dfd06bde42820b182da7e6db8025e36" id="r_a1dfd06bde42820b182da7e6db8025e36"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1dfd06bde42820b182da7e6db8025e36">set_style</a> (<a class="el" href="group__ttfont.html#gaee6753fe7ad980521da36ce9ab20c41b">ttf_style</a> style) noexcept</td></tr>
 <tr class="memdesc:a1dfd06bde42820b182da7e6db8025e36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the font style.  <br /></td></tr>
 <tr class="memitem:a2bf872924e780ab9ffd4c3547c6a4e11" id="r_a2bf872924e780ab9ffd4c3547c6a4e11"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2bf872924e780ab9ffd4c3547c6a4e11">set_outline</a> (int outline)</td></tr>
 <tr class="memdesc:a2bf872924e780ab9ffd4c3547c6a4e11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the font outline.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Measurements</div></td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
+<tr class="memitem:aaddcb878821c9df90de71b0a82fa26ff" id="r_aaddcb878821c9df90de71b0a82fa26ff"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aaddcb878821c9df90de71b0a82fa26ff">empty</a> () const noexcept</td></tr>
+<tr class="memdesc:aaddcb878821c9df90de71b0a82fa26ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the <span class="tt"><a class="el" href="classtr_1_1ttfont.html" title="Container managing a TrueType font.">tr::ttfont</a></span> represents a font.  <br /></td></tr>
+<tr class="memitem:acedceaaa2fb6e406c19e4f7800fc5a9f" id="r_acedceaaa2fb6e406c19e4f7800fc5a9f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#acedceaaa2fb6e406c19e4f7800fc5a9f">ascent</a> () const noexcept</td></tr>
+<tr class="memdesc:acedceaaa2fb6e406c19e4f7800fc5a9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the ascent of the font.  <br /></td></tr>
+<tr class="memitem:a68553f86cb1e254b8362785388110ae3" id="r_a68553f86cb1e254b8362785388110ae3"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a68553f86cb1e254b8362785388110ae3">descent</a> () const noexcept</td></tr>
+<tr class="memdesc:a68553f86cb1e254b8362785388110ae3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the descent of the font.  <br /></td></tr>
+<tr class="memitem:a8616e249b00bbba6a188bc8b8b15c260" id="r_a8616e249b00bbba6a188bc8b8b15c260"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8616e249b00bbba6a188bc8b8b15c260">height</a> () const noexcept</td></tr>
+<tr class="memdesc:a8616e249b00bbba6a188bc8b8b15c260"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the height of the font.  <br /></td></tr>
+<tr class="memitem:af751d576357bb47fe13112c070ac234d" id="r_af751d576357bb47fe13112c070ac234d"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af751d576357bb47fe13112c070ac234d">line_skip</a> () const noexcept</td></tr>
+<tr class="memdesc:af751d576357bb47fe13112c070ac234d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the distance between two lines.  <br /></td></tr>
+<tr class="memitem:a2bfc5bf5b043f3098cd35e87e8180b86" id="r_a2bfc5bf5b043f3098cd35e87e8180b86"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2bfc5bf5b043f3098cd35e87e8180b86">contains</a> (<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a28316522024e2e46cd0a6469e745897e">u32</a> glyph) const noexcept</td></tr>
+<tr class="memdesc:a2bfc5bf5b043f3098cd35e87e8180b86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the font contains a glyph.  <br /></td></tr>
 <tr class="memitem:a7bbe948137e7c124db60a4056752c7a2" id="r_a7bbe948137e7c124db60a4056752c7a2"><td class="memItemLeft"><a class="el" href="structtr_1_1glyph__metrics.html">glyph_metrics</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7bbe948137e7c124db60a4056752c7a2">metrics</a> (<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a28316522024e2e46cd0a6469e745897e">u32</a> glyph)</td></tr>
-<tr class="memdesc:a7bbe948137e7c124db60a4056752c7a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the metrics of a glyph given the current size, style, and outline.  <br /></td></tr>
+<tr class="memdesc:a7bbe948137e7c124db60a4056752c7a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the metrics of a glyph given the current size, style, and outline.  <br /></td></tr>
 <tr class="memitem:ac47e1f341ef0bf5819f5f50175696454" id="r_ac47e1f341ef0bf5819f5f50175696454"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ac47e1f341ef0bf5819f5f50175696454">kerning</a> (<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a28316522024e2e46cd0a6469e745897e">u32</a> prev_glyph, <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a28316522024e2e46cd0a6469e745897e">u32</a> next_glyph)</td></tr>
-<tr class="memdesc:ac47e1f341ef0bf5819f5f50175696454"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the kerning between two glyphs given the current size, style, and outline.  <br /></td></tr>
-<tr class="memitem:a2c7b74c78c303e51a65a2a3f42062641" id="r_a2c7b74c78c303e51a65a2a3f42062641"><td class="memItemLeft"><a class="el" href="structtr_1_1ttf__measure__result.html">ttf_measure_result</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2c7b74c78c303e51a65a2a3f42062641">measure_text</a> (std::string_view text, int max_w=<a class="el" href="namespacetr.html#a75a77d450281a7313d484846dbbe7ea8">unlimited_width</a>) const</td></tr>
+<tr class="memdesc:ac47e1f341ef0bf5819f5f50175696454"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the kerning between two glyphs given the current size, style, and outline.  <br /></td></tr>
+<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Operations</div></td></tr>
+<tr class="memitem:a2c7b74c78c303e51a65a2a3f42062641" id="r_a2c7b74c78c303e51a65a2a3f42062641"><td class="memItemLeft"><a class="el" href="structtr_1_1ttf__measure__result.html">ttf_measure_result</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2c7b74c78c303e51a65a2a3f42062641">measure_text</a> (std::string_view text, int max_w=<a class="el" href="group__ttfont.html#ga75a77d450281a7313d484846dbbe7ea8">unlimited_width</a>) const</td></tr>
 <tr class="memdesc:a2c7b74c78c303e51a65a2a3f42062641"><td class="mdescLeft">&#160;</td><td class="mdescRight">Measures the amount of text that will fit in a given width given the current size, style, and outline.  <br /></td></tr>
-<tr class="memitem:a015d5bcfdd4b1855c7930d054eac804e" id="r_a015d5bcfdd4b1855c7930d054eac804e"><td class="memItemLeft">glm::ivec2&#160;</td><td class="memItemRight"><a class="el" href="#a015d5bcfdd4b1855c7930d054eac804e">text_size</a> (std::string_view text, int max_w=<a class="el" href="namespacetr.html#a75a77d450281a7313d484846dbbe7ea8">unlimited_width</a>) const</td></tr>
-<tr class="memdesc:a015d5bcfdd4b1855c7930d054eac804e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the drawn size of a string of text given the current size, style, and outline.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Rendering</div></td></tr>
+<tr class="memitem:a015d5bcfdd4b1855c7930d054eac804e" id="r_a015d5bcfdd4b1855c7930d054eac804e"><td class="memItemLeft">glm::ivec2&#160;</td><td class="memItemRight"><a class="el" href="#a015d5bcfdd4b1855c7930d054eac804e">text_size</a> (std::string_view text, int max_w=<a class="el" href="group__ttfont.html#ga75a77d450281a7313d484846dbbe7ea8">unlimited_width</a>) const</td></tr>
+<tr class="memdesc:a015d5bcfdd4b1855c7930d054eac804e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the drawn size of a string of text given the current size, style, and outline.  <br /></td></tr>
 <tr class="memitem:a6cba29deba540356a31fcd541f8a3e39" id="r_a6cba29deba540356a31fcd541f8a3e39"><td class="memItemLeft"><a class="el" href="classtr_1_1bitmap.html">bitmap</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6cba29deba540356a31fcd541f8a3e39">render</a> (<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a28316522024e2e46cd0a6469e745897e">u32</a> glyph, <a class="el" href="structtr_1_1rgba.html">rgba</a>&lt; <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a942cfbfc8bf5094139c2f52fba2b8b17">u8</a> &gt; color) const</td></tr>
-<tr class="memdesc:a6cba29deba540356a31fcd541f8a3e39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renders a glyph.  <br /></td></tr>
-<tr class="memitem:af2bd45e27890c347a0f5148adcbb299e" id="r_af2bd45e27890c347a0f5148adcbb299e"><td class="memItemLeft"><a class="el" href="classtr_1_1bitmap.html">bitmap</a>&#160;</td><td class="memItemRight"><a class="el" href="#af2bd45e27890c347a0f5148adcbb299e">render</a> (std::string_view text, int max_w, <a class="el" href="namespacetr.html#af9ec050fca3710298b3ca45a9307a0d5">halign</a> align<a class="el" href="namespacetr.html#ac49d62ec06251ab54db81b814219c605">align</a>, <a class="el" href="structtr_1_1rgba.html">rgba</a>&lt; <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a942cfbfc8bf5094139c2f52fba2b8b17">u8</a> &gt; color) const</td></tr>
-<tr class="memdesc:af2bd45e27890c347a0f5148adcbb299e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renders a string of text.  <br /></td></tr>
+<tr class="memdesc:a6cba29deba540356a31fcd541f8a3e39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renders a glyph into a new bitmap.  <br /></td></tr>
+<tr class="memitem:af2bd45e27890c347a0f5148adcbb299e" id="r_af2bd45e27890c347a0f5148adcbb299e"><td class="memItemLeft"><a class="el" href="classtr_1_1bitmap.html">bitmap</a>&#160;</td><td class="memItemRight"><a class="el" href="#af2bd45e27890c347a0f5148adcbb299e">render</a> (std::string_view text, int max_w, <a class="el" href="group__alignment.html#gaf9ec050fca3710298b3ca45a9307a0d5">halign</a> align<a class="el" href="group__alignment.html#gac49d62ec06251ab54db81b814219c605">align</a>, <a class="el" href="structtr_1_1rgba.html">rgba</a>&lt; <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a942cfbfc8bf5094139c2f52fba2b8b17">u8</a> &gt; color) const</td></tr>
+<tr class="memdesc:af2bd45e27890c347a0f5148adcbb299e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renders a string of text into a new bitmap.  <br /></td></tr>
 </table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ad4ec8cbabadf4e1db1aa6fcd9da56b3b" name="ad4ec8cbabadf4e1db1aa6fcd9da56b3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4ec8cbabadf4e1db1aa6fcd9da56b3b">&#9670;&#160;</a></span>ttfont() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::ttfont::ttfont </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs an empty font. </p>
+
+</div>
+</div>
+<a id="ae701304073620cd3aad63b1f351c4dc5" name="ae701304073620cd3aad63b1f351c4dc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae701304073620cd3aad63b1f351c4dc5">&#9670;&#160;</a></span>ttfont() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::ttfont::ttfont </td>
+          <td>(</td>
+          <td class="paramtype">const ttfont &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Fonts are not copyable. </p>
+
+</div>
+</div>
+<a id="aee385f50aadef66135b8a44118f05a3a" name="aee385f50aadef66135b8a44118f05a3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee385f50aadef66135b8a44118f05a3a">&#9670;&#160;</a></span>ttfont() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::ttfont::ttfont </td>
+          <td>(</td>
+          <td class="paramtype">ttfont &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a font by moving the contents of <span class="tt">rhs</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Font to move from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> is left empty after the move. </dd></dl>
+
+</div>
+</div>
+<a id="a9fbe262cae1ea117cd1e1208b4645b79" name="a9fbe262cae1ea117cd1e1208b4645b79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fbe262cae1ea117cd1e1208b4645b79">&#9670;&#160;</a></span>~ttfont()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::ttfont::~ttfont </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Destroys the font. </p>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the thread that created the font. </dd></dl>
+
+</div>
+</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ada4530cf303cb904d9287d4863cbe08a" name="ada4530cf303cb904d9287d4863cbe08a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada4530cf303cb904d9287d4863cbe08a">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ad4ec8cbabadf4e1db1aa6fcd9da56b3b">ttfont</a> &amp; tr::ttfont::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ad4ec8cbabadf4e1db1aa6fcd9da56b3b">ttfont</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Fonts are not copyable. </p>
+
+</div>
+</div>
+<a id="ab9bf8eb4d5e19dd3dc643fe03a899179" name="ab9bf8eb4d5e19dd3dc643fe03a899179"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9bf8eb4d5e19dd3dc643fe03a899179">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ad4ec8cbabadf4e1db1aa6fcd9da56b3b">ttfont</a> &amp; tr::ttfont::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ad4ec8cbabadf4e1db1aa6fcd9da56b3b">ttfont</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replaces the font with one moved from <span class="tt">rhs</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Font to move from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> is left empty after the move. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
+
+</div>
+</div>
+<a id="ae298103e686b0dce682c7ff107a7ac04" name="ae298103e686b0dce682c7ff107a7ac04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae298103e686b0dce682c7ff107a7ac04">&#9670;&#160;</a></span>resize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tr::ttfont::resize </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>size</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resizes the font. </p>
+<p>This clears the internal glyph cache of the font. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>Point size of the font. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The font must not be empty.</dd></dl>
+<p><span class="tt">size</span> must be greater than 0. </p><dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the thread that created the font. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classtr_1_1ttfont__error.html" title="Error thrown when font manipulation fails.">ttfont_error</a></td><td>If resizing the font failed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>This function provides no guarantees in the scenario an exception is thrown. </dd></dl>
+
+</div>
+</div>
+<a id="a1dfd06bde42820b182da7e6db8025e36" name="a1dfd06bde42820b182da7e6db8025e36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1dfd06bde42820b182da7e6db8025e36">&#9670;&#160;</a></span>set_style()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tr::ttfont::set_style </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__ttfont.html#gaee6753fe7ad980521da36ce9ab20c41b">ttf_style</a></td>          <td class="paramname"><span class="paramname"><em>style</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the font style. </p>
+<p>This clears the internal glyph cache of the font. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">style</td><td>Style of the font. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The font must not be empty. </dd></dl>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the thread that created the font. </dd></dl>
+
+</div>
+</div>
+<a id="a2bf872924e780ab9ffd4c3547c6a4e11" name="a2bf872924e780ab9ffd4c3547c6a4e11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bf872924e780ab9ffd4c3547c6a4e11">&#9670;&#160;</a></span>set_outline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tr::ttfont::set_outline </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>outline</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the font outline. </p>
+<p>This clears the internal glyph cache of the font. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">outline</td><td>Outline width of the font. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The font must not be empty. </dd></dl>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the thread that created the font. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classtr_1_1ttfont__error.html" title="Error thrown when font manipulation fails.">ttfont_error</a></td><td>If setting the outline of the font failed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If this function throws an exception, it has no effect (strong exception guarantee). </dd></dl>
+
+</div>
+</div>
+<a id="aaddcb878821c9df90de71b0a82fa26ff" name="aaddcb878821c9df90de71b0a82fa26ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaddcb878821c9df90de71b0a82fa26ff">&#9670;&#160;</a></span>empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tr::ttfont::empty </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks whether the <span class="tt"><a class="el" href="classtr_1_1ttfont.html" title="Container managing a TrueType font.">tr::ttfont</a></span> represents a font. </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the <span class="tt"><a class="el" href="classtr_1_1ttfont.html" title="Container managing a TrueType font.">tr::ttfont</a></span> represents a font, <span class="tt">false</span> otherwise. </dd></dl>
+
+</div>
+</div>
 <a id="acedceaaa2fb6e406c19e4f7800fc5a9f" name="acedceaaa2fb6e406c19e4f7800fc5a9f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acedceaaa2fb6e406c19e4f7800fc5a9f">&#9670;&#160;</a></span>ascent()</h2>
 
@@ -190,7 +516,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the ascent of the font. </p>
+<p>Returns the ascent of the font. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>The font must not be empty. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Ascent of the font. </dd></dl>
 
 </div>
@@ -218,7 +545,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the descent of the font. </p>
+<p>Returns the descent of the font. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>The font must not be empty. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Descent of the font. </dd></dl>
 
 </div>
@@ -246,7 +574,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the height of the font. </p>
+<p>Returns the height of the font. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>The font must not be empty. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Height of the font. </dd></dl>
 
 </div>
@@ -274,7 +603,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the distance between two lines. </p>
+<p>Returns the distance between two lines. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>The font must not be empty. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Distance between two lines. </dd></dl>
 
 </div>
@@ -302,97 +632,16 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets whether the font contains a glyph. </p>
+<p>Returns whether the font contains a glyph. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">glyph</td><td>Glyph to check for. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The font must not be empty. </dd></dl>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the thread that created the font. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the font contains <span class="tt">glyph</span>, <span class="tt">false</span> otherwise. </dd></dl>
-
-</div>
-</div>
-<a id="ae298103e686b0dce682c7ff107a7ac04" name="ae298103e686b0dce682c7ff107a7ac04"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae298103e686b0dce682c7ff107a7ac04">&#9670;&#160;</a></span>resize()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void tr::ttfont::resize </td>
-          <td>(</td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>size</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Resizes the font. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">size</td><td>Point size of the font. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a1dfd06bde42820b182da7e6db8025e36" name="a1dfd06bde42820b182da7e6db8025e36"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1dfd06bde42820b182da7e6db8025e36">&#9670;&#160;</a></span>set_style()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void tr::ttfont::set_style </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#aee6753fe7ad980521da36ce9ab20c41b">ttf_style</a></td>          <td class="paramname"><span class="paramname"><em>style</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Sets the font style. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">style</td><td>Style of the font. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a2bf872924e780ab9ffd4c3547c6a4e11" name="a2bf872924e780ab9ffd4c3547c6a4e11"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2bf872924e780ab9ffd4c3547c6a4e11">&#9670;&#160;</a></span>set_outline()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void tr::ttfont::set_outline </td>
-          <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>outline</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Sets the font outline. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">outline</td><td>Outline width of the font. </td></tr>
-  </table>
-  </dd>
-</dl>
 
 </div>
 </div>
@@ -419,13 +668,22 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the metrics of a glyph given the current size, style, and outline. </p>
+<p>Returns the metrics of a glyph given the current size, style, and outline. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">glyph</td><td>Glyph to get the metrics of. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The font must not be empty. </dd></dl>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the thread that created the font. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classtr_1_1ttfont__error.html" title="Error thrown when font manipulation fails.">ttfont_error</a></td><td>If getting the glyph metrics failed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Metrics of <span class="tt">glyph</span>. </dd></dl>
 
 </div>
@@ -457,7 +715,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the kerning between two glyphs given the current size, style, and outline. </p>
+<p>Returns the kerning between two glyphs given the current size, style, and outline. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">prev_glyph</td><td>Previous glyph. </td></tr>
@@ -465,6 +723,15 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The font must not be empty. </dd></dl>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the thread that created the font. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classtr_1_1ttfont__error.html" title="Error thrown when font manipulation fails.">ttfont_error</a></td><td>If getting the kerning failed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Kerning between <span class="tt">prev_glyph</span> and <span class="tt">next_glyph</span>. </dd></dl>
 
 </div>
@@ -486,7 +753,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>max_w</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="namespacetr.html#a75a77d450281a7313d484846dbbe7ea8">unlimited_width</a></span>&#160;) const</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>max_w</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__ttfont.html#ga75a77d450281a7313d484846dbbe7ea8">unlimited_width</a></span>&#160;) const</td>
         </tr>
       </table>
   </td>
@@ -504,6 +771,15 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The font must not be empty. </dd></dl>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the thread that created the font. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classtr_1_1ttfont__error.html" title="Error thrown when font manipulation fails.">ttfont_error</a></td><td>If measuring the text failed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If this function throws an exception, it has no effect (strong exception guarantee). </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Measurement of the drawn text. </dd></dl>
 
 </div>
@@ -525,7 +801,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>max_w</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="namespacetr.html#a75a77d450281a7313d484846dbbe7ea8">unlimited_width</a></span>&#160;) const</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>max_w</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__ttfont.html#ga75a77d450281a7313d484846dbbe7ea8">unlimited_width</a></span>&#160;) const</td>
         </tr>
       </table>
   </td>
@@ -535,7 +811,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the drawn size of a string of text given the current size, style, and outline. </p>
+<p>Returns the drawn size of a string of text given the current size, style, and outline. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">text</td><td>Text to measure. </td></tr>
@@ -543,6 +819,15 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The font must not be empty. </dd></dl>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the thread that created the font. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classtr_1_1ttfont__error.html" title="Error thrown when font manipulation fails.">ttfont_error</a></td><td>If measuring the text failed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If this function throws an exception, it has no effect (strong exception guarantee). </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Size of the drawn text. </dd></dl>
 
 </div>
@@ -574,7 +859,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Renders a glyph. </p>
+<p>Renders a glyph into a new bitmap. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">glyph</td><td>Glyph to render. </td></tr>
@@ -582,12 +867,16 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The font must not be empty. </dd></dl>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the thread that created the font. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classtr_1_1ttfont__render__error.html" title="Error thrown when font bitmap rendering fails.">ttfont_render_error</a></td><td>If rendering the glyph bitmap failed. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Rendered glyph bitmap. </dd></dl>
 
 </div>
 </div>
@@ -613,7 +902,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#af9ec050fca3710298b3ca45a9307a0d5">halign</a></td>          <td class="paramname"><span class="paramname"><em>align</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__alignment.html#gaf9ec050fca3710298b3ca45a9307a0d5">halign</a></td>          <td class="paramname"><span class="paramname"><em>align</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -628,8 +917,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Renders a string of text. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Renders a string of text into a new bitmap. </p>
+<p>The bitmap may be empty if an empty string is passed to the function. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">text</td><td>Text to render. </td></tr>
     <tr><td class="paramname">max_w</td><td>Maximum width of a line of text. </td></tr>
@@ -638,12 +927,16 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The font must not be empty. </dd></dl>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the thread that created the font. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classtr_1_1ttfont__render__error.html" title="Error thrown when font bitmap rendering fails.">ttfont_render_error</a></td><td>If rendering the string bitmap failed. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Rendered text bitmap. </dd></dl>
 
 </div>
 </div>

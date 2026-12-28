@@ -122,36 +122,39 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1mut
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::mutable_texture_view Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::mutable_texture_view Class Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__graphics.html">Graphics</a> &raquo; <a class="el" href="group__texture.html">Textures</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Lightweight optional reference to a mutable texture object.  
+<p>Non-owning mutable view to a texture accessible to shaders.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Lightweight optional reference to a mutable texture object. </p>
-<p><span class="tt"><a class="el" href="classtr_1_1texture__view.html" title="Lightweight optional reference to a texture object.">tr::texture_view</a></span> is a lightweight optional reference to a specific mutable texture object. It is designed to be cheap to pass around and copy.</p>
-<p>If not empty, the texture view should not outlive the texture object it is pointing at, as it will otherwise become dangling.</p>
-<dl class="section warning"><dt>Warning</dt><dd>It is important to stress the distinction between texture objects and instances of <span class="tt"><a class="el" href="classtr_1_1texture.html" title="Container for a two-dimensional image texture accessable to shaders.">tr::texture</a></span> or other similar classes for the purposes of this class, see the documentation of <span class="tt"><a class="el" href="classtr_1_1texture.html" title="Container for a two-dimensional image texture accessable to shaders.">tr::texture</a></span> for more information. </dd></dl>
+<div class="textblock"><p>Non-owning mutable view to a texture accessible to shaders. </p>
+<p><span class="tt"><a class="el" href="classtr_1_1mutable__texture__view.html" title="Non-owning mutable view to a texture accessible to shaders.">tr::mutable_texture_view</a></span> objects act as lightweight references to textures managed by <span class="tt"><a class="el" href="classtr_1_1texture.html" title="Container for a two-dimensional texture accessible to shaders.">tr::texture</a></span> and similar objects, and are intended to be passed around by value.</p>
+<p><span class="tt"><a class="el" href="classtr_1_1mutable__texture__view.html" title="Non-owning mutable view to a texture accessible to shaders.">tr::mutable_texture_view</a></span> objects may be empty, in which case they are not pointing to any specific texture. This is unrelated to the concept of empty texture objects; a non-empty texture view may point to an empty texture object. </p><dl class="section user"><dt>Invalidation</dt><dd>A texture view is invalidated when an operation invalidates the texture it refers to. </dd></dl>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:a93729c6d1976ead1b2214f4a3d89e4c0" id="r_a93729c6d1976ead1b2214f4a3d89e4c0"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a93729c6d1976ead1b2214f4a3d89e4c0">mutable_texture_view</a> () noexcept=default</td></tr>
-<tr class="memdesc:a93729c6d1976ead1b2214f4a3d89e4c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates an empty texture view.  <br /></td></tr>
-<tr class="memitem:a775018c9c6fa078355c1a4052cc62b88" id="r_a775018c9c6fa078355c1a4052cc62b88"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a775018c9c6fa078355c1a4052cc62b88">mutable_texture_view</a> (const mutable_texture_view &amp;) noexcept=default</td></tr>
-<tr class="memdesc:a775018c9c6fa078355c1a4052cc62b88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Texture views are trivially copyable.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Assignment operators</div></td></tr>
-<tr class="memitem:a134f63371d4d9e0f02e8cf141708f414" id="r_a134f63371d4d9e0f02e8cf141708f414"><td class="memItemLeft"><a class="el" href="#a93729c6d1976ead1b2214f4a3d89e4c0">mutable_texture_view</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a134f63371d4d9e0f02e8cf141708f414">operator=</a> (const <a class="el" href="#a93729c6d1976ead1b2214f4a3d89e4c0">mutable_texture_view</a> &amp;) noexcept=default</td></tr>
-<tr class="memdesc:a134f63371d4d9e0f02e8cf141708f414"><td class="mdescLeft">&#160;</td><td class="mdescRight">Texture views are trivially copyable.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Conversion operators</div></td></tr>
-<tr class="memitem:a9463efc5bd1eefb3f1c9f8e9e7ac8128" id="r_a9463efc5bd1eefb3f1c9f8e9e7ac8128"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9463efc5bd1eefb3f1c9f8e9e7ac8128">operator texture_view</a> () const noexcept</td></tr>
-<tr class="memdesc:a9463efc5bd1eefb3f1c9f8e9e7ac8128"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the base texture view equivalent to <span class="tt">*this</span>.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">State</div></td></tr>
+<tr class="memdesc:a93729c6d1976ead1b2214f4a3d89e4c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an empty texture view.  <br /></td></tr>
+<tr class="memitem:a4e280e001e57164807d25a8f6e84ceda" id="r_a4e280e001e57164807d25a8f6e84ceda"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a4e280e001e57164807d25a8f6e84ceda">mutable_texture_view</a> (const mutable_texture_view &amp;rhs) noexcept=default</td></tr>
+<tr class="memdesc:a4e280e001e57164807d25a8f6e84ceda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a mutable texture view by copying from another mutable texture view.  <br /></td></tr>
+<tr class="memitem:a15e19f4e7f04038ef89d14d820f4abbd" id="r_a15e19f4e7f04038ef89d14d820f4abbd"><td class="memItemLeft"><a class="el" href="#a93729c6d1976ead1b2214f4a3d89e4c0">mutable_texture_view</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a15e19f4e7f04038ef89d14d820f4abbd">operator=</a> (const <a class="el" href="#a93729c6d1976ead1b2214f4a3d89e4c0">mutable_texture_view</a> &amp;rhs) noexcept=default</td></tr>
+<tr class="memdesc:a15e19f4e7f04038ef89d14d820f4abbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the texture view with a view to another texture.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
 <tr class="memitem:acc701a8881edec5749819a14de80a143" id="r_acc701a8881edec5749819a14de80a143"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#acc701a8881edec5749819a14de80a143">empty</a> () const noexcept</td></tr>
-<tr class="memdesc:acc701a8881edec5749819a14de80a143"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the view is empty.  <br /></td></tr>
-<tr class="memitem:af7e7a23904f798fee5d3d476c25f514d" id="r_af7e7a23904f798fee5d3d476c25f514d"><td class="memItemLeft"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a>&#160;</td><td class="memItemRight"><a class="el" href="#af7e7a23904f798fee5d3d476c25f514d">format</a> () const noexcept</td></tr>
-<tr class="memdesc:af7e7a23904f798fee5d3d476c25f514d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the pixel format of the texture.  <br /></td></tr>
+<tr class="memdesc:acc701a8881edec5749819a14de80a143"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the texture view is empty.  <br /></td></tr>
+<tr class="memitem:af7e7a23904f798fee5d3d476c25f514d" id="r_af7e7a23904f798fee5d3d476c25f514d"><td class="memItemLeft"><a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a>&#160;</td><td class="memItemRight"><a class="el" href="#af7e7a23904f798fee5d3d476c25f514d">format</a> () const noexcept</td></tr>
+<tr class="memdesc:af7e7a23904f798fee5d3d476c25f514d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the pixel format of the texture.  <br /></td></tr>
+<tr class="memitem:a9463efc5bd1eefb3f1c9f8e9e7ac8128" id="r_a9463efc5bd1eefb3f1c9f8e9e7ac8128"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9463efc5bd1eefb3f1c9f8e9e7ac8128">operator texture_view</a> () const noexcept</td></tr>
+<tr class="memdesc:a9463efc5bd1eefb3f1c9f8e9e7ac8128"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an immutable texture view equivalent to <span class="tt">*this</span>.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr id="friends-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Comparison</div></td></tr>
+<tr class="memitem:acdd276b28c3eee2ea4b6a339774a2390" id="r_acdd276b28c3eee2ea4b6a339774a2390"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#acdd276b28c3eee2ea4b6a339774a2390">operator==</a> (<a class="el" href="#a93729c6d1976ead1b2214f4a3d89e4c0">mutable_texture_view</a>, <a class="el" href="#a93729c6d1976ead1b2214f4a3d89e4c0">mutable_texture_view</a>) noexcept=default</td></tr>
+<tr class="memdesc:acdd276b28c3eee2ea4b6a339774a2390"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares whether two texture views point to the same texture (or are both empty).  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a93729c6d1976ead1b2214f4a3d89e4c0" name="a93729c6d1976ead1b2214f4a3d89e4c0"></a>
@@ -177,12 +180,12 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Creates an empty texture view. </p>
+<p>Constructs an empty texture view. </p>
 
 </div>
 </div>
-<a id="a775018c9c6fa078355c1a4052cc62b88" name="a775018c9c6fa078355c1a4052cc62b88"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a775018c9c6fa078355c1a4052cc62b88">&#9670;&#160;</a></span>mutable_texture_view() <span class="overload">[2/2]</span></h2>
+<a id="a4e280e001e57164807d25a8f6e84ceda" name="a4e280e001e57164807d25a8f6e84ceda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e280e001e57164807d25a8f6e84ceda">&#9670;&#160;</a></span>mutable_texture_view() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -193,7 +196,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">tr::mutable_texture_view::mutable_texture_view </td>
           <td>(</td>
-          <td class="paramtype">const mutable_texture_view &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">const mutable_texture_view &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -204,13 +207,19 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Texture views are trivially copyable. </p>
+<p>Constructs a mutable texture view by copying from another mutable texture view. </p>
+<p>Mutable texture views are trivially copyable. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Mutable texture view to copy from. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a134f63371d4d9e0f02e8cf141708f414" name="a134f63371d4d9e0f02e8cf141708f414"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a134f63371d4d9e0f02e8cf141708f414">&#9670;&#160;</a></span>operator=()</h2>
+<a id="a15e19f4e7f04038ef89d14d820f4abbd" name="a15e19f4e7f04038ef89d14d820f4abbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15e19f4e7f04038ef89d14d820f4abbd">&#9670;&#160;</a></span>operator=()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -221,7 +230,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="#a93729c6d1976ead1b2214f4a3d89e4c0">mutable_texture_view</a> &amp; tr::mutable_texture_view::operator= </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="#a93729c6d1976ead1b2214f4a3d89e4c0">mutable_texture_view</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="#a93729c6d1976ead1b2214f4a3d89e4c0">mutable_texture_view</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -232,36 +241,14 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Texture views are trivially copyable. </p>
+<p>Replaces the texture view with a view to another texture. </p>
+<p>Mutable texture views are trivially copyable. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Mutable texture view to copy from. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
-
-</div>
-</div>
-<a id="a9463efc5bd1eefb3f1c9f8e9e7ac8128" name="a9463efc5bd1eefb3f1c9f8e9e7ac8128"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9463efc5bd1eefb3f1c9f8e9e7ac8128">&#9670;&#160;</a></span>operator texture_view()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">tr::mutable_texture_view::operator <a class="el" href="classtr_1_1texture__view.html">texture_view</a> </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets the base texture view equivalent to <span class="tt">*this</span>. </p>
-<dl class="section return"><dt>Returns</dt><dd>Base texture view equivalent to <span class="tt">*this</span>. </dd></dl>
 
 </div>
 </div>
@@ -288,8 +275,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets whether the view is empty. </p>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the view is empty, <span class="tt">false</span> otherwise. </dd></dl>
+<p>Checks whether the texture view is empty. </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the texture view is empty, <span class="tt">false</span> otherwise. </dd></dl>
 
 </div>
 </div>
@@ -303,7 +290,7 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a> tr::mutable_texture_view::format </td>
+          <td class="memname"><a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a> tr::mutable_texture_view::format </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -316,8 +303,70 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the pixel format of the texture. </p>
+<p>Returns the pixel format of the texture. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>The texture view must not be empty. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Pixel format of the texture. </dd></dl>
+
+</div>
+</div>
+<a id="a9463efc5bd1eefb3f1c9f8e9e7ac8128" name="a9463efc5bd1eefb3f1c9f8e9e7ac8128"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9463efc5bd1eefb3f1c9f8e9e7ac8128">&#9670;&#160;</a></span>operator texture_view()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::mutable_texture_view::operator <a class="el" href="classtr_1_1texture__view.html">texture_view</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns an immutable texture view equivalent to <span class="tt">*this</span>. </p>
+<dl class="section return"><dt>Returns</dt><dd>Immutable texture view equivalent to <span class="tt">*this</span>. </dd></dl>
+
+</div>
+</div>
+<a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="acdd276b28c3eee2ea4b6a339774a2390" name="acdd276b28c3eee2ea4b6a339774a2390"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdd276b28c3eee2ea4b6a339774a2390">&#9670;&#160;</a></span>operator==</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator== </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a93729c6d1976ead1b2214f4a3d89e4c0">mutable_texture_view</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a93729c6d1976ead1b2214f4a3d89e4c0">mutable_texture_view</a></td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compares whether two texture views point to the same texture (or are both empty). </p>
+<p>Texture views are trivially equality-comparable. </p><dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the views point to the same texture (or are both empty), <span class="tt">false</span> otherwise. </dd></dl>
 
 </div>
 </div>

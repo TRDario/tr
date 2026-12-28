@@ -7,7 +7,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=11" />
   <meta name="generator" content="Doxygen 1.18.0" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>tr: tr::binary_reader&lt; Out &gt; Struct Template Reference</title>
+  <title>tr: tr::binary_reader&lt; Output &gt; Struct Template Reference</title>
   <link href="tabs.css" rel="stylesheet" type="text/css" />
   <script type="text/javascript" src="jquery.js"></script>
   <script type="text/javascript" src="dynsections.js"></script>
@@ -122,18 +122,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structtr_1_1bi
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::binary_reader&lt; Out &gt; Struct Template Reference</div></div>
+  <div class="headertitle"><div class="title">tr::binary_reader&lt; Output &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__binary__io.html">Binary reading and writing</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Interface for custom readers for use in read_binary.  
+<p>Interface for custom readers for use in <span class="tt"><a class="el" href="group__binary__io.html#ga2d58666309f828f5efe68cf0606725cf" title="Reads objects encoded in a binary format from a source.">tr::read_binary()</a></span>.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;typename Out&gt;<br />
-struct tr::binary_reader&lt; Out &gt;</div><p>Interface for custom readers for use in read_binary. </p>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename Output&gt;<br />
+struct tr::binary_reader&lt; Output &gt;</div><p>Interface for custom readers for use in <span class="tt"><a class="el" href="group__binary__io.html#ga2d58666309f828f5efe68cf0606725cf" title="Reads objects encoded in a binary format from a source.">tr::read_binary()</a></span>. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Out</td><td>Output type. </td></tr>
+    <tr><td class="paramname">Output</td><td>Output object type. </td></tr>
   </table>
   </dd>
 </dl>
@@ -141,44 +141,53 @@ struct tr::binary_reader&lt; Out &gt;</div><p>Interface for custom readers for u
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a23a75941eb0a288c3cd9f861e5d5c316" id="r_a23a75941eb0a288c3cd9f861e5d5c316"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a23a75941eb0a288c3cd9f861e5d5c316">operator()</a> (std::istream &amp;is, Out &amp;out)</td></tr>
-<tr class="memdesc:a23a75941eb0a288c3cd9f861e5d5c316"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a variable from a stream.  <br /></td></tr>
+<tr class="memitem:a2319d446fa9e7bb8904b014f82446952" id="r_a2319d446fa9e7bb8904b014f82446952"><td class="memTemplParams" colspan="2">template&lt;binary_source Source&gt; </td></tr>
+<tr class="memitem:a2319d446fa9e7bb8904b014f82446952 template"><td class="memItemLeft">static constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#a2319d446fa9e7bb8904b014f82446952">operator()</a> (Source &amp;source, Output &amp;output)</td></tr>
+<tr class="memdesc:a2319d446fa9e7bb8904b014f82446952"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a value from a binary source.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a23a75941eb0a288c3cd9f861e5d5c316" name="a23a75941eb0a288c3cd9f861e5d5c316"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a23a75941eb0a288c3cd9f861e5d5c316">&#9670;&#160;</a></span>operator()()</h2>
+<a id="a2319d446fa9e7bb8904b014f82446952" name="a2319d446fa9e7bb8904b014f82446952"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2319d446fa9e7bb8904b014f82446952">&#9670;&#160;</a></span>operator()()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Out&gt; </div>
+template&lt;typename Output&gt; </div>
+<div class="memtemplate">
+template&lt;binary_source Source&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="structtr_1_1binary__reader.html">tr::binary_reader</a>&lt; Out &gt;::operator() </td>
+          <td class="memname">constexpr void <a class="el" href="structtr_1_1binary__reader.html">tr::binary_reader</a>&lt; Output &gt;::operator() </td>
           <td>(</td>
-          <td class="paramtype">std::istream &amp;</td>          <td class="paramname"><span class="paramname"><em>is</em></span>, </td>
+          <td class="paramtype">Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Out &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
+          <td class="paramtype">Output &amp;</td>          <td class="paramname"><span class="paramname"><em>output</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Reads a variable from a stream. </p>
+<p>Reads a value from a binary source. </p>
+<p>It's recommended to throw <span class="tt"><a class="el" href="classtr_1_1binary__read__error.html" title="Error thrown when a binary read fails.">tr::binary_read_error</a></span> on failed reads. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Source</td><td>Binary source type. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">is</td><td>Input stream. </td></tr>
-    <tr><td class="paramname">out</td><td>Output parameter. </td></tr>
+    <tr><td class="paramname">source</td><td>Binary source to read from. </td></tr>
+    <tr><td class="paramname">output</td><td>Object to output to. </td></tr>
   </table>
   </dd>
 </dl>

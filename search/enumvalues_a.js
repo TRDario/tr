@@ -1,8 +1,20 @@
 var searchData=
 [
-  ['max_0',['max',['../namespacetr.html#aead4294434ac2897c9ce8318a8216b18a2ffe4e77325d9a7152f7086ea7aa5114',1,'tr']]],
-  ['middle_1',['middle',['../namespacetr.html#a4edd5ed4e6341a9436a505d8203fa820a4a548addbfb239bbd12f5afe11a4b6dc',1,'tr']]],
-  ['min_2',['min',['../namespacetr.html#aead4294434ac2897c9ce8318a8216b18ad8bd79cc131920d5de426f914d17405a',1,'tr']]],
-  ['mirror_5frepeat_3',['mirror_repeat',['../namespacetr.html#a3e4670572d9d0189d10f4f474d1ebfa3aa0987f6d6bef179be99f9ffd6f1cc73d',1,'tr']]],
-  ['mono16_4',['mono16',['../namespacetr.html#aadc8d482d8d35a661880c99bdd86069ea6b53b9f17c96fdeeac1fe6a4b4f64b88',1,'tr']]]
+  ['k_0',['k',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da8ce4b16b22b58894aa86c421e8759df3',1,'tr']]],
+  ['keypad_5f0_1',['keypad_0',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33dabeb8e3002141008ad395a4179160c59c',1,'tr::keypad_0'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6adabeb8e3002141008ad395a4179160c59c',1,'tr::keypad_0']]],
+  ['keypad_5f1_2',['keypad_1',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da17bc3c0912747ca8a45c80ec4d4ac6ba',1,'tr::keypad_1'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6ada17bc3c0912747ca8a45c80ec4d4ac6ba',1,'tr::keypad_1']]],
+  ['keypad_5f2_3',['keypad_2',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33dae4c3b569ae10cff6dba7b05c936e1fa2',1,'tr::keypad_2'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6adae4c3b569ae10cff6dba7b05c936e1fa2',1,'tr::keypad_2']]],
+  ['keypad_5f3_4',['keypad_3',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da179845d0887a3aca46758bd17c15ca64',1,'tr::keypad_3'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6ada179845d0887a3aca46758bd17c15ca64',1,'tr::keypad_3']]],
+  ['keypad_5f4_5',['keypad_4',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da9f4cd05501c727e4075f74d3137d666e',1,'tr::keypad_4'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6ada9f4cd05501c727e4075f74d3137d666e',1,'tr::keypad_4']]],
+  ['keypad_5f5_6',['keypad_5',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da95fd44d33428a56fc923be3cfdce1403',1,'tr::keypad_5'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6ada95fd44d33428a56fc923be3cfdce1403',1,'tr::keypad_5']]],
+  ['keypad_5f6_7',['keypad_6',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33daa49dd2274f0196b2bde955621f45457b',1,'tr::keypad_6'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6adaa49dd2274f0196b2bde955621f45457b',1,'tr::keypad_6']]],
+  ['keypad_5f7_8',['keypad_7',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da3ea17710316bd14054997ebded7c1177',1,'tr::keypad_7'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6ada3ea17710316bd14054997ebded7c1177',1,'tr::keypad_7']]],
+  ['keypad_5f8_9',['keypad_8',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33dabc57af92a24bd0ebed4d085051037685',1,'tr::keypad_8'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6adabc57af92a24bd0ebed4d085051037685',1,'tr::keypad_8']]],
+  ['keypad_5f9_10',['keypad_9',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33daa765ab8dcd135525d71fd76618138de2',1,'tr::keypad_9'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6adaa765ab8dcd135525d71fd76618138de2',1,'tr::keypad_9']]],
+  ['keypad_5fdivide_11',['keypad_divide',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da84498e102b2629d3e7f0abf81229d8c0',1,'tr::keypad_divide'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6ada84498e102b2629d3e7f0abf81229d8c0',1,'tr::keypad_divide']]],
+  ['keypad_5fenter_12',['keypad_enter',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33daf4b43f2b9d5df358690103e431d59e85',1,'tr::keypad_enter'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6adaf4b43f2b9d5df358690103e431d59e85',1,'tr::keypad_enter']]],
+  ['keypad_5fminus_13',['keypad_minus',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da17b2defd80df9a50a7734bdb01de32d1',1,'tr::keypad_minus'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6ada17b2defd80df9a50a7734bdb01de32d1',1,'tr::keypad_minus']]],
+  ['keypad_5fmultiply_14',['keypad_multiply',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da05c9c30bfd5524696356470aa1d982fd',1,'tr::keypad_multiply'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6ada05c9c30bfd5524696356470aa1d982fd',1,'tr::keypad_multiply']]],
+  ['keypad_5fperiod_15',['keypad_period',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da4f6431b7d5fd7aeabaa6fbb0d90b0451',1,'tr::keypad_period'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6ada4f6431b7d5fd7aeabaa6fbb0d90b0451',1,'tr::keypad_period']]],
+  ['keypad_5fplus_16',['keypad_plus',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da8c1106bd91ab68a34e4f25520e91b80f',1,'tr::keypad_plus'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6ada8c1106bd91ab68a34e4f25520e91b80f',1,'tr::keypad_plus']]]
 ];

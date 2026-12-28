@@ -122,53 +122,68 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structtr_1_1bi
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::binary_reader&lt; std::string &gt; Struct Reference</div></div>
+  <div class="headertitle"><div class="title">tr::binary_reader&lt; std::string &gt; Struct Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__binary__io.html">Binary reading and writing</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Standard string binary reader.  
+<p>Binary reader for strings.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Standard string binary reader. </p>
+<div class="textblock"><p>Binary reader for strings. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a019a74564ae942ca060cd3eede38f3f3" id="r_a019a74564ae942ca060cd3eede38f3f3"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a019a74564ae942ca060cd3eede38f3f3">operator()</a> (std::istream &amp;is, std::string &amp;out)</td></tr>
-<tr class="memdesc:a019a74564ae942ca060cd3eede38f3f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a variable from a stream.  <br /></td></tr>
+<tr class="memitem:adca076608ffdfd026228ec9f9c949477" id="r_adca076608ffdfd026228ec9f9c949477"><td class="memTemplParams" colspan="2">template&lt;binary_source Source&gt; </td></tr>
+<tr class="memitem:adca076608ffdfd026228ec9f9c949477 template"><td class="memItemLeft">static constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#adca076608ffdfd026228ec9f9c949477">operator()</a> (Source &amp;source, std::string &amp;output)</td></tr>
+<tr class="memdesc:adca076608ffdfd026228ec9f9c949477"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a string from a binary source.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a019a74564ae942ca060cd3eede38f3f3" name="a019a74564ae942ca060cd3eede38f3f3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a019a74564ae942ca060cd3eede38f3f3">&#9670;&#160;</a></span>operator()()</h2>
+<a id="adca076608ffdfd026228ec9f9c949477" name="adca076608ffdfd026228ec9f9c949477"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adca076608ffdfd026228ec9f9c949477">&#9670;&#160;</a></span>operator()()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;binary_source Source&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="structtr_1_1binary__reader.html">tr::binary_reader</a>&lt; std::string &gt;::operator() </td>
+          <td class="memname">constexpr void <a class="el" href="structtr_1_1binary__reader.html">tr::binary_reader</a>&lt; std::string &gt;::operator() </td>
           <td>(</td>
-          <td class="paramtype">std::istream &amp;</td>          <td class="paramname"><span class="paramname"><em>is</em></span>, </td>
+          <td class="paramtype">Source &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
+          <td class="paramtype">std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>output</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Reads a variable from a stream. </p>
+<p>Reads a string from a binary source. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Source</td><td>Binary source type. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">is</td><td>Input stream. </td></tr>
-    <tr><td class="paramname">out</td><td>Output parameter. </td></tr>
+    <tr><td class="paramname">source</td><td>Binary source to read from. </td></tr>
+    <tr><td class="paramname">output</td><td>String to output to. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classtr_1_1binary__read__error.html" title="Error thrown when a binary read fails.">binary_read_error</a></td><td>If reading the string failed. </td></tr>
   </table>
   </dd>
 </dl>

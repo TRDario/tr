@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetr_1_
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::literals::matrix_operators Namespace Reference</div></div>
+  <div class="headertitle"><div class="title">tr::literals::matrix_operators Namespace Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__math.html">Math and geometry</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -133,7 +133,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetr_1_
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr id="func-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Literals</div></td></tr>
 <tr class="memitem:af4088a44ea911e8aa39f4c473d6931e1" id="r_af4088a44ea911e8aa39f4c473d6931e1"><td class="memItemLeft">glm::vec2&#160;</td><td class="memItemRight"><a class="el" href="#af4088a44ea911e8aa39f4c473d6931e1">operator*</a> (const glm::mat4 &amp;m, glm::vec2 v) noexcept</td></tr>
 <tr class="memdesc:af4088a44ea911e8aa39f4c473d6931e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs matrix multiplication on a 2D vector.  <br /></td></tr>
 <tr class="memitem:a38c6f9769bdba6831f98241a2bc229b4" id="r_a38c6f9769bdba6831f98241a2bc229b4"><td class="memItemLeft">glm::vec3&#160;</td><td class="memItemRight"><a class="el" href="#a38c6f9769bdba6831f98241a2bc229b4">operator*</a> (const glm::mat4 &amp;m, glm::vec3 v) noexcept</td></tr>
@@ -168,7 +167,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Performs matrix multiplication on a 2D vector. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Equivalent to <span class="tt">m * glm::vec4{v, 0, 1}</span>. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">m</td><td>Matrix to multiply with. </td></tr>
     <tr><td class="paramname">v</td><td>Vector to multiply with. </td></tr>
@@ -207,7 +206,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Performs matrix multiplication on a 3D vector. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Equivalent to <span class="tt">m * glm::vec4{v, 1}</span>. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">m</td><td>Matrix to multiply with. </td></tr>
     <tr><td class="paramname">v</td><td>Vector to multiply with. </td></tr>

@@ -122,14 +122,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('concepttr_1_1e
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::event_view_visitor Concept Reference</div></div>
+  <div class="headertitle"><div class="title">tr::event_view_visitor Concept Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__event.html">Events</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Valid event view visitor type.  
+<p>Concept checking for an event view visitor.  
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Valid event view visitor type. </p>
+<div class="textblock"><p>Concept checking for an event view visitor. </p>
 <p>Event visitors must be callable with all event types, and all overloads must return the same type. </p>
 </div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Target&gt;</div>
@@ -142,15 +142,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('concepttr_1_1e
 <div class="line">        std::invocable&lt;Target, mouse_down_event&gt; &amp;&amp; std::invocable&lt;Target, mouse_up_event&gt; &amp;&amp; std::invocable&lt;Target, mouse_wheel_event&gt; &amp;&amp;</div>
 <div class="line">        std::invocable&lt;Target, unknown_event&gt; &amp;&amp;</div>
 <div class="line">        <a class="code hl_concept" href="concepttr_1_1all__same.html">all_same&lt;std::invoke_result_t&lt;Target, quit_event&gt;</a>, std::invoke_result_t&lt;Target, window_show_event&gt;,</div>
-<div class="line">                 std::invoke_result_t&lt;Target, window_hide_event&gt;, std::invoke_result_t&lt;Target, backbuffer_resize_event&gt;,</div>
-<div class="line">                 std::invoke_result_t&lt;Target, window_gain_focus_event&gt;, std::invoke_result_t&lt;Target, window_lose_focus_event&gt;,</div>
-<div class="line">                 std::invoke_result_t&lt;Target, window_mouse_enter_event&gt;, std::invoke_result_t&lt;Target, window_mouse_leave_event&gt;,</div>
-<div class="line">                 std::invoke_result_t&lt;Target, key_down_event&gt;, std::invoke_result_t&lt;Target, key_up_event&gt;,</div>
-<div class="line">                 std::invoke_result_t&lt;Target, text_input_event&gt;, std::invoke_result_t&lt;Target, mouse_motion_event&gt;,</div>
-<div class="line">                 std::invoke_result_t&lt;Target, mouse_down_event&gt;, std::invoke_result_t&lt;Target, mouse_up_event&gt;,</div>
-<div class="line">                 std::invoke_result_t&lt;Target, mouse_wheel_event&gt;, std::invoke_result_t&lt;Target, unknown_event&gt;&gt;</div>
-<div class="ttc" id="aconcepttr_1_1all__same_html"><div class="ttname"><a href="concepttr_1_1all__same.html">tr::all_same</a></div><div class="ttdoc">Concept denoting a parameter pack of identical types.</div><div class="ttdef"><b>Definition</b> pack_traits.hpp:33</div></div>
-<div class="ttc" id="aconcepttr_1_1event__view__visitor_html"><div class="ttname"><a href="concepttr_1_1event__view__visitor.html">tr::event_view_visitor</a></div><div class="ttdoc">Valid event view visitor type.</div><div class="ttdef"><b>Definition</b> event_view.hpp:17</div></div>
+<div class="line">                 std::invoke_result_t&lt;Target, window_hide_event&gt;, std::invoke_result_t&lt;Target, window_move_event&gt;,</div>
+<div class="line">                 std::invoke_result_t&lt;Target, backbuffer_resize_event&gt;, std::invoke_result_t&lt;Target, window_gain_focus_event&gt;,</div>
+<div class="line">                 std::invoke_result_t&lt;Target, window_lose_focus_event&gt;, std::invoke_result_t&lt;Target, window_mouse_enter_event&gt;,</div>
+<div class="line">                 std::invoke_result_t&lt;Target, window_mouse_leave_event&gt;, std::invoke_result_t&lt;Target, key_down_event&gt;,</div>
+<div class="line">                 std::invoke_result_t&lt;Target, key_up_event&gt;, std::invoke_result_t&lt;Target, text_input_event&gt;,</div>
+<div class="line">                 std::invoke_result_t&lt;Target, mouse_motion_event&gt;, std::invoke_result_t&lt;Target, mouse_down_event&gt;,</div>
+<div class="line">                 std::invoke_result_t&lt;Target, mouse_up_event&gt;, std::invoke_result_t&lt;Target, mouse_wheel_event&gt;,</div>
+<div class="line">                 std::invoke_result_t&lt;Target, unknown_event&gt;&gt;</div>
+<div class="ttc" id="aconcepttr_1_1all__same_html"><div class="ttname"><a href="concepttr_1_1all__same.html">tr::all_same</a></div><div class="ttdoc">Concept checking that every element of Targets is the same type.</div><div class="ttdef"><b>Definition</b> pack_traits.hpp:39</div></div>
+<div class="ttc" id="aconcepttr_1_1event__view__visitor_html"><div class="ttname"><a href="concepttr_1_1event__view__visitor.html">tr::event_view_visitor</a></div><div class="ttdoc">Concept checking for an event view visitor.</div><div class="ttdef"><b>Definition</b> event_view.hpp:18</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

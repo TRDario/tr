@@ -122,16 +122,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('concepttr_1_1f
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::forward_iterator_to Concept Reference</div></div>
+  <div class="headertitle"><div class="title">tr::forward_iterator_to Concept Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__meta.html">Metaprogramming</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Forward iterator to a type convertible to <span class="tt">Element</span>.  
+<p>Concept checking for a forward iterator to a type convertible to <span class="tt">Element</span>.  
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Forward iterator to a type convertible to <span class="tt">Element</span>. </p>
+<div class="textblock"><p>Concept checking for a forward iterator to a type convertible to <span class="tt">Element</span>. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
+    <tr><td class="paramname">Target</td><td>Type to check for being a forward iterator to <span class="tt">Element</span>. </td></tr>
     <tr><td class="paramname">Element</td><td>Type the iterator's dereferenced value must be convertible to. </td></tr>
   </table>
   </dd>
@@ -139,7 +140,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('concepttr_1_1f
 </div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Target, <span class="keyword">typename</span> Element&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="concepttr_1_1forward__iterator__to.html">forward_iterator_to</a> = std::forward_iterator&lt;Target&gt; &amp;&amp; std::convertible_to&lt;std::iter_reference_t&lt;Target&gt;, Element&gt;</div>
-<div class="ttc" id="aconcepttr_1_1forward__iterator__to_html"><div class="ttname"><a href="concepttr_1_1forward__iterator__to.html">tr::forward_iterator_to</a></div><div class="ttdoc">Forward iterator to a type convertible to Element.</div><div class="ttdef"><b>Definition</b> iterator_concepts.hpp:25</div></div>
+<div class="ttc" id="aconcepttr_1_1forward__iterator__to_html"><div class="ttname"><a href="concepttr_1_1forward__iterator__to.html">tr::forward_iterator_to</a></div><div class="ttdoc">Concept checking for a forward iterator to a type convertible to Element.</div><div class="ttdef"><b>Definition</b> iterator_concepts.hpp:31</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

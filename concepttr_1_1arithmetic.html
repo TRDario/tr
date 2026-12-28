@@ -122,18 +122,24 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('concepttr_1_1a
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::arithmetic Concept Reference</div></div>
+  <div class="headertitle"><div class="title">tr::arithmetic Concept Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__meta.html">Metaprogramming</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Built-in arithmetic type.  
+<p>Concept checking for built-in arithmetic type.  
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Built-in arithmetic type. </p>
+<div class="textblock"><p>Concept checking for built-in arithmetic type. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Target</td><td>Type to check for being a built-in arithmetic type. </td></tr>
+  </table>
+  </dd>
+</dl>
 </div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Target&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="concepttr_1_1arithmetic.html">arithmetic</a> = std::integral&lt;Target&gt; || std::floating_point&lt;Target&gt;</div>
-<div class="ttc" id="aconcepttr_1_1arithmetic_html"><div class="ttname"><a href="concepttr_1_1arithmetic.html">tr::arithmetic</a></div><div class="ttdoc">Built-in arithmetic type.</div><div class="ttdef"><b>Definition</b> arithmetic_concepts.hpp:13</div></div>
+<div class="ttc" id="aconcepttr_1_1arithmetic_html"><div class="ttname"><a href="concepttr_1_1arithmetic.html">tr::arithmetic</a></div><div class="ttdoc">Concept checking for built-in arithmetic type.</div><div class="ttdef"><b>Definition</b> arithmetic_concepts.hpp:15</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

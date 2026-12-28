@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1ite
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::iterator_interface&lt; Iterator, DeducedBrackets &gt; Class Template Reference</div></div>
+  <div class="headertitle"><div class="title">tr::iterator_interface&lt; Iterator, DeducedBrackets &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__meta.html">Metaprogramming</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -143,8 +143,28 @@ class tr::iterator_interface&lt; Iterator, DeducedBrackets &gt;</div><p>Interfac
   </dd>
 </dl>
 </div><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
-Public Member Functions</h2></td></tr>
+<tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
+Operators</h2></td></tr>
+<tr class="memitem:a497be8c374e17a19251dd27f3919207b" id="r_a497be8c374e17a19251dd27f3919207b"><td class="memItemLeft">constexpr Iterator&#160;</td><td class="memItemRight"><a class="el" href="#a497be8c374e17a19251dd27f3919207b">operator++</a> (<a class="el" href="classtr_1_1iterator__interface.html">iterator_interface</a> &amp;it, int) noexcept(noexcept(++it.base()))</td></tr>
+<tr class="memdesc:a497be8c374e17a19251dd27f3919207b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized post-incrementation operator.  <br /></td></tr>
+<tr class="memitem:a616aa31efb135001b7411c7be360b40d" id="r_a616aa31efb135001b7411c7be360b40d"><td class="memItemLeft">constexpr Iterator&#160;</td><td class="memItemRight"><a class="el" href="#a616aa31efb135001b7411c7be360b40d">operator--</a> (<a class="el" href="classtr_1_1iterator__interface.html">iterator_interface</a> &amp;it, int) noexcept(noexcept(--it.base()))</td></tr>
+<tr class="memdesc:a616aa31efb135001b7411c7be360b40d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized post-decrementation operator.  <br /></td></tr>
+<tr class="memitem:a06694f5cca1c997eee015d4b9581b984" id="r_a06694f5cca1c997eee015d4b9581b984"><td class="memTemplParams" colspan="2">template&lt;typename Difference&gt; <br />
+requires requires { it.base() += -diff; }</td></tr>
+<tr class="memitem:a06694f5cca1c997eee015d4b9581b984 template"><td class="memItemLeft">constexpr Iterator &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a06694f5cca1c997eee015d4b9581b984">operator-=</a> (<a class="el" href="classtr_1_1iterator__interface.html">iterator_interface</a> &amp;it, Difference diff) noexcept(noexcept(it.base()+=-diff))</td></tr>
+<tr class="memdesc:a06694f5cca1c997eee015d4b9581b984"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized subtraction assignment operator.  <br /></td></tr>
+<tr class="memitem:a67862fff1bd45be50aea70bba0b9abe1" id="r_a67862fff1bd45be50aea70bba0b9abe1"><td class="memTemplParams" colspan="2">template&lt;typename Difference&gt; <br />
+requires requires { std::declval&lt;Iterator&amp;&gt;() += diff; }</td></tr>
+<tr class="memitem:a67862fff1bd45be50aea70bba0b9abe1 template"><td class="memItemLeft">constexpr Iterator&#160;</td><td class="memItemRight"><a class="el" href="#a67862fff1bd45be50aea70bba0b9abe1">operator+</a> (const <a class="el" href="classtr_1_1iterator__interface.html">iterator_interface</a> &amp;it, Difference diff) noexcept(noexcept(std::declval&lt; Iterator &amp; &gt;()+=diff))</td></tr>
+<tr class="memdesc:a67862fff1bd45be50aea70bba0b9abe1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized addition operator.  <br /></td></tr>
+<tr class="memitem:aa06fa157c52c10ccca29e93a73ba3164" id="r_aa06fa157c52c10ccca29e93a73ba3164"><td class="memTemplParams" colspan="2">template&lt;typename Difference&gt; <br />
+requires requires { std::declval&lt;Iterator&amp;&gt;() += diff; }</td></tr>
+<tr class="memitem:aa06fa157c52c10ccca29e93a73ba3164 template"><td class="memItemLeft">constexpr Iterator&#160;</td><td class="memItemRight"><a class="el" href="#aa06fa157c52c10ccca29e93a73ba3164">operator+</a> (Difference diff, const <a class="el" href="classtr_1_1iterator__interface.html">iterator_interface</a> &amp;it) noexcept(noexcept(std::declval&lt; Iterator &amp; &gt;()+=diff))</td></tr>
+<tr class="memdesc:aa06fa157c52c10ccca29e93a73ba3164"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized addition operator.  <br /></td></tr>
+<tr class="memitem:a260c26454757167adadfe171afd2fce8" id="r_a260c26454757167adadfe171afd2fce8"><td class="memTemplParams" colspan="2">template&lt;typename Difference&gt; <br />
+requires requires { std::declval&lt;Iterator&amp;&gt;() -= diff; }</td></tr>
+<tr class="memitem:a260c26454757167adadfe171afd2fce8 template"><td class="memItemLeft">constexpr Iterator&#160;</td><td class="memItemRight"><a class="el" href="#a260c26454757167adadfe171afd2fce8">operator-</a> (const <a class="el" href="classtr_1_1iterator__interface.html">iterator_interface</a> &amp;it, Difference diff) noexcept(noexcept(std::declval&lt; Iterator &amp; &gt;() -=diff))</td></tr>
+<tr class="memdesc:a260c26454757167adadfe171afd2fce8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized subtraction operator.  <br /></td></tr>
 <tr class="memitem:aec41afd62c20aa017c2ebaed29351d9a" id="r_aec41afd62c20aa017c2ebaed29351d9a"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aec41afd62c20aa017c2ebaed29351d9a">operator-&gt;</a> () const noexcept(noexcept(*base()))</td></tr>
 <tr class="memdesc:aec41afd62c20aa017c2ebaed29351d9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized pointer dereferencing operator.  <br /></td></tr>
 <tr class="memitem:a41b475644dedff39f9a727a63a230d27" id="r_a41b475644dedff39f9a727a63a230d27"><td class="memTemplParams" colspan="2">template&lt;typename Difference = DeducedBrackets&gt; <br />
@@ -225,6 +245,287 @@ requires requires { *(base() + diff); }</div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">*(*this + diff)</span>. </dd></dl>
+
+</div>
+</div>
+<a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a497be8c374e17a19251dd27f3919207b" name="a497be8c374e17a19251dd27f3919207b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a497be8c374e17a19251dd27f3919207b">&#9670;&#160;</a></span>operator++</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Iterator, typename DeducedBrackets = void&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Iterator operator++ </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtr_1_1iterator__interface.html">iterator_interface</a>&lt; Iterator, DeducedBrackets &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>it</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Synthesized post-incrementation operator. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">it</td><td>Iterator to increment. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Copy of <span class="tt">it</span> before it was incremented. </dd></dl>
+
+</div>
+</div>
+<a id="a616aa31efb135001b7411c7be360b40d" name="a616aa31efb135001b7411c7be360b40d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a616aa31efb135001b7411c7be360b40d">&#9670;&#160;</a></span>operator--</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Iterator, typename DeducedBrackets = void&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Iterator operator-- </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtr_1_1iterator__interface.html">iterator_interface</a>&lt; Iterator, DeducedBrackets &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>it</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Synthesized post-decrementation operator. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">it</td><td>Iterator to decrement. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Copy of <span class="tt">it</span> before it was decremented. </dd></dl>
+
+</div>
+</div>
+<a id="a06694f5cca1c997eee015d4b9581b984" name="a06694f5cca1c997eee015d4b9581b984"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06694f5cca1c997eee015d4b9581b984">&#9670;&#160;</a></span>operator-=</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Iterator, typename DeducedBrackets = void&gt; </div>
+<div class="memtemplate">
+template&lt;typename Difference&gt; <br />
+requires requires { it.base() += -diff; }</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Iterator &amp; operator-= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtr_1_1iterator__interface.html">iterator_interface</a>&lt; Iterator, DeducedBrackets &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>it</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Difference</td>          <td class="paramname"><span class="paramname"><em>diff</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Synthesized subtraction assignment operator. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Difference</td><td>Difference type accepted by <span class="tt">operator+=</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">it</td><td>Iterator to subtract from. </td></tr>
+    <tr><td class="paramname">diff</td><td>Amount of steps to subtract by. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">it</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a67862fff1bd45be50aea70bba0b9abe1" name="a67862fff1bd45be50aea70bba0b9abe1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67862fff1bd45be50aea70bba0b9abe1">&#9670;&#160;</a></span>operator+ <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Iterator, typename DeducedBrackets = void&gt; </div>
+<div class="memtemplate">
+template&lt;typename Difference&gt; <br />
+requires requires { std::declval&lt;Iterator&amp;&gt;() += diff; }</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Iterator operator+ </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classtr_1_1iterator__interface.html">iterator_interface</a>&lt; Iterator, DeducedBrackets &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>it</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Difference</td>          <td class="paramname"><span class="paramname"><em>diff</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Synthesized addition operator. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Difference</td><td>Difference type accepted by <span class="tt">operator+=</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">it</td><td>Iterator to add to. </td></tr>
+    <tr><td class="paramname">diff</td><td>Amount of steps to advance by. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Copy of <span class="tt">it</span> advanced by <span class="tt">diff</span>. </dd></dl>
+
+</div>
+</div>
+<a id="aa06fa157c52c10ccca29e93a73ba3164" name="aa06fa157c52c10ccca29e93a73ba3164"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa06fa157c52c10ccca29e93a73ba3164">&#9670;&#160;</a></span>operator+ <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Iterator, typename DeducedBrackets = void&gt; </div>
+<div class="memtemplate">
+template&lt;typename Difference&gt; <br />
+requires requires { std::declval&lt;Iterator&amp;&gt;() += diff; }</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Iterator operator+ </td>
+          <td>(</td>
+          <td class="paramtype">Difference</td>          <td class="paramname"><span class="paramname"><em>diff</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classtr_1_1iterator__interface.html">iterator_interface</a>&lt; Iterator, DeducedBrackets &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>it</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Synthesized addition operator. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Difference</td><td>Difference type accepted by <span class="tt">operator+=</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">diff</td><td>Amount of steps to advance by. </td></tr>
+    <tr><td class="paramname">it</td><td>Iterator to add to. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Copy of <span class="tt">it</span> advanced by <span class="tt">diff</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a260c26454757167adadfe171afd2fce8" name="a260c26454757167adadfe171afd2fce8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a260c26454757167adadfe171afd2fce8">&#9670;&#160;</a></span>operator-</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Iterator, typename DeducedBrackets = void&gt; </div>
+<div class="memtemplate">
+template&lt;typename Difference&gt; <br />
+requires requires { std::declval&lt;Iterator&amp;&gt;() -= diff; }</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Iterator operator- </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classtr_1_1iterator__interface.html">iterator_interface</a>&lt; Iterator, DeducedBrackets &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>it</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Difference</td>          <td class="paramname"><span class="paramname"><em>diff</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Synthesized subtraction operator. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Difference</td><td>Difference type accepted by <span class="tt">operator+=</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">it</td><td>Iterator to subtract from. </td></tr>
+    <tr><td class="paramname">diff</td><td>Amount of steps to subtract by. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Copy of <span class="tt">it</span> subtracted by <span class="tt">diff</span>. </dd></dl>
 
 </div>
 </div>

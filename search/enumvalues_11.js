@@ -1,8 +1,25 @@
 var searchData=
 [
-  ['u16_0',['u16',['../namespacetr.html#ad8eb4f799ddd3f5874fa4b1ad5c63032ade59a481c9d8ace262670bda2b39cb1f',1,'tr']]],
-  ['u32_1',['u32',['../namespacetr.html#ad8eb4f799ddd3f5874fa4b1ad5c63032aa311a831b48d59687cf0822a612c9032',1,'tr']]],
-  ['u8_2',['u8',['../namespacetr.html#ad8eb4f799ddd3f5874fa4b1ad5c63032a077393852be20e37026d6281827662f2',1,'tr']]],
-  ['underline_3',['underline',['../namespacetr.html#aee6753fe7ad980521da36ce9ab20c41ba6dc7b4483f8c2c701a48e42db552806d',1,'tr']]],
-  ['unknown_4',['unknown',['../namespacetr.html#a2486b4522ec6a5959377cec072e5f33daad921d60486366258809553a3db49a4a',1,'tr::unknown'],['../namespacetr.html#a142886ba179e0da074221ab4a8b6a6adaad921d60486366258809553a3db49a4a',1,'tr::unknown'],['../namespacetr.html#a8efaea616aca72ed620aeec3493fff11aad921d60486366258809553a3db49a4a',1,'tr::unknown'],['../namespacetr.html#ad8eb4f799ddd3f5874fa4b1ad5c63032aad921d60486366258809553a3db49a4a',1,'tr::unknown']]]
+  ['r_0',['r',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da4b43b0aee35624cd95b910189b3dc231',1,'tr']]],
+  ['r8_1',['r8',['../group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746a90a071d6a73f529da5efeb75b4cec839',1,'tr']]],
+  ['ralt_2',['ralt',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33dab7524c79b1d7dc68395fd2a9f44af2f6',1,'tr::ralt'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6adab7524c79b1d7dc68395fd2a9f44af2f6',1,'tr::ralt']]],
+  ['rctrl_3',['rctrl',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da6eee64fdecf4b9d2c047bfb43190af1a',1,'tr::rctrl'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6ada6eee64fdecf4b9d2c047bfb43190af1a',1,'tr::rctrl']]],
+  ['read_5fonly_4',['read_only',['../group__sysgfx.html#gga8d2c9735baa71dd032d7a830475c41f3abefe72871b2de8f4f0e20108517e31fe',1,'tr']]],
+  ['read_5fwrite_5',['read_write',['../group__sysgfx.html#gga8d2c9735baa71dd032d7a830475c41f3a06ad287ea83b37a6f9db3d8d10d72c8f',1,'tr']]],
+  ['readable_6',['readable',['../group__buffer.html#ggaa7dd9b3aa5786aad59f7ea79db5ed65ba500f1c435067a26384c6b38f464da461',1,'tr']]],
+  ['readable_5fmap_7',['readable_map',['../group__buffer.html#ggaf0f3bc735613b60e48e02e2be387e2ccae6fc7edb34b37d9564920ba9001b1681',1,'tr']]],
+  ['relative_8',['relative',['../group__mouse.html#ggad15e1eebb57dc4d57047653e40dd523ba99c483e1d11b1a279a2a1a3960528487',1,'tr']]],
+  ['repeat_9',['repeat',['../group__texture.html#gga3e4670572d9d0189d10f4f474d1ebfa3a32cf6da134a8b268cf4ab6b79a9a5ad9',1,'tr']]],
+  ['reverse_5fsubtract_10',['reverse_subtract',['../group__blending.html#ggaead4294434ac2897c9ce8318a8216b18ae6f7f3d18ec49e9285059f6f75d8e436',1,'tr']]],
+  ['rgb24_11',['rgb24',['../group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746adb89a9da565723ef77473ec650a05b0a',1,'tr']]],
+  ['rgb_5fp332_12',['rgb_p332',['../group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746a42206988f4c285ad73eee65d7f119d4d',1,'tr']]],
+  ['rgb_5fp565_13',['rgb_p565',['../group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746ac491bf139856d55e572f292eb6ae012d',1,'tr']]],
+  ['rgba32_14',['rgba32',['../group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746ab1500b383bccdb3946114a5d708706c4',1,'tr']]],
+  ['rgba_5fp4444_15',['rgba_p4444',['../group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746ac9946b3369ebaae1a59012afee8fa73a',1,'tr']]],
+  ['rgba_5fp5551_16',['rgba_p5551',['../group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746a8d0ae9dcd61e07033785b76ba310422f',1,'tr']]],
+  ['rgbx32_17',['rgbx32',['../group__bitmap.html#ggac1babae6e9367fc90585a8791dadc746adc46e2c63b75c58ca2dcb33d8162b6ce',1,'tr']]],
+  ['right_18',['right',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da7c4f29407893c334a6cb7a87bf045c0d',1,'tr::right'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6ada7c4f29407893c334a6cb7a87bf045c0d',1,'tr::right'],['../group__mouse.html#gga4edd5ed4e6341a9436a505d8203fa820a7c4f29407893c334a6cb7a87bf045c0d',1,'tr::right'],['../group__alignment.html#ggaf9ec050fca3710298b3ca45a9307a0d5a7c4f29407893c334a6cb7a87bf045c0d',1,'tr::right']]],
+  ['right_5fbracket_19',['right_bracket',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da7ffe0bf6f1b9c2223bda0e8a37dffe78',1,'tr']]],
+  ['rshift_20',['rshift',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da8afa234dd0ca71bc10dd8b274f18b022',1,'tr::rshift'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6ada8afa234dd0ca71bc10dd8b274f18b022',1,'tr::rshift']]],
+  ['rwin_21',['rwin',['../group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33daa78e42805f69412db2851040b6682b6b',1,'tr::rwin'],['../group__keyboard.html#gga142886ba179e0da074221ab4a8b6a6adaa78e42805f69412db2851040b6682b6b',1,'tr::rwin']]]
 ];

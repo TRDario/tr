@@ -122,24 +122,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1fra
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::framebuffer Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::framebuffer Class Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__graphics.html">Graphics</a> &raquo; <a class="el" href="group__render__target.html">Render targets</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Container for a framebuffer object.  
+<p>Object representing a framebuffer object.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Container for a framebuffer object. </p>
-<p>A framebuffer is a collection of references to buffers used as a destination for rendering. The default framebuffer is used to render to the screen, while instances of <span class="tt"><a class="el" href="classtr_1_1framebuffer.html" title="Container for a framebuffer object.">tr::framebuffer</a></span> may have arbitrary textures attached to them as rendering targets.</p>
-<p>Strictly speaking, instances of <span class="tt"><a class="el" href="classtr_1_1framebuffer.html" title="Container for a framebuffer object.">tr::framebuffer</a></span> are only containers for these underlying framebuffers. This means, for example, that setting a render target on a graphics context does not set a render target of a literal <span class="tt"><a class="el" href="classtr_1_1framebuffer.html" title="Container for a framebuffer object.">tr::framebuffer</a></span> object at a specific location in memory, but rather the value it contains. If the value is moved to a different instance of <span class="tt"><a class="el" href="classtr_1_1framebuffer.html" title="Container for a framebuffer object.">tr::framebuffer</a></span>, that value will still be set on the context. If the instance is overriden with a new value, the old value is destroyed and the graphics context will no longer have a set render target.</p>
-<p>Every instance of <span class="tt"><a class="el" href="classtr_1_1framebuffer.html" title="Container for a framebuffer object.">tr::framebuffer</a></span> is associated with a graphics context and cannot outlive its parent context.</p>
-<p>Moved-from instances of <span class="tt"><a class="el" href="classtr_1_1framebuffer.html" title="Container for a framebuffer object.">tr::framebuffer</a></span> are left in a special 'invalid' state. Invalid <span class="tt"><a class="el" href="classtr_1_1framebuffer.html" title="Container for a framebuffer object.">tr::framebuffer</a></span> instances may not be interacted with besides moving a new value into them and checking for validity using <span class="tt"><a class="el" href="#a5a4974c052b8f0e329fbb57fb97672b5" title="Gets whether the framebuffer is in a valid state.">valid()</a></span>.</p>
-<p><span class="tt"><a class="el" href="classtr_1_1framebuffer.html" title="Container for a framebuffer object.">tr::framebuffer</a></span> instances may be labeled and are formattable. Example format output: <span class="tt">"My framebuffer" (ID: 3, FBO: 5)</span>. </p>
+<div class="textblock"><p>Object representing a framebuffer object. </p>
+<p>A framebuffer is a collection of references to buffers used as a destination for rendering. The default framebuffer is used to render to the screen, while custom framebuffer objects managed by this class may have arbitrary textures attached to them as render targets.</p>
+<p><span class="tt"><a class="el" href="classtr_1_1framebuffer.html" title="Object representing a framebuffer object.">tr::framebuffer</a></span> objects manage framebuffer objects. No two <span class="tt"><a class="el" href="classtr_1_1framebuffer.html" title="Object representing a framebuffer object.">tr::framebuffer</a></span> objects may represent the same framebuffer. <span class="tt"><a class="el" href="classtr_1_1render__target.html" title="Non-owning view to a generic render target.">tr::render_target</a></span> objects may be used to refer to existing framebuffers without ownership semantics along with viewport and scissor box information to provide an abstract target for drawing operations.</p>
+<p><span class="tt"><a class="el" href="classtr_1_1framebuffer.html" title="Object representing a framebuffer object.">tr::framebuffer</a></span> objects are associated with a graphics context and are not allowed to outlive their parent context. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:a1c95ac79da562291ef7df23708286ab0" id="r_a1c95ac79da562291ef7df23708286ab0"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a1c95ac79da562291ef7df23708286ab0">attachment</a> { <br />
-&#160;&#160;<a class="el" href="#a1c95ac79da562291ef7df23708286ab0a32d432a5c34169a945991d0de8b478d9">color0</a> = 36064
+&#160;&#160;<a class="el" href="#a1c95ac79da562291ef7df23708286ab0a32d432a5c34169a945991d0de8b478d9">color0</a>
 , <a class="el" href="#a1c95ac79da562291ef7df23708286ab0adddce03739867ad935a78cda255ec4dd">color1</a>
 , <a class="el" href="#a1c95ac79da562291ef7df23708286ab0a2c442e61b76cc00acf08a1118eae7852">color2</a>
 , <a class="el" href="#a1c95ac79da562291ef7df23708286ab0a79139957320cd67b3fa6be3f429dafc5">color3</a>
@@ -149,42 +147,37 @@ Public Types</h2></td></tr>
 , <a class="el" href="#a1c95ac79da562291ef7df23708286ab0ae992a0705279e07b61544ba1c89cb839">color6</a>
 , <a class="el" href="#a1c95ac79da562291ef7df23708286ab0a7c710b81639af14193cd64760c7bf6c4">color7</a>
 , <br />
-&#160;&#160;<a class="el" href="#a1c95ac79da562291ef7df23708286ab0a12a055bf01a31369fe81ac35d85c7bc1">depth</a> = 36096
-, <a class="el" href="#a1c95ac79da562291ef7df23708286ab0a667f218c5ed2c9cf25734500472e7c4a">stencil</a> = 36128
+&#160;&#160;<a class="el" href="#a1c95ac79da562291ef7df23708286ab0a12a055bf01a31369fe81ac35d85c7bc1">depth</a>
+, <a class="el" href="#a1c95ac79da562291ef7df23708286ab0a667f218c5ed2c9cf25734500472e7c4a">stencil</a>
 <br />
  }</td></tr>
-<tr class="memdesc:a1c95ac79da562291ef7df23708286ab0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Framebuffer attachments.  <a href="#a1c95ac79da562291ef7df23708286ab0">More...</a><br /></td></tr>
+<tr class="memdesc:a1c95ac79da562291ef7df23708286ab0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Framebuffer attachment point identifier.  <a href="#a1c95ac79da562291ef7df23708286ab0">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:aae440eedf0df51241b03653cc316083a" id="r_aae440eedf0df51241b03653cc316083a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aae440eedf0df51241b03653cc316083a">framebuffer</a> (<a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;context, std::string_view label={}) noexcept</td></tr>
-<tr class="memdesc:aae440eedf0df51241b03653cc316083a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates an empty framebuffer.  <br /></td></tr>
+<tr class="memdesc:aae440eedf0df51241b03653cc316083a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a framebuffer.  <br /></td></tr>
 <tr class="memitem:a697e324a714aac93d9ef4d84e5e9c77b" id="r_a697e324a714aac93d9ef4d84e5e9c77b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a697e324a714aac93d9ef4d84e5e9c77b">framebuffer</a> (const framebuffer &amp;)=delete</td></tr>
 <tr class="memdesc:a697e324a714aac93d9ef4d84e5e9c77b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Framebuffers are not copyable.  <br /></td></tr>
-<tr class="memitem:a077af05724e4b34877da7aae8d0797da" id="r_a077af05724e4b34877da7aae8d0797da"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a077af05724e4b34877da7aae8d0797da">framebuffer</a> (framebuffer &amp;&amp;rhs) noexcept=default</td></tr>
-<tr class="memdesc:a077af05724e4b34877da7aae8d0797da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves a framebuffer.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Assignment operators</div></td></tr>
 <tr class="memitem:aa62d160111698cc6d7b8721026b2daf2" id="r_aa62d160111698cc6d7b8721026b2daf2"><td class="memItemLeft"><a class="el" href="#aae440eedf0df51241b03653cc316083a">framebuffer</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa62d160111698cc6d7b8721026b2daf2">operator=</a> (const <a class="el" href="#aae440eedf0df51241b03653cc316083a">framebuffer</a> &amp;)=delete</td></tr>
 <tr class="memdesc:aa62d160111698cc6d7b8721026b2daf2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Framebuffers are not copyable.  <br /></td></tr>
+<tr class="memitem:a077af05724e4b34877da7aae8d0797da" id="r_a077af05724e4b34877da7aae8d0797da"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a077af05724e4b34877da7aae8d0797da">framebuffer</a> (framebuffer &amp;&amp;rhs) noexcept=default</td></tr>
+<tr class="memdesc:a077af05724e4b34877da7aae8d0797da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a framebuffer by moving the contents of <span class="tt">rhs</span>.  <br /></td></tr>
 <tr class="memitem:aed6f4f7482ffeb5458d3cc196b0cca06" id="r_aed6f4f7482ffeb5458d3cc196b0cca06"><td class="memItemLeft"><a class="el" href="#aae440eedf0df51241b03653cc316083a">framebuffer</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aed6f4f7482ffeb5458d3cc196b0cca06">operator=</a> (<a class="el" href="#aae440eedf0df51241b03653cc316083a">framebuffer</a> &amp;&amp;rhs) noexcept=default</td></tr>
-<tr class="memdesc:aed6f4f7482ffeb5458d3cc196b0cca06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves a framebuffer.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Context</div></td></tr>
-<tr class="memitem:af9301b17ab0ad50658a86b10afb39c45" id="r_af9301b17ab0ad50658a86b10afb39c45"><td class="memItemLeft"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#af9301b17ab0ad50658a86b10afb39c45">context</a> () const noexcept</td></tr>
-<tr class="memdesc:af9301b17ab0ad50658a86b10afb39c45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a reference to the graphics context the framebuffer is on.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Attachments</div></td></tr>
+<tr class="memdesc:aed6f4f7482ffeb5458d3cc196b0cca06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the framebuffer with one moved from <span class="tt">rhs</span>.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Modifiers</div></td></tr>
 <tr class="memitem:a727364c010b0625db73f97df29982cca" id="r_a727364c010b0625db73f97df29982cca"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a727364c010b0625db73f97df29982cca">attach</a> (attachment<a class="el" href="#a1c95ac79da562291ef7df23708286ab0">attachment</a> attachment<a class="el" href="#a1c95ac79da562291ef7df23708286ab0">attachment</a>, <a class="el" href="classtr_1_1texture__view.html">texture_view</a> texture) noexcept</td></tr>
 <tr class="memdesc:a727364c010b0625db73f97df29982cca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attaches a texture to the framebuffer.  <br /></td></tr>
 <tr class="memitem:ab88cc4218f24de1cb985d5acc20cd652" id="r_ab88cc4218f24de1cb985d5acc20cd652"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab88cc4218f24de1cb985d5acc20cd652">detach</a> (attachment<a class="el" href="#a1c95ac79da562291ef7df23708286ab0">attachment</a> attachment<a class="el" href="#a1c95ac79da562291ef7df23708286ab0">attachment</a>) noexcept</td></tr>
-<tr class="memdesc:ab88cc4218f24de1cb985d5acc20cd652"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detaches whatever is on the specified attachment.  <br /></td></tr>
-<tr id="pub-methods-4" class="groupHeader"><td colspan="2"><div class="groupHeader">State</div></td></tr>
-<tr class="memitem:a5a4974c052b8f0e329fbb57fb97672b5" id="r_a5a4974c052b8f0e329fbb57fb97672b5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5a4974c052b8f0e329fbb57fb97672b5">valid</a> () const noexcept</td></tr>
-<tr class="memdesc:a5a4974c052b8f0e329fbb57fb97672b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the framebuffer is in a valid state.  <br /></td></tr>
-<tr id="pub-methods-5" class="groupHeader"><td colspan="2"><div class="groupHeader">Label</div></td></tr>
+<tr class="memdesc:ab88cc4218f24de1cb985d5acc20cd652"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detaches whatever is on the specified attachment point.  <br /></td></tr>
 <tr class="memitem:a60f64afb5ac12218adc055b8534dff60" id="r_a60f64afb5ac12218adc055b8534dff60"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a60f64afb5ac12218adc055b8534dff60">set_label</a> (std::string_view label) noexcept</td></tr>
-<tr class="memdesc:a60f64afb5ac12218adc055b8534dff60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the debug label of the framebuffer.  <br /></td></tr>
+<tr class="memdesc:a60f64afb5ac12218adc055b8534dff60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the label of the framebuffer.  <br /></td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
+<tr class="memitem:af9301b17ab0ad50658a86b10afb39c45" id="r_af9301b17ab0ad50658a86b10afb39c45"><td class="memItemLeft"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#af9301b17ab0ad50658a86b10afb39c45">context</a> () const noexcept</td></tr>
+<tr class="memdesc:af9301b17ab0ad50658a86b10afb39c45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the graphics context the framebuffer is on.  <br /></td></tr>
 <tr class="memitem:abe2d2e9fbea303d5f91295ae5c7314cf" id="r_abe2d2e9fbea303d5f91295ae5c7314cf"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#abe2d2e9fbea303d5f91295ae5c7314cf">label</a> () const</td></tr>
-<tr class="memdesc:abe2d2e9fbea303d5f91295ae5c7314cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the debug label of the framebuffer.  <br /></td></tr>
+<tr class="memdesc:abe2d2e9fbea303d5f91295ae5c7314cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the label of the framebuffer.  <br /></td></tr>
 </table>
 <a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
 <a id="a1c95ac79da562291ef7df23708286ab0" name="a1c95ac79da562291ef7df23708286ab0"></a>
@@ -207,7 +200,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Framebuffer attachments. </p>
+<p>Framebuffer attachment point identifier. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a1c95ac79da562291ef7df23708286ab0a32d432a5c34169a945991d0de8b478d9" name="a1c95ac79da562291ef7df23708286ab0a32d432a5c34169a945991d0de8b478d9"></a>color0&#160;</td><td class="fielddoc"><p>First color attachment. </p>
 </td></tr>
@@ -261,11 +254,11 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Creates an empty framebuffer. </p>
+<p>Constructs a framebuffer. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">context</td><td>Graphics context to create the framebuffer on. </td></tr>
-    <tr><td class="paramname">label</td><td>Label of the framebuffer. </td></tr>
+    <tr><td class="paramname">label</td><td>Initial label of the framebuffer. </td></tr>
   </table>
   </dd>
 </dl>
@@ -322,13 +315,15 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Moves a framebuffer. </p>
-<p><span class="tt">rhs</span> is left in an invalid state after the move as per the class description. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Constructs a framebuffer by moving the contents of <span class="tt">rhs</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">rhs</td><td>Framebuffer to move. </td></tr>
+    <tr><td class="paramname">rhs</td><td>Framebuffer to move from. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Invalidation</dt><dd>All render targets and bindings previously associated with <span class="tt">rhs</span> remain valid, but are now associated with <span class="tt">*this</span>. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> holds a newly created framebuffer after the move. </dd></dl>
 
 </div>
 </div>
@@ -383,42 +378,17 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Moves a framebuffer. </p>
-<p><span class="tt">rhs</span> is left in an invalid state after the move as per the class description. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Replaces the framebuffer with one moved from <span class="tt">rhs</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">rhs</td><td>Framebuffer to move. </td></tr>
+    <tr><td class="paramname">rhs</td><td>Framebuffer to move from. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Invalidation</dt><dd></dd></dl>
+<p>All render targets and bindings previously associated with <span class="tt">*this</span> are invalidated.</p>
+<p>All render targets and bindings previously associated with <span class="tt">rhs</span> remain valid, but are now associated with <span class="tt">*this</span>. </p><dl class="section post"><dt>Postcondition</dt><dd><span class="tt">rhs</span> holds a newly created framebuffer after the move. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
-
-</div>
-</div>
-<a id="af9301b17ab0ad50658a86b10afb39c45" name="af9301b17ab0ad50658a86b10afb39c45"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af9301b17ab0ad50658a86b10afb39c45">&#9670;&#160;</a></span>context()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp; tr::framebuffer::context </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets a reference to the graphics context the framebuffer is on. </p>
-<dl class="section return"><dt>Returns</dt><dd>Reference to the graphics context the framebuffer is on. </dd></dl>
 
 </div>
 </div>
@@ -452,7 +422,7 @@ Public Member Functions</h2></td></tr>
 <p>Attaches a texture to the framebuffer. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">attachment</td><td>Attachment to set. </td></tr>
+    <tr><td class="paramname">attachment</td><td>Attachment point to set the texture on. </td></tr>
     <tr><td class="paramname">texture</td><td>Texture to attach to the framebuffer. </td></tr>
   </table>
   </dd>
@@ -483,41 +453,13 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Detaches whatever is on the specified attachment. </p>
+<p>Detaches whatever is on the specified attachment point. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">attachment</td><td>Attachment to clear. </td></tr>
+    <tr><td class="paramname">attachment</td><td>Attachment point to clear. </td></tr>
   </table>
   </dd>
 </dl>
-
-</div>
-</div>
-<a id="a5a4974c052b8f0e329fbb57fb97672b5" name="a5a4974c052b8f0e329fbb57fb97672b5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5a4974c052b8f0e329fbb57fb97672b5">&#9670;&#160;</a></span>valid()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool tr::framebuffer::valid </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets whether the framebuffer is in a valid state. </p>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the framebuffer is in a valid state, <span class="tt">false</span> if it is in an invalid state. </dd></dl>
 
 </div>
 </div>
@@ -544,13 +486,41 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sets the debug label of the framebuffer. </p>
+<p>Sets the label of the framebuffer. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">label</td><td>Debug label of the framebuffer. </td></tr>
+    <tr><td class="paramname">label</td><td>Label of the framebuffer. </td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="af9301b17ab0ad50658a86b10afb39c45" name="af9301b17ab0ad50658a86b10afb39c45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9301b17ab0ad50658a86b10afb39c45">&#9670;&#160;</a></span>context()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtr_1_1graphics__context.html">graphics_context</a> &amp; tr::framebuffer::context </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a reference to the graphics context the framebuffer is on. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the graphics context the framebuffer is on. </dd></dl>
 
 </div>
 </div>
@@ -577,8 +547,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the debug label of the framebuffer. </p>
-<dl class="section return"><dt>Returns</dt><dd>Debug label of the framebuffer. </dd></dl>
+<p>Returns the label of the framebuffer. </p>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Label of the framebuffer, or "&lt;unnamed&gt;". </dd></dl>
 
 </div>
 </div>

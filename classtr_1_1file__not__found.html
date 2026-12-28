@@ -143,18 +143,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1fil
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:a00b5c4def5409764bc00c23c190de1b0" id="r_a00b5c4def5409764bc00c23c190de1b0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a00b5c4def5409764bc00c23c190de1b0">file_not_found</a> (std::string_view path)</td></tr>
 <tr class="memdesc:a00b5c4def5409764bc00c23c190de1b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an exception.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Information</div></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
 <tr class="memitem:ab06d3b888479de9d12bdf96075ae41e9" id="r_ab06d3b888479de9d12bdf96075ae41e9"><td class="memItemLeft">std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#ab06d3b888479de9d12bdf96075ae41e9">name</a> () const noexcept override</td></tr>
-<tr class="memdesc:ab06d3b888479de9d12bdf96075ae41e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the name of the error.  <br /></td></tr>
+<tr class="memdesc:ab06d3b888479de9d12bdf96075ae41e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the name of the error.  <br /></td></tr>
 <tr class="memitem:aed244c63e89b6ecf6d04255185f10c61" id="r_aed244c63e89b6ecf6d04255185f10c61"><td class="memItemLeft">std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#aed244c63e89b6ecf6d04255185f10c61">description</a> () const noexcept override</td></tr>
-<tr class="memdesc:aed244c63e89b6ecf6d04255185f10c61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the description of the error.  <br /></td></tr>
+<tr class="memdesc:aed244c63e89b6ecf6d04255185f10c61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the description of the error.  <br /></td></tr>
 <tr class="memitem:ae280b3573818c09b401fb83a8193448a" id="r_ae280b3573818c09b401fb83a8193448a"><td class="memItemLeft">std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#ae280b3573818c09b401fb83a8193448a">details</a> () const noexcept override</td></tr>
-<tr class="memdesc:ae280b3573818c09b401fb83a8193448a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets further details about the error.  <br /></td></tr>
+<tr class="memdesc:ae280b3573818c09b401fb83a8193448a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns further details about the error.  <br /></td></tr>
 <tr class="memitem:a619a4db991b4b8682e4a7cb3b6440821" id="r_a619a4db991b4b8682e4a7cb3b6440821"><td class="memItemLeft">const std::string &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a619a4db991b4b8682e4a7cb3b6440821">path</a> () const noexcept</td></tr>
-<tr class="memdesc:a619a4db991b4b8682e4a7cb3b6440821"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the path to the file that wasn't found.  <br /></td></tr>
+<tr class="memdesc:a619a4db991b4b8682e4a7cb3b6440821"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the path to the file that wasn't found.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classtr_1_1exception"><td colspan="2" class="dyn-inherit"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classtr_1_1exception.html">tr::exception</a></td></tr>
 <tr class="memitem:a00892b4abc5abaeb536e960543b7254c inherit pub_methods_classtr_1_1exception" id="r_a00892b4abc5abaeb536e960543b7254c"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1exception.html#a00892b4abc5abaeb536e960543b7254c">what</a> () const noexcept final</td></tr>
 <tr class="memdesc:a00892b4abc5abaeb536e960543b7254c inherit pub_methods_classtr_1_1exception"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a formatted error message.  <br /></td></tr>
@@ -217,7 +217,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the name of the error. </p>
+<p>Returns the name of the error. </p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">"File not found"</span>. </dd></dl>
 
 <p>Implements <a class="el" href="classtr_1_1exception.html#ac44aaad3bc2fca5359317fead7b5831b">tr::exception</a>.</p>
@@ -247,7 +247,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the description of the error. </p>
+<p>Returns the description of the error. </p>
 <dl class="section return"><dt>Returns</dt><dd>Path to the file that wasn't found. </dd></dl>
 
 <p>Implements <a class="el" href="classtr_1_1exception.html#a1da44d607b7e2666fcc24aabae326a9f">tr::exception</a>.</p>
@@ -277,7 +277,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets further details about the error. </p>
+<p>Returns further details about the error. </p>
 <dl class="section return"><dt>Returns</dt><dd>Always empty. </dd></dl>
 
 <p>Implements <a class="el" href="classtr_1_1exception.html#a26b7c5d53aa369a7b52bd650490d558d">tr::exception</a>.</p>
@@ -307,7 +307,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the path to the file that wasn't found. </p>
+<p>Returns the path to the file that wasn't found. </p>
 <dl class="section return"><dt>Returns</dt><dd>Path to the file that wasn't found. </dd></dl>
 
 </div>

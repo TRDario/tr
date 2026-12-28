@@ -122,16 +122,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1opt
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::opt_ref&lt; Value &gt; Class Template Reference</div></div>
+  <div class="headertitle"><div class="title">tr::opt_ref&lt; Value &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__wrappers.html">Wrappers</a> &raquo; <a class="el" href="group__opt__ref.html">Optional reference wrapper</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Wrapper over a pointer representing optional reference semantics.  
+<p>Optional reference to an object.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename Value&gt;<br />
-class tr::opt_ref&lt; Value &gt;</div><p>Wrapper over a pointer representing optional reference semantics. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
+class tr::opt_ref&lt; Value &gt;</div><p>Optional reference to an object. </p>
+<p><span class="tt"><a class="el" href="classtr_1_1opt__ref.html" title="Optional reference to an object.">tr::opt_ref</a></span> implements an interface similar to <span class="tt">std::optional</span> for optional references. It is fundamentally a wrapper around a raw pointer. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Value</td><td>Type being referenced. </td></tr>
   </table>
@@ -140,30 +140,28 @@ class tr::opt_ref&lt; Value &gt;</div><p>Wrapper over a pointer representing opt
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:a55da570fa6cc1f63d3348ccdc45424d2" id="r_a55da570fa6cc1f63d3348ccdc45424d2"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a55da570fa6cc1f63d3348ccdc45424d2">opt_ref</a> () noexcept=default</td></tr>
 <tr class="memdesc:a55da570fa6cc1f63d3348ccdc45424d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates an empty optional reference.  <br /></td></tr>
 <tr class="memitem:ac522b752b6f6e03c04f8d04fb54e0c9d" id="r_ac522b752b6f6e03c04f8d04fb54e0c9d"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#ac522b752b6f6e03c04f8d04fb54e0c9d">opt_ref</a> (std::nullopt_t) noexcept</td></tr>
 <tr class="memdesc:ac522b752b6f6e03c04f8d04fb54e0c9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates an empty optional reference.  <br /></td></tr>
 <tr class="memitem:a639bb59eefba97b115cedc5230a1d1d7" id="r_a639bb59eefba97b115cedc5230a1d1d7"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a639bb59eefba97b115cedc5230a1d1d7">opt_ref</a> (Value &amp;ref) noexcept</td></tr>
 <tr class="memdesc:a639bb59eefba97b115cedc5230a1d1d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wraps a reference.  <br /></td></tr>
-<tr class="memitem:a7315dee8862dbe62c618132a614683ba" id="r_a7315dee8862dbe62c618132a614683ba"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a7315dee8862dbe62c618132a614683ba">opt_ref</a> (Value *ptr) noexcept</td></tr>
-<tr class="memdesc:a7315dee8862dbe62c618132a614683ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wraps a pointer.  <br /></td></tr>
 <tr class="memitem:a9cd9872abd94d01b55190aa795c975a2" id="r_a9cd9872abd94d01b55190aa795c975a2"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a9cd9872abd94d01b55190aa795c975a2">opt_ref</a> (Value &amp;&amp;)=delete</td></tr>
 <tr class="memdesc:a9cd9872abd94d01b55190aa795c975a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wrapping an rvalue is not permitted.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Conversion operators</div></td></tr>
-<tr class="memitem:aab6b1d001091ee0c498ef0daa625cbbb" id="r_aab6b1d001091ee0c498ef0daa625cbbb"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#aab6b1d001091ee0c498ef0daa625cbbb">operator opt_ref&lt; const Value &gt;</a> () const noexcept</td></tr>
-<tr class="memdesc:aab6b1d001091ee0c498ef0daa625cbbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Const-qualifies the optional reference.  <br /></td></tr>
-<tr class="memitem:aa590396ad34ff4c1186ae800224c754c" id="r_aa590396ad34ff4c1186ae800224c754c"><td class="memTemplParams" colspan="2">template&lt;typename Base&gt; <br />
-requires std::convertible_to&lt;Value&amp;, Base&amp;&gt;</td></tr>
-<tr class="memitem:aa590396ad34ff4c1186ae800224c754c template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#aa590396ad34ff4c1186ae800224c754c">operator opt_ref&lt; Base &gt;</a> () const noexcept</td></tr>
-<tr class="memdesc:aa590396ad34ff4c1186ae800224c754c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the reference to a base class reference.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Status</div></td></tr>
-<tr class="memitem:a6b651608a3cf1664700322bbe22fdda9" id="r_a6b651608a3cf1664700322bbe22fdda9"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a6b651608a3cf1664700322bbe22fdda9">has_value</a> () const noexcept</td></tr>
-<tr class="memdesc:a6b651608a3cf1664700322bbe22fdda9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the optional reference holds a reference to an object.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Access</div></td></tr>
+<tr class="memitem:a7315dee8862dbe62c618132a614683ba" id="r_a7315dee8862dbe62c618132a614683ba"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a7315dee8862dbe62c618132a614683ba">opt_ref</a> (Value *ptr) noexcept</td></tr>
+<tr class="memdesc:a7315dee8862dbe62c618132a614683ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wraps a pointer.  <br /></td></tr>
+<tr class="memitem:a8f6a6c63749bdff2b1ee1466755b88b1" id="r_a8f6a6c63749bdff2b1ee1466755b88b1"><td class="memTemplParams" colspan="2">template&lt;typename ValueLike&gt; <br />
+requires std::convertible_to&lt;ValueLike&amp;, Value&amp;&gt;</td></tr>
+<tr class="memitem:a8f6a6c63749bdff2b1ee1466755b88b1 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a8f6a6c63749bdff2b1ee1466755b88b1">opt_ref</a> (opt_ref&lt; ValueLike &gt; ref) noexcept</td></tr>
+<tr class="memdesc:a8f6a6c63749bdff2b1ee1466755b88b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates an optional reference from an optional reference to a similar type.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
 <tr class="memitem:a25df68a2d8d2b8577ca518992f9df043" id="r_a25df68a2d8d2b8577ca518992f9df043"><td class="memItemLeft">constexpr Value *&#160;</td><td class="memItemRight"><a class="el" href="#a25df68a2d8d2b8577ca518992f9df043">as_ptr</a> () const noexcept</td></tr>
 <tr class="memdesc:a25df68a2d8d2b8577ca518992f9df043"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the optional reference into a pointer to the referenced object, or nullptr.  <br /></td></tr>
+<tr class="memitem:a2930adb5a2c876cd9f9a4c1cba15b394" id="r_a2930adb5a2c876cd9f9a4c1cba15b394"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a2930adb5a2c876cd9f9a4c1cba15b394">operator bool</a> () const noexcept</td></tr>
+<tr class="memdesc:a2930adb5a2c876cd9f9a4c1cba15b394"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the optional reference holds a reference to an object.  <br /></td></tr>
+<tr class="memitem:a6b651608a3cf1664700322bbe22fdda9" id="r_a6b651608a3cf1664700322bbe22fdda9"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a6b651608a3cf1664700322bbe22fdda9">has_value</a> () const noexcept</td></tr>
+<tr class="memdesc:a6b651608a3cf1664700322bbe22fdda9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the optional reference holds a reference to an object.  <br /></td></tr>
 <tr class="memitem:a51e47814ec92012a5a19ee077984dcf7" id="r_a51e47814ec92012a5a19ee077984dcf7"><td class="memItemLeft">constexpr Value *&#160;</td><td class="memItemRight"><a class="el" href="#a51e47814ec92012a5a19ee077984dcf7">operator-&gt;</a> () const noexcept</td></tr>
 <tr class="memdesc:a51e47814ec92012a5a19ee077984dcf7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dereferences the referenced object.  <br /></td></tr>
 <tr class="memitem:ac83f90fc67a8a4fdeaf349c645d256ae" id="r_ac83f90fc67a8a4fdeaf349c645d256ae"><td class="memItemLeft">constexpr Value &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac83f90fc67a8a4fdeaf349c645d256ae">operator*</a> () const noexcept</td></tr>
@@ -171,7 +169,7 @@ requires std::convertible_to&lt;Value&amp;, Base&amp;&gt;</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a55da570fa6cc1f63d3348ccdc45424d2" name="a55da570fa6cc1f63d3348ccdc45424d2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a55da570fa6cc1f63d3348ccdc45424d2">&#9670;&#160;</a></span>opt_ref() <span class="overload">[1/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a55da570fa6cc1f63d3348ccdc45424d2">&#9670;&#160;</a></span>opt_ref() <span class="overload">[1/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -200,7 +198,7 @@ template&lt;typename Value&gt; </div>
 </div>
 </div>
 <a id="ac522b752b6f6e03c04f8d04fb54e0c9d" name="ac522b752b6f6e03c04f8d04fb54e0c9d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac522b752b6f6e03c04f8d04fb54e0c9d">&#9670;&#160;</a></span>opt_ref() <span class="overload">[2/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ac522b752b6f6e03c04f8d04fb54e0c9d">&#9670;&#160;</a></span>opt_ref() <span class="overload">[2/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -229,7 +227,7 @@ template&lt;typename Value&gt; </div>
 </div>
 </div>
 <a id="a639bb59eefba97b115cedc5230a1d1d7" name="a639bb59eefba97b115cedc5230a1d1d7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a639bb59eefba97b115cedc5230a1d1d7">&#9670;&#160;</a></span>opt_ref() <span class="overload">[3/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a639bb59eefba97b115cedc5230a1d1d7">&#9670;&#160;</a></span>opt_ref() <span class="overload">[3/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -263,8 +261,37 @@ template&lt;typename Value&gt; </div>
 
 </div>
 </div>
+<a id="a9cd9872abd94d01b55190aa795c975a2" name="a9cd9872abd94d01b55190aa795c975a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9cd9872abd94d01b55190aa795c975a2">&#9670;&#160;</a></span>opt_ref() <span class="overload">[4/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtr_1_1opt__ref.html">tr::opt_ref</a>&lt; Value &gt;::opt_ref </td>
+          <td>(</td>
+          <td class="paramtype">Value &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Wrapping an rvalue is not permitted. </p>
+
+</div>
+</div>
 <a id="a7315dee8862dbe62c618132a614683ba" name="a7315dee8862dbe62c618132a614683ba"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7315dee8862dbe62c618132a614683ba">&#9670;&#160;</a></span>opt_ref() <span class="overload">[4/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a7315dee8862dbe62c618132a614683ba">&#9670;&#160;</a></span>opt_ref() <span class="overload">[5/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -298,13 +325,16 @@ template&lt;typename Value&gt; </div>
 
 </div>
 </div>
-<a id="a9cd9872abd94d01b55190aa795c975a2" name="a9cd9872abd94d01b55190aa795c975a2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9cd9872abd94d01b55190aa795c975a2">&#9670;&#160;</a></span>opt_ref() <span class="overload">[5/5]</span></h2>
+<a id="a8f6a6c63749bdff2b1ee1466755b88b1" name="a8f6a6c63749bdff2b1ee1466755b88b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f6a6c63749bdff2b1ee1466755b88b1">&#9670;&#160;</a></span>opt_ref() <span class="overload">[6/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename Value&gt; </div>
+<div class="memtemplate">
+template&lt;typename ValueLike&gt; <br />
+requires std::convertible_to&lt;ValueLike&amp;, Value&amp;&gt;</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -312,24 +342,36 @@ template&lt;typename Value&gt; </div>
         <tr>
           <td class="memname"><a class="el" href="classtr_1_1opt__ref.html">tr::opt_ref</a>&lt; Value &gt;::opt_ref </td>
           <td>(</td>
-          <td class="paramtype">Value &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">opt_ref&lt; ValueLike &gt;</td>          <td class="paramname"><span class="paramname"><em>ref</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel delete">delete</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Wrapping an rvalue is not permitted. </p>
+<p>Creates an optional reference from an optional reference to a similar type. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">ValueLike</td><td>Type whose reference is convertible to <span class="tt">Value</span>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ref</td><td>Optional reference to convert. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="aab6b1d001091ee0c498ef0daa625cbbb" name="aab6b1d001091ee0c498ef0daa625cbbb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aab6b1d001091ee0c498ef0daa625cbbb">&#9670;&#160;</a></span>operator opt_ref&lt; const Value &gt;()</h2>
+<a id="a25df68a2d8d2b8577ca518992f9df043" name="a25df68a2d8d2b8577ca518992f9df043"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25df68a2d8d2b8577ca518992f9df043">&#9670;&#160;</a></span>as_ptr()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -340,7 +382,7 @@ template&lt;typename Value&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtr_1_1opt__ref.html">tr::opt_ref</a>&lt; Value &gt;::operator <a class="el" href="#a55da570fa6cc1f63d3348ccdc45424d2">opt_ref</a>&lt; const Value &gt; </td>
+          <td class="memname">Value * <a class="el" href="classtr_1_1opt__ref.html">tr::opt_ref</a>&lt; Value &gt;::as_ptr </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -353,27 +395,24 @@ template&lt;typename Value&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Const-qualifies the optional reference. </p>
-<dl class="section return"><dt>Returns</dt><dd>Const-qualified version of the optional reference. </dd></dl>
+<p>Converts the optional reference into a pointer to the referenced object, or nullptr. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pointer equivalent to the optional reference. </dd></dl>
 
 </div>
 </div>
-<a id="aa590396ad34ff4c1186ae800224c754c" name="aa590396ad34ff4c1186ae800224c754c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa590396ad34ff4c1186ae800224c754c">&#9670;&#160;</a></span>operator opt_ref&lt; Base &gt;()</h2>
+<a id="a2930adb5a2c876cd9f9a4c1cba15b394" name="a2930adb5a2c876cd9f9a4c1cba15b394"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2930adb5a2c876cd9f9a4c1cba15b394">&#9670;&#160;</a></span>operator bool()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename Value&gt; </div>
-<div class="memtemplate">
-template&lt;typename Base&gt; <br />
-requires std::convertible_to&lt;Value&amp;, Base&amp;&gt;</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtr_1_1opt__ref.html">tr::opt_ref</a>&lt; Value &gt;::operator <a class="el" href="#a55da570fa6cc1f63d3348ccdc45424d2">opt_ref</a>&lt; Base &gt; </td>
+          <td class="memname"><a class="el" href="classtr_1_1opt__ref.html">tr::opt_ref</a>&lt; Value &gt;::operator bool </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -381,19 +420,13 @@ requires std::convertible_to&lt;Value&amp;, Base&amp;&gt;</div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Converts the reference to a base class reference. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">Base</td><td>Base class of <span class="tt">Value</span>. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Optional reference to the base class. </dd></dl>
+<p>Checks whether the optional reference holds a reference to an object. </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if a reference is contained, <span class="tt">false</span> otherwise. </dd></dl>
 
 </div>
 </div>
@@ -422,38 +455,8 @@ template&lt;typename Value&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Returns whether the optional reference holds a reference to an object. </p>
+<p>Checks whether the optional reference holds a reference to an object. </p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if a reference is contained, <span class="tt">false</span> otherwise. </dd></dl>
-
-</div>
-</div>
-<a id="a25df68a2d8d2b8577ca518992f9df043" name="a25df68a2d8d2b8577ca518992f9df043"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a25df68a2d8d2b8577ca518992f9df043">&#9670;&#160;</a></span>as_ptr()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename Value&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">Value * <a class="el" href="classtr_1_1opt__ref.html">tr::opt_ref</a>&lt; Value &gt;::as_ptr </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Converts the optional reference into a pointer to the referenced object, or nullptr. </p>
-<dl class="section return"><dt>Returns</dt><dd>Pointer equivalent to the optional reference. </dd></dl>
 
 </div>
 </div>

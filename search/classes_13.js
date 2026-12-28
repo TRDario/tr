@@ -1,9 +1,15 @@
 var searchData=
 [
-  ['uniform_5fbuffer_0',['uniform_buffer',['../classtr_1_1uniform__buffer.html',1,'tr']]],
-  ['unknown_5fevent_1',['unknown_event',['../structtr_1_1unknown__event.html',1,'tr']]],
-  ['untyped_5fdynamic_5fvertex_5fbuffer_2',['untyped_dynamic_vertex_buffer',['../classtr_1_1untyped__dynamic__vertex__buffer.html',1,'tr']]],
-  ['untyped_5fshader_5fbuffer_3',['untyped_shader_buffer',['../classtr_1_1untyped__shader__buffer.html',1,'tr']]],
-  ['untyped_5fstatic_5fvertex_5fbuffer_4',['untyped_static_vertex_buffer',['../classtr_1_1untyped__static__vertex__buffer.html',1,'tr']]],
-  ['untyped_5funiform_5fbuffer_5',['untyped_uniform_buffer',['../classtr_1_1untyped__uniform__buffer.html',1,'tr']]]
+  ['unique_5fhandle_0',['unique_handle',['../classtr_1_1unique__handle.html',1,'tr']]],
+  ['unique_5fhandle_3c_20internal_3a_3agraphics_5fobject_5fid_2c_20internal_3a_3agraphics_5fobject_5fid_3a_3ainvalid_20_3e_1',['unique_handle&lt; internal::graphics_object_id, internal::graphics_object_id::invalid &gt;',['../classtr_1_1unique__handle.html',1,'tr']]],
+  ['unique_5fhandle_3c_20unsigned_20int_2c_200_2c_20deleter_20_3e_2',['unique_handle&lt; unsigned int, 0, deleter &gt;',['../classtr_1_1unique__handle.html',1,'tr']]],
+  ['unique_5fhandle_3c_20unsigned_20int_2c_200_2c_20gl_5fbuffer_5fobject_5fdeleter_20_3e_3',['unique_handle&lt; unsigned int, 0, gl_buffer_object_deleter &gt;',['../classtr_1_1unique__handle.html',1,'tr']]],
+  ['unique_5fhandle_3c_20unsigned_20int_2c_200_2c_20gl_5fframebuffer_5fobject_5fdeleter_20_3e_4',['unique_handle&lt; unsigned int, 0, gl_framebuffer_object_deleter &gt;',['../classtr_1_1unique__handle.html',1,'tr']]],
+  ['unique_5fhandle_3c_20unsigned_20int_2c_200_2c_20gl_5fprogram_5fobject_5fdeleter_20_3e_5',['unique_handle&lt; unsigned int, 0, gl_program_object_deleter &gt;',['../classtr_1_1unique__handle.html',1,'tr']]],
+  ['unique_5fhandle_3c_20unsigned_20int_2c_200_2c_20gl_5fprogram_5fpipeline_5fobject_5fdeleter_20_3e_6',['unique_handle&lt; unsigned int, 0, gl_program_pipeline_object_deleter &gt;',['../classtr_1_1unique__handle.html',1,'tr']]],
+  ['unique_5fhandle_3c_20unsigned_20int_2c_200_2c_20gl_5fquery_5fobject_5fdeleter_20_3e_7',['unique_handle&lt; unsigned int, 0, gl_query_object_deleter &gt;',['../classtr_1_1unique__handle.html',1,'tr']]],
+  ['unique_5fhandle_3c_20unsigned_20int_2c_200_2c_20gl_5ftexture_5fdeleter_20_3e_8',['unique_handle&lt; unsigned int, 0, gl_texture_deleter &gt;',['../classtr_1_1unique__handle.html',1,'tr']]],
+  ['unique_5fhandle_3c_20unsigned_20int_2c_200_2c_20gl_5fvertex_5farray_5fobject_5fdeleter_20_3e_9',['unique_handle&lt; unsigned int, 0, gl_vertex_array_object_deleter &gt;',['../classtr_1_1unique__handle.html',1,'tr']]],
+  ['unique_5fhandle_3c_20unsigned_20int_2c_200_2c_20internal_3a_3agl_5fbuffer_5fobject_5funmapper_20_3e_10',['unique_handle&lt; unsigned int, 0, internal::gl_buffer_object_unmapper &gt;',['../classtr_1_1unique__handle.html',1,'tr']]],
+  ['unknown_5fevent_11',['unknown_event',['../structtr_1_1unknown__event.html',1,'tr']]]
 ];

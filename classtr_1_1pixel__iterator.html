@@ -122,14 +122,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1pix
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::pixel_iterator Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::pixel_iterator Class Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__bitmap.html">Bitmaps</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Mutable bitmap pixel iterator.  
+<p>Iterator to a mutable bitmap pixel.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Mutable bitmap pixel iterator. </p>
+<div class="textblock"><p>Iterator to a mutable bitmap pixel. </p>
+<p>When iterated with one-dimensional offsets, pixels are iterated left-to-right, top-to-bottom. Pixel iterators may also be advanced directly in 2D. Pixel iterators model a random access iterator. </p>
 </div><div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Inheritance diagram for tr::pixel_iterator:</div>
 <div id="dynsection-0-summary" class="dynsummary">
 </div>
@@ -143,6 +144,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1pix
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
+<tr id="pub-types-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Iterator traits</div></td></tr>
 <tr class="memitem:a88b488b359b3b7a156c87b8ed7e2be36" id="r_a88b488b359b3b7a156c87b8ed7e2be36"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a88b488b359b3b7a156c87b8ed7e2be36">value_type</a> = <a class="el" href="classtr_1_1pixel__proxy.html">pixel_proxy</a></td></tr>
 <tr class="memdesc:a88b488b359b3b7a156c87b8ed7e2be36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Value type used by the iterator.  <br /></td></tr>
 <tr class="memitem:a43294e4c51b4dc2a70537ec62441aede" id="r_a43294e4c51b4dc2a70537ec62441aede"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a43294e4c51b4dc2a70537ec62441aede">reference</a> = <a class="el" href="classtr_1_1pixel__proxy.html">pixel_proxy</a></td></tr>
@@ -160,14 +162,7 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Comparison operators</div></td></tr>
-<tr class="memitem:a1dde86033104069f78a5557f524592df" id="r_a1dde86033104069f78a5557f524592df"><td class="memItemLeft">std::strong_ordering&#160;</td><td class="memItemRight"><a class="el" href="#a1dde86033104069f78a5557f524592df">operator&lt;=&gt;</a> (const <a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;rhs) const noexcept</td></tr>
-<tr class="memdesc:a1dde86033104069f78a5557f524592df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares iterators.  <br /></td></tr>
-<tr class="memitem:a82b7e14ca68985c14397b80b57a731d7" id="r_a82b7e14ca68985c14397b80b57a731d7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a82b7e14ca68985c14397b80b57a731d7">operator==</a> (const <a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;rhs) const noexcept</td></tr>
-<tr class="memdesc:a82b7e14ca68985c14397b80b57a731d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares iterators for equality.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Other operators</div></td></tr>
-<tr class="memitem:a00eb55274be7d3bf8e56809a99901144" id="r_a00eb55274be7d3bf8e56809a99901144"><td class="memItemLeft"><a class="el" href="#a88b488b359b3b7a156c87b8ed7e2be36">value_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a00eb55274be7d3bf8e56809a99901144">operator*</a> () const noexcept</td></tr>
-<tr class="memdesc:a00eb55274be7d3bf8e56809a99901144"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dereferences the iterator.  <br /></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Modifiers</div></td></tr>
 <tr class="memitem:ae850019109d1c4e22e7349aa387b25c3" id="r_ae850019109d1c4e22e7349aa387b25c3"><td class="memItemLeft"><a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae850019109d1c4e22e7349aa387b25c3">operator++</a> () noexcept</td></tr>
 <tr class="memdesc:ae850019109d1c4e22e7349aa387b25c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Increments the iterator.  <br /></td></tr>
 <tr class="memitem:aee853584d62b6e09a588d3346e3c3e5e" id="r_aee853584d62b6e09a588d3346e3c3e5e"><td class="memItemLeft"><a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aee853584d62b6e09a588d3346e3c3e5e">operator+=</a> (<a class="el" href="#a22af7c0f5c7081a41d9ff09b097f6ab8">difference_type</a> diff) noexcept</td></tr>
@@ -176,14 +171,33 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ab468f0da6aca906f594fb6c19b15c9e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances an iterator.  <br /></td></tr>
 <tr class="memitem:acc658974c16e9b48dfacf2fd9c7892d5" id="r_acc658974c16e9b48dfacf2fd9c7892d5"><td class="memItemLeft"><a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#acc658974c16e9b48dfacf2fd9c7892d5">operator--</a> () noexcept</td></tr>
 <tr class="memdesc:acc658974c16e9b48dfacf2fd9c7892d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decrements the iterator.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Position</div></td></tr>
-<tr class="memitem:a5f11b1773b54cd7d9fe256144c3c0f63" id="r_a5f11b1773b54cd7d9fe256144c3c0f63"><td class="memItemLeft">glm::ivec2&#160;</td><td class="memItemRight"><a class="el" href="#a5f11b1773b54cd7d9fe256144c3c0f63">pos</a> () const noexcept</td></tr>
-<tr class="memdesc:a5f11b1773b54cd7d9fe256144c3c0f63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the 2D position of the iterator within the bitmap.  <br /></td></tr>
-<tr class="inherit_header pub_methods_classtr_1_1iterator__interface"><td colspan="2" class="dyn-inherit"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classtr_1_1iterator__interface.html">tr::iterator_interface&lt; pixel_iterator, glm::ivec2 &gt;</a></td></tr>
-<tr class="memitem:aec41afd62c20aa017c2ebaed29351d9a inherit pub_methods_classtr_1_1iterator__interface" id="r_aec41afd62c20aa017c2ebaed29351d9a"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1iterator__interface.html#aec41afd62c20aa017c2ebaed29351d9a">operator-&gt;</a> () const noexcept(noexcept(*base()))</td></tr>
-<tr class="memdesc:aec41afd62c20aa017c2ebaed29351d9a inherit pub_methods_classtr_1_1iterator__interface"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized pointer dereferencing operator.  <br /></td></tr>
-<tr class="memitem:a41b475644dedff39f9a727a63a230d27 inherit pub_methods_classtr_1_1iterator__interface" id="r_a41b475644dedff39f9a727a63a230d27"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1iterator__interface.html#a41b475644dedff39f9a727a63a230d27">operator[]</a> (Difference diff) const noexcept(noexcept(*(base()+diff)))</td></tr>
-<tr class="memdesc:a41b475644dedff39f9a727a63a230d27 inherit pub_methods_classtr_1_1iterator__interface"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized subscripting operator.  <br /></td></tr>
+<tr class="memitem:a1a0be3b731fd0e94f66b52cdf052c256" id="r_a1a0be3b731fd0e94f66b52cdf052c256"><td class="memItemLeft"><a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a1a0be3b731fd0e94f66b52cdf052c256">operator-=</a> (<a class="el" href="#a22af7c0f5c7081a41d9ff09b097f6ab8">difference_type</a> diff) noexcept</td></tr>
+<tr class="memdesc:a1a0be3b731fd0e94f66b52cdf052c256"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances the iterator backwards.  <br /></td></tr>
+<tr class="memitem:a008e56b63a7db13502f0e074d0adc059" id="r_a008e56b63a7db13502f0e074d0adc059"><td class="memItemLeft"><a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a008e56b63a7db13502f0e074d0adc059">operator-=</a> (glm::ivec2 diff) noexcept</td></tr>
+<tr class="memdesc:a008e56b63a7db13502f0e074d0adc059"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances an iterator backwards.  <br /></td></tr>
+<tr class="memitem:aec41afd62c20aa017c2ebaed29351d9a" id="r_aec41afd62c20aa017c2ebaed29351d9a"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1iterator__interface.html#aec41afd62c20aa017c2ebaed29351d9a">operator-&gt;</a> () const noexcept(noexcept(*base()))</td></tr>
+<tr class="memdesc:aec41afd62c20aa017c2ebaed29351d9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized pointer dereferencing operator.  <br /></td></tr>
+<tr class="memitem:a41b475644dedff39f9a727a63a230d27" id="r_a41b475644dedff39f9a727a63a230d27"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1iterator__interface.html#a41b475644dedff39f9a727a63a230d27">operator[]</a> (Difference diff) const noexcept(noexcept(*(base()+diff)))</td></tr>
+<tr class="memdesc:a41b475644dedff39f9a727a63a230d27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synthesized subscripting operator.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr id="friends-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Comparison</div></td></tr>
+<tr class="memitem:abf0e21055dba9f76c54debbc927b711c" id="r_abf0e21055dba9f76c54debbc927b711c"><td class="memItemLeft">std::strong_ordering&#160;</td><td class="memItemRight"><a class="el" href="#abf0e21055dba9f76c54debbc927b711c">operator&lt;=&gt;</a> (const <a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;lhs, const <a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;rhs) noexcept</td></tr>
+<tr class="memdesc:abf0e21055dba9f76c54debbc927b711c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares pixel iterators.  <br /></td></tr>
+<tr class="memitem:a9bcdf56c91b732ee70b2650fe5bdcdd7" id="r_a9bcdf56c91b732ee70b2650fe5bdcdd7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9bcdf56c91b732ee70b2650fe5bdcdd7">operator==</a> (const <a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;lhs, const <a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;rhs) noexcept</td></tr>
+<tr class="memdesc:a9bcdf56c91b732ee70b2650fe5bdcdd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares pixel iterators for equality.  <br /></td></tr>
+<tr class="memitem:af6ec3236998e89beff157aae296555db" id="r_af6ec3236998e89beff157aae296555db"><td class="memItemLeft"><a class="el" href="#a22af7c0f5c7081a41d9ff09b097f6ab8">difference_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#af6ec3236998e89beff157aae296555db">operator-</a> (const <a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;lhs, const <a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;rhs) noexcept</td></tr>
+<tr class="memdesc:af6ec3236998e89beff157aae296555db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the distance between two iterators.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
+Observers</h2></td></tr>
+<tr class="memitem:a00eb55274be7d3bf8e56809a99901144" id="r_a00eb55274be7d3bf8e56809a99901144"><td class="memItemLeft"><a class="el" href="#a88b488b359b3b7a156c87b8ed7e2be36">value_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a00eb55274be7d3bf8e56809a99901144">operator*</a> () const noexcept</td></tr>
+<tr class="memdesc:a00eb55274be7d3bf8e56809a99901144"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dereferences the iterator.  <br /></td></tr>
+<tr class="memitem:adb372b2432640be3e54acadb8a54cbd5" id="r_adb372b2432640be3e54acadb8a54cbd5"><td class="memItemLeft">glm::ivec2&#160;</td><td class="memItemRight"><a class="el" href="#adb372b2432640be3e54acadb8a54cbd5">position</a> () const noexcept</td></tr>
+<tr class="memdesc:adb372b2432640be3e54acadb8a54cbd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the 2D position of the iterator within the bitmap.  <br /></td></tr>
+<tr class="memitem:a4875da2abfa672d0df2097aebd93875c" id="r_a4875da2abfa672d0df2097aebd93875c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4875da2abfa672d0df2097aebd93875c">operator const_pixel_iterator</a> () const noexcept</td></tr>
+<tr class="memdesc:a4875da2abfa672d0df2097aebd93875c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the pixel iterator into a constant pixel iterator.  <br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a88b488b359b3b7a156c87b8ed7e2be36" name="a88b488b359b3b7a156c87b8ed7e2be36"></a>
@@ -299,102 +313,6 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a1dde86033104069f78a5557f524592df" name="a1dde86033104069f78a5557f524592df"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1dde86033104069f78a5557f524592df">&#9670;&#160;</a></span>operator&lt;=&gt;()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::strong_ordering tr::pixel_iterator::operator&lt;=&gt; </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Compares iterators. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">rhs</td><td>Iterator to compare with. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Ordering of the iterators. </dd></dl>
-
-</div>
-</div>
-<a id="a82b7e14ca68985c14397b80b57a731d7" name="a82b7e14ca68985c14397b80b57a731d7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a82b7e14ca68985c14397b80b57a731d7">&#9670;&#160;</a></span>operator==()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool tr::pixel_iterator::operator== </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Compares iterators for equality. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">rhs</td><td>Iterator to compare with. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Whether the iterators are equal. </dd></dl>
-
-</div>
-</div>
-<a id="a00eb55274be7d3bf8e56809a99901144" name="a00eb55274be7d3bf8e56809a99901144"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a00eb55274be7d3bf8e56809a99901144">&#9670;&#160;</a></span>operator*()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#a88b488b359b3b7a156c87b8ed7e2be36">value_type</a> tr::pixel_iterator::operator* </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Dereferences the iterator. </p>
-<dl class="section return"><dt>Returns</dt><dd>Pixel reference. </dd></dl>
-
-</div>
-</div>
 <a id="ae850019109d1c4e22e7349aa387b25c3" name="ae850019109d1c4e22e7349aa387b25c3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae850019109d1c4e22e7349aa387b25c3">&#9670;&#160;</a></span>operator++()</h2>
 
@@ -419,6 +337,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Increments the iterator. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>The iterator must not be singular. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
 
 </div>
@@ -453,6 +372,7 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The iterator must not be singular. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
 
 </div>
@@ -487,6 +407,7 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The iterator must not be singular. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
 
 </div>
@@ -515,12 +436,13 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Decrements the iterator. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>The iterator must not be singular. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
 
 </div>
 </div>
-<a id="a5f11b1773b54cd7d9fe256144c3c0f63" name="a5f11b1773b54cd7d9fe256144c3c0f63"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5f11b1773b54cd7d9fe256144c3c0f63">&#9670;&#160;</a></span>pos()</h2>
+<a id="a1a0be3b731fd0e94f66b52cdf052c256" name="a1a0be3b731fd0e94f66b52cdf052c256"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a0be3b731fd0e94f66b52cdf052c256">&#9670;&#160;</a></span>operator-=() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -529,7 +451,77 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">glm::ivec2 tr::pixel_iterator::pos </td>
+          <td class="memname"><a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp; tr::pixel_iterator::operator-= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a22af7c0f5c7081a41d9ff09b097f6ab8">difference_type</a></td>          <td class="paramname"><span class="paramname"><em>diff</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Advances the iterator backwards. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">diff</td><td>Amount to advance the iterator backwards by. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The iterator must not be singular. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a008e56b63a7db13502f0e074d0adc059" name="a008e56b63a7db13502f0e074d0adc059"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a008e56b63a7db13502f0e074d0adc059">&#9670;&#160;</a></span>operator-=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp; tr::pixel_iterator::operator-= </td>
+          <td>(</td>
+          <td class="paramtype">glm::ivec2</td>          <td class="paramname"><span class="paramname"><em>diff</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Advances an iterator backwards. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">diff</td><td>Amount to advance the iterator backwards by. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The iterator must not be singular. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a00eb55274be7d3bf8e56809a99901144" name="a00eb55274be7d3bf8e56809a99901144"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00eb55274be7d3bf8e56809a99901144">&#9670;&#160;</a></span>operator*()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a88b488b359b3b7a156c87b8ed7e2be36">value_type</a> tr::pixel_iterator::operator* </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -542,8 +534,184 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the 2D position of the iterator within the bitmap. </p>
-<dl class="section return"><dt>Returns</dt><dd>Psosition of the iterator within the bitmap. </dd></dl>
+<p>Dereferences the iterator. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>The iterator must not be singular. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the pixel the iterator points to. </dd></dl>
+
+</div>
+</div>
+<a id="adb372b2432640be3e54acadb8a54cbd5" name="adb372b2432640be3e54acadb8a54cbd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb372b2432640be3e54acadb8a54cbd5">&#9670;&#160;</a></span>position()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::ivec2 tr::pixel_iterator::position </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the 2D position of the iterator within the bitmap. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>The iterator must not be singular. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Position of the iterator within the bitmap. </dd></dl>
+
+</div>
+</div>
+<a id="a4875da2abfa672d0df2097aebd93875c" name="a4875da2abfa672d0df2097aebd93875c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4875da2abfa672d0df2097aebd93875c">&#9670;&#160;</a></span>operator const_pixel_iterator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::pixel_iterator::operator <a class="el" href="classtr_1_1const__pixel__iterator.html">const_pixel_iterator</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Converts the pixel iterator into a constant pixel iterator. </p>
+<dl class="section return"><dt>Returns</dt><dd>Equivalent constant pixel iterator. </dd></dl>
+
+</div>
+</div>
+<a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="abf0e21055dba9f76c54debbc927b711c" name="abf0e21055dba9f76c54debbc927b711c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf0e21055dba9f76c54debbc927b711c">&#9670;&#160;</a></span>operator&lt;=&gt;</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::strong_ordering operator&lt;=&gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compares pixel iterators. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lhs,rhs</td><td>Iterators to compare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The iterators must refer to the same top-level bitmap. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Ordering of the iterators. </dd></dl>
+
+</div>
+</div>
+<a id="a9bcdf56c91b732ee70b2650fe5bdcdd7" name="a9bcdf56c91b732ee70b2650fe5bdcdd7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9bcdf56c91b732ee70b2650fe5bdcdd7">&#9670;&#160;</a></span>operator==</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compares pixel iterators for equality. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lhs,rhs</td><td>Iterators to compare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The iterators must refer to the same top-level bitmap. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the iterators point to the same pixel, <span class="tt">false</span> otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="af6ec3236998e89beff157aae296555db" name="af6ec3236998e89beff157aae296555db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6ec3236998e89beff157aae296555db">&#9670;&#160;</a></span>operator-</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a22af7c0f5c7081a41d9ff09b097f6ab8">difference_type</a> operator- </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classtr_1_1pixel__iterator.html">pixel_iterator</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the distance between two iterators. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lhs,rhs</td><td>Iterators to get the distance between. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The iterators must refer to the same top-level bitmap. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Distance between <span class="tt">lhs</span> and <span class="tt">rhs</span>. </dd></dl>
 
 </div>
 </div>

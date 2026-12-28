@@ -25,12 +25,12 @@ var namespacetr_1_1literals =
       [ "operator\"\"_hz", "namespacetr_1_1literals_1_1chrono__literals.html#ae4c3fc5407f301d06c4086de6d63ca4c", null ]
     ] ],
     [ "color_literals", "namespacetr_1_1literals_1_1color__literals.html", [
-      [ "operator\"\"_rgb8", "namespacetr_1_1literals_1_1color__literals.html#a09e726e245574c85ad4cf512fb2c1764", null ],
-      [ "operator\"\"_rgbf", "namespacetr_1_1literals_1_1color__literals.html#a5a757928267f0ce7991b22a1f4302bed", null ],
-      [ "operator\"\"_rgb", "namespacetr_1_1literals_1_1color__literals.html#af9b3eb356f3d564b68a68f669dec4df8", null ],
-      [ "operator\"\"_rgba8", "namespacetr_1_1literals_1_1color__literals.html#a9f1cc0e9d1bc4e0a77e2642e65da23f4", null ],
-      [ "operator\"\"_rgbaf", "namespacetr_1_1literals_1_1color__literals.html#a53af997566cc6e639dc4c2833e5307fd", null ],
-      [ "operator\"\"_rgba", "namespacetr_1_1literals_1_1color__literals.html#a2626e6ceb6f6c2e68e95d20ce40f861e", null ]
+      [ "operator\"\"_rgb8", "namespacetr_1_1literals_1_1color__literals.html#a7036643588aeff3c0711adfd9504baf0", null ],
+      [ "operator\"\"_rgbf", "namespacetr_1_1literals_1_1color__literals.html#adafad78158353ceaa63d9ccbaba707e4", null ],
+      [ "operator\"\"_rgb", "namespacetr_1_1literals_1_1color__literals.html#ad8a9650b763692fcd0c7a4f21b3ac469", null ],
+      [ "operator\"\"_rgba8", "namespacetr_1_1literals_1_1color__literals.html#a709c4fb37595572700b65e724a7d7db4", null ],
+      [ "operator\"\"_rgbaf", "namespacetr_1_1literals_1_1color__literals.html#a0eae1f2090e376228d29729230293b49", null ],
+      [ "operator\"\"_rgba", "namespacetr_1_1literals_1_1color__literals.html#a82e4061f6ce2f9334c07b8f412b17629", null ]
     ] ],
     [ "integer_literals", "namespacetr_1_1literals_1_1integer__literals.html", [
       [ "operator\"\"_u8", "namespacetr_1_1literals_1_1integer__literals.html#a6fe390147eedea1f9b1d5f177476e549", null ],
@@ -43,10 +43,8 @@ var namespacetr_1_1literals =
       [ "operator\"\"_i64", "namespacetr_1_1literals_1_1integer__literals.html#a4d46a099de943decb7935bde54669bb4", null ]
     ] ],
     [ "keyboard_literals", "namespacetr_1_1literals_1_1keyboard__literals.html", [
-      [ "operator\"\"_s", "namespacetr_1_1literals_1_1keyboard__literals.html#a004afe5920e791b832d61d16a4ef6a5b", null ],
-      [ "operator\"\"_sc", "namespacetr_1_1literals_1_1keyboard__literals.html#aefcf29b041872f77599e51ffab177a55", null ],
-      [ "operator\"\"_k", "namespacetr_1_1literals_1_1keyboard__literals.html#a805ab26fce5fcf7068a8d24dc22a3b00", null ],
-      [ "operator\"\"_kc", "namespacetr_1_1literals_1_1keyboard__literals.html#a7c01436d1ba3b4bc2c5458b1b55eb53f", null ]
+      [ "operator\"\"_scan", "namespacetr_1_1literals_1_1keyboard__literals.html#af5e3c1edf29ef5688b59ae6489cb6391", null ],
+      [ "operator\"\"_key", "namespacetr_1_1literals_1_1keyboard__literals.html#aec6e8b23baa240123cf6b58f26db02d0", null ]
     ] ],
     [ "matrix_operators", "namespacetr_1_1literals_1_1matrix__operators.html", [
       [ "operator*", "namespacetr_1_1literals_1_1matrix__operators.html#af4088a44ea911e8aa39f4c473d6931e1", null ],
@@ -55,10 +53,8 @@ var namespacetr_1_1literals =
     [ "zstring_view_literals", "namespacetr_1_1literals_1_1zstring__view__literals.html", [
       [ "operator\"\"_zsv", "namespacetr_1_1literals_1_1zstring__view__literals.html#aa1c9900b06f2b238149a4f4c6d9511b4", null ]
     ] ],
-    [ "operator\"\"_s", "namespacetr_1_1literals_1_1keyboard__literals.html#a004afe5920e791b832d61d16a4ef6a5b", null ],
-    [ "operator\"\"_sc", "namespacetr_1_1literals_1_1keyboard__literals.html#aefcf29b041872f77599e51ffab177a55", null ],
-    [ "operator\"\"_k", "namespacetr_1_1literals_1_1keyboard__literals.html#a805ab26fce5fcf7068a8d24dc22a3b00", null ],
-    [ "operator\"\"_kc", "namespacetr_1_1literals_1_1keyboard__literals.html#a7c01436d1ba3b4bc2c5458b1b55eb53f", null ],
+    [ "operator\"\"_scan", "namespacetr_1_1literals_1_1keyboard__literals.html#af5e3c1edf29ef5688b59ae6489cb6391", null ],
+    [ "operator\"\"_key", "namespacetr_1_1literals_1_1keyboard__literals.html#aec6e8b23baa240123cf6b58f26db02d0", null ],
     [ "operator\"\"_degf", "namespacetr_1_1literals_1_1angle__literals.html#acf8f183c16d36be5815cd94fb701e281", null ],
     [ "operator\"\"_degf", "namespacetr_1_1literals_1_1angle__literals.html#a714a0c58b8fd50550338b91e9241e7b4", null ],
     [ "operator\"\"_deg", "namespacetr_1_1literals_1_1angle__literals.html#ac33c99e294a2017e5d7f9980f7078ffd", null ],
@@ -79,12 +75,12 @@ var namespacetr_1_1literals =
     [ "operator\"\"_trl", "namespacetr_1_1literals_1_1angle__literals.html#ae23d1180f2ef0379d90fe326476114fb", null ],
     [ "operator\"\"_hz", "namespacetr_1_1literals_1_1chrono__literals.html#a2ef4948d9497f3df15f198c917efffd6", null ],
     [ "operator\"\"_hz", "namespacetr_1_1literals_1_1chrono__literals.html#ae4c3fc5407f301d06c4086de6d63ca4c", null ],
-    [ "operator\"\"_rgb8", "namespacetr_1_1literals_1_1color__literals.html#a09e726e245574c85ad4cf512fb2c1764", null ],
-    [ "operator\"\"_rgbf", "namespacetr_1_1literals_1_1color__literals.html#a5a757928267f0ce7991b22a1f4302bed", null ],
-    [ "operator\"\"_rgb", "namespacetr_1_1literals_1_1color__literals.html#af9b3eb356f3d564b68a68f669dec4df8", null ],
-    [ "operator\"\"_rgba8", "namespacetr_1_1literals_1_1color__literals.html#a9f1cc0e9d1bc4e0a77e2642e65da23f4", null ],
-    [ "operator\"\"_rgbaf", "namespacetr_1_1literals_1_1color__literals.html#a53af997566cc6e639dc4c2833e5307fd", null ],
-    [ "operator\"\"_rgba", "namespacetr_1_1literals_1_1color__literals.html#a2626e6ceb6f6c2e68e95d20ce40f861e", null ],
+    [ "operator\"\"_rgb8", "namespacetr_1_1literals_1_1color__literals.html#a7036643588aeff3c0711adfd9504baf0", null ],
+    [ "operator\"\"_rgbf", "namespacetr_1_1literals_1_1color__literals.html#adafad78158353ceaa63d9ccbaba707e4", null ],
+    [ "operator\"\"_rgb", "namespacetr_1_1literals_1_1color__literals.html#ad8a9650b763692fcd0c7a4f21b3ac469", null ],
+    [ "operator\"\"_rgba8", "namespacetr_1_1literals_1_1color__literals.html#a709c4fb37595572700b65e724a7d7db4", null ],
+    [ "operator\"\"_rgbaf", "namespacetr_1_1literals_1_1color__literals.html#a0eae1f2090e376228d29729230293b49", null ],
+    [ "operator\"\"_rgba", "namespacetr_1_1literals_1_1color__literals.html#a82e4061f6ce2f9334c07b8f412b17629", null ],
     [ "operator\"\"_u8", "namespacetr_1_1literals_1_1integer__literals.html#a6fe390147eedea1f9b1d5f177476e549", null ],
     [ "operator\"\"_u16", "namespacetr_1_1literals_1_1integer__literals.html#acc5d89120ebddb8f0a9f382a35ef58a1", null ],
     [ "operator\"\"_u32", "namespacetr_1_1literals_1_1integer__literals.html#a6106c327c06543801a981ca9fe8f26c6", null ],

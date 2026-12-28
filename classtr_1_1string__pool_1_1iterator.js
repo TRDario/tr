@@ -7,6 +7,6 @@ var classtr_1_1string__pool_1_1iterator =
     [ "operator++", "classtr_1_1string__pool_1_1iterator.html#a50c9e4807d5cd4c064cd498643cd94f7", null ],
     [ "operator--", "classtr_1_1string__pool_1_1iterator.html#a4caceb7b35fa78c13ae89dd03cce1344", null ],
     [ "operator*", "classtr_1_1string__pool_1_1iterator.html#ab81358557ffdab76e7d2c9127cc03fff", null ],
-    [ "operator<=>", "classtr_1_1string__pool_1_1iterator.html#ae33f924ae4ef89933dce18c6c191323a", null ],
-    [ "operator==", "classtr_1_1string__pool_1_1iterator.html#af194c3762ac0b9b4a40fbd5ce4f3ef98", null ]
+    [ "operator<=>", "classtr_1_1string__pool_1_1iterator.html#a6af8f5289c080a1cd91e5edc9c551a42", null ],
+    [ "operator==", "classtr_1_1string__pool_1_1iterator.html#abfdb719ab3499a64ced3766b516917fe", null ]
 ];

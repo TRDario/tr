@@ -5,7 +5,7 @@ var structtr_1_1rectangle__edges =
     [ "rectangle_edges", "structtr_1_1rectangle__edges.html#a17987337de3a436df827da0dcc10db83", null ],
     [ "rectangle_edges", "structtr_1_1rectangle__edges.html#ac2eb73f6880403109fcbfb72a82fbeab", null ],
     [ "rectangle_edges", "structtr_1_1rectangle__edges.html#a8c6a20f488dd0b0e4199905ed286acd1", null ],
-    [ "operator==", "structtr_1_1rectangle__edges.html#a0e06776b50ecda1bfe107e8021fb1dac", null ],
+    [ "rectangle_edges", "structtr_1_1rectangle__edges.html#a1c7f2f6769a86028363bd7066b046f16", null ],
     [ "left", "structtr_1_1rectangle__edges.html#a296d13505d0dd97b613011c352f8eee0", null ],
     [ "top", "structtr_1_1rectangle__edges.html#af1664fc83dc57c269624543f5a557f70", null ],
     [ "right", "structtr_1_1rectangle__edges.html#a41432a593a9a890ffeaa3609bb9255c0", null ],

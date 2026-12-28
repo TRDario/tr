@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structstd_1_1f
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">std::formatter&lt; tr::scancode &gt; Struct Reference</div></div>
+  <div class="headertitle"><div class="title">std::formatter&lt; tr::scancode &gt; Struct Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__keyboard.html">Keyboard</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -130,15 +130,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structstd_1_1f
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Scancode formatter. </p>
+<p>Scancodes may be output with their default name (empty format specification) or with their localized name (L in the format specification). </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a87afedb44362fa76254e8c2ccdbf58c6" id="r_a87afedb44362fa76254e8c2ccdbf58c6"><td class="memTemplParams" colspan="2">template&lt;typename ParseContext&gt; </td></tr>
 <tr class="memitem:a87afedb44362fa76254e8c2ccdbf58c6 template"><td class="memItemLeft">constexpr ParseContext::iterator&#160;</td><td class="memItemRight"><a class="el" href="#a87afedb44362fa76254e8c2ccdbf58c6">parse</a> (ParseContext &amp;context)</td></tr>
 <tr class="memdesc:a87afedb44362fa76254e8c2ccdbf58c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses the format specification.  <br /></td></tr>
-<tr class="memitem:a3a4f88a2ecd4c953309e0001ce22f498" id="r_a3a4f88a2ecd4c953309e0001ce22f498"><td class="memTemplParams" colspan="2">template&lt;typename FormatContext&gt; </td></tr>
-<tr class="memitem:a3a4f88a2ecd4c953309e0001ce22f498 template"><td class="memItemLeft">constexpr FormatContext::iterator&#160;</td><td class="memItemRight"><a class="el" href="#a3a4f88a2ecd4c953309e0001ce22f498">format</a> (<a class="el" href="namespacetr.html#a2486b4522ec6a5959377cec072e5f33d">tr::scancode</a> scan, FormatContext &amp;context) const</td></tr>
-<tr class="memdesc:a3a4f88a2ecd4c953309e0001ce22f498"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formats a scancode.  <br /></td></tr>
+<tr class="memitem:a7d3dc743097fc75c5a911a72be502b7b" id="r_a7d3dc743097fc75c5a911a72be502b7b"><td class="memTemplParams" colspan="2">template&lt;typename FormatContext&gt; </td></tr>
+<tr class="memitem:a7d3dc743097fc75c5a911a72be502b7b template"><td class="memItemLeft">FormatContext::iterator&#160;</td><td class="memItemRight"><a class="el" href="#a7d3dc743097fc75c5a911a72be502b7b">format</a> (<a class="el" href="group__keyboard.html#ga2486b4522ec6a5959377cec072e5f33d">tr::scancode</a> scan, FormatContext &amp;context) const</td></tr>
+<tr class="memdesc:a7d3dc743097fc75c5a911a72be502b7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formats a scancode.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a87afedb44362fa76254e8c2ccdbf58c6" name="a87afedb44362fa76254e8c2ccdbf58c6"></a>
@@ -153,7 +154,7 @@ template&lt;typename ParseContext&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">ParseContext::iterator std::formatter&lt; <a class="el" href="namespacetr.html#a2486b4522ec6a5959377cec072e5f33d">tr::scancode</a> &gt;::parse </td>
+          <td class="memname">ParseContext::iterator std::formatter&lt; <a class="el" href="group__keyboard.html#ga2486b4522ec6a5959377cec072e5f33d">tr::scancode</a> &gt;::parse </td>
           <td>(</td>
           <td class="paramtype">ParseContext &amp;</td>          <td class="paramname"><span class="paramname"><em>context</em></span></td><td>)</td>
           <td></td>
@@ -183,8 +184,8 @@ template&lt;typename ParseContext&gt; </div>
 
 </div>
 </div>
-<a id="a3a4f88a2ecd4c953309e0001ce22f498" name="a3a4f88a2ecd4c953309e0001ce22f498"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3a4f88a2ecd4c953309e0001ce22f498">&#9670;&#160;</a></span>format()</h2>
+<a id="a7d3dc743097fc75c5a911a72be502b7b" name="a7d3dc743097fc75c5a911a72be502b7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d3dc743097fc75c5a911a72be502b7b">&#9670;&#160;</a></span>format()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -195,9 +196,9 @@ template&lt;typename FormatContext&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">FormatContext::iterator std::formatter&lt; <a class="el" href="namespacetr.html#a2486b4522ec6a5959377cec072e5f33d">tr::scancode</a> &gt;::format </td>
+          <td class="memname">FormatContext::iterator std::formatter&lt; <a class="el" href="group__keyboard.html#ga2486b4522ec6a5959377cec072e5f33d">tr::scancode</a> &gt;::format </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#a2486b4522ec6a5959377cec072e5f33d">tr::scancode</a></td>          <td class="paramname"><span class="paramname"><em>scan</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__keyboard.html#ga2486b4522ec6a5959377cec072e5f33d">tr::scancode</a></td>          <td class="paramname"><span class="paramname"><em>scan</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -207,7 +208,7 @@ template&lt;typename FormatContext&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

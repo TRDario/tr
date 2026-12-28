@@ -1,8 +1,9 @@
 var searchData=
 [
-  ['text_0',['text',['../structtr_1_1text__input__event.html#a5900825170b31038403ad60752ac1151',1,'tr::text_input_event::text'],['../structtr_1_1ttf__measure__result.html#abce85befae00b0df27c01497ea2c107d',1,'tr::ttf_measure_result::text']]],
-  ['timestamp_1',['timestamp',['../structtr_1_1log__message.html#a886a63b784590b554ed64cfe5731eff9',1,'tr::log_message']]],
-  ['tl_2',['tl',['../structtr_1_1rectangle.html#a97c15b23edcb8087a5a40c40eb0549b7',1,'tr::rectangle']]],
-  ['top_3',['top',['../structtr_1_1rectangle__edges.html#af1664fc83dc57c269624543f5a557f70',1,'tr::rectangle_edges']]],
-  ['type_4',['type',['../structtr_1_1application__metadata.html#ad601259f35730953d83f637be5e0ef13',1,'tr::application_metadata::type'],['../structtr_1_1vertex__attribute.html#af46feac4b12a24757f9efb4cf5a0508e',1,'tr::vertex_attribute::type']]]
+  ['uncapped_5fupdate_5ffrequency_0',['uncapped_update_frequency',['../group__application.html#gad84b4a51051e612d3e1a71629412f0b9',1,'tr']]],
+  ['undefined_5fwindow_5fposition_1',['undefined_window_position',['../group__window.html#ga91c057b4be26815150b11aef4032d998',1,'tr']]],
+  ['unknown_5floop_5fpoint_2',['unknown_loop_point',['../classtr_1_1audio__stream.html#ab5945fe521d8fcded9eaa6a374d1d108',1,'tr::audio_stream']]],
+  ['unlimited_5fwidth_3',['unlimited_width',['../group__ttfont.html#ga75a77d450281a7313d484846dbbe7ea8',1,'tr']]],
+  ['up_4',['up',['../structtr_1_1orientation.html#ad4cf1e6d05a00013cfcba986f0ce5aac',1,'tr::orientation']]],
+  ['url_5',['url',['../structtr_1_1application__metadata.html#ad2cfd2375cc97a232f33ff1a19f96136',1,'tr::application_metadata']]]
 ];

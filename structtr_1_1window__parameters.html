@@ -122,23 +122,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structtr_1_1wi
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::window_parameters Struct Reference</div></div>
+  <div class="headertitle"><div class="title">tr::window_parameters Struct Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__window.html">Windows</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Window constructor parameters.  
+<p>Window construction parameters.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Window constructor parameters. </p>
+<div class="textblock"><p>Window construction parameters. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a5fe219a7d53b13b83cae60bc4010c247" id="r_a5fe219a7d53b13b83cae60bc4010c247"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5fe219a7d53b13b83cae60bc4010c247">fullscreen</a> {false}</td></tr>
-<tr class="memdesc:a5fe219a7d53b13b83cae60bc4010c247"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the window should be fullscreen.  <br /></td></tr>
-<tr class="memitem:a89a02449cad9e31963c148a24ecf2f26" id="r_a89a02449cad9e31963c148a24ecf2f26"><td class="memItemLeft">glm::ivec2&#160;</td><td class="memItemRight"><a class="el" href="#a89a02449cad9e31963c148a24ecf2f26">size</a> {<a class="el" href="namespacetr.html#afb6ed9cca45fb8187f80147c1188fd86">maximized</a>}</td></tr>
-<tr class="memdesc:a89a02449cad9e31963c148a24ecf2f26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size of the window.  <br /></td></tr>
-<tr class="memitem:a80e4d29321c398f4e463cfd3137a6332" id="r_a80e4d29321c398f4e463cfd3137a6332"><td class="memItemLeft">glm::ivec2&#160;</td><td class="memItemRight"><a class="el" href="#a80e4d29321c398f4e463cfd3137a6332">min_size</a> {<a class="el" href="namespacetr.html#a8b63263802d5c4d07cce1afa3f4c620e">not_resizable</a>}</td></tr>
-<tr class="memdesc:a80e4d29321c398f4e463cfd3137a6332"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minimum size of the window when resizing (or not_resizable).  <br /></td></tr>
+<tr class="memitem:afe6ae1de6cc6453e438cacddce9a4d72" id="r_afe6ae1de6cc6453e438cacddce9a4d72"><td class="memItemLeft"><a class="el" href="group__window.html#ga58756b9f733f03b0a75b238d26a41262">display_mode</a>&#160;</td><td class="memItemRight"><a class="el" href="#afe6ae1de6cc6453e438cacddce9a4d72">display_mode</a> {<a class="el" href="group__window.html#gga58756b9f733f03b0a75b238d26a41262ac1c67f0f96a2275e79270c506194dfc0">display_mode::windowed</a>}</td></tr>
+<tr class="memdesc:afe6ae1de6cc6453e438cacddce9a4d72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initial display mode of the window.  <br /></td></tr>
+<tr class="memitem:a89a02449cad9e31963c148a24ecf2f26" id="r_a89a02449cad9e31963c148a24ecf2f26"><td class="memItemLeft">glm::ivec2&#160;</td><td class="memItemRight"><a class="el" href="#a89a02449cad9e31963c148a24ecf2f26">size</a> {<a class="el" href="group__window.html#gafb6ed9cca45fb8187f80147c1188fd86">maximized</a>}</td></tr>
+<tr class="memdesc:a89a02449cad9e31963c148a24ecf2f26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initial size of the window (or <span class="tt"><a class="el" href="group__window.html#gafb6ed9cca45fb8187f80147c1188fd86" title="Initial window size sentinel marking a window as maximized.">tr::maximized</a></span>).  <br /></td></tr>
+<tr class="memitem:a80e4d29321c398f4e463cfd3137a6332" id="r_a80e4d29321c398f4e463cfd3137a6332"><td class="memItemLeft">glm::ivec2&#160;</td><td class="memItemRight"><a class="el" href="#a80e4d29321c398f4e463cfd3137a6332">min_size</a> {<a class="el" href="group__window.html#ga8b63263802d5c4d07cce1afa3f4c620e">not_resizable</a>}</td></tr>
+<tr class="memdesc:a80e4d29321c398f4e463cfd3137a6332"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initial minimum size of the window when resizing (or <span class="tt"><a class="el" href="group__window.html#ga8b63263802d5c4d07cce1afa3f4c620e" title="Initial minimum window size sentinel marking a window as not resizable.">tr::not_resizable</a></span>).  <br /></td></tr>
+<tr class="memitem:abfd8e79d1f9a11ce9abe62d9628ed724" id="r_abfd8e79d1f9a11ce9abe62d9628ed724"><td class="memItemLeft">glm::ivec2&#160;</td><td class="memItemRight"><a class="el" href="#abfd8e79d1f9a11ce9abe62d9628ed724">position</a> {<a class="el" href="group__window.html#ga91c057b4be26815150b11aef4032d998">undefined_window_position</a>}</td></tr>
+<tr class="memdesc:abfd8e79d1f9a11ce9abe62d9628ed724"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initial position of the window in desktop space (or a global/display special position value).  <br /></td></tr>
 <tr class="memitem:a1397a9f89dd8ff6383e46f1145a4d2d7" id="r_a1397a9f89dd8ff6383e46f1145a4d2d7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1397a9f89dd8ff6383e46f1145a4d2d7">debug_graphics_context</a> {TR_DEBUG_GRAPHICS_CONTEXT_DEFAULT}</td></tr>
 <tr class="memdesc:a1397a9f89dd8ff6383e46f1145a4d2d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether graphics contexts associated with the window should be debug contexts.  <br /></td></tr>
 <tr class="memitem:a3b2cfb3f5085bb3206722f1ac3658a14" id="r_a3b2cfb3f5085bb3206722f1ac3658a14"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3b2cfb3f5085bb3206722f1ac3658a14">enable_depth_stencil</a> {false}</td></tr>
@@ -147,19 +149,19 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a6e506536bb3f18f22084987d062e3387"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of samples used around a pixel for multisampled anti-aliasing on graphics contexts associated with the window.  <br /></td></tr>
 </table>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
-<a id="a5fe219a7d53b13b83cae60bc4010c247" name="a5fe219a7d53b13b83cae60bc4010c247"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5fe219a7d53b13b83cae60bc4010c247">&#9670;&#160;</a></span>fullscreen</h2>
+<a id="afe6ae1de6cc6453e438cacddce9a4d72" name="afe6ae1de6cc6453e438cacddce9a4d72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe6ae1de6cc6453e438cacddce9a4d72">&#9670;&#160;</a></span>display_mode</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool tr::window_parameters::fullscreen {false}</td>
+          <td class="memname"><a class="el" href="group__window.html#ga58756b9f733f03b0a75b238d26a41262">display_mode</a> tr::window_parameters::display_mode {<a class="el" href="group__window.html#gga58756b9f733f03b0a75b238d26a41262ac1c67f0f96a2275e79270c506194dfc0">display_mode::windowed</a>}</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Whether the window should be fullscreen. </p>
+<p>Initial display mode of the window. </p>
 
 </div>
 </div>
@@ -170,12 +172,13 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">glm::ivec2 tr::window_parameters::size {<a class="el" href="namespacetr.html#afb6ed9cca45fb8187f80147c1188fd86">maximized</a>}</td>
+          <td class="memname">glm::ivec2 tr::window_parameters::size {<a class="el" href="group__window.html#gafb6ed9cca45fb8187f80147c1188fd86">maximized</a>}</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Size of the window. </p>
+<p>Initial size of the window (or <span class="tt"><a class="el" href="group__window.html#gafb6ed9cca45fb8187f80147c1188fd86" title="Initial window size sentinel marking a window as maximized.">tr::maximized</a></span>). </p>
+<p>This is only a hint and may not be respected by the windowing system. </p>
 
 </div>
 </div>
@@ -186,12 +189,29 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">glm::ivec2 tr::window_parameters::min_size {<a class="el" href="namespacetr.html#a8b63263802d5c4d07cce1afa3f4c620e">not_resizable</a>}</td>
+          <td class="memname">glm::ivec2 tr::window_parameters::min_size {<a class="el" href="group__window.html#ga8b63263802d5c4d07cce1afa3f4c620e">not_resizable</a>}</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Minimum size of the window when resizing (or not_resizable). </p>
+<p>Initial minimum size of the window when resizing (or <span class="tt"><a class="el" href="group__window.html#ga8b63263802d5c4d07cce1afa3f4c620e" title="Initial minimum window size sentinel marking a window as not resizable.">tr::not_resizable</a></span>). </p>
+
+</div>
+</div>
+<a id="abfd8e79d1f9a11ce9abe62d9628ed724" name="abfd8e79d1f9a11ce9abe62d9628ed724"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfd8e79d1f9a11ce9abe62d9628ed724">&#9670;&#160;</a></span>position</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::ivec2 tr::window_parameters::position {<a class="el" href="group__window.html#ga91c057b4be26815150b11aef4032d998">undefined_window_position</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initial position of the window in desktop space (or a global/display special position value). </p>
+<p>This is only a hint and may not be respected by the windowing system. </p>
 
 </div>
 </div>

@@ -126,21 +126,27 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ttfont_8hpp.ht
 </div><!--header-->
 <div class="contents">
 
-<p>Provides <span class="tt"><a class="el" href="classtr_1_1ttfont.html" title="TrueType font.">tr::ttfont</a></span> and related functions.  
+<p>Provides <span class="tt"><a class="el" href="classtr_1_1ttfont.html" title="Container managing a TrueType font.">tr::ttfont</a></span> and related functionality.  
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Provides <span class="tt"><a class="el" href="classtr_1_1ttfont.html" title="TrueType font.">tr::ttfont</a></span> and related functions. </p>
+<div class="textblock"><p>Provides <span class="tt"><a class="el" href="classtr_1_1ttfont.html" title="Container managing a TrueType font.">tr::ttfont</a></span> and related functionality. </p>
 </div>
 <p><a href="ttfont_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:tr_3A_3Attfont_5Fload_5Ferror" id="r_tr_3A_3Attfont_5Fload_5Ferror"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1ttfont__load__error.html">tr::ttfont_load_error</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error thrown when font loading fails.  <a href="classtr_1_1ttfont__load__error.html#details">More...</a><br /></td></tr>
+<tr class="memitem:tr_3A_3Attfont_5Frender_5Ferror" id="r_tr_3A_3Attfont_5Frender_5Ferror"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1ttfont__render__error.html">tr::ttfont_render_error</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error thrown when font bitmap rendering fails.  <a href="classtr_1_1ttfont__render__error.html#details">More...</a><br /></td></tr>
+<tr class="memitem:tr_3A_3Attfont_5Ferror" id="r_tr_3A_3Attfont_5Ferror"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1ttfont__error.html">tr::ttfont_error</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error thrown when font manipulation fails.  <a href="classtr_1_1ttfont__error.html#details">More...</a><br /></td></tr>
 <tr class="memitem:tr_3A_3Aglyph_5Fmetrics" id="r_tr_3A_3Aglyph_5Fmetrics"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtr_1_1glyph__metrics.html">tr::glyph_metrics</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Font glyph metrics.  <a href="structtr_1_1glyph__metrics.html#details">More...</a><br /></td></tr>
 <tr class="memitem:tr_3A_3Attf_5Fmeasure_5Fresult" id="r_tr_3A_3Attf_5Fmeasure_5Fresult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtr_1_1ttf__measure__result.html">tr::ttf_measure_result</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">TTF font string measurement result.  <a href="structtr_1_1ttf__measure__result.html#details">More...</a><br /></td></tr>
 <tr class="memitem:tr_3A_3Attfont" id="r_tr_3A_3Attfont"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1ttfont.html">tr::ttfont</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">TrueType font.  <a href="classtr_1_1ttfont.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Container managing a TrueType font.  <a href="classtr_1_1ttfont.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -149,39 +155,37 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr class="memitem:aee6753fe7ad980521da36ce9ab20c41b" id="r_aee6753fe7ad980521da36ce9ab20c41b"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#aee6753fe7ad980521da36ce9ab20c41b">tr::ttf_style</a> : u8 { <br />
-&#160;&#160;<a class="el" href="namespacetr.html#aee6753fe7ad980521da36ce9ab20c41bafea087517c26fadd409bd4b9dc642555">tr::normal</a> = 0
-, <a class="el" href="namespacetr.html#aee6753fe7ad980521da36ce9ab20c41ba69dcab4a73aeec2113f69b61e6263da8">tr::bold</a> = 1
-, <a class="el" href="namespacetr.html#aee6753fe7ad980521da36ce9ab20c41ba030c5b6d1e5715105943ac111d9671bf">tr::italic</a> = 2
-, <a class="el" href="namespacetr.html#aee6753fe7ad980521da36ce9ab20c41ba6dc7b4483f8c2c701a48e42db552806d">tr::underline</a> = 4
+<tr class="memitem:gaee6753fe7ad980521da36ce9ab20c41b" id="r_gaee6753fe7ad980521da36ce9ab20c41b"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group__ttfont.html#gaee6753fe7ad980521da36ce9ab20c41b">tr::ttf_style</a> : u8 { <br />
+&#160;&#160;<a class="el" href="group__ttfont.html#ggaee6753fe7ad980521da36ce9ab20c41bafea087517c26fadd409bd4b9dc642555">tr::ttf_style::normal</a>
+, <a class="el" href="group__ttfont.html#ggaee6753fe7ad980521da36ce9ab20c41ba69dcab4a73aeec2113f69b61e6263da8">tr::ttf_style::bold</a>
+, <a class="el" href="group__ttfont.html#ggaee6753fe7ad980521da36ce9ab20c41ba030c5b6d1e5715105943ac111d9671bf">tr::ttf_style::italic</a>
+, <a class="el" href="group__ttfont.html#ggaee6753fe7ad980521da36ce9ab20c41ba6dc7b4483f8c2c701a48e42db552806d">tr::ttf_style::underline</a>
 , <br />
-&#160;&#160;<a class="el" href="namespacetr.html#aee6753fe7ad980521da36ce9ab20c41baae9a363b2dfa9181da7ffde8e37813b5">tr::strikethrough</a> = 8
+&#160;&#160;<a class="el" href="group__ttfont.html#ggaee6753fe7ad980521da36ce9ab20c41baae9a363b2dfa9181da7ffde8e37813b5">tr::ttf_style::strikethrough</a>
 <br />
  }</td></tr>
-<tr class="memdesc:aee6753fe7ad980521da36ce9ab20c41b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Font style types (may be ORed together).  <a href="namespacetr.html#aee6753fe7ad980521da36ce9ab20c41b">More...</a><br /></td></tr>
+<tr class="memdesc:gaee6753fe7ad980521da36ce9ab20c41b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Font style type flag.  <a href="group__ttfont.html#gaee6753fe7ad980521da36ce9ab20c41b">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr id="func-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">TrueType font factories</div></td></tr>
-<tr class="memitem:aaf333a38f7df41ab7196e6242bb76a3f" id="r_aaf333a38f7df41ab7196e6242bb76a3f"><td class="memItemLeft"><a class="el" href="classtr_1_1ttfont.html">ttfont</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#aaf333a38f7df41ab7196e6242bb76a3f">tr::load_embedded_ttfont</a> (std::span&lt; const std::byte &gt; data, float size=16)</td></tr>
-<tr class="memdesc:aaf333a38f7df41ab7196e6242bb76a3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads an embedded font file.  <br /></td></tr>
-<tr class="memitem:a960ee5e19a1567508a3e09cb5456c19f" id="r_a960ee5e19a1567508a3e09cb5456c19f"><td class="memTemplParams" colspan="2">template&lt;std::ranges::contiguous_range Range&gt; </td></tr>
-<tr class="memitem:a960ee5e19a1567508a3e09cb5456c19f template"><td class="memItemLeft"><a class="el" href="classtr_1_1ttfont.html">ttfont</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a960ee5e19a1567508a3e09cb5456c19f">tr::load_embedded_ttfont</a> (Range &amp;&amp;range, float size=16)</td></tr>
-<tr class="memdesc:a960ee5e19a1567508a3e09cb5456c19f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads an embedded font file.  <br /></td></tr>
-<tr class="memitem:a2b452e9e443b5caa8df09aa11ebdda66" id="r_a2b452e9e443b5caa8df09aa11ebdda66"><td class="memItemLeft"><a class="el" href="classtr_1_1ttfont.html">ttfont</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a2b452e9e443b5caa8df09aa11ebdda66">tr::load_ttfont_file</a> (const std::filesystem::path &amp;path, float size=16)</td></tr>
-<tr class="memdesc:a2b452e9e443b5caa8df09aa11ebdda66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a font from file.  <br /></td></tr>
-<tr id="func-members-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Text splitting</div></td></tr>
-<tr class="memitem:a1157e726fe61e5b9e74752996e31d29b" id="r_a1157e726fe61e5b9e74752996e31d29b"><td class="memItemLeft">std::vector&lt; std::string_view &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a1157e726fe61e5b9e74752996e31d29b">tr::split_into_lines</a> (std::string_view str)</td></tr>
-<tr class="memdesc:a1157e726fe61e5b9e74752996e31d29b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Splits a string view into a list of lines.  <br /></td></tr>
-<tr class="memitem:a541d4f26e223083bde0b6c35b475ea55" id="r_a541d4f26e223083bde0b6c35b475ea55"><td class="memItemLeft">std::vector&lt; std::string_view &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a541d4f26e223083bde0b6c35b475ea55">tr::break_overlong_lines</a> (std::vector&lt; std::string_view &gt; &amp;&amp;lines, const <a class="el" href="classtr_1_1ttfont.html">ttfont</a> &amp;font, int max_w)</td></tr>
-<tr class="memdesc:a541d4f26e223083bde0b6c35b475ea55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Splits a vector of lines, breaking overlong lines according to the font's current size, style, and outline.  <br /></td></tr>
-<tr class="memitem:ab26a1cc766f2ea8553b4d41663e20d90" id="r_ab26a1cc766f2ea8553b4d41663e20d90"><td class="memItemLeft">std::vector&lt; std::string_view &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#ab26a1cc766f2ea8553b4d41663e20d90">tr::split_into_lines</a> (std::string_view str, const <a class="el" href="classtr_1_1ttfont.html">ttfont</a> &amp;font, int max_w)</td></tr>
-<tr class="memdesc:ab26a1cc766f2ea8553b4d41663e20d90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Splits a string view into a list of lines, breaking overlong lines according to the font's current size, style, and outline.  <br /></td></tr>
+<tr class="memitem:ga19090003a4b48b5f3992df7114ad9eae" id="r_ga19090003a4b48b5f3992df7114ad9eae"><td class="memItemLeft"><a class="el" href="classtr_1_1ttfont.html">ttfont</a>&#160;</td><td class="memItemRight"><a class="el" href="group__ttfont.html#ga19090003a4b48b5f3992df7114ad9eae">tr::load_embedded_ttfont</a> (std::span&lt; const std::byte &gt; data, float size)</td></tr>
+<tr class="memdesc:ga19090003a4b48b5f3992df7114ad9eae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads an embedded TrueType font file.  <br /></td></tr>
+<tr class="memitem:gadfcf8ced9bab234bdeec335c9cc97bdc" id="r_gadfcf8ced9bab234bdeec335c9cc97bdc"><td class="memTemplParams" colspan="2">template&lt;std::ranges::contiguous_range Range&gt; </td></tr>
+<tr class="memitem:gadfcf8ced9bab234bdeec335c9cc97bdc template"><td class="memItemLeft"><a class="el" href="classtr_1_1ttfont.html">ttfont</a>&#160;</td><td class="memItemRight"><a class="el" href="group__ttfont.html#gadfcf8ced9bab234bdeec335c9cc97bdc">tr::load_embedded_ttfont</a> (Range &amp;&amp;range, float size)</td></tr>
+<tr class="memdesc:gadfcf8ced9bab234bdeec335c9cc97bdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads an embedded TrueType font file.  <br /></td></tr>
+<tr class="memitem:ga68cb70b0f29286543d203f57a638229b" id="r_ga68cb70b0f29286543d203f57a638229b"><td class="memItemLeft"><a class="el" href="classtr_1_1ttfont.html">ttfont</a>&#160;</td><td class="memItemRight"><a class="el" href="group__ttfont.html#ga68cb70b0f29286543d203f57a638229b">tr::load_ttfont_file</a> (const std::filesystem::path &amp;path, float size)</td></tr>
+<tr class="memdesc:ga68cb70b0f29286543d203f57a638229b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a TrueType font from file.  <br /></td></tr>
+<tr class="memitem:gafa3178438b783f5c8988c48caa81b8b3" id="r_gafa3178438b783f5c8988c48caa81b8b3"><td class="memItemLeft">std::vector&lt; std::string_view &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__ttfont.html#gafa3178438b783f5c8988c48caa81b8b3">tr::split_into_lines</a> (std::string_view string)</td></tr>
+<tr class="memdesc:gafa3178438b783f5c8988c48caa81b8b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Splits a string view into a list of lines.  <br /></td></tr>
+<tr class="memitem:ga541d4f26e223083bde0b6c35b475ea55" id="r_ga541d4f26e223083bde0b6c35b475ea55"><td class="memItemLeft">std::vector&lt; std::string_view &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__ttfont.html#ga541d4f26e223083bde0b6c35b475ea55">tr::break_overlong_lines</a> (std::vector&lt; std::string_view &gt; &amp;&amp;lines, const <a class="el" href="classtr_1_1ttfont.html">ttfont</a> &amp;font, int max_w)</td></tr>
+<tr class="memdesc:ga541d4f26e223083bde0b6c35b475ea55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Splits a vector of lines, breaking overlong lines according to the font's current size, style, and outline.  <br /></td></tr>
+<tr class="memitem:ga80e6eeebfec27e13f68e4ba28cc60131" id="r_ga80e6eeebfec27e13f68e4ba28cc60131"><td class="memItemLeft">std::vector&lt; std::string_view &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__ttfont.html#ga80e6eeebfec27e13f68e4ba28cc60131">tr::split_into_lines</a> (std::string_view string, const <a class="el" href="classtr_1_1ttfont.html">ttfont</a> &amp;font, int max_w)</td></tr>
+<tr class="memdesc:ga80e6eeebfec27e13f68e4ba28cc60131"><td class="mdescLeft">&#160;</td><td class="mdescRight">Splits a string view into a list of lines, breaking overlong lines according to <span class="tt">font</span>'s current size, style, and outline.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a75a77d450281a7313d484846dbbe7ea8" id="r_a75a77d450281a7313d484846dbbe7ea8"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a75a77d450281a7313d484846dbbe7ea8">tr::unlimited_width</a> {0}</td></tr>
-<tr class="memdesc:a75a77d450281a7313d484846dbbe7ea8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sentinel value signifying that a string can be of unlimited length (instead of being wrapped).  <br /></td></tr>
+<tr class="memitem:ga75a77d450281a7313d484846dbbe7ea8" id="r_ga75a77d450281a7313d484846dbbe7ea8"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="group__ttfont.html#ga75a77d450281a7313d484846dbbe7ea8">tr::unlimited_width</a> {0}</td></tr>
+<tr class="memdesc:ga75a77d450281a7313d484846dbbe7ea8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sentinel value signifying that a string can be of unlimited length (instead of being wrapped).  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

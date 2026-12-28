@@ -122,16 +122,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structstd_1_1v
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">std::variant_alternative&lt; I, VariantLike &gt; Struct Template Reference</div></div>
+  <div class="headertitle"><div class="title">std::variant_alternative&lt; I, VariantLike &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__wrappers.html">Wrappers</a> &raquo; <a class="el" href="group__variant.html">Variants</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Specialization of <span class="tt">tr::variant_alternative</span> for <span class="tt"><a class="el" href="classtr_1_1variant.html" title="Expanded variant interface.">tr::variant</a></span>-like types.  
+<p>Specialization of <span class="tt">tr::variant_alternative</span> for <span class="tt"><a class="el" href="classtr_1_1variant.html" title="Expanded standard variant type.">tr::variant</a></span>-like types.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;std::size_t I, typename VariantLike&gt;<br />
 requires requires { typename VariantLike::template alternative_t&lt;I&gt;; }<br />
-struct std::variant_alternative&lt; I, VariantLike &gt;</div><p>Specialization of <span class="tt">tr::variant_alternative</span> for <span class="tt"><a class="el" href="classtr_1_1variant.html" title="Expanded variant interface.">tr::variant</a></span>-like types. </p>
+struct std::variant_alternative&lt; I, VariantLike &gt;</div><p>Specialization of <span class="tt">tr::variant_alternative</span> for <span class="tt"><a class="el" href="classtr_1_1variant.html" title="Expanded standard variant type.">tr::variant</a></span>-like types. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">I</td><td>Index of the alternative to get. </td></tr>
@@ -143,6 +143,7 @@ struct std::variant_alternative&lt; I, VariantLike &gt;</div><p>Specialization o
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:a1d4fb05fe69c1770d189e7263ec25747" id="r_a1d4fb05fe69c1770d189e7263ec25747"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a1d4fb05fe69c1770d189e7263ec25747">type</a> = VariantLike::template alternative_t&lt;I&gt;</td></tr>
+<tr class="memdesc:a1d4fb05fe69c1770d189e7263ec25747"><td class="mdescLeft">&#160;</td><td class="mdescRight">Holds the type of the alternative at index <span class="tt">I</span> of the variant.  <br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a1d4fb05fe69c1770d189e7263ec25747" name="a1d4fb05fe69c1770d189e7263ec25747"></a>
@@ -158,6 +159,8 @@ template&lt;std::size_t I, typename VariantLike&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Holds the type of the alternative at index <span class="tt">I</span> of the variant. </p>
 
 </div>
 </div>

@@ -137,6 +137,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('hsv_8hpp.html'
 Classes</h2></td></tr>
 <tr class="memitem:tr_3A_3Ahsv" id="r_tr_3A_3Ahsv"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtr_1_1hsv.html">tr::hsv</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Color stored in the HSV color model.  <a href="structtr_1_1hsv.html#details">More...</a><br /></td></tr>
+<tr class="memitem:std_3A_3Atuple_5Fsize_3C_20tr_3A_3Ahsv_20_3E" id="r_std_3A_3Atuple_5Fsize_3C_20tr_3A_3Ahsv_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structstd_1_1tuple__size_3_01tr_1_1hsv_01_4.html">std::tuple_size&lt; tr::hsv &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Specialization of <span class="tt">std::tuple_size</span> for <span class="tt"><a class="el" href="structtr_1_1hsv.html" title="Color stored in the HSV color model.">tr::hsv</a></span>.  <a href="structstd_1_1tuple__size_3_01tr_1_1hsv_01_4.html#details">More...</a><br /></td></tr>
+<tr class="memitem:std_3A_3Atuple_5Felement_3C_20Index_2C_20tr_3A_3Ahsv_20_3E" id="r_std_3A_3Atuple_5Felement_3C_20Index_2C_20tr_3A_3Ahsv_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structstd_1_1tuple__element_3_01Index_00_01tr_1_1hsv_01_4.html">std::tuple_element&lt; Index, tr::hsv &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Specialization of <span class="tt">std::tuple_element</span> for <span class="tt"><a class="el" href="structtr_1_1hsv.html" title="Color stored in the HSV color model.">tr::hsv</a></span>.  <a href="structstd_1_1tuple__element_3_01Index_00_01tr_1_1hsv_01_4.html#details">More...</a><br /></td></tr>
 <tr class="memitem:tr_3A_3Acolor_5Fcaster_3C_20tr_3A_3Ahsv_2C_20tr_3A_3Argba_3C_20double_20_3E_20_3E" id="r_tr_3A_3Acolor_5Fcaster_3C_20tr_3A_3Ahsv_2C_20tr_3A_3Argba_3C_20double_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtr_1_1color__caster_3_01tr_1_1hsv_00_01tr_1_1rgba_3_01double_01_4_01_4.html">tr::color_caster&lt; tr::hsv, tr::rgba&lt; double &gt; &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Color caster from <span class="tt"><a class="el" href="structtr_1_1hsv.html" title="Color stored in the HSV color model.">tr::hsv</a></span> to <span class="tt"><a class="el" href="structtr_1_1rgba.html" title="Color stored in the RGBA color model.">tr::rgba</a>&lt;double&gt;</span>.  <a href="structtr_1_1color__caster_3_01tr_1_1hsv_00_01tr_1_1rgba_3_01double_01_4_01_4.html#details">More...</a><br /></td></tr>
 <tr class="memitem:tr_3A_3Acolor_5Fcaster_3C_20tr_3A_3Argba_3C_20double_20_3E_2C_20tr_3A_3Ahsv_20_3E" id="r_tr_3A_3Acolor_5Fcaster_3C_20tr_3A_3Argba_3C_20double_20_3E_2C_20tr_3A_3Ahsv_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtr_1_1color__caster_3_01tr_1_1rgba_3_01double_01_4_00_01tr_1_1hsv_01_4.html">tr::color_caster&lt; tr::rgba&lt; double &gt;, tr::hsv &gt;</a></td></tr>
@@ -146,6 +150,13 @@ Classes</h2></td></tr>
 Namespaces</h2></td></tr>
 <tr class="memitem:tr" id="r_tr"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html">tr</a></td></tr>
 <tr class="memdesc:namespacetr"><td class="mdescLeft">&#160;</td><td class="mdescRight">Namespace containing all tr functionality. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gad3b61d40a45c2f988339df0cf45c7b16" id="r_gad3b61d40a45c2f988339df0cf45c7b16"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> Index, typename Hsv&gt; <br />
+requires std::same_as&lt;std::remove_cvref_t&lt;Hsv&gt;, <a class="el" href="structtr_1_1hsv.html">hsv</a>&gt;</td></tr>
+<tr class="memitem:gad3b61d40a45c2f988339df0cf45c7b16 template"><td class="memItemLeft">decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="group__hsv.html#gad3b61d40a45c2f988339df0cf45c7b16">tr::get</a> (Hsv &amp;&amp;hsv) noexcept</td></tr>
+<tr class="memdesc:gad3b61d40a45c2f988339df0cf45c7b16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an element from an HSV color.  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

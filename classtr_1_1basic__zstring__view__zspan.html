@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1bas
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::basic_zstring_view_zspan&lt; CharT, Traits &gt; Class Template Reference</div></div>
+  <div class="headertitle"><div class="title">tr::basic_zstring_view_zspan&lt; CharT, Traits &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__containers.html">Containers</a> &raquo; <a class="el" href="group__zstring__view__zspan.html">NUL-terminated spans of NUL-terminated string views</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -148,45 +148,42 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
+<tr id="pub-types-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Container traits</div></td></tr>
 <tr class="memitem:a104bf1bab477913203ab2169bbec31ff" id="r_a104bf1bab477913203ab2169bbec31ff"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a104bf1bab477913203ab2169bbec31ff">size_type</a> = <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a></td></tr>
 <tr class="memdesc:a104bf1bab477913203ab2169bbec31ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size type used by the span.  <br /></td></tr>
 <tr class="memitem:adf74aa4c3208d24990aab962e9eb58de" id="r_adf74aa4c3208d24990aab962e9eb58de"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#adf74aa4c3208d24990aab962e9eb58de">difference_type</a> = <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a0cfca98bbeed1e31ae9ef0344fb39389">ssize</a></td></tr>
 <tr class="memdesc:adf74aa4c3208d24990aab962e9eb58de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Difference type used by the span.  <br /></td></tr>
 <tr class="memitem:a5fff2ea48756dacfabdc9509f1629cc3" id="r_a5fff2ea48756dacfabdc9509f1629cc3"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a5fff2ea48756dacfabdc9509f1629cc3">value_type</a> = <a class="el" href="classtr_1_1basic__zstring__view.html">basic_zstring_view</a>&lt;CharT, Traits&gt;</td></tr>
 <tr class="memdesc:a5fff2ea48756dacfabdc9509f1629cc3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Value type used by the span.  <br /></td></tr>
-<tr class="memitem:a3fc67b6b04caaf90a895535e62e35a62" id="r_a3fc67b6b04caaf90a895535e62e35a62"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a3fc67b6b04caaf90a895535e62e35a62">const_iterator</a> = <a class="el" href="classtr_1_1basic__zstring__view__zspan_1_1iterator.html">iterator</a></td></tr>
-<tr class="memdesc:a3fc67b6b04caaf90a895535e62e35a62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constant iterator type used by the span.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and destructors</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:a5b4380363010a4d19ba70cb85bd02f17" id="r_a5b4380363010a4d19ba70cb85bd02f17"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a5b4380363010a4d19ba70cb85bd02f17">basic_zstring_view_zspan</a> () noexcept=default</td></tr>
 <tr class="memdesc:a5b4380363010a4d19ba70cb85bd02f17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an empty NUL-terminated string view span.  <br /></td></tr>
 <tr class="memitem:a45fa55e143e64a0ea603e6ca4c95ca01" id="r_a45fa55e143e64a0ea603e6ca4c95ca01"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a45fa55e143e64a0ea603e6ca4c95ca01">basic_zstring_view_zspan</a> (CharT *const *ptr) noexcept</td></tr>
 <tr class="memdesc:a45fa55e143e64a0ea603e6ca4c95ca01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a NUL-terminated string view span.  <br /></td></tr>
 <tr class="memitem:aaf9363437bc1f61903c3eca1774103cc" id="r_aaf9363437bc1f61903c3eca1774103cc"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#aaf9363437bc1f61903c3eca1774103cc">basic_zstring_view_zspan</a> (const CharT *const *ptr) noexcept</td></tr>
 <tr class="memdesc:aaf9363437bc1f61903c3eca1774103cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a NUL-terminated string view span.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Iterators</div></td></tr>
-<tr class="memitem:a0e86f8e38b5b4d802385e1764b941dea" id="r_a0e86f8e38b5b4d802385e1764b941dea"><td class="memItemLeft">constexpr <a class="el" href="classtr_1_1basic__zstring__view__zspan_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0e86f8e38b5b4d802385e1764b941dea">begin</a> () const noexcept</td></tr>
-<tr class="memdesc:a0e86f8e38b5b4d802385e1764b941dea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator to the beginning of the span.  <br /></td></tr>
-<tr class="memitem:a6180f91d1ac5061e2ac99a6ca4426f9e" id="r_a6180f91d1ac5061e2ac99a6ca4426f9e"><td class="memItemLeft">constexpr <a class="el" href="#a3fc67b6b04caaf90a895535e62e35a62">const_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6180f91d1ac5061e2ac99a6ca4426f9e">cbegin</a> () const noexcept</td></tr>
-<tr class="memdesc:a6180f91d1ac5061e2ac99a6ca4426f9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator to the beginning of the span.  <br /></td></tr>
-<tr class="memitem:a217f15e94afc585429c7208eac118af9" id="r_a217f15e94afc585429c7208eac118af9"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1basic__zstring__view__zspan_1_1end__sentinel.html">end_sentinel</a>&#160;</td><td class="memItemRight"><a class="el" href="#a217f15e94afc585429c7208eac118af9">end</a> () const noexcept</td></tr>
-<tr class="memdesc:a217f15e94afc585429c7208eac118af9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator sentinel to the end of the span.  <br /></td></tr>
-<tr class="memitem:a11b3d3aa1265dc61a9f03b370923efd9" id="r_a11b3d3aa1265dc61a9f03b370923efd9"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1basic__zstring__view__zspan_1_1end__sentinel.html">end_sentinel</a>&#160;</td><td class="memItemRight"><a class="el" href="#a11b3d3aa1265dc61a9f03b370923efd9">cend</a> () const noexcept</td></tr>
-<tr class="memdesc:a11b3d3aa1265dc61a9f03b370923efd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets an iterator sentinel to the end of the span.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Access</div></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Element access</div></td></tr>
 <tr class="memitem:a22ce1bd1426b53593cf0d51e54280ce3" id="r_a22ce1bd1426b53593cf0d51e54280ce3"><td class="memItemLeft">constexpr <a class="el" href="#a5fff2ea48756dacfabdc9509f1629cc3">value_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a22ce1bd1426b53593cf0d51e54280ce3">operator[]</a> (<a class="el" href="#a104bf1bab477913203ab2169bbec31ff">size_type</a> index) const noexcept</td></tr>
-<tr class="memdesc:a22ce1bd1426b53593cf0d51e54280ce3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accesses a specific string.  <br /></td></tr>
+<tr class="memdesc:a22ce1bd1426b53593cf0d51e54280ce3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a view to a string in the span.  <br /></td></tr>
 <tr class="memitem:abeb357f581b7821a9c1341e153f12698" id="r_abeb357f581b7821a9c1341e153f12698"><td class="memItemLeft">constexpr <a class="el" href="#a5fff2ea48756dacfabdc9509f1629cc3">value_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#abeb357f581b7821a9c1341e153f12698">at</a> (<a class="el" href="#a104bf1bab477913203ab2169bbec31ff">size_type</a> index) const noexcept</td></tr>
-<tr class="memdesc:abeb357f581b7821a9c1341e153f12698"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accesses a specific string.  <br /></td></tr>
+<tr class="memdesc:abeb357f581b7821a9c1341e153f12698"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a view to a string in the span.  <br /></td></tr>
 <tr class="memitem:acbf0b8f6ba1df88b53757160505ad4d6" id="r_acbf0b8f6ba1df88b53757160505ad4d6"><td class="memItemLeft">constexpr <a class="el" href="#a5fff2ea48756dacfabdc9509f1629cc3">value_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#acbf0b8f6ba1df88b53757160505ad4d6">front</a> () const noexcept</td></tr>
-<tr class="memdesc:acbf0b8f6ba1df88b53757160505ad4d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accesses the first string in the span.  <br /></td></tr>
+<tr class="memdesc:acbf0b8f6ba1df88b53757160505ad4d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a view to the first string in the span.  <br /></td></tr>
 <tr class="memitem:a8df5a4e1f82c8750295aa0b5d0e8e9db" id="r_a8df5a4e1f82c8750295aa0b5d0e8e9db"><td class="memItemLeft">constexpr const CharT *const *&#160;</td><td class="memItemRight"><a class="el" href="#a8df5a4e1f82c8750295aa0b5d0e8e9db">data</a> () const noexcept</td></tr>
-<tr class="memdesc:a8df5a4e1f82c8750295aa0b5d0e8e9db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a pointer to the raw data of the span.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Length</div></td></tr>
+<tr class="memdesc:a8df5a4e1f82c8750295aa0b5d0e8e9db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer to the raw data of the span.  <br /></td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Iterators</div></td></tr>
+<tr class="memitem:a0e86f8e38b5b4d802385e1764b941dea" id="r_a0e86f8e38b5b4d802385e1764b941dea"><td class="memItemLeft">constexpr <a class="el" href="classtr_1_1basic__zstring__view__zspan_1_1iterator.html">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0e86f8e38b5b4d802385e1764b941dea">begin</a> () const noexcept</td></tr>
+<tr class="memdesc:a0e86f8e38b5b4d802385e1764b941dea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an iterator to the beginning of the span.  <br /></td></tr>
+<tr class="memitem:a217f15e94afc585429c7208eac118af9" id="r_a217f15e94afc585429c7208eac118af9"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1basic__zstring__view__zspan_1_1end__sentinel.html">end_sentinel</a>&#160;</td><td class="memItemRight"><a class="el" href="#a217f15e94afc585429c7208eac118af9">end</a> () const noexcept</td></tr>
+<tr class="memdesc:a217f15e94afc585429c7208eac118af9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an iterator sentinel to the end of the span.  <br /></td></tr>
+<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Capacity</div></td></tr>
 <tr class="memitem:a1e6e1a353bd4eddbb5b82e7fc8e6e16b" id="r_a1e6e1a353bd4eddbb5b82e7fc8e6e16b"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a1e6e1a353bd4eddbb5b82e7fc8e6e16b">empty</a> () const noexcept</td></tr>
-<tr class="memdesc:a1e6e1a353bd4eddbb5b82e7fc8e6e16b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the span is empty.  <br /></td></tr>
+<tr class="memdesc:a1e6e1a353bd4eddbb5b82e7fc8e6e16b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the span is empty.  <br /></td></tr>
+<tr class="memitem:aa376c3d6ad337e250cfe5e3d3434cc28" id="r_aa376c3d6ad337e250cfe5e3d3434cc28"><td class="memItemLeft">constexpr <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa376c3d6ad337e250cfe5e3d3434cc28">length</a> () const noexcept</td></tr>
+<tr class="memdesc:aa376c3d6ad337e250cfe5e3d3434cc28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the length of the span.  <br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a104bf1bab477913203ab2169bbec31ff" name="a104bf1bab477913203ab2169bbec31ff"></a>
@@ -240,24 +237,6 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 </div><div class="memdoc">
 
 <p>Value type used by the span. </p>
-
-</div>
-</div>
-<a id="a3fc67b6b04caaf90a895535e62e35a62" name="a3fc67b6b04caaf90a895535e62e35a62"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3fc67b6b04caaf90a895535e62e35a62">&#9670;&#160;</a></span>const_iterator</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">using <a class="el" href="classtr_1_1basic__zstring__view__zspan.html">tr::basic_zstring_view_zspan</a>&lt; CharT, Traits &gt;::const_iterator = <a class="el" href="classtr_1_1basic__zstring__view__zspan_1_1iterator.html">iterator</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Constant iterator type used by the span. </p>
 
 </div>
 </div>
@@ -362,126 +341,6 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a0e86f8e38b5b4d802385e1764b941dea" name="a0e86f8e38b5b4d802385e1764b941dea"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0e86f8e38b5b4d802385e1764b941dea">&#9670;&#160;</a></span>begin()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtr_1_1basic__zstring__view__zspan_1_1iterator.html">iterator</a> <a class="el" href="classtr_1_1basic__zstring__view__zspan.html">tr::basic_zstring_view_zspan</a>&lt; CharT, Traits &gt;::begin </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets an iterator to the beginning of the span. </p>
-<dl class="section return"><dt>Returns</dt><dd>Iterator to the beginning of the span. </dd></dl>
-
-</div>
-</div>
-<a id="a6180f91d1ac5061e2ac99a6ca4426f9e" name="a6180f91d1ac5061e2ac99a6ca4426f9e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6180f91d1ac5061e2ac99a6ca4426f9e">&#9670;&#160;</a></span>cbegin()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#a3fc67b6b04caaf90a895535e62e35a62">const_iterator</a> <a class="el" href="classtr_1_1basic__zstring__view__zspan.html">tr::basic_zstring_view_zspan</a>&lt; CharT, Traits &gt;::cbegin </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets an iterator to the beginning of the span. </p>
-<dl class="section return"><dt>Returns</dt><dd>Iterator to the beginning of the span. </dd></dl>
-
-</div>
-</div>
-<a id="a217f15e94afc585429c7208eac118af9" name="a217f15e94afc585429c7208eac118af9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a217f15e94afc585429c7208eac118af9">&#9670;&#160;</a></span>end()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structtr_1_1basic__zstring__view__zspan_1_1end__sentinel.html">end_sentinel</a> <a class="el" href="classtr_1_1basic__zstring__view__zspan.html">tr::basic_zstring_view_zspan</a>&lt; CharT, Traits &gt;::end </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets an iterator sentinel to the end of the span. </p>
-<dl class="section return"><dt>Returns</dt><dd>Iterator sentinel to the end of the span. </dd></dl>
-
-</div>
-</div>
-<a id="a11b3d3aa1265dc61a9f03b370923efd9" name="a11b3d3aa1265dc61a9f03b370923efd9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a11b3d3aa1265dc61a9f03b370923efd9">&#9670;&#160;</a></span>cend()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structtr_1_1basic__zstring__view__zspan_1_1end__sentinel.html">end_sentinel</a> <a class="el" href="classtr_1_1basic__zstring__view__zspan.html">tr::basic_zstring_view_zspan</a>&lt; CharT, Traits &gt;::cend </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets an iterator sentinel to the end of the span. </p>
-<dl class="section return"><dt>Returns</dt><dd>Iterator sentinel to the end of the span. </dd></dl>
-
-</div>
-</div>
 <a id="a22ce1bd1426b53593cf0d51e54280ce3" name="a22ce1bd1426b53593cf0d51e54280ce3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a22ce1bd1426b53593cf0d51e54280ce3">&#9670;&#160;</a></span>operator[]()</h2>
 
@@ -507,13 +366,14 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 </table>
 </div><div class="memdoc">
 
-<p>Accesses a specific string. </p>
+<p>Returns a view to a string in the span. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">index</td><td>Index of the string within the span. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">index &lt; <a class="el" href="#aa376c3d6ad337e250cfe5e3d3434cc28" title="Returns the length of the span.">length()</a></span>. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>View to a string in the span. </dd></dl>
 
 </div>
@@ -543,13 +403,14 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 </table>
 </div><div class="memdoc">
 
-<p>Accesses a specific string. </p>
+<p>Returns a view to a string in the span. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">index</td><td>Index of the string within the span. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">index &lt; <a class="el" href="#aa376c3d6ad337e250cfe5e3d3434cc28" title="Returns the length of the span.">length()</a></span>. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>View to a string in the span. </dd></dl>
 
 </div>
@@ -579,7 +440,8 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 </table>
 </div><div class="memdoc">
 
-<p>Accesses the first string in the span. </p>
+<p>Returns a view to the first string in the span. </p>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt">!this-&gt;<a class="el" href="#a1e6e1a353bd4eddbb5b82e7fc8e6e16b" title="Checks whether the span is empty.">empty()</a></span>. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>View to the first string in the span. </dd></dl>
 
 </div>
@@ -609,8 +471,68 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 </table>
 </div><div class="memdoc">
 
-<p>Gets a pointer to the raw data of the span. </p>
+<p>Returns a pointer to the raw data of the span. </p>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the first string pointer in the span. </dd></dl>
+
+</div>
+</div>
+<a id="a0e86f8e38b5b4d802385e1764b941dea" name="a0e86f8e38b5b4d802385e1764b941dea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e86f8e38b5b4d802385e1764b941dea">&#9670;&#160;</a></span>begin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtr_1_1basic__zstring__view__zspan_1_1iterator.html">iterator</a> <a class="el" href="classtr_1_1basic__zstring__view__zspan.html">tr::basic_zstring_view_zspan</a>&lt; CharT, Traits &gt;::begin </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns an iterator to the beginning of the span. </p>
+<dl class="section return"><dt>Returns</dt><dd>Iterator to the beginning of the span. </dd></dl>
+
+</div>
+</div>
+<a id="a217f15e94afc585429c7208eac118af9" name="a217f15e94afc585429c7208eac118af9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a217f15e94afc585429c7208eac118af9">&#9670;&#160;</a></span>end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtr_1_1basic__zstring__view__zspan_1_1end__sentinel.html">end_sentinel</a> <a class="el" href="classtr_1_1basic__zstring__view__zspan.html">tr::basic_zstring_view_zspan</a>&lt; CharT, Traits &gt;::end </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns an iterator sentinel to the end of the span. </p>
+<dl class="section return"><dt>Returns</dt><dd>Iterator sentinel to the end of the span. </dd></dl>
 
 </div>
 </div>
@@ -639,8 +561,39 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 </table>
 </div><div class="memdoc">
 
-<p>Gets whether the span is empty. </p>
+<p>Checks whether the span is empty. </p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the span doesn't hold any strings, <span class="tt">false</span> otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="aa376c3d6ad337e250cfe5e3d3434cc28" name="aa376c3d6ad337e250cfe5e3d3434cc28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa376c3d6ad337e250cfe5e3d3434cc28">&#9670;&#160;</a></span>length()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> <a class="el" href="classtr_1_1basic__zstring__view__zspan.html">tr::basic_zstring_view_zspan</a>&lt; CharT, Traits &gt;::length </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the length of the span. </p>
+<dl class="section user"><dt>Complexity</dt><dd>Linear time with respect to the length of the span. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Length of the span. </dd></dl>
 
 </div>
 </div>

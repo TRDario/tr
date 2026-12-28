@@ -122,68 +122,75 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1win
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::window_view Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::window_view Class Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__window.html">Windows</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Non-owning window view.  
+<p>Non-owning view to a window.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Non-owning window view. </p>
+<div class="textblock"><p>Non-owning view to a window. </p>
+<p><span class="tt"><a class="el" href="classtr_1_1window__view.html" title="Non-owning view to a window.">tr::window_view</a></span> objects act as lightweight references to windows managed by <span class="tt"><a class="el" href="classtr_1_1window.html" title="Object representing an application window.">tr::window</a></span> objects, and are intended to be passed around by value.</p>
+<p>There is no such thing as an 'empty' window view, and creating a view over an empty <span class="tt"><a class="el" href="classtr_1_1window.html" title="Object representing an application window.">tr::window</a></span> object is not valid. </p><dl class="section user"><dt>Invalidation</dt><dd>A window view is invalidated when an operation invalidates the window it refers to. </dd></dl>
+<dl class="section user"><dt>Thread safety</dt><dd>Almost all operations on <span class="tt"><a class="el" href="classtr_1_1window__view.html" title="Non-owning view to a window.">tr::window_view</a></span> objects are limited to the main thread of the application. </dd></dl>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Title</div></td></tr>
-<tr class="memitem:abda6c2d66344c6304359a346166b8f91" id="r_abda6c2d66344c6304359a346166b8f91"><td class="memItemLeft"><a class="el" href="namespacetr.html#af4536441b49fec056af6a2432b30afff">zstring_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#abda6c2d66344c6304359a346166b8f91">title</a> () const noexcept</td></tr>
-<tr class="memdesc:abda6c2d66344c6304359a346166b8f91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the title of the window.  <br /></td></tr>
-<tr class="memitem:abec5debc4aea4a00e61486ac41c77d52" id="r_abec5debc4aea4a00e61486ac41c77d52"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abec5debc4aea4a00e61486ac41c77d52">set_title</a> (<a class="el" href="namespacetr.html#af4536441b49fec056af6a2432b30afff">zstring_view</a> title) const</td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
+<tr class="memitem:ab6568849494a133e6ec278b16ca5defd" id="r_ab6568849494a133e6ec278b16ca5defd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab6568849494a133e6ec278b16ca5defd">window_view</a> (const window_view &amp;rhs) noexcept=default</td></tr>
+<tr class="memdesc:ab6568849494a133e6ec278b16ca5defd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a window view by copying from another window view.  <br /></td></tr>
+<tr class="memitem:aae5a52bf4b082d0cf0e6ac635b5c72cb" id="r_aae5a52bf4b082d0cf0e6ac635b5c72cb"><td class="memItemLeft"><a class="el" href="#ab6568849494a133e6ec278b16ca5defd">window_view</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aae5a52bf4b082d0cf0e6ac635b5c72cb">operator=</a> (const <a class="el" href="#ab6568849494a133e6ec278b16ca5defd">window_view</a> &amp;rhs) noexcept=default</td></tr>
+<tr class="memdesc:aae5a52bf4b082d0cf0e6ac635b5c72cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the window view with a view to another window.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Modifiers</div></td></tr>
+<tr class="memitem:abec5debc4aea4a00e61486ac41c77d52" id="r_abec5debc4aea4a00e61486ac41c77d52"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abec5debc4aea4a00e61486ac41c77d52">set_title</a> (<a class="el" href="group__zstring__view.html#gaf4536441b49fec056af6a2432b30afff">zstring_view</a> title) const</td></tr>
 <tr class="memdesc:abec5debc4aea4a00e61486ac41c77d52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the title of the window.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Icon</div></td></tr>
 <tr class="memitem:a5a51f0461092d05dec880841d31526a0" id="r_a5a51f0461092d05dec880841d31526a0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5a51f0461092d05dec880841d31526a0">set_icon</a> (const bitmap &amp;bitmap) const</td></tr>
 <tr class="memdesc:a5a51f0461092d05dec880841d31526a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the icon of the window.  <br /></td></tr>
-<tr class="memitem:ae18f16d7b9701bf2f5d71a5fb42da9c7" id="r_ae18f16d7b9701bf2f5d71a5fb42da9c7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae18f16d7b9701bf2f5d71a5fb42da9c7">set_icon</a> (const <a class="el" href="classtr_1_1bitmap__view.html">bitmap_view</a> &amp;bitmap) const</td></tr>
-<tr class="memdesc:ae18f16d7b9701bf2f5d71a5fb42da9c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the icon of the window.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Size</div></td></tr>
-<tr class="memitem:a32a70b0500f01a1c578f2843463e4c97" id="r_a32a70b0500f01a1c578f2843463e4c97"><td class="memItemLeft">glm::ivec2&#160;</td><td class="memItemRight"><a class="el" href="#a32a70b0500f01a1c578f2843463e4c97">size</a> () const</td></tr>
-<tr class="memdesc:a32a70b0500f01a1c578f2843463e4c97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the size of the window.  <br /></td></tr>
-<tr class="memitem:a226cb9947b741dd59488601423ab3315" id="r_a226cb9947b741dd59488601423ab3315"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a226cb9947b741dd59488601423ab3315">pixel_density</a> () const</td></tr>
-<tr class="memdesc:a226cb9947b741dd59488601423ab3315"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the window's pixel density factor.  <br /></td></tr>
 <tr class="memitem:a453d20a92e14fe1d9406ee0a0b15805e" id="r_a453d20a92e14fe1d9406ee0a0b15805e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a453d20a92e14fe1d9406ee0a0b15805e">set_size</a> (glm::ivec2 size) const</td></tr>
 <tr class="memdesc:a453d20a92e14fe1d9406ee0a0b15805e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the size of the window.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Fullscreen</div></td></tr>
-<tr class="memitem:ade4484f4c25ba831236b2285f0e2135a" id="r_ade4484f4c25ba831236b2285f0e2135a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ade4484f4c25ba831236b2285f0e2135a">fullscreen</a> () const noexcept</td></tr>
-<tr class="memdesc:ade4484f4c25ba831236b2285f0e2135a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the window is fullscreen or not.  <br /></td></tr>
-<tr class="memitem:a0ecfa77ea2b2387efc4d80e956151786" id="r_a0ecfa77ea2b2387efc4d80e956151786"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0ecfa77ea2b2387efc4d80e956151786">set_fullscreen</a> (bool fullscreen) const</td></tr>
-<tr class="memdesc:a0ecfa77ea2b2387efc4d80e956151786"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets whether the window is fullscreen or not.  <br /></td></tr>
-<tr id="pub-methods-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Visibility</div></td></tr>
+<tr class="memitem:a4351c53e43ad25a0413fb976d25dd89f" id="r_a4351c53e43ad25a0413fb976d25dd89f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4351c53e43ad25a0413fb976d25dd89f">set_position</a> (glm::ivec2 position) const</td></tr>
+<tr class="memdesc:a4351c53e43ad25a0413fb976d25dd89f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the position of the window.  <br /></td></tr>
+<tr class="memitem:a4f6ab0cd9d1e583e25e5a867bf90612f" id="r_a4f6ab0cd9d1e583e25e5a867bf90612f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4f6ab0cd9d1e583e25e5a867bf90612f">set_display_mode</a> (<a class="el" href="group__window.html#ga58756b9f733f03b0a75b238d26a41262">tr::display_mode</a> display_mode<a class="el" href="group__window.html#ga58756b9f733f03b0a75b238d26a41262">display_mode</a>) const</td></tr>
+<tr class="memdesc:a4f6ab0cd9d1e583e25e5a867bf90612f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the window's display mode.  <br /></td></tr>
 <tr class="memitem:acbecd8d40fc8ddd39d2af8d0c928d653" id="r_acbecd8d40fc8ddd39d2af8d0c928d653"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acbecd8d40fc8ddd39d2af8d0c928d653">show</a> () const</td></tr>
 <tr class="memdesc:acbecd8d40fc8ddd39d2af8d0c928d653"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unhides the window.  <br /></td></tr>
 <tr class="memitem:a07578aec1d9123d7cf0d6629a59247a7" id="r_a07578aec1d9123d7cf0d6629a59247a7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a07578aec1d9123d7cf0d6629a59247a7">hide</a> () const</td></tr>
 <tr class="memdesc:a07578aec1d9123d7cf0d6629a59247a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hides the window.  <br /></td></tr>
-<tr id="pub-methods-5" class="groupHeader"><td colspan="2"><div class="groupHeader">Status</div></td></tr>
-<tr class="memitem:a2c51c65dde0eca791769f65a1ad4cd20" id="r_a2c51c65dde0eca791769f65a1ad4cd20"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2c51c65dde0eca791769f65a1ad4cd20">maximized</a> () const noexcept</td></tr>
-<tr class="memdesc:a2c51c65dde0eca791769f65a1ad4cd20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the window is maximized.  <br /></td></tr>
-<tr class="memitem:ad85d027536abdc11d8b8869bc479bb66" id="r_ad85d027536abdc11d8b8869bc479bb66"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad85d027536abdc11d8b8869bc479bb66">minimized</a> () const noexcept</td></tr>
-<tr class="memdesc:ad85d027536abdc11d8b8869bc479bb66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the window is minimized.  <br /></td></tr>
-<tr class="memitem:a02c5628509dc046f6b67bb9f096549c2" id="r_a02c5628509dc046f6b67bb9f096549c2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a02c5628509dc046f6b67bb9f096549c2">has_focus</a> () const noexcept</td></tr>
-<tr class="memdesc:a02c5628509dc046f6b67bb9f096549c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the window has input focus.  <br /></td></tr>
 <tr class="memitem:aeff75550b397f4d7fe9f532cd5134628" id="r_aeff75550b397f4d7fe9f532cd5134628"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aeff75550b397f4d7fe9f532cd5134628">raise</a> () const</td></tr>
 <tr class="memdesc:aeff75550b397f4d7fe9f532cd5134628"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raises the window to have input focus.  <br /></td></tr>
-<tr id="pub-methods-6" class="groupHeader"><td colspan="2"><div class="groupHeader">V-sync</div></td></tr>
-<tr class="memitem:a05168af1f7f063efb10cf3a44a23c856" id="r_a05168af1f7f063efb10cf3a44a23c856"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a05168af1f7f063efb10cf3a44a23c856">set_vsync</a> (vsync<a class="el" href="namespacetr.html#a8022fe327c140227536483d9a7ac36d9">vsync</a> vsync<a class="el" href="namespacetr.html#a8022fe327c140227536483d9a7ac36d9">vsync</a>) const</td></tr>
-<tr class="memdesc:a05168af1f7f063efb10cf3a44a23c856"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the window's V-sync mode.  <br /></td></tr>
-<tr id="pub-methods-7" class="groupHeader"><td colspan="2"><div class="groupHeader">Text input</div></td></tr>
+<tr class="memitem:a05168af1f7f063efb10cf3a44a23c856" id="r_a05168af1f7f063efb10cf3a44a23c856"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a05168af1f7f063efb10cf3a44a23c856">set_vsync</a> (vsync<a class="el" href="group__window.html#ga8022fe327c140227536483d9a7ac36d9">vsync</a> vsync<a class="el" href="group__window.html#ga8022fe327c140227536483d9a7ac36d9">vsync</a>) const</td></tr>
+<tr class="memdesc:a05168af1f7f063efb10cf3a44a23c856"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the window's vertical synchronisation configuration.  <br /></td></tr>
 <tr class="memitem:a7a09b3f231911822f7f4c3068399c9a7" id="r_a7a09b3f231911822f7f4c3068399c9a7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7a09b3f231911822f7f4c3068399c9a7">enable_text_input</a> () const noexcept</td></tr>
 <tr class="memdesc:a7a09b3f231911822f7f4c3068399c9a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables the sending of text input events in the window.  <br /></td></tr>
 <tr class="memitem:ad88a5a1701ef55116f820914c28f387d" id="r_ad88a5a1701ef55116f820914c28f387d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad88a5a1701ef55116f820914c28f387d">disable_text_input</a> () const noexcept</td></tr>
 <tr class="memdesc:ad88a5a1701ef55116f820914c28f387d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disables the sending of text input events in the window.  <br /></td></tr>
-<tr id="pub-methods-8" class="groupHeader"><td colspan="2"><div class="groupHeader">Backbuffer</div></td></tr>
+<tr class="memitem:a2be586994cb6df1676c0dd0e388604cc" id="r_a2be586994cb6df1676c0dd0e388604cc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2be586994cb6df1676c0dd0e388604cc">set_mouse_mode</a> (<a class="el" href="group__mouse.html#gad15e1eebb57dc4d57047653e40dd523b">mouse_mode</a> mode) const</td></tr>
+<tr class="memdesc:a2be586994cb6df1676c0dd0e388604cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the mouse mode within the window.  <br /></td></tr>
 <tr class="memitem:aceb4abe3c2123e9a6392cfef96202091" id="r_aceb4abe3c2123e9a6392cfef96202091"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aceb4abe3c2123e9a6392cfef96202091">flip_backbuffer</a> () const noexcept</td></tr>
 <tr class="memdesc:aceb4abe3c2123e9a6392cfef96202091"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swaps the window's front- and backbuffer.  <br /></td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
+<tr class="memitem:abda6c2d66344c6304359a346166b8f91" id="r_abda6c2d66344c6304359a346166b8f91"><td class="memItemLeft"><a class="el" href="group__zstring__view.html#gaf4536441b49fec056af6a2432b30afff">zstring_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#abda6c2d66344c6304359a346166b8f91">title</a> () const noexcept</td></tr>
+<tr class="memdesc:abda6c2d66344c6304359a346166b8f91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the title of the window.  <br /></td></tr>
+<tr class="memitem:a32a70b0500f01a1c578f2843463e4c97" id="r_a32a70b0500f01a1c578f2843463e4c97"><td class="memItemLeft">glm::ivec2&#160;</td><td class="memItemRight"><a class="el" href="#a32a70b0500f01a1c578f2843463e4c97">size</a> () const</td></tr>
+<tr class="memdesc:a32a70b0500f01a1c578f2843463e4c97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the size of the window in window units.  <br /></td></tr>
+<tr class="memitem:ab6490459bbc6e551e8a5ee8ec468da82" id="r_ab6490459bbc6e551e8a5ee8ec468da82"><td class="memItemLeft">glm::ivec2&#160;</td><td class="memItemRight"><a class="el" href="#ab6490459bbc6e551e8a5ee8ec468da82">backbuffer_size</a> () const</td></tr>
+<tr class="memdesc:ab6490459bbc6e551e8a5ee8ec468da82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the size of the window's backbuffer in pixels.  <br /></td></tr>
+<tr class="memitem:a226cb9947b741dd59488601423ab3315" id="r_a226cb9947b741dd59488601423ab3315"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a226cb9947b741dd59488601423ab3315">pixel_density</a> () const</td></tr>
+<tr class="memdesc:a226cb9947b741dd59488601423ab3315"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the window's pixel density factor.  <br /></td></tr>
+<tr class="memitem:a15c82ad5937518b077088a0f9d18997c" id="r_a15c82ad5937518b077088a0f9d18997c"><td class="memItemLeft"><a class="el" href="classtr_1_1display__view.html">display_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#a15c82ad5937518b077088a0f9d18997c">display</a> () const</td></tr>
+<tr class="memdesc:a15c82ad5937518b077088a0f9d18997c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a view to the display the window is on.  <br /></td></tr>
+<tr class="memitem:abe93ae05177b37bbf09904cd412c7b90" id="r_abe93ae05177b37bbf09904cd412c7b90"><td class="memItemLeft"><a class="el" href="group__window.html#ga58756b9f733f03b0a75b238d26a41262">tr::display_mode</a>&#160;</td><td class="memItemRight"><a class="el" href="#abe93ae05177b37bbf09904cd412c7b90">display_mode</a> () const noexcept</td></tr>
+<tr class="memdesc:abe93ae05177b37bbf09904cd412c7b90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the display mode of the window.  <br /></td></tr>
+<tr class="memitem:a2c51c65dde0eca791769f65a1ad4cd20" id="r_a2c51c65dde0eca791769f65a1ad4cd20"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2c51c65dde0eca791769f65a1ad4cd20">maximized</a> () const noexcept</td></tr>
+<tr class="memdesc:a2c51c65dde0eca791769f65a1ad4cd20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the window is maximized.  <br /></td></tr>
+<tr class="memitem:ad85d027536abdc11d8b8869bc479bb66" id="r_ad85d027536abdc11d8b8869bc479bb66"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad85d027536abdc11d8b8869bc479bb66">minimized</a> () const noexcept</td></tr>
+<tr class="memdesc:ad85d027536abdc11d8b8869bc479bb66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the window is minimized.  <br /></td></tr>
+<tr class="memitem:a02c5628509dc046f6b67bb9f096549c2" id="r_a02c5628509dc046f6b67bb9f096549c2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a02c5628509dc046f6b67bb9f096549c2">has_focus</a> () const noexcept</td></tr>
+<tr class="memdesc:a02c5628509dc046f6b67bb9f096549c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the window has input focus.  <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="abda6c2d66344c6304359a346166b8f91" name="abda6c2d66344c6304359a346166b8f91"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abda6c2d66344c6304359a346166b8f91">&#9670;&#160;</a></span>title()</h2>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ab6568849494a133e6ec278b16ca5defd" name="ab6568849494a133e6ec278b16ca5defd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6568849494a133e6ec278b16ca5defd">&#9670;&#160;</a></span>window_view()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -192,21 +199,61 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacetr.html#af4536441b49fec056af6a2432b30afff">zstring_view</a> tr::window_view::title </td>
+          <td class="memname">tr::window_view::window_view </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
+          <td class="paramtype">const window_view &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the title of the window. </p>
-<dl class="section return"><dt>Returns</dt><dd>Title of the window. </dd></dl>
+<p>Constructs a window view by copying from another window view. </p>
+<p>Window views are trivially copyable. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Window view to copy from. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="aae5a52bf4b082d0cf0e6ac635b5c72cb" name="aae5a52bf4b082d0cf0e6ac635b5c72cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae5a52bf4b082d0cf0e6ac635b5c72cb">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab6568849494a133e6ec278b16ca5defd">window_view</a> &amp; tr::window_view::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ab6568849494a133e6ec278b16ca5defd">window_view</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replaces the window view with a view to another window. </p>
+<p>Window views are trivially copyable. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Window view to copy from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
 
 </div>
 </div>
@@ -219,7 +266,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">void tr::window_view::set_title </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#af4536441b49fec056af6a2432b30afff">zstring_view</a></td>          <td class="paramname"><span class="paramname"><em>title</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="group__zstring__view.html#gaf4536441b49fec056af6a2432b30afff">zstring_view</a></td>          <td class="paramname"><span class="paramname"><em>title</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -232,17 +279,19 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window error.">window_error</a></td><td>If setting the window title failed. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window operation error.">window_error</a></td><td>If setting the window title failed. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
 <a id="a5a51f0461092d05dec880841d31526a0" name="a5a51f0461092d05dec880841d31526a0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5a51f0461092d05dec880841d31526a0">&#9670;&#160;</a></span>set_icon() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a51f0461092d05dec880841d31526a0">&#9670;&#160;</a></span>set_icon()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -263,111 +312,15 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="classtr_1_1bitmap.html" title="Container managing a two-dimensional bitmap image.">bitmap</a></span> must not be empty. </dd></dl>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window error.">window_error</a></td><td>If setting the window icon failed. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window operation error.">window_error</a></td><td>If setting the window icon failed. </td></tr>
   </table>
   </dd>
 </dl>
-
-</div>
-</div>
-<a id="ae18f16d7b9701bf2f5d71a5fb42da9c7" name="ae18f16d7b9701bf2f5d71a5fb42da9c7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae18f16d7b9701bf2f5d71a5fb42da9c7">&#9670;&#160;</a></span>set_icon() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void tr::window_view::set_icon </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classtr_1_1bitmap__view.html">bitmap_view</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>bitmap</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Sets the icon of the window. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">bitmap</td><td>Icon bitmap view. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window error.">window_error</a></td><td>If setting the window icon failed. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a32a70b0500f01a1c578f2843463e4c97" name="a32a70b0500f01a1c578f2843463e4c97"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32a70b0500f01a1c578f2843463e4c97">&#9670;&#160;</a></span>size()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">glm::ivec2 tr::window_view::size </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets the size of the window. </p>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window error.">window_error</a></td><td>If getting the size of the window failed. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Size of the window in pixels. </dd></dl>
-
-</div>
-</div>
-<a id="a226cb9947b741dd59488601423ab3315" name="a226cb9947b741dd59488601423ab3315"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a226cb9947b741dd59488601423ab3315">&#9670;&#160;</a></span>pixel_density()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">float tr::window_view::pixel_density </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets the window's pixel density factor. </p>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window error.">window_error</a></td><td>If getting the pixel density of the window failed. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Pixel density factor of the window. </dd></dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
@@ -387,77 +340,93 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Sets the size of the window. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>The actual pixel size of the window may differ from the size in window units according to the pixel density of the window.</p>
+<p>If the window is fullscreen, this function has no effect.</p>
+<p>This request may be asynchronous and the new window size may not have necessarily been applied by the return of this function.</p>
+<p>When the window size changes, a <span class="tt"><a class="el" href="structtr_1_1backbuffer__resize__event.html" title="Event emitted when the window backbuffer changes size.">tr::backbuffer_resize_event</a></span> event will be emitted with the new dimensions of the window's backbuffer. Note that the new dimensions may not match the exact size requested, as the windowing system could restrict the window size or outright deny the request.</p>
+<p>After the resize, an attempt will be made to center the window on the screen, but this is not guaranteed to work, and fails silently. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">size</td><td>New size of the window in pixels. </td></tr>
+    <tr><td class="paramname">size</td><td>New size of the window in window units. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window error.">window_error</a></td><td>If setting the size of the window failed. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window operation error.">window_error</a></td><td>If setting the size of the window failed. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
-<a id="ade4484f4c25ba831236b2285f0e2135a" name="ade4484f4c25ba831236b2285f0e2135a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ade4484f4c25ba831236b2285f0e2135a">&#9670;&#160;</a></span>fullscreen()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool tr::window_view::fullscreen </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets whether the window is fullscreen or not. </p>
-<dl class="section return"><dt>Returns</dt><dd>Whether the window is fullscreen or not. </dd></dl>
-
-</div>
-</div>
-<a id="a0ecfa77ea2b2387efc4d80e956151786" name="a0ecfa77ea2b2387efc4d80e956151786"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0ecfa77ea2b2387efc4d80e956151786">&#9670;&#160;</a></span>set_fullscreen()</h2>
+<a id="a4351c53e43ad25a0413fb976d25dd89f" name="a4351c53e43ad25a0413fb976d25dd89f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4351c53e43ad25a0413fb976d25dd89f">&#9670;&#160;</a></span>set_position()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void tr::window_view::set_fullscreen </td>
+          <td class="memname">void tr::window_view::set_position </td>
           <td>(</td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>fullscreen</em></span></td><td>)</td>
+          <td class="paramtype">glm::ivec2</td>          <td class="paramname"><span class="paramname"><em>position</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Sets whether the window is fullscreen or not. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Sets the position of the window. </p>
+<p>If the window is fullscreen, this function may be used to change the display the window is on.</p>
+<p>This request may be asynchronous and the new window position may not have necessarily been applied by the return of this function.</p>
+<p>When the window position changes, a <span class="tt"><a class="el" href="structtr_1_1window__move__event.html" title="Event emitted when a window is moved.">tr::window_move_event</a></span> event will be emitted with the new position of the window. Note that the new position may not match the exact coordinates requested, as the windowing system could restrict the positioning of the window or outright deny the request. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fullscreen</td><td>Whether to enable fullscreen or not. </td></tr>
+    <tr><td class="paramname">position</td><td>New position of the window in desktop space (or a global/display special position value). </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window error.">window_error</a></td><td>If setting the fullscreen mode of the window failed. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window operation error.">window_error</a></td><td>If setting the size of the window failed. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+
+</div>
+</div>
+<a id="a4f6ab0cd9d1e583e25e5a867bf90612f" name="a4f6ab0cd9d1e583e25e5a867bf90612f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f6ab0cd9d1e583e25e5a867bf90612f">&#9670;&#160;</a></span>set_display_mode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tr::window_view::set_display_mode </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__window.html#ga58756b9f733f03b0a75b238d26a41262">tr::display_mode</a></td>          <td class="paramname"><span class="paramname"><em>display_mode</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the window's display mode. </p>
+<p>This request may be asynchronous and the new display mode may not have necessarily been applied by the return of this function.</p>
+<p>Note that, as this is just a request, this can be denied by the windowing system. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">display_mode</td><td>New display mode of the window. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window operation error.">window_error</a></td><td>If setting the display mode of the window failed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
@@ -477,12 +446,14 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Unhides the window. </p>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window error.">window_error</a></td><td>If showing the window failed. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window operation error.">window_error</a></td><td>If showing the window failed. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
@@ -502,96 +473,14 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Hides the window. </p>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window error.">window_error</a></td><td>If hiding the window failed. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window operation error.">window_error</a></td><td>If hiding the window failed. </td></tr>
   </table>
   </dd>
 </dl>
-
-</div>
-</div>
-<a id="a2c51c65dde0eca791769f65a1ad4cd20" name="a2c51c65dde0eca791769f65a1ad4cd20"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2c51c65dde0eca791769f65a1ad4cd20">&#9670;&#160;</a></span>maximized()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool tr::window_view::maximized </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets whether the window is maximized. </p>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the window is maximized, <span class="tt">false</span> otherwise. </dd></dl>
-
-</div>
-</div>
-<a id="ad85d027536abdc11d8b8869bc479bb66" name="ad85d027536abdc11d8b8869bc479bb66"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad85d027536abdc11d8b8869bc479bb66">&#9670;&#160;</a></span>minimized()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool tr::window_view::minimized </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets whether the window is minimized. </p>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the window is minimized, <span class="tt">false</span> otherwise. </dd></dl>
-
-</div>
-</div>
-<a id="a02c5628509dc046f6b67bb9f096549c2" name="a02c5628509dc046f6b67bb9f096549c2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a02c5628509dc046f6b67bb9f096549c2">&#9670;&#160;</a></span>has_focus()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool tr::window_view::has_focus </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets whether the window has input focus. </p>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the window has input focus, <span class="tt">false</span> otherwise. </dd></dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
@@ -611,12 +500,14 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Raises the window to have input focus. </p>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window error.">window_error</a></td><td>If raising the window failed. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window operation error.">window_error</a></td><td>If raising the window failed. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
@@ -629,25 +520,27 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">void tr::window_view::set_vsync </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#a8022fe327c140227536483d9a7ac36d9">vsync</a></td>          <td class="paramname"><span class="paramname"><em>vsync</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="group__window.html#ga8022fe327c140227536483d9a7ac36d9">vsync</a></td>          <td class="paramname"><span class="paramname"><em>vsync</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Sets the window's V-sync mode. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Sets the window's vertical synchronisation configuration. </p>
+<p><span class="tt"><a class="el" href="group__window.html#gga8022fe327c140227536483d9a7ac36d9a8cb043b2dace9afc0680e6bae5cd316f" title="Vertical synchronisation is enabled, but late swaps happen immediately instead of waiting for the nex...">vsync::adaptive</a></span> may fall back to <span class="tt"><a class="el" href="group__window.html#gga8022fe327c140227536483d9a7ac36d9aa10311459433adf322f2590a4987c423" title="Vertical synchronisation is enabled.">vsync::enabled</a></span>. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">vsync</td><td>V-sync mode to set. <span class="tt"><a class="el" href="namespacetr.html#a8022fe327c140227536483d9a7ac36d9a8cb043b2dace9afc0680e6bae5cd316f" title="Vsync is enabled, but late swaps happen immediately instead of waiting for the next retrace.">vsync::adaptive</a></span> may fall back to <span class="tt"><a class="el" href="namespacetr.html#a8022fe327c140227536483d9a7ac36d9aa10311459433adf322f2590a4987c423" title="Vsync is enabled.">vsync::enabled</a></span>. </td></tr>
+    <tr><td class="paramname">vsync</td><td>Vertical synchronisation configuration to set. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window error.">window_error</a></td><td>If setting the V-sync mode failed. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window operation error.">window_error</a></td><td>If setting the vertical synchronisation configuration failed. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
@@ -675,6 +568,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Enables the sending of text input events in the window. </p>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
 
 </div>
 </div>
@@ -702,6 +596,41 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Disables the sending of text input events in the window. </p>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
+
+</div>
+</div>
+<a id="a2be586994cb6df1676c0dd0e388604cc" name="a2be586994cb6df1676c0dd0e388604cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2be586994cb6df1676c0dd0e388604cc">&#9670;&#160;</a></span>set_mouse_mode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tr::window_view::set_mouse_mode </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__mouse.html#gad15e1eebb57dc4d57047653e40dd523b">mouse_mode</a></td>          <td class="paramname"><span class="paramname"><em>mode</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the mouse mode within the window. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mode</td><td>Mouse mode to set. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The window must not be empty. </dd></dl>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window operation error.">window_error</a></td><td>If setting the mouse mode failed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
@@ -729,6 +658,297 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Swaps the window's front- and backbuffer. </p>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
+
+</div>
+</div>
+<a id="abda6c2d66344c6304359a346166b8f91" name="abda6c2d66344c6304359a346166b8f91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abda6c2d66344c6304359a346166b8f91">&#9670;&#160;</a></span>title()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__zstring__view.html#gaf4536441b49fec056af6a2432b30afff">zstring_view</a> tr::window_view::title </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the title of the window. </p>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>The title string view is guaranteed to stay valid until the title is changed or the window is destroyed. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Title of the window. </dd></dl>
+
+</div>
+</div>
+<a id="a32a70b0500f01a1c578f2843463e4c97" name="a32a70b0500f01a1c578f2843463e4c97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32a70b0500f01a1c578f2843463e4c97">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::ivec2 tr::window_view::size </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the size of the window in window units. </p>
+<p>The actual pixel size of the window may differ from the size in window units according to the pixel density of the window. </p><dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window operation error.">window_error</a></td><td>If getting the size of the window failed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Size of the window in window units. </dd></dl>
+
+</div>
+</div>
+<a id="ab6490459bbc6e551e8a5ee8ec468da82" name="ab6490459bbc6e551e8a5ee8ec468da82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6490459bbc6e551e8a5ee8ec468da82">&#9670;&#160;</a></span>backbuffer_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::ivec2 tr::window_view::backbuffer_size </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the size of the window's backbuffer in pixels. </p>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window operation error.">window_error</a></td><td>If getting the size of the window failed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Size of the window's backbuffer in pixels. </dd></dl>
+
+</div>
+</div>
+<a id="a226cb9947b741dd59488601423ab3315" name="a226cb9947b741dd59488601423ab3315"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a226cb9947b741dd59488601423ab3315">&#9670;&#160;</a></span>pixel_density()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float tr::window_view::pixel_density </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the window's pixel density factor. </p>
+<p>This is a ratio of pixel size to window size. For example, if the window is 1920x1080 and it has a high density backbuffer of 3840x2160 pixels, it would have a pixel density of 2.0. </p><dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window operation error.">window_error</a></td><td>If getting the pixel density of the window failed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pixel density factor of the window. </dd></dl>
+
+</div>
+</div>
+<a id="a15c82ad5937518b077088a0f9d18997c" name="a15c82ad5937518b077088a0f9d18997c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15c82ad5937518b077088a0f9d18997c">&#9670;&#160;</a></span>display()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtr_1_1display__view.html">display_view</a> tr::window_view::display </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a view to the display the window is on. </p>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classtr_1_1window__error.html" title="Window operation error.">window_error</a></td><td>If getting the display the window is on failed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>View to the display the window is on. </dd></dl>
+
+</div>
+</div>
+<a id="abe93ae05177b37bbf09904cd412c7b90" name="abe93ae05177b37bbf09904cd412c7b90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe93ae05177b37bbf09904cd412c7b90">&#9670;&#160;</a></span>display_mode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__window.html#ga58756b9f733f03b0a75b238d26a41262">tr::display_mode</a> tr::window_view::display_mode </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the display mode of the window. </p>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Display mode of the window. </dd></dl>
+
+</div>
+</div>
+<a id="a2c51c65dde0eca791769f65a1ad4cd20" name="a2c51c65dde0eca791769f65a1ad4cd20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c51c65dde0eca791769f65a1ad4cd20">&#9670;&#160;</a></span>maximized()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tr::window_view::maximized </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks whether the window is maximized. </p>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the window is maximized, <span class="tt">false</span> otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="ad85d027536abdc11d8b8869bc479bb66" name="ad85d027536abdc11d8b8869bc479bb66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad85d027536abdc11d8b8869bc479bb66">&#9670;&#160;</a></span>minimized()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tr::window_view::minimized </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks whether the window is minimized. </p>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the window is minimized, <span class="tt">false</span> otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a02c5628509dc046f6b67bb9f096549c2" name="a02c5628509dc046f6b67bb9f096549c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02c5628509dc046f6b67bb9f096549c2">&#9670;&#160;</a></span>has_focus()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tr::window_view::has_focus </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks whether the window has input focus. </p>
+<dl class="section user"><dt>Thread safety</dt><dd>This function should only be called on the main thread. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the window has input focus, <span class="tt">false</span> otherwise. </dd></dl>
 
 </div>
 </div>

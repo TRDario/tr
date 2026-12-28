@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['winding_5forder_0',['winding_order',['../namespacetr.html#ae9b7761d946bc2847ec7c53113b5eb9d',1,'tr']]],
-  ['wrap_1',['wrap',['../namespacetr.html#a3e4670572d9d0189d10f4f474d1ebfa3',1,'tr']]]
+  ['pixel_5fformat_0',['pixel_format',['../group__bitmap.html#gac1babae6e9367fc90585a8791dadc746',1,'tr']]],
+  ['primitive_1',['primitive',['../group__context.html#ga400576423c7753c57e41f5375e765753',1,'tr']]]
 ];

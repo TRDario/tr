@@ -7,7 +7,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=11" />
   <meta name="generator" content="Doxygen 1.18.0" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>tr: tr::rgb&lt; Element &gt; Struct Template Reference</title>
+  <title>tr: tr::rgb&lt; Rep &gt; Struct Template Reference</title>
   <link href="tabs.css" rel="stylesheet" type="text/css" />
   <script type="text/javascript" src="jquery.js"></script>
   <script type="text/javascript" src="dynsections.js"></script>
@@ -122,73 +122,79 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structtr_1_1rg
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::rgb&lt; Element &gt; Struct Template Reference</div></div>
+  <div class="headertitle"><div class="title">tr::rgb&lt; Rep &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__color.html">Colors</a> &raquo; <a class="el" href="group__rgb.html">RGB</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
 <p>Color stored in the RGB color model.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;arithmetic Element&gt;<br />
-struct tr::rgb&lt; Element &gt;</div><p>Color stored in the RGB color model. </p>
+<div class="textblock"><div class="compoundTemplParams">template&lt;arithmetic Rep&gt;<br />
+struct tr::rgb&lt; Rep &gt;</div><p>Color stored in the RGB color model. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Rep</td><td>Color channel representation type. </td></tr>
+  </table>
+  </dd>
+</dl>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Conversion operators</div></td></tr>
-<tr class="memitem:a7b3cc1cf21d86665f3d190887205bb3f" id="r_a7b3cc1cf21d86665f3d190887205bb3f"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a7b3cc1cf21d86665f3d190887205bb3f">operator glm::tvec3&lt; Element &gt;</a> () const noexcept</td></tr>
-<tr class="memdesc:a7b3cc1cf21d86665f3d190887205bb3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the color to the equivalent vector type.  <br /></td></tr>
+<tr class="memitem:acd90f96651bf69d9b14926bd00e20ab7" id="r_acd90f96651bf69d9b14926bd00e20ab7"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#acd90f96651bf69d9b14926bd00e20ab7">operator glm::tvec3&lt; Rep &gt;</a> () const noexcept</td></tr>
+<tr class="memdesc:acd90f96651bf69d9b14926bd00e20ab7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the color to the equivalent vector type.  <br /></td></tr>
 <tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Arithmetic operators</div></td></tr>
-<tr class="memitem:ae53d94c82ce65905fe0f1bdfabcf528b" id="r_ae53d94c82ce65905fe0f1bdfabcf528b"><td class="memTemplParams" colspan="2">template&lt;arithmetic Scalar&gt; </td></tr>
-<tr class="memitem:ae53d94c82ce65905fe0f1bdfabcf528b template"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgb.html">rgb</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae53d94c82ce65905fe0f1bdfabcf528b">operator+=</a> (Scalar rhs) noexcept</td></tr>
-<tr class="memdesc:ae53d94c82ce65905fe0f1bdfabcf528b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a scalar to the color memberwise.  <br /></td></tr>
-<tr class="memitem:ad266466be7bfd7b7ac1b6cb0df872d62" id="r_ad266466be7bfd7b7ac1b6cb0df872d62"><td class="memTemplParams" colspan="2">template&lt;arithmetic ElementR&gt; </td></tr>
-<tr class="memitem:ad266466be7bfd7b7ac1b6cb0df872d62 template"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgb.html">rgb</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad266466be7bfd7b7ac1b6cb0df872d62">operator+=</a> (const <a class="el" href="structtr_1_1rgb.html">rgb</a>&lt; ElementR &gt; &amp;rhs) noexcept</td></tr>
-<tr class="memdesc:ad266466be7bfd7b7ac1b6cb0df872d62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a color to the color.  <br /></td></tr>
-<tr class="memitem:a2c2ef9b88667f42dfc5925af3929299d" id="r_a2c2ef9b88667f42dfc5925af3929299d"><td class="memTemplParams" colspan="2">template&lt;arithmetic ElementR&gt; </td></tr>
-<tr class="memitem:a2c2ef9b88667f42dfc5925af3929299d template"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgb.html">rgb</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a2c2ef9b88667f42dfc5925af3929299d">operator-=</a> (ElementR rhs) noexcept</td></tr>
-<tr class="memdesc:a2c2ef9b88667f42dfc5925af3929299d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtracts a scalar from the color memberwise.  <br /></td></tr>
-<tr class="memitem:a982f8e7f81062d06af42c9bcf8012fc2" id="r_a982f8e7f81062d06af42c9bcf8012fc2"><td class="memTemplParams" colspan="2">template&lt;arithmetic ElementR&gt; </td></tr>
-<tr class="memitem:a982f8e7f81062d06af42c9bcf8012fc2 template"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgb.html">rgb</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a982f8e7f81062d06af42c9bcf8012fc2">operator-=</a> (const <a class="el" href="structtr_1_1rgb.html">rgb</a>&lt; ElementR &gt; &amp;rhs) noexcept</td></tr>
-<tr class="memdesc:a982f8e7f81062d06af42c9bcf8012fc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtracts a color from the color.  <br /></td></tr>
-<tr class="memitem:ae73f0627557ce587562e7e8390f221f2" id="r_ae73f0627557ce587562e7e8390f221f2"><td class="memTemplParams" colspan="2">template&lt;arithmetic ElementR&gt; </td></tr>
-<tr class="memitem:ae73f0627557ce587562e7e8390f221f2 template"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgb.html">rgb</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae73f0627557ce587562e7e8390f221f2">operator*=</a> (ElementR rhs) noexcept</td></tr>
-<tr class="memdesc:ae73f0627557ce587562e7e8390f221f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a scalar with the color memberwise.  <br /></td></tr>
-<tr class="memitem:a62719c31cae640d326b6c3e4596bdf36" id="r_a62719c31cae640d326b6c3e4596bdf36"><td class="memTemplParams" colspan="2">template&lt;arithmetic ElementR&gt; </td></tr>
-<tr class="memitem:a62719c31cae640d326b6c3e4596bdf36 template"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgb.html">rgb</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a62719c31cae640d326b6c3e4596bdf36">operator*=</a> (const <a class="el" href="structtr_1_1rgb.html">rgb</a>&lt; ElementR &gt; &amp;rhs) noexcept</td></tr>
-<tr class="memdesc:a62719c31cae640d326b6c3e4596bdf36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a color with the color.  <br /></td></tr>
-<tr class="memitem:a87998d286d6ac5da84a85252dedc9788" id="r_a87998d286d6ac5da84a85252dedc9788"><td class="memTemplParams" colspan="2">template&lt;arithmetic ElementR&gt; </td></tr>
-<tr class="memitem:a87998d286d6ac5da84a85252dedc9788 template"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgb.html">rgb</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a87998d286d6ac5da84a85252dedc9788">operator/=</a> (ElementR rhs) noexcept</td></tr>
-<tr class="memdesc:a87998d286d6ac5da84a85252dedc9788"><td class="mdescLeft">&#160;</td><td class="mdescRight">Divides a scalar with the color memberwise.  <br /></td></tr>
-<tr class="memitem:a46949164eed61895f6bce1f4ec81674c" id="r_a46949164eed61895f6bce1f4ec81674c"><td class="memTemplParams" colspan="2">template&lt;arithmetic ElementR&gt; </td></tr>
-<tr class="memitem:a46949164eed61895f6bce1f4ec81674c template"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgb.html">rgb</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a46949164eed61895f6bce1f4ec81674c">operator/=</a> (const <a class="el" href="structtr_1_1rgb.html">rgb</a>&lt; ElementR &gt; &amp;rhs) noexcept</td></tr>
-<tr class="memdesc:a46949164eed61895f6bce1f4ec81674c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Divides a color with the color.  <br /></td></tr>
+<tr class="memitem:a0c5afd5f70f4f1d8d2f51035e63f52d0" id="r_a0c5afd5f70f4f1d8d2f51035e63f52d0"><td class="memTemplParams" colspan="2">template&lt;arithmetic Scalar&gt; </td></tr>
+<tr class="memitem:a0c5afd5f70f4f1d8d2f51035e63f52d0 template"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgb.html">rgb</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a0c5afd5f70f4f1d8d2f51035e63f52d0">operator+=</a> (Scalar rhs) noexcept</td></tr>
+<tr class="memdesc:a0c5afd5f70f4f1d8d2f51035e63f52d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a scalar to the color memberwise.  <br /></td></tr>
+<tr class="memitem:ab739ee50cf0a86a351950f96444b70ee" id="r_ab739ee50cf0a86a351950f96444b70ee"><td class="memTemplParams" colspan="2">template&lt;arithmetic RhsRep&gt; </td></tr>
+<tr class="memitem:ab739ee50cf0a86a351950f96444b70ee template"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgb.html">rgb</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab739ee50cf0a86a351950f96444b70ee">operator+=</a> (const <a class="el" href="structtr_1_1rgb.html">rgb</a>&lt; RhsRep &gt; &amp;rhs) noexcept</td></tr>
+<tr class="memdesc:ab739ee50cf0a86a351950f96444b70ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a color to the color.  <br /></td></tr>
+<tr class="memitem:a98ffab2d5c770961729678f91f70051e" id="r_a98ffab2d5c770961729678f91f70051e"><td class="memTemplParams" colspan="2">template&lt;arithmetic RhsRep&gt; </td></tr>
+<tr class="memitem:a98ffab2d5c770961729678f91f70051e template"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgb.html">rgb</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a98ffab2d5c770961729678f91f70051e">operator-=</a> (RhsRep rhs) noexcept</td></tr>
+<tr class="memdesc:a98ffab2d5c770961729678f91f70051e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtracts a scalar from the color memberwise.  <br /></td></tr>
+<tr class="memitem:a913d054e130cf35a88861ea5e7d48031" id="r_a913d054e130cf35a88861ea5e7d48031"><td class="memTemplParams" colspan="2">template&lt;arithmetic RhsRep&gt; </td></tr>
+<tr class="memitem:a913d054e130cf35a88861ea5e7d48031 template"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgb.html">rgb</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a913d054e130cf35a88861ea5e7d48031">operator-=</a> (const <a class="el" href="structtr_1_1rgb.html">rgb</a>&lt; RhsRep &gt; &amp;rhs) noexcept</td></tr>
+<tr class="memdesc:a913d054e130cf35a88861ea5e7d48031"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtracts a color from the color.  <br /></td></tr>
+<tr class="memitem:a3bd2e8248e6f30adbe7557c4b4a5ff8b" id="r_a3bd2e8248e6f30adbe7557c4b4a5ff8b"><td class="memTemplParams" colspan="2">template&lt;arithmetic RhsRep&gt; </td></tr>
+<tr class="memitem:a3bd2e8248e6f30adbe7557c4b4a5ff8b template"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgb.html">rgb</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a3bd2e8248e6f30adbe7557c4b4a5ff8b">operator*=</a> (RhsRep rhs) noexcept</td></tr>
+<tr class="memdesc:a3bd2e8248e6f30adbe7557c4b4a5ff8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a scalar with the color memberwise.  <br /></td></tr>
+<tr class="memitem:af41d58662fb9f97ffc373c34f617713e" id="r_af41d58662fb9f97ffc373c34f617713e"><td class="memTemplParams" colspan="2">template&lt;arithmetic RhsRep&gt; </td></tr>
+<tr class="memitem:af41d58662fb9f97ffc373c34f617713e template"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgb.html">rgb</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#af41d58662fb9f97ffc373c34f617713e">operator*=</a> (const <a class="el" href="structtr_1_1rgb.html">rgb</a>&lt; RhsRep &gt; &amp;rhs) noexcept</td></tr>
+<tr class="memdesc:af41d58662fb9f97ffc373c34f617713e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies a color with the color.  <br /></td></tr>
+<tr class="memitem:a4796feec5d5e180900d4f274c74395a1" id="r_a4796feec5d5e180900d4f274c74395a1"><td class="memTemplParams" colspan="2">template&lt;arithmetic RhsRep&gt; </td></tr>
+<tr class="memitem:a4796feec5d5e180900d4f274c74395a1 template"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgb.html">rgb</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a4796feec5d5e180900d4f274c74395a1">operator/=</a> (RhsRep rhs) noexcept</td></tr>
+<tr class="memdesc:a4796feec5d5e180900d4f274c74395a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Divides a scalar with the color memberwise.  <br /></td></tr>
+<tr class="memitem:a79765e26c75ac5d9750680ef44cc31ed" id="r_a79765e26c75ac5d9750680ef44cc31ed"><td class="memTemplParams" colspan="2">template&lt;arithmetic RhsRep&gt; </td></tr>
+<tr class="memitem:a79765e26c75ac5d9750680ef44cc31ed template"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgb.html">rgb</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a79765e26c75ac5d9750680ef44cc31ed">operator/=</a> (const <a class="el" href="structtr_1_1rgb.html">rgb</a>&lt; RhsRep &gt; &amp;rhs) noexcept</td></tr>
+<tr class="memdesc:a79765e26c75ac5d9750680ef44cc31ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Divides a color with the color.  <br /></td></tr>
 <tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Alpha</div></td></tr>
-<tr class="memitem:a14c461f10a7db0810200c5e9e4d652df" id="r_a14c461f10a7db0810200c5e9e4d652df"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgba.html">rgba</a>&lt; Element &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a14c461f10a7db0810200c5e9e4d652df">with_alpha</a> (Element a) const noexcept</td></tr>
-<tr class="memdesc:a14c461f10a7db0810200c5e9e4d652df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds an alpha component to the color.  <br /></td></tr>
+<tr class="memitem:a519b88174c21d83199f885976631a544" id="r_a519b88174c21d83199f885976631a544"><td class="memItemLeft">constexpr <a class="el" href="structtr_1_1rgba.html">rgba</a>&lt; Rep &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a519b88174c21d83199f885976631a544">with_alpha</a> (Rep a) const noexcept</td></tr>
+<tr class="memdesc:a519b88174c21d83199f885976631a544"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds an alpha component to the color.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:af34359d93f617c44e4edaa1195a0ae92" id="r_af34359d93f617c44e4edaa1195a0ae92"><td class="memItemLeft">Element&#160;</td><td class="memItemRight"><a class="el" href="#af34359d93f617c44e4edaa1195a0ae92">r</a></td></tr>
-<tr class="memdesc:af34359d93f617c44e4edaa1195a0ae92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Red color channel.  <br /></td></tr>
-<tr class="memitem:a0eb52d40756cb7f482c953498dadcfe7" id="r_a0eb52d40756cb7f482c953498dadcfe7"><td class="memItemLeft">Element&#160;</td><td class="memItemRight"><a class="el" href="#a0eb52d40756cb7f482c953498dadcfe7">g</a></td></tr>
-<tr class="memdesc:a0eb52d40756cb7f482c953498dadcfe7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Green color channel.  <br /></td></tr>
-<tr class="memitem:a1b0f168c4cd0d219d6bf00faf0ef9d9b" id="r_a1b0f168c4cd0d219d6bf00faf0ef9d9b"><td class="memItemLeft">Element&#160;</td><td class="memItemRight"><a class="el" href="#a1b0f168c4cd0d219d6bf00faf0ef9d9b">b</a></td></tr>
-<tr class="memdesc:a1b0f168c4cd0d219d6bf00faf0ef9d9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blue color channel.  <br /></td></tr>
+<tr class="memitem:aaa0b20d5e825210676d06d3374d955b9" id="r_aaa0b20d5e825210676d06d3374d955b9"><td class="memItemLeft">Rep&#160;</td><td class="memItemRight"><a class="el" href="#aaa0b20d5e825210676d06d3374d955b9">r</a></td></tr>
+<tr class="memdesc:aaa0b20d5e825210676d06d3374d955b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Red color channel.  <br /></td></tr>
+<tr class="memitem:a6ee382ebf297d9038ff05152bea9016f" id="r_a6ee382ebf297d9038ff05152bea9016f"><td class="memItemLeft">Rep&#160;</td><td class="memItemRight"><a class="el" href="#a6ee382ebf297d9038ff05152bea9016f">g</a></td></tr>
+<tr class="memdesc:a6ee382ebf297d9038ff05152bea9016f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Green color channel.  <br /></td></tr>
+<tr class="memitem:a802daf58a9ed4e995c20e39142afd0a9" id="r_a802daf58a9ed4e995c20e39142afd0a9"><td class="memItemLeft">Rep&#160;</td><td class="memItemRight"><a class="el" href="#a802daf58a9ed4e995c20e39142afd0a9">b</a></td></tr>
+<tr class="memdesc:a802daf58a9ed4e995c20e39142afd0a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blue color channel.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a7b3cc1cf21d86665f3d190887205bb3f" name="a7b3cc1cf21d86665f3d190887205bb3f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7b3cc1cf21d86665f3d190887205bb3f">&#9670;&#160;</a></span>operator glm::tvec3&lt; Element &gt;()</h2>
+<a id="acd90f96651bf69d9b14926bd00e20ab7" name="acd90f96651bf69d9b14926bd00e20ab7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd90f96651bf69d9b14926bd00e20ab7">&#9670;&#160;</a></span>operator glm::tvec3&lt; Rep &gt;()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;arithmetic Element&gt; </div>
+template&lt;arithmetic Rep&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Element &gt;::operator glm::tvec3&lt; Element &gt; </td>
+          <td class="memname"><a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Rep &gt;::operator glm::tvec3&lt; Rep &gt; </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -206,13 +212,13 @@ template&lt;arithmetic Element&gt; </div>
 
 </div>
 </div>
-<a id="ae53d94c82ce65905fe0f1bdfabcf528b" name="ae53d94c82ce65905fe0f1bdfabcf528b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae53d94c82ce65905fe0f1bdfabcf528b">&#9670;&#160;</a></span>operator+=() <span class="overload">[1/2]</span></h2>
+<a id="a0c5afd5f70f4f1d8d2f51035e63f52d0" name="a0c5afd5f70f4f1d8d2f51035e63f52d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c5afd5f70f4f1d8d2f51035e63f52d0">&#9670;&#160;</a></span>operator+=() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;arithmetic Element&gt; </div>
+template&lt;arithmetic Rep&gt; </div>
 <div class="memtemplate">
 template&lt;arithmetic Scalar&gt; </div>
 <table class="mlabels">
@@ -220,7 +226,7 @@ template&lt;arithmetic Scalar&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structtr_1_1rgb.html">rgb</a> &amp; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Element &gt;::operator+= </td>
+          <td class="memname"><a class="el" href="structtr_1_1rgb.html">rgb</a> &amp; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Rep &gt;::operator+= </td>
           <td>(</td>
           <td class="paramtype">Scalar</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
           <td></td>
@@ -250,23 +256,23 @@ template&lt;arithmetic Scalar&gt; </div>
 
 </div>
 </div>
-<a id="ad266466be7bfd7b7ac1b6cb0df872d62" name="ad266466be7bfd7b7ac1b6cb0df872d62"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad266466be7bfd7b7ac1b6cb0df872d62">&#9670;&#160;</a></span>operator+=() <span class="overload">[2/2]</span></h2>
+<a id="ab739ee50cf0a86a351950f96444b70ee" name="ab739ee50cf0a86a351950f96444b70ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab739ee50cf0a86a351950f96444b70ee">&#9670;&#160;</a></span>operator+=() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;arithmetic Element&gt; </div>
+template&lt;arithmetic Rep&gt; </div>
 <div class="memtemplate">
-template&lt;arithmetic ElementR&gt; </div>
+template&lt;arithmetic RhsRep&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structtr_1_1rgb.html">rgb</a> &amp; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Element &gt;::operator+= </td>
+          <td class="memname"><a class="el" href="structtr_1_1rgb.html">rgb</a> &amp; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Rep &gt;::operator+= </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structtr_1_1rgb.html">rgb</a>&lt; ElementR &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="structtr_1_1rgb.html">rgb</a>&lt; RhsRep &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -280,7 +286,7 @@ template&lt;arithmetic ElementR&gt; </div>
 <p>Adds a color to the color. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">ElementR</td><td>Type of the elements of the added color. </td></tr>
+    <tr><td class="paramname">RhsRep</td><td>Right-hand side color representation type. </td></tr>
   </table>
   </dd>
 </dl>
@@ -294,23 +300,23 @@ template&lt;arithmetic ElementR&gt; </div>
 
 </div>
 </div>
-<a id="a2c2ef9b88667f42dfc5925af3929299d" name="a2c2ef9b88667f42dfc5925af3929299d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2c2ef9b88667f42dfc5925af3929299d">&#9670;&#160;</a></span>operator-=() <span class="overload">[1/2]</span></h2>
+<a id="a98ffab2d5c770961729678f91f70051e" name="a98ffab2d5c770961729678f91f70051e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98ffab2d5c770961729678f91f70051e">&#9670;&#160;</a></span>operator-=() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;arithmetic Element&gt; </div>
+template&lt;arithmetic Rep&gt; </div>
 <div class="memtemplate">
-template&lt;arithmetic ElementR&gt; </div>
+template&lt;arithmetic RhsRep&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structtr_1_1rgb.html">rgb</a> &amp; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Element &gt;::operator-= </td>
+          <td class="memname"><a class="el" href="structtr_1_1rgb.html">rgb</a> &amp; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Rep &gt;::operator-= </td>
           <td>(</td>
-          <td class="paramtype">ElementR</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td class="paramtype">RhsRep</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -338,23 +344,23 @@ template&lt;arithmetic ElementR&gt; </div>
 
 </div>
 </div>
-<a id="a982f8e7f81062d06af42c9bcf8012fc2" name="a982f8e7f81062d06af42c9bcf8012fc2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a982f8e7f81062d06af42c9bcf8012fc2">&#9670;&#160;</a></span>operator-=() <span class="overload">[2/2]</span></h2>
+<a id="a913d054e130cf35a88861ea5e7d48031" name="a913d054e130cf35a88861ea5e7d48031"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a913d054e130cf35a88861ea5e7d48031">&#9670;&#160;</a></span>operator-=() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;arithmetic Element&gt; </div>
+template&lt;arithmetic Rep&gt; </div>
 <div class="memtemplate">
-template&lt;arithmetic ElementR&gt; </div>
+template&lt;arithmetic RhsRep&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structtr_1_1rgb.html">rgb</a> &amp; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Element &gt;::operator-= </td>
+          <td class="memname"><a class="el" href="structtr_1_1rgb.html">rgb</a> &amp; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Rep &gt;::operator-= </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structtr_1_1rgb.html">rgb</a>&lt; ElementR &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="structtr_1_1rgb.html">rgb</a>&lt; RhsRep &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -368,7 +374,7 @@ template&lt;arithmetic ElementR&gt; </div>
 <p>Subtracts a color from the color. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">ElementR</td><td>Type of the elements of the added color. </td></tr>
+    <tr><td class="paramname">RhsRep</td><td>Right-hand side color representation type. </td></tr>
   </table>
   </dd>
 </dl>
@@ -382,23 +388,23 @@ template&lt;arithmetic ElementR&gt; </div>
 
 </div>
 </div>
-<a id="ae73f0627557ce587562e7e8390f221f2" name="ae73f0627557ce587562e7e8390f221f2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae73f0627557ce587562e7e8390f221f2">&#9670;&#160;</a></span>operator*=() <span class="overload">[1/2]</span></h2>
+<a id="a3bd2e8248e6f30adbe7557c4b4a5ff8b" name="a3bd2e8248e6f30adbe7557c4b4a5ff8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3bd2e8248e6f30adbe7557c4b4a5ff8b">&#9670;&#160;</a></span>operator*=() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;arithmetic Element&gt; </div>
+template&lt;arithmetic Rep&gt; </div>
 <div class="memtemplate">
-template&lt;arithmetic ElementR&gt; </div>
+template&lt;arithmetic RhsRep&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structtr_1_1rgb.html">rgb</a> &amp; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Element &gt;::operator*= </td>
+          <td class="memname"><a class="el" href="structtr_1_1rgb.html">rgb</a> &amp; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Rep &gt;::operator*= </td>
           <td>(</td>
-          <td class="paramtype">ElementR</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td class="paramtype">RhsRep</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -426,23 +432,23 @@ template&lt;arithmetic ElementR&gt; </div>
 
 </div>
 </div>
-<a id="a62719c31cae640d326b6c3e4596bdf36" name="a62719c31cae640d326b6c3e4596bdf36"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a62719c31cae640d326b6c3e4596bdf36">&#9670;&#160;</a></span>operator*=() <span class="overload">[2/2]</span></h2>
+<a id="af41d58662fb9f97ffc373c34f617713e" name="af41d58662fb9f97ffc373c34f617713e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af41d58662fb9f97ffc373c34f617713e">&#9670;&#160;</a></span>operator*=() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;arithmetic Element&gt; </div>
+template&lt;arithmetic Rep&gt; </div>
 <div class="memtemplate">
-template&lt;arithmetic ElementR&gt; </div>
+template&lt;arithmetic RhsRep&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structtr_1_1rgb.html">rgb</a> &amp; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Element &gt;::operator*= </td>
+          <td class="memname"><a class="el" href="structtr_1_1rgb.html">rgb</a> &amp; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Rep &gt;::operator*= </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structtr_1_1rgb.html">rgb</a>&lt; ElementR &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="structtr_1_1rgb.html">rgb</a>&lt; RhsRep &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -456,7 +462,7 @@ template&lt;arithmetic ElementR&gt; </div>
 <p>Multiplies a color with the color. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">ElementR</td><td>Type of the elements of the added color. </td></tr>
+    <tr><td class="paramname">RhsRep</td><td>Right-hand side color representation type. </td></tr>
   </table>
   </dd>
 </dl>
@@ -470,23 +476,23 @@ template&lt;arithmetic ElementR&gt; </div>
 
 </div>
 </div>
-<a id="a87998d286d6ac5da84a85252dedc9788" name="a87998d286d6ac5da84a85252dedc9788"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a87998d286d6ac5da84a85252dedc9788">&#9670;&#160;</a></span>operator/=() <span class="overload">[1/2]</span></h2>
+<a id="a4796feec5d5e180900d4f274c74395a1" name="a4796feec5d5e180900d4f274c74395a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4796feec5d5e180900d4f274c74395a1">&#9670;&#160;</a></span>operator/=() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;arithmetic Element&gt; </div>
+template&lt;arithmetic Rep&gt; </div>
 <div class="memtemplate">
-template&lt;arithmetic ElementR&gt; </div>
+template&lt;arithmetic RhsRep&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structtr_1_1rgb.html">rgb</a> &amp; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Element &gt;::operator/= </td>
+          <td class="memname"><a class="el" href="structtr_1_1rgb.html">rgb</a> &amp; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Rep &gt;::operator/= </td>
           <td>(</td>
-          <td class="paramtype">ElementR</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td class="paramtype">RhsRep</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -514,23 +520,23 @@ template&lt;arithmetic ElementR&gt; </div>
 
 </div>
 </div>
-<a id="a46949164eed61895f6bce1f4ec81674c" name="a46949164eed61895f6bce1f4ec81674c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a46949164eed61895f6bce1f4ec81674c">&#9670;&#160;</a></span>operator/=() <span class="overload">[2/2]</span></h2>
+<a id="a79765e26c75ac5d9750680ef44cc31ed" name="a79765e26c75ac5d9750680ef44cc31ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79765e26c75ac5d9750680ef44cc31ed">&#9670;&#160;</a></span>operator/=() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;arithmetic Element&gt; </div>
+template&lt;arithmetic Rep&gt; </div>
 <div class="memtemplate">
-template&lt;arithmetic ElementR&gt; </div>
+template&lt;arithmetic RhsRep&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structtr_1_1rgb.html">rgb</a> &amp; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Element &gt;::operator/= </td>
+          <td class="memname"><a class="el" href="structtr_1_1rgb.html">rgb</a> &amp; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Rep &gt;::operator/= </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structtr_1_1rgb.html">rgb</a>&lt; ElementR &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="structtr_1_1rgb.html">rgb</a>&lt; RhsRep &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -544,7 +550,7 @@ template&lt;arithmetic ElementR&gt; </div>
 <p>Divides a color with the color. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">ElementR</td><td>Type of the elements of the added color. </td></tr>
+    <tr><td class="paramname">RhsRep</td><td>Right-hand side color representation type. </td></tr>
   </table>
   </dd>
 </dl>
@@ -558,21 +564,21 @@ template&lt;arithmetic ElementR&gt; </div>
 
 </div>
 </div>
-<a id="a14c461f10a7db0810200c5e9e4d652df" name="a14c461f10a7db0810200c5e9e4d652df"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a14c461f10a7db0810200c5e9e4d652df">&#9670;&#160;</a></span>with_alpha()</h2>
+<a id="a519b88174c21d83199f885976631a544" name="a519b88174c21d83199f885976631a544"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a519b88174c21d83199f885976631a544">&#9670;&#160;</a></span>with_alpha()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;arithmetic Element&gt; </div>
+template&lt;arithmetic Rep&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structtr_1_1rgba.html">rgba</a>&lt; Element &gt; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Element &gt;::with_alpha </td>
+          <td class="memname"><a class="el" href="structtr_1_1rgba.html">rgba</a>&lt; Rep &gt; <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Rep &gt;::with_alpha </td>
           <td>(</td>
-          <td class="paramtype">Element</td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
+          <td class="paramtype">Rep</td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -595,16 +601,16 @@ template&lt;arithmetic Element&gt; </div>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
-<a id="af34359d93f617c44e4edaa1195a0ae92" name="af34359d93f617c44e4edaa1195a0ae92"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af34359d93f617c44e4edaa1195a0ae92">&#9670;&#160;</a></span>r</h2>
+<a id="aaa0b20d5e825210676d06d3374d955b9" name="aaa0b20d5e825210676d06d3374d955b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa0b20d5e825210676d06d3374d955b9">&#9670;&#160;</a></span>r</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;arithmetic Element&gt; </div>
+template&lt;arithmetic Rep&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">Element <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Element &gt;::r</td>
+          <td class="memname">Rep <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Rep &gt;::r</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -613,16 +619,16 @@ template&lt;arithmetic Element&gt; </div>
 
 </div>
 </div>
-<a id="a0eb52d40756cb7f482c953498dadcfe7" name="a0eb52d40756cb7f482c953498dadcfe7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0eb52d40756cb7f482c953498dadcfe7">&#9670;&#160;</a></span>g</h2>
+<a id="a6ee382ebf297d9038ff05152bea9016f" name="a6ee382ebf297d9038ff05152bea9016f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ee382ebf297d9038ff05152bea9016f">&#9670;&#160;</a></span>g</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;arithmetic Element&gt; </div>
+template&lt;arithmetic Rep&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">Element <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Element &gt;::g</td>
+          <td class="memname">Rep <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Rep &gt;::g</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -631,16 +637,16 @@ template&lt;arithmetic Element&gt; </div>
 
 </div>
 </div>
-<a id="a1b0f168c4cd0d219d6bf00faf0ef9d9b" name="a1b0f168c4cd0d219d6bf00faf0ef9d9b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1b0f168c4cd0d219d6bf00faf0ef9d9b">&#9670;&#160;</a></span>b</h2>
+<a id="a802daf58a9ed4e995c20e39142afd0a9" name="a802daf58a9ed4e995c20e39142afd0a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a802daf58a9ed4e995c20e39142afd0a9">&#9670;&#160;</a></span>b</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;arithmetic Element&gt; </div>
+template&lt;arithmetic Rep&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">Element <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Element &gt;::b</td>
+          <td class="memname">Rep <a class="el" href="structtr_1_1rgb.html">tr::rgb</a>&lt; Rep &gt;::b</td>
         </tr>
       </table>
 </div><div class="memdoc">

@@ -1,17 +1,16 @@
 var structtr_1_1rgb =
 [
-    [ "operator glm::tvec3< Element >", "structtr_1_1rgb.html#a7b3cc1cf21d86665f3d190887205bb3f", null ],
-    [ "operator+=", "structtr_1_1rgb.html#ae53d94c82ce65905fe0f1bdfabcf528b", null ],
-    [ "operator+=", "structtr_1_1rgb.html#ad266466be7bfd7b7ac1b6cb0df872d62", null ],
-    [ "operator-=", "structtr_1_1rgb.html#a2c2ef9b88667f42dfc5925af3929299d", null ],
-    [ "operator-=", "structtr_1_1rgb.html#a982f8e7f81062d06af42c9bcf8012fc2", null ],
-    [ "operator*=", "structtr_1_1rgb.html#ae73f0627557ce587562e7e8390f221f2", null ],
-    [ "operator*=", "structtr_1_1rgb.html#a62719c31cae640d326b6c3e4596bdf36", null ],
-    [ "operator/=", "structtr_1_1rgb.html#a87998d286d6ac5da84a85252dedc9788", null ],
-    [ "operator/=", "structtr_1_1rgb.html#a46949164eed61895f6bce1f4ec81674c", null ],
-    [ "with_alpha", "structtr_1_1rgb.html#a14c461f10a7db0810200c5e9e4d652df", null ],
-    [ "operator==", "structtr_1_1rgb.html#a1daafb980e81472949962096237747e4", null ],
-    [ "r", "structtr_1_1rgb.html#af34359d93f617c44e4edaa1195a0ae92", null ],
-    [ "g", "structtr_1_1rgb.html#a0eb52d40756cb7f482c953498dadcfe7", null ],
-    [ "b", "structtr_1_1rgb.html#a1b0f168c4cd0d219d6bf00faf0ef9d9b", null ]
+    [ "operator glm::tvec3< Rep >", "structtr_1_1rgb.html#acd90f96651bf69d9b14926bd00e20ab7", null ],
+    [ "operator+=", "structtr_1_1rgb.html#a0c5afd5f70f4f1d8d2f51035e63f52d0", null ],
+    [ "operator+=", "structtr_1_1rgb.html#ab739ee50cf0a86a351950f96444b70ee", null ],
+    [ "operator-=", "structtr_1_1rgb.html#a98ffab2d5c770961729678f91f70051e", null ],
+    [ "operator-=", "structtr_1_1rgb.html#a913d054e130cf35a88861ea5e7d48031", null ],
+    [ "operator*=", "structtr_1_1rgb.html#a3bd2e8248e6f30adbe7557c4b4a5ff8b", null ],
+    [ "operator*=", "structtr_1_1rgb.html#af41d58662fb9f97ffc373c34f617713e", null ],
+    [ "operator/=", "structtr_1_1rgb.html#a4796feec5d5e180900d4f274c74395a1", null ],
+    [ "operator/=", "structtr_1_1rgb.html#a79765e26c75ac5d9750680ef44cc31ed", null ],
+    [ "with_alpha", "structtr_1_1rgb.html#a519b88174c21d83199f885976631a544", null ],
+    [ "r", "structtr_1_1rgb.html#aaa0b20d5e825210676d06d3374d955b9", null ],
+    [ "g", "structtr_1_1rgb.html#a6ee382ebf297d9038ff05152bea9016f", null ],
+    [ "b", "structtr_1_1rgb.html#a802daf58a9ed4e995c20e39142afd0a9", null ]
 ];

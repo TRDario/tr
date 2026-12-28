@@ -122,17 +122,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1var
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::variant&lt; Alternatives &gt; Class Template Reference</div></div>
+  <div class="headertitle"><div class="title">tr::variant&lt; Alternatives &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__wrappers.html">Wrappers</a> &raquo; <a class="el" href="group__variant.html">Variants</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Expanded variant interface.  
+<p>Expanded standard variant type.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename... Alternatives&gt;<br />
 requires (sizeof...(Alternatives) &gt;= 1)<br />
-class tr::variant&lt; Alternatives &gt;</div><p>Expanded variant interface. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
+class tr::variant&lt; Alternatives &gt;</div><p>Expanded standard variant type. </p>
+<p>Aside from supporting the regular variant interface, <span class="tt"><a class="el" href="classtr_1_1variant.html" title="Expanded standard variant type.">tr::variant</a></span> is convertible to an optional reference and has the getter/visitor functions as methods. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Alternatives</td><td>Variant alternatives. </td></tr>
   </table>
@@ -152,34 +152,34 @@ Public Types</h2></td></tr>
 <tr class="memitem:a33265f55117f300b6e55ac1b873f074d template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a33265f55117f300b6e55ac1b873f074d">alternative_t</a> = std::variant_alternative_t&lt;I, std::variant&lt;Alternatives...&gt;&gt;</td></tr>
 <tr class="memdesc:a33265f55117f300b6e55ac1b873f074d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Member version of <span class="tt">std::variant_alternative_t</span>.  <br /></td></tr>
 <tr class="memitem:ab464d46e1ec7e33836d8459d14256e8b" id="r_ab464d46e1ec7e33836d8459d14256e8b"><td class="memTemplParams" colspan="2">template&lt;typename Self&gt; </td></tr>
-<tr class="memitem:ab464d46e1ec7e33836d8459d14256e8b template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ab464d46e1ec7e33836d8459d14256e8b">base_t</a> = <a class="el" href="namespacetr.html#add1efd9f78d98225507b7ed51d28214e">copy_qualifiers_t</a>&lt;<a class="el" href="classtr_1_1variant.html">variant</a>, Self&gt;</td></tr>
-<tr class="memdesc:ab464d46e1ec7e33836d8459d14256e8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Casts a derived type back to a qualified <span class="tt"><a class="el" href="classtr_1_1variant.html" title="Expanded variant interface.">tr::variant</a></span>.  <br /></td></tr>
+<tr class="memitem:ab464d46e1ec7e33836d8459d14256e8b template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ab464d46e1ec7e33836d8459d14256e8b">base_t</a> = <a class="el" href="group__meta.html#gadd1efd9f78d98225507b7ed51d28214e">copy_qualifiers_t</a>&lt;<a class="el" href="classtr_1_1variant.html">variant</a>, Self&gt;</td></tr>
+<tr class="memdesc:ab464d46e1ec7e33836d8459d14256e8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Casts a derived type back to a qualified <span class="tt"><a class="el" href="classtr_1_1variant.html" title="Expanded standard variant type.">tr::variant</a></span>.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Access</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
 <tr class="memitem:a4ede1af2476b6a7f6aa21431feed3d4f" id="r_a4ede1af2476b6a7f6aa21431feed3d4f"><td class="memTemplParams" colspan="2">template&lt;one_of&lt; Alternatives... &gt; Alternative&gt; </td></tr>
 <tr class="memitem:a4ede1af2476b6a7f6aa21431feed3d4f template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a4ede1af2476b6a7f6aa21431feed3d4f">operator opt_ref&lt; Alternative &gt;</a> () noexcept</td></tr>
-<tr class="memdesc:a4ede1af2476b6a7f6aa21431feed3d4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tries to get a specific alternative stored in the variant.  <br /></td></tr>
+<tr class="memdesc:a4ede1af2476b6a7f6aa21431feed3d4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attempts to return a specific alternative stored in the variant.  <br /></td></tr>
 <tr class="memitem:a7e10f17dba0ab7389b2e61c6acdf4cd3" id="r_a7e10f17dba0ab7389b2e61c6acdf4cd3"><td class="memTemplParams" colspan="2">template&lt;one_of&lt; Alternatives... &gt; Alternative&gt; </td></tr>
 <tr class="memitem:a7e10f17dba0ab7389b2e61c6acdf4cd3 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a7e10f17dba0ab7389b2e61c6acdf4cd3">operator opt_ref&lt; const Alternative &gt;</a> () const noexcept</td></tr>
-<tr class="memdesc:a7e10f17dba0ab7389b2e61c6acdf4cd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tries to get a specific alternative stored in the variant.  <br /></td></tr>
+<tr class="memdesc:a7e10f17dba0ab7389b2e61c6acdf4cd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attempts to return a specific alternative stored in the variant.  <br /></td></tr>
 <tr class="memitem:adca8cea4cde95b30af8ae7c1aee97bcf" id="r_adca8cea4cde95b30af8ae7c1aee97bcf"><td class="memTemplParams" colspan="2">template&lt;one_of&lt; Alternatives... &gt; Alternative&gt; </td></tr>
 <tr class="memitem:adca8cea4cde95b30af8ae7c1aee97bcf template"><td class="memItemLeft">constexpr <a class="el" href="classtr_1_1opt__ref.html">opt_ref</a>&lt; Alternative &gt;&#160;</td><td class="memItemRight"><a class="el" href="#adca8cea4cde95b30af8ae7c1aee97bcf">get_if</a> () noexcept</td></tr>
-<tr class="memdesc:adca8cea4cde95b30af8ae7c1aee97bcf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tries to get a specific alternative stored in the variant.  <br /></td></tr>
+<tr class="memdesc:adca8cea4cde95b30af8ae7c1aee97bcf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attempts to return a specific alternative stored in the variant.  <br /></td></tr>
 <tr class="memitem:a2ada871f5aca0550e614f2ac0aa5c760" id="r_a2ada871f5aca0550e614f2ac0aa5c760"><td class="memTemplParams" colspan="2">template&lt;one_of&lt; Alternatives... &gt; Alternative&gt; </td></tr>
 <tr class="memitem:a2ada871f5aca0550e614f2ac0aa5c760 template"><td class="memItemLeft">constexpr <a class="el" href="classtr_1_1opt__ref.html">opt_ref</a>&lt; const Alternative &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a2ada871f5aca0550e614f2ac0aa5c760">get_if</a> () const noexcept</td></tr>
-<tr class="memdesc:a2ada871f5aca0550e614f2ac0aa5c760"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tries to get a specific alternative stored in the variant.  <br /></td></tr>
+<tr class="memdesc:a2ada871f5aca0550e614f2ac0aa5c760"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attempts to return a specific alternative stored in the variant.  <br /></td></tr>
 <tr class="memitem:a6a44fb42f11b54b5d54feb812c787f55" id="r_a6a44fb42f11b54b5d54feb812c787f55"><td class="memTemplParams" colspan="2">template&lt;one_of&lt; Alternatives... &gt; Alternative&gt; </td></tr>
 <tr class="memitem:a6a44fb42f11b54b5d54feb812c787f55 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a6a44fb42f11b54b5d54feb812c787f55">is</a> () const noexcept</td></tr>
-<tr class="memdesc:a6a44fb42f11b54b5d54feb812c787f55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether a specific alternative is held in the variant.  <br /></td></tr>
+<tr class="memdesc:a6a44fb42f11b54b5d54feb812c787f55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether a specific alternative is held in the variant.  <br /></td></tr>
 <tr class="memitem:a4bc11d1dd40f686caa8785be361ca61a" id="r_a4bc11d1dd40f686caa8785be361ca61a"><td class="memTemplParams" colspan="2">template&lt;one_of&lt; Alternatives... &gt; Alternative, typename Self&gt; </td></tr>
 <tr class="memitem:a4bc11d1dd40f686caa8785be361ca61a template"><td class="memItemLeft">decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#a4bc11d1dd40f686caa8785be361ca61a">get</a> (this Self &amp;&amp;self) noexcept</td></tr>
-<tr class="memdesc:a4bc11d1dd40f686caa8785be361ca61a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a specific alternative stored in the variant.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Visiting</div></td></tr>
-<tr class="memitem:aaacffac99aaa01b583706020b4a493d6" id="r_aaacffac99aaa01b583706020b4a493d6"><td class="memTemplParams" colspan="2">template&lt;typename Self, variant_visitor&lt; <a class="el" href="namespacetr.html#add1efd9f78d98225507b7ed51d28214e">copy_qualifiers_t</a>&lt; Alternatives, Self &amp;&amp; &gt;... &gt; Visitor&gt; </td></tr>
-<tr class="memitem:aaacffac99aaa01b583706020b4a493d6 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#aaacffac99aaa01b583706020b4a493d6">visit</a> (this Self &amp;&amp;self, Visitor &amp;&amp;visitor)</td></tr>
-<tr class="memdesc:aaacffac99aaa01b583706020b4a493d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies a visitor on the variant.  <br /></td></tr>
+<tr class="memdesc:a4bc11d1dd40f686caa8785be361ca61a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a specific alternative stored in the variant.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Visitation</div></td></tr>
+<tr class="memitem:a8073886b1c7f813b555b661d0e1b875b" id="r_a8073886b1c7f813b555b661d0e1b875b"><td class="memTemplParams" colspan="2">template&lt;typename Self, variant_visitor&lt; <a class="el" href="group__meta.html#gadd1efd9f78d98225507b7ed51d28214e">copy_qualifiers_t</a>&lt; Alternatives, Self &amp;&amp; &gt;... &gt; Visitor&gt; </td></tr>
+<tr class="memitem:a8073886b1c7f813b555b661d0e1b875b template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#a8073886b1c7f813b555b661d0e1b875b">visit</a> (this Self &amp;&amp;self, Visitor &amp;&amp;visitor) noexcept(nothrow_variant_visitor&lt; Visitor, <a class="el" href="group__meta.html#gadd1efd9f78d98225507b7ed51d28214e">copy_qualifiers_t</a>&lt; Alternatives, Self &amp;&amp; &gt;... &gt;)</td></tr>
+<tr class="memdesc:a8073886b1c7f813b555b661d0e1b875b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies a visitor on the variant.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
@@ -224,12 +224,12 @@ template&lt;typename... Alternatives&gt; </div>
 template&lt;typename Self&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="classtr_1_1variant.html">tr::variant</a>&lt; Alternatives &gt;::base_t = <a class="el" href="namespacetr.html#add1efd9f78d98225507b7ed51d28214e">copy_qualifiers_t</a>&lt;<a class="el" href="classtr_1_1variant.html">variant</a>, Self&gt;</td>
+          <td class="memname">using <a class="el" href="classtr_1_1variant.html">tr::variant</a>&lt; Alternatives &gt;::base_t = <a class="el" href="group__meta.html#gadd1efd9f78d98225507b7ed51d28214e">copy_qualifiers_t</a>&lt;<a class="el" href="classtr_1_1variant.html">variant</a>, Self&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Casts a derived type back to a qualified <span class="tt"><a class="el" href="classtr_1_1variant.html" title="Expanded variant interface.">tr::variant</a></span>. </p>
+<p>Casts a derived type back to a qualified <span class="tt"><a class="el" href="classtr_1_1variant.html" title="Expanded standard variant type.">tr::variant</a></span>. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Self</td><td>Derived variant type. </td></tr>
@@ -267,7 +267,7 @@ template&lt;one_of&lt; Alternatives... &gt; Alternative&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Tries to get a specific alternative stored in the variant. </p>
+<p>Attempts to return a specific alternative stored in the variant. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Alternative</td><td>Alternative to get. </td></tr>
@@ -305,7 +305,7 @@ template&lt;one_of&lt; Alternatives... &gt; Alternative&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Tries to get a specific alternative stored in the variant. </p>
+<p>Attempts to return a specific alternative stored in the variant. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Alternative</td><td>Alternative to get. </td></tr>
@@ -343,7 +343,7 @@ template&lt;one_of&lt; Alternatives... &gt; Alternative&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Tries to get a specific alternative stored in the variant. </p>
+<p>Attempts to return a specific alternative stored in the variant. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Alternative</td><td>Alternative to get. </td></tr>
@@ -381,7 +381,7 @@ template&lt;one_of&lt; Alternatives... &gt; Alternative&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Tries to get a specific alternative stored in the variant. </p>
+<p>Attempts to return a specific alternative stored in the variant. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Alternative</td><td>Alternative to get. </td></tr>
@@ -419,7 +419,7 @@ template&lt;one_of&lt; Alternatives... &gt; Alternative&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Gets whether a specific alternative is held in the variant. </p>
+<p>Checks whether a specific alternative is held in the variant. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Alternative</td><td>Alternative to check for. </td></tr>
@@ -457,7 +457,7 @@ template&lt;one_of&lt; Alternatives... &gt; Alternative, typename Self&gt; </div
 </table>
 </div><div class="memdoc">
 
-<p>Gets a specific alternative stored in the variant. </p>
+<p>Returns a specific alternative stored in the variant. </p>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt">self</span> must be storing a value of type <span class="tt">Alternative</span>. </dd></dl>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
@@ -469,15 +469,15 @@ template&lt;one_of&lt; Alternatives... &gt; Alternative, typename Self&gt; </div
 
 </div>
 </div>
-<a id="aaacffac99aaa01b583706020b4a493d6" name="aaacffac99aaa01b583706020b4a493d6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaacffac99aaa01b583706020b4a493d6">&#9670;&#160;</a></span>visit()</h2>
+<a id="a8073886b1c7f813b555b661d0e1b875b" name="a8073886b1c7f813b555b661d0e1b875b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8073886b1c7f813b555b661d0e1b875b">&#9670;&#160;</a></span>visit()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename... Alternatives&gt; </div>
 <div class="memtemplate">
-template&lt;typename Self, variant_visitor&lt; <a class="el" href="namespacetr.html#add1efd9f78d98225507b7ed51d28214e">copy_qualifiers_t</a>&lt; Alternatives, Self &amp;&amp; &gt;... &gt; Visitor&gt; </div>
+template&lt;typename Self, variant_visitor&lt; <a class="el" href="group__meta.html#gadd1efd9f78d98225507b7ed51d28214e">copy_qualifiers_t</a>&lt; Alternatives, Self &amp;&amp; &gt;... &gt; Visitor&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -495,7 +495,7 @@ template&lt;typename Self, variant_visitor&lt; <a class="el" href="namespacetr.h
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

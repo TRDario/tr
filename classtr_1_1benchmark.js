@@ -3,7 +3,7 @@ var classtr_1_1benchmark =
     [ "measurement", "structtr_1_1benchmark_1_1measurement.html", "structtr_1_1benchmark_1_1measurement" ],
     [ "benchmark", "classtr_1_1benchmark.html#a98d57e973a355bb2c02109e812d52052", null ],
     [ "start", "classtr_1_1benchmark.html#aae36ff40dec318870982878aaf4f5264", null ],
-    [ "stop", "classtr_1_1benchmark.html#a5d486447d6579b6ae5298f70dca1f1c2", null ],
+    [ "stop", "classtr_1_1benchmark.html#a3583745d8d66464006018c2b823c34f5", null ],
     [ "clear", "classtr_1_1benchmark.html#ad437bb9fbb665cad16c206e6aff29217", null ],
     [ "latest", "classtr_1_1benchmark.html#aa6267e7f240f294fa5a32d5fb7f7925f", null ],
     [ "min", "classtr_1_1benchmark.html#aa8c60e2652d0ef41972c6137085ab008", null ],

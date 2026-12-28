@@ -122,32 +122,41 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structtr_1_1ci
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::circle&lt; Rep &gt; Struct Template Reference</div></div>
+  <div class="headertitle"><div class="title">tr::circle&lt; Rep &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__math.html">Math and geometry</a> &raquo; <a class="el" href="group__circle.html">Circle</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Circle datatype.  
+<p>Circle in 2D space defined by a center and radius.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;std::floating_point Rep&gt;<br />
-struct tr::circle&lt; Rep &gt;</div><p>Circle datatype. </p>
+struct tr::circle&lt; Rep &gt;</div><p>Circle in 2D space defined by a center and radius. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Rep</td><td>Representation type of the circle. </td></tr>
+    <tr><td class="paramname">Rep</td><td>Representation type used by the circle. </td></tr>
   </table>
   </dd>
 </dl>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Conversion operators</div></td></tr>
-<tr class="memitem:a27415d6f591eb08a7408003d16bbea7b" id="r_a27415d6f591eb08a7408003d16bbea7b"><td class="memTemplParams" colspan="2">template&lt;std::floating_point TargetRep&gt; </td></tr>
-<tr class="memitem:a27415d6f591eb08a7408003d16bbea7b template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a27415d6f591eb08a7408003d16bbea7b">operator circle&lt; TargetRep &gt;</a> () const noexcept</td></tr>
-<tr class="memdesc:a27415d6f591eb08a7408003d16bbea7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Casts the circle to a circle represented with another representation type.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Contains</div></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
+<tr class="memitem:af195a425bae4a31062ee5c1378b0f5c6" id="r_af195a425bae4a31062ee5c1378b0f5c6"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#af195a425bae4a31062ee5c1378b0f5c6">circle</a> () noexcept</td></tr>
+<tr class="memdesc:af195a425bae4a31062ee5c1378b0f5c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a circle centered at (0, 0) with radius 0.  <br /></td></tr>
+<tr class="memitem:ad0b5408d845397398e7694101f5d489f" id="r_ad0b5408d845397398e7694101f5d489f"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#ad0b5408d845397398e7694101f5d489f">circle</a> (Rep radius) noexcept</td></tr>
+<tr class="memdesc:ad0b5408d845397398e7694101f5d489f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a circle centered at (0, 0).  <br /></td></tr>
+<tr class="memitem:a60e927323967465d683420d2870af078" id="r_a60e927323967465d683420d2870af078"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a60e927323967465d683420d2870af078">circle</a> (glm::tvec2&lt; Rep &gt; center, Rep radius) noexcept</td></tr>
+<tr class="memdesc:a60e927323967465d683420d2870af078"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a circle.  <br /></td></tr>
+<tr class="memitem:a3c3a5836ad4c285401233468cb22c021" id="r_a3c3a5836ad4c285401233468cb22c021"><td class="memTemplParams" colspan="2">template&lt;std::floating_point RhsRep&gt; </td></tr>
+<tr class="memitem:a3c3a5836ad4c285401233468cb22c021 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a3c3a5836ad4c285401233468cb22c021">circle</a> (const circle&lt; RhsRep &gt; &amp;circle) noexcept</td></tr>
+<tr class="memdesc:a3c3a5836ad4c285401233468cb22c021"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a circle by copying from a circle of a different representation type.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Operations</div></td></tr>
 <tr class="memitem:aa32abdade3e4d2b5640e34a1dd1eb80b" id="r_aa32abdade3e4d2b5640e34a1dd1eb80b"><td class="memTemplParams" colspan="2">template&lt;arithmetic PointRep&gt; </td></tr>
 <tr class="memitem:aa32abdade3e4d2b5640e34a1dd1eb80b template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#aa32abdade3e4d2b5640e34a1dd1eb80b">contains</a> (glm::tvec2&lt; PointRep &gt; point) const noexcept</td></tr>
-<tr class="memdesc:aa32abdade3e4d2b5640e34a1dd1eb80b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determines whether a point is contained inside the circle.  <br /></td></tr>
+<tr class="memdesc:aa32abdade3e4d2b5640e34a1dd1eb80b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether a point is contained inside the circle.  <br /></td></tr>
+<tr class="memitem:a2d2d49e4514a7809417c25d1fc96fdb1" id="r_a2d2d49e4514a7809417c25d1fc96fdb1"><td class="memTemplParams" colspan="2">template&lt;std::floating_point RhsRep&gt; </td></tr>
+<tr class="memitem:a2d2d49e4514a7809417c25d1fc96fdb1 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2d2d49e4514a7809417c25d1fc96fdb1">intersects</a> (const <a class="el" href="#af195a425bae4a31062ee5c1378b0f5c6">circle</a>&lt; RhsRep &gt; &amp;rhs) const noexcept</td></tr>
+<tr class="memdesc:a2d2d49e4514a7809417c25d1fc96fdb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the circle intersects another circle.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -156,45 +165,155 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a94ab26f045add31b0f33c26ac6b512f8" id="r_a94ab26f045add31b0f33c26ac6b512f8"><td class="memItemLeft">Rep&#160;</td><td class="memItemRight"><a class="el" href="#a94ab26f045add31b0f33c26ac6b512f8">radius</a></td></tr>
 <tr class="memdesc:a94ab26f045add31b0f33c26ac6b512f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Radius of the circle.  <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a27415d6f591eb08a7408003d16bbea7b" name="a27415d6f591eb08a7408003d16bbea7b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a27415d6f591eb08a7408003d16bbea7b">&#9670;&#160;</a></span>operator circle&lt; TargetRep &gt;()</h2>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="af195a425bae4a31062ee5c1378b0f5c6" name="af195a425bae4a31062ee5c1378b0f5c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af195a425bae4a31062ee5c1378b0f5c6">&#9670;&#160;</a></span>circle() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::floating_point Rep&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtr_1_1circle.html">tr::circle</a>&lt; Rep &gt;::circle </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a circle centered at (0, 0) with radius 0. </p>
+
+</div>
+</div>
+<a id="ad0b5408d845397398e7694101f5d489f" name="ad0b5408d845397398e7694101f5d489f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0b5408d845397398e7694101f5d489f">&#9670;&#160;</a></span>circle() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::floating_point Rep&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtr_1_1circle.html">tr::circle</a>&lt; Rep &gt;::circle </td>
+          <td>(</td>
+          <td class="paramtype">Rep</td>          <td class="paramname"><span class="paramname"><em>radius</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a circle centered at (0, 0). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">radius</td><td>Radius of the circle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a60e927323967465d683420d2870af078" name="a60e927323967465d683420d2870af078"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60e927323967465d683420d2870af078">&#9670;&#160;</a></span>circle() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::floating_point Rep&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtr_1_1circle.html">tr::circle</a>&lt; Rep &gt;::circle </td>
+          <td>(</td>
+          <td class="paramtype">glm::tvec2&lt; Rep &gt;</td>          <td class="paramname"><span class="paramname"><em>center</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Rep</td>          <td class="paramname"><span class="paramname"><em>radius</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a circle. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">center</td><td>Point the circle is centered at. </td></tr>
+    <tr><td class="paramname">radius</td><td>Radius of the circle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3c3a5836ad4c285401233468cb22c021" name="a3c3a5836ad4c285401233468cb22c021"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c3a5836ad4c285401233468cb22c021">&#9670;&#160;</a></span>circle() <span class="overload">[4/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;std::floating_point Rep&gt; </div>
 <div class="memtemplate">
-template&lt;std::floating_point TargetRep&gt; </div>
+template&lt;std::floating_point RhsRep&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structtr_1_1circle.html">tr::circle</a>&lt; Rep &gt;::operator <a class="el" href="structtr_1_1circle.html">circle</a>&lt; TargetRep &gt; </td>
+          <td class="memname"><a class="el" href="structtr_1_1circle.html">tr::circle</a>&lt; Rep &gt;::circle </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
+          <td class="paramtype">const circle&lt; RhsRep &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>circle</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Casts the circle to a circle represented with another representation type. </p>
+<p>Constructs a circle by copying from a circle of a different representation type. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">TargetRep</td><td>Representation type to cast to. </td></tr>
+    <tr><td class="paramname">RhsRep</td><td>Representation type of the right-hand side circle. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Cast circle value. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">circle</td><td>Circle to copy from. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="aa32abdade3e4d2b5640e34a1dd1eb80b" name="aa32abdade3e4d2b5640e34a1dd1eb80b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa32abdade3e4d2b5640e34a1dd1eb80b">&#9670;&#160;</a></span>contains()</h2>
 
@@ -222,7 +341,7 @@ template&lt;arithmetic PointRep&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Determines whether a point is contained inside the circle. </p>
+<p>Checks whether a point is contained inside the circle. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">PointRep</td><td>Representation type of the point. </td></tr>
@@ -236,6 +355,50 @@ template&lt;arithmetic PointRep&gt; </div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if <span class="tt">point</span> is inside the circle, <span class="tt">false</span> otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a2d2d49e4514a7809417c25d1fc96fdb1" name="a2d2d49e4514a7809417c25d1fc96fdb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d2d49e4514a7809417c25d1fc96fdb1">&#9670;&#160;</a></span>intersects()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::floating_point Rep&gt; </div>
+<div class="memtemplate">
+template&lt;std::floating_point RhsRep&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="structtr_1_1circle.html">tr::circle</a>&lt; Rep &gt;::intersects </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#af195a425bae4a31062ee5c1378b0f5c6">circle</a>&lt; RhsRep &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks whether the circle intersects another circle. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">RhsRep</td><td>Representation types of the right-hand side circle. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rhs</td><td>Circle to check for intersection. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if <span class="tt">rhs</span> intersects <span class="tt">*this</span>, <span class="tt">false</span> otherwise. </dd></dl>
 
 </div>
 </div>

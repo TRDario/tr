@@ -1,6 +1,6 @@
 var display_8hpp =
 [
-    [ "tr::display_size", "namespacetr.html#a8158eba89839d1554a8d8befdcf49640", null ],
-    [ "tr::max_msaa", "namespacetr.html#a7cd47fd7297d1af20665319cf9fd26cb", null ],
-    [ "tr::refresh_rate", "namespacetr.html#a1b88497d560081def5647f52fd9af1a8", null ]
+    [ "tr::displays", "group__display.html#gaae89c32424dd9a7ae841d421c0dbe0e1", null ],
+    [ "tr::primary_display", "group__display.html#gae94a259104d7d62d3ae7934babf3e72b", null ],
+    [ "tr::max_msaa", "group__display.html#ga7cd47fd7297d1af20665319cf9fd26cb", null ]
 ];

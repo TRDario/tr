@@ -122,21 +122,27 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('concepttr_1_1a
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::atlas_entries_value_type Concept Reference</div></div>
+  <div class="headertitle"><div class="title">tr::atlas_entries_value_type Concept Reference<div class="ingroups"><a class="el" href="group__utility.html">Utility module</a> &raquo; <a class="el" href="group__containers.html">Containers</a> &raquo; <a class="el" href="group__atlas__entries.html">Atlas entries</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Valid <span class="tt"><a class="el" href="classtr_1_1atlas__entries.html" title="Atlas packer combined with a list of entries.">tr::atlas_entries</a></span> value type.  
+<p>Concept checking for a valid <span class="tt"><a class="el" href="classtr_1_1atlas__entries.html" title="Atlas packer combined with a list of entries.">tr::atlas_entries</a></span> value type.  
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Valid <span class="tt"><a class="el" href="classtr_1_1atlas__entries.html" title="Atlas packer combined with a list of entries.">tr::atlas_entries</a></span> value type. </p>
-<p>Must be a <span class="tt">rectangle&lt;u16&gt;</span> or a structure containing a member <span class="tt">.uv</span> of type <span class="tt">rectangle&lt;u16&gt;</span>. </p>
+<div class="textblock"><p>Concept checking for a valid <span class="tt"><a class="el" href="classtr_1_1atlas__entries.html" title="Atlas packer combined with a list of entries.">tr::atlas_entries</a></span> value type. </p>
+<p>Must be a <span class="tt"><a class="el" href="group__rectangle.html" title="Contains tr::rectangle and related functionality.">Rectangles</a>&lt;u16&gt;</span> or a structure containing a member <span class="tt">.uv</span> of type <span class="tt"><a class="el" href="group__rectangle.html" title="Contains tr::rectangle and related functionality.">Rectangles</a>&lt;u16&gt;</span>. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Target</td><td>Type to check for being a valid <span class="tt"><a class="el" href="classtr_1_1atlas__entries.html" title="Atlas packer combined with a list of entries.">tr::atlas_entries</a></span> value type. </td></tr>
+  </table>
+  </dd>
+</dl>
 </div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Target&gt;</div>
-<div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="concepttr_1_1atlas__entries__value__type.html">atlas_entries_value_type</a> = std::same_as&lt;Target, rectangle&lt;u16&gt;&gt; || <span class="keyword">requires</span>(<span class="keyword">const</span> Target&amp; v) {</div>
-<div class="line">        { v.uv } -&gt; std::same_as&lt;const rectangle&lt;u16&gt;&amp;&gt;;</div>
+<div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="concepttr_1_1atlas__entries__value__type.html">atlas_entries_value_type</a> = std::same_as&lt;Target, rectangle&lt;u16&gt;&gt; || <span class="keyword">requires</span>(<span class="keyword">const</span> Target&amp; <a class="code hl_enumvalue" href="group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da9e3669d19b675bd57058fd4664205d2a">v</a>) {</div>
+<div class="line">        { <a class="code hl_enumvalue" href="group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da9e3669d19b675bd57058fd4664205d2a">v</a>.uv } -&gt; std::same_as&lt;const rectangle&lt;u16&gt;&amp;&gt;;</div>
 <div class="line">    }</div>
-<div class="ttc" id="aconcepttr_1_1atlas__entries__value__type_html"><div class="ttname"><a href="concepttr_1_1atlas__entries__value__type.html">tr::atlas_entries_value_type</a></div><div class="ttdoc">Valid tr::atlas_entries value type.</div><div class="ttdef"><b>Definition</b> atlas_entries.hpp:18</div></div>
+<div class="ttc" id="aconcepttr_1_1atlas__entries__value__type_html"><div class="ttname"><a href="concepttr_1_1atlas__entries__value__type.html">tr::atlas_entries_value_type</a></div><div class="ttdoc">Concept checking for a valid tr::atlas_entries value type.</div><div class="ttdef"><b>Definition</b> atlas_entries.hpp:24</div></div>
+<div class="ttc" id="agroup__keyboard_html_gga2486b4522ec6a5959377cec072e5f33da9e3669d19b675bd57058fd4664205d2a"><div class="ttname"><a href="group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da9e3669d19b675bd57058fd4664205d2a">tr::scancode::v</a></div><div class="ttdeci">@ v</div><div class="ttdef"><b>Definition</b> keyboard.hpp:67</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

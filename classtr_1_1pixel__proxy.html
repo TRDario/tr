@@ -122,84 +122,31 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1pix
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::pixel_proxy Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::pixel_proxy Class Reference<div class="ingroups"><a class="el" href="group__sysgfx.html">System and graphics module</a> &raquo; <a class="el" href="group__bitmap.html">Bitmaps</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Mutable proxy to a bitmap pixel.  
+<p>Proxy object providing read-write access to a pixel of a bitmap.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Mutable proxy to a bitmap pixel. </p>
+<div class="textblock"><p>Proxy object providing read-write access to a pixel of a bitmap. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Access</div></td></tr>
-<tr class="memitem:a969fd79261c9a7b3599d5edb36ba3cef" id="r_a969fd79261c9a7b3599d5edb36ba3cef"><td class="memItemLeft">std::byte *&#160;</td><td class="memItemRight"><a class="el" href="#a969fd79261c9a7b3599d5edb36ba3cef">data</a> () const noexcept</td></tr>
-<tr class="memdesc:a969fd79261c9a7b3599d5edb36ba3cef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a pointer to the data of the pixel.  <br /></td></tr>
-<tr class="memitem:a448ac0bbbdf6a78cf162f8f66bbe698b" id="r_a448ac0bbbdf6a78cf162f8f66bbe698b"><td class="memItemLeft"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a>&#160;</td><td class="memItemRight"><a class="el" href="#a448ac0bbbdf6a78cf162f8f66bbe698b">format</a> () const noexcept</td></tr>
-<tr class="memdesc:a448ac0bbbdf6a78cf162f8f66bbe698b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the format of the pixel.  <br /></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Element access</div></td></tr>
 <tr class="memitem:a6f0d0d97ffb7eab27ceceda25faceb71" id="r_a6f0d0d97ffb7eab27ceceda25faceb71"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6f0d0d97ffb7eab27ceceda25faceb71">operator rgba&lt; u8 &gt;</a> () const noexcept</td></tr>
-<tr class="memdesc:a6f0d0d97ffb7eab27ceceda25faceb71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the pixel's color value.  <br /></td></tr>
+<tr class="memdesc:a6f0d0d97ffb7eab27ceceda25faceb71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the color of the pixel.  <br /></td></tr>
 <tr class="memitem:aa142a3682e6a529e66227b846b86f8ee" id="r_aa142a3682e6a529e66227b846b86f8ee"><td class="memItemLeft"><a class="el" href="classtr_1_1pixel__proxy.html">pixel_proxy</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa142a3682e6a529e66227b846b86f8ee">operator=</a> (<a class="el" href="structtr_1_1rgba.html">rgba</a>&lt; <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a942cfbfc8bf5094139c2f52fba2b8b17">u8</a> &gt; color) noexcept</td></tr>
-<tr class="memdesc:aa142a3682e6a529e66227b846b86f8ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the pixel's color value.  <br /></td></tr>
+<tr class="memdesc:aa142a3682e6a529e66227b846b86f8ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the color of the pixel.  <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
+<tr class="memitem:a969fd79261c9a7b3599d5edb36ba3cef" id="r_a969fd79261c9a7b3599d5edb36ba3cef"><td class="memItemLeft">std::byte *&#160;</td><td class="memItemRight"><a class="el" href="#a969fd79261c9a7b3599d5edb36ba3cef">data</a> () const noexcept</td></tr>
+<tr class="memdesc:a969fd79261c9a7b3599d5edb36ba3cef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer to the data of the pixel.  <br /></td></tr>
+<tr class="memitem:a448ac0bbbdf6a78cf162f8f66bbe698b" id="r_a448ac0bbbdf6a78cf162f8f66bbe698b"><td class="memItemLeft"><a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a>&#160;</td><td class="memItemRight"><a class="el" href="#a448ac0bbbdf6a78cf162f8f66bbe698b">format</a> () const noexcept</td></tr>
+<tr class="memdesc:a448ac0bbbdf6a78cf162f8f66bbe698b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the format of the pixel.  <br /></td></tr>
+<tr class="memitem:a4aeb78db0e5adc54e9e678a6d3b26ae2" id="r_a4aeb78db0e5adc54e9e678a6d3b26ae2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4aeb78db0e5adc54e9e678a6d3b26ae2">operator const_pixel_proxy</a> () const noexcept</td></tr>
+<tr class="memdesc:a4aeb78db0e5adc54e9e678a6d3b26ae2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the pixel proxy into a constant pixel proxy.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a969fd79261c9a7b3599d5edb36ba3cef" name="a969fd79261c9a7b3599d5edb36ba3cef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a969fd79261c9a7b3599d5edb36ba3cef">&#9670;&#160;</a></span>data()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::byte * tr::pixel_proxy::data </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets a pointer to the data of the pixel. </p>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the data of the pixel. </dd></dl>
-
-</div>
-</div>
-<a id="a448ac0bbbdf6a78cf162f8f66bbe698b" name="a448ac0bbbdf6a78cf162f8f66bbe698b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a448ac0bbbdf6a78cf162f8f66bbe698b">&#9670;&#160;</a></span>format()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="namespacetr.html#ac1babae6e9367fc90585a8791dadc746">pixel_format</a> tr::pixel_proxy::format </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets the format of the pixel. </p>
-<dl class="section return"><dt>Returns</dt><dd>Format of the pixel. </dd></dl>
-
-</div>
-</div>
 <a id="a6f0d0d97ffb7eab27ceceda25faceb71" name="a6f0d0d97ffb7eab27ceceda25faceb71"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6f0d0d97ffb7eab27ceceda25faceb71">&#9670;&#160;</a></span>operator rgba&lt; u8 &gt;()</h2>
 
@@ -223,7 +170,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the pixel's color value. </p>
+<p>Returns the color of the pixel. </p>
 <dl class="section return"><dt>Returns</dt><dd>Color of the pixel. </dd></dl>
 
 </div>
@@ -251,14 +198,98 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sets the pixel's color value. </p>
+<p>Sets the color of the pixel. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">color</td><td>Color to set. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Reference to the pixel proxy. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a969fd79261c9a7b3599d5edb36ba3cef" name="a969fd79261c9a7b3599d5edb36ba3cef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a969fd79261c9a7b3599d5edb36ba3cef">&#9670;&#160;</a></span>data()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::byte * tr::pixel_proxy::data </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a pointer to the data of the pixel. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the data of the pixel. </dd></dl>
+
+</div>
+</div>
+<a id="a448ac0bbbdf6a78cf162f8f66bbe698b" name="a448ac0bbbdf6a78cf162f8f66bbe698b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a448ac0bbbdf6a78cf162f8f66bbe698b">&#9670;&#160;</a></span>format()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__bitmap.html#gac1babae6e9367fc90585a8791dadc746">pixel_format</a> tr::pixel_proxy::format </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the format of the pixel. </p>
+<dl class="section return"><dt>Returns</dt><dd>Format of the pixel. </dd></dl>
+
+</div>
+</div>
+<a id="a4aeb78db0e5adc54e9e678a6d3b26ae2" name="a4aeb78db0e5adc54e9e678a6d3b26ae2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4aeb78db0e5adc54e9e678a6d3b26ae2">&#9670;&#160;</a></span>operator const_pixel_proxy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tr::pixel_proxy::operator <a class="el" href="classtr_1_1const__pixel__proxy.html">const_pixel_proxy</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Converts the pixel proxy into a constant pixel proxy. </p>
+<dl class="section return"><dt>Returns</dt><dd>Equivalent constant pixel proxy. </dd></dl>
 
 </div>
 </div>

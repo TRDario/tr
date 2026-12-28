@@ -126,101 +126,101 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ref_8hpp_sourc
 </div><!--header-->
 <div class="contents">
 <a href="ref_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#pragma once</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">//</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacetr.html">tr</a></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>{</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Value&gt;</div>
-<div class="foldopen" id="foldopen00013" data-start="{" data-end="};">
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html">   13</a></span>    <span class="keyword">class </span><a class="code hl_function" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">ref</a></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    {</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>      <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
-<div class="foldopen" id="foldopen00021" data-start="{" data-end="}">
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">   21</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> <a class="code hl_function" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">ref</a>(Value&amp; <a class="code hl_function" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">ref</a>) noexcept</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>            : m_base{std::addressof(<a class="code hl_function" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">ref</a>)}</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        {</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        }</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;<a class="code" href="common_8hpp.html">tr/utility/common.hpp</a>&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">//</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacetr.html">tr</a></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>{</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Value&gt;</div>
+<div class="foldopen" id="foldopen00021" data-start="{" data-end="};">
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html">   21</a></span>    <span class="keyword">class </span><a class="code hl_function" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">ref</a></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>      <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="}">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">   29</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> <a class="code hl_function" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">ref</a>(Value&amp; <a class="code hl_function" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">ref</a>) noexcept</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>            : m_base{std::addressof(<a class="code hl_function" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">ref</a>)}</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        }</div>
 </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html#a505a7618bdc7b98e0dd081e87a3274f6">   27</a></span>        <span class="keyword">constexpr</span> <a class="code hl_function" href="classtr_1_1ref.html#a505a7618bdc7b98e0dd081e87a3274f6">ref</a>(Value&amp;&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
-<div class="foldopen" id="foldopen00035" data-start="{" data-end="}">
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html#ad77128ff4b9292c2c05581c69f555b69">   35</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">operator</span> Value&amp;() <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        {</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>            <span class="keywordflow">return</span> *m_base;</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        }</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> ValueLike&gt;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            <span class="keyword">requires</span> std::convertible_to&lt;ValueLike&amp;, Value&amp;&gt;</div>
+<div class="foldopen" id="foldopen00039" data-start="{" data-end="}">
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html#adbcb0d4f84be7e8d3cb78a81c9e20b37">   39</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> <a class="code hl_function" href="classtr_1_1ref.html#adbcb0d4f84be7e8d3cb78a81c9e20b37">ref</a>(<a class="code hl_function" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">ref&lt;ValueLike&gt;</a> <a class="code hl_function" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">ref</a>) noexcept</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>            : m_base{<a class="code hl_function" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">ref</a>.as_ptr()}</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        }</div>
 </div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
-<div class="foldopen" id="foldopen00042" data-start="{" data-end="}">
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html#aca8fb84a8388bdf19f57a3e49f0569cd">   42</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">operator</span> <a class="code hl_function" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">ref&lt;const Value&gt;</a>() const noexcept</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        {</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">ref&lt;const Value&gt;</a>{*m_base};</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        }</div>
-</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html#a505a7618bdc7b98e0dd081e87a3274f6">   45</a></span>        <span class="keyword">constexpr</span> <a class="code hl_function" href="classtr_1_1ref.html#a505a7618bdc7b98e0dd081e87a3274f6">ref</a>(Value&amp;&amp;) = <span class="keyword">delete</span>;</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Base&gt;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>            <span class="keyword">requires</span> std::convertible_to&lt;Value&amp;, Base&amp;&gt;</div>
-<div class="foldopen" id="foldopen00052" data-start="{" data-end="}">
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html#a9017d24f00ff579824264d022d6e96aa">   52</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">operator</span> <a class="code hl_function" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">ref&lt;Base&gt;</a>() const noexcept</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        {</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>            <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>Base&amp;<span class="keyword">&gt;</span>(**this);</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        }</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
+<div class="foldopen" id="foldopen00053" data-start="{" data-end="}">
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html#a204d5170dcc17e15bb305872706e98f4">   53</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> Value* <a class="code hl_function" href="classtr_1_1ref.html#a204d5170dcc17e15bb305872706e98f4">as_ptr</a>() const noexcept</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>            <span class="keywordflow">return</span> m_base;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        }</div>
 </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span></div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html#ac245fc3fa345d13e34a5d9a1a9863e35">   64</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">friend</span> <span class="keywordtype">bool</span> <a class="code hl_friend" href="classtr_1_1ref.html#ac245fc3fa345d13e34a5d9a1a9863e35">operator==</a>(<a class="code hl_function" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">ref</a> lhs, <a class="code hl_function" href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">ref</a> rhs) <span class="keyword">noexcept</span> = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
-<div class="foldopen" id="foldopen00072" data-start="{" data-end="}">
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html#a204d5170dcc17e15bb305872706e98f4">   72</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> Value* <a class="code hl_function" href="classtr_1_1ref.html#a204d5170dcc17e15bb305872706e98f4">as_ptr</a>() const noexcept</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        {</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            <span class="keywordflow">return</span> m_base;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        }</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="foldopen" id="foldopen00060" data-start="{" data-end="}">
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html#ad77128ff4b9292c2c05581c69f555b69">   60</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">operator</span> Value&amp;() <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            <span class="keywordflow">return</span> *m_base;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        }</div>
 </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
-<div class="foldopen" id="foldopen00079" data-start="{" data-end="}">
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html#ac4e181c118da5eeb68100374877b1f1b">   79</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> Value* <a class="code hl_function" href="classtr_1_1ref.html#ac4e181c118da5eeb68100374877b1f1b">operator-&gt;</a>() const noexcept</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        {</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            <span class="keywordflow">return</span> m_base;</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        }</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
+<div class="foldopen" id="foldopen00067" data-start="{" data-end="}">
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html#ac4e181c118da5eeb68100374877b1f1b">   67</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> Value* <a class="code hl_function" href="classtr_1_1ref.html#ac4e181c118da5eeb68100374877b1f1b">operator-&gt;</a>() const noexcept</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            <span class="keywordflow">return</span> m_base;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        }</div>
 </div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
-<div class="foldopen" id="foldopen00086" data-start="{" data-end="}">
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html#a96fa68c69f985c6a8ca7ede2edec79d9">   86</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> Value&amp; <a class="code hl_function" href="classtr_1_1ref.html#a96fa68c69f985c6a8ca7ede2edec79d9">operator*</a>() const noexcept</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        {</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            <span class="keywordflow">return</span> *m_base;</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
+<div class="foldopen" id="foldopen00074" data-start="{" data-end="}">
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="classtr_1_1ref.html#a96fa68c69f985c6a8ca7ede2edec79d9">   74</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> Value&amp; <a class="code hl_function" href="classtr_1_1ref.html#a96fa68c69f985c6a8ca7ede2edec79d9">operator*</a>() const noexcept</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        {</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            <span class="keywordflow">return</span> *m_base;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        }</div>
 </div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>      <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        Value* m_base;</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    };</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>      <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        Value* m_base;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    };</div>
 </div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span></div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Value&gt;</div>
-<div class="foldopen" id="foldopen00106" data-start="{" data-end="}">
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="namespacetr.html#a0e523e39c387e34d61a52abf81a74d70">  106</a></span>    [[nodiscard]] <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="namespacetr.html#a1ff6a498bf24f988e4028807d2c36ab7">operator==</a>(<span class="keyword">const</span> <a class="code hl_class" href="classtr_1_1ref.html">ref&lt;Value&gt;</a>&amp; lhs, <span class="keyword">const</span> Value&amp; rhs) <span class="keyword">noexcept</span></div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    {</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        <span class="keywordflow">return</span> lhs == <a class="code hl_class" href="classtr_1_1ref.html">ref</a>{rhs};</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    }</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="comment">//</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Value&gt;</div>
+<div class="foldopen" id="foldopen00095" data-start="{" data-end="}">
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="group__ref.html#ga72e807290ebf7d1c13bb785fa07739d1">   95</a></span>    [[nodiscard]] <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="namespacetr.html#a1ff6a498bf24f988e4028807d2c36ab7">operator==</a>(<a class="code hl_class" href="classtr_1_1ref.html">ref&lt;Value&gt;</a> lhs, std::type_identity_t&lt;<a class="code hl_class" href="classtr_1_1ref.html">ref&lt;Value&gt;</a>&gt; rhs) <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    {</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="keywordflow">return</span> lhs.as_ptr() == rhs.as_ptr();</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    }</div>
 </div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>} <span class="comment">// namespace tr</span></div>
-<div class="ttc" id="aclasstr_1_1ref_html"><div class="ttname"><a href="classtr_1_1ref.html">tr::ref</a></div><div class="ttdoc">Alternative reference wrapper.</div><div class="ttdef"><b>Definition</b> ref.hpp:14</div></div>
-<div class="ttc" id="aclasstr_1_1ref_html_a204d5170dcc17e15bb305872706e98f4"><div class="ttname"><a href="classtr_1_1ref.html#a204d5170dcc17e15bb305872706e98f4">tr::ref::as_ptr</a></div><div class="ttdeci">constexpr Value * as_ptr() const noexcept</div><div class="ttdoc">Converts the reference into a pointer to the referenced object.</div><div class="ttdef"><b>Definition</b> ref.hpp:72</div></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Value&gt;</div>
+<div class="foldopen" id="foldopen00107" data-start="{" data-end="}">
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="group__ref.html#gaffda2dd11fc5adc3d7e9a82c9888a430">  107</a></span>    [[nodiscard]] <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="namespacetr.html#a1ff6a498bf24f988e4028807d2c36ab7">operator==</a>(<a class="code hl_class" href="classtr_1_1ref.html">ref&lt;Value&gt;</a> lhs, <span class="keyword">const</span> std::type_identity_t&lt;Value&gt;&amp; rhs) <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    {</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <span class="keywordflow">return</span> lhs.as_ptr() == std::addressof(rhs);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    }</div>
+</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>} <span class="comment">// namespace tr</span></div>
+<div class="ttc" id="aclasstr_1_1ref_html"><div class="ttname"><a href="classtr_1_1ref.html">tr::ref</a></div><div class="ttdoc">std::reference_wrapper alternative.</div><div class="ttdef"><b>Definition</b> ref.hpp:22</div></div>
+<div class="ttc" id="aclasstr_1_1ref_html_a204d5170dcc17e15bb305872706e98f4"><div class="ttname"><a href="classtr_1_1ref.html#a204d5170dcc17e15bb305872706e98f4">tr::ref::as_ptr</a></div><div class="ttdeci">constexpr Value * as_ptr() const noexcept</div><div class="ttdoc">Converts the reference into a pointer to the referenced object.</div><div class="ttdef"><b>Definition</b> ref.hpp:53</div></div>
 <div class="ttc" id="aclasstr_1_1ref_html_a505a7618bdc7b98e0dd081e87a3274f6"><div class="ttname"><a href="classtr_1_1ref.html#a505a7618bdc7b98e0dd081e87a3274f6">tr::ref::ref</a></div><div class="ttdeci">constexpr ref(Value &amp;&amp;)=delete</div><div class="ttdoc">Wrapping an rvalue is not permitted.</div></div>
-<div class="ttc" id="aclasstr_1_1ref_html_a96fa68c69f985c6a8ca7ede2edec79d9"><div class="ttname"><a href="classtr_1_1ref.html#a96fa68c69f985c6a8ca7ede2edec79d9">tr::ref::operator*</a></div><div class="ttdeci">constexpr Value &amp; operator*() const noexcept</div><div class="ttdoc">Dereferences the referenced object.</div><div class="ttdef"><b>Definition</b> ref.hpp:86</div></div>
-<div class="ttc" id="aclasstr_1_1ref_html_ac245fc3fa345d13e34a5d9a1a9863e35"><div class="ttname"><a href="classtr_1_1ref.html#ac245fc3fa345d13e34a5d9a1a9863e35">tr::ref::operator==</a></div><div class="ttdeci">constexpr friend bool operator==(ref lhs, ref rhs) noexcept=default</div><div class="ttdoc">Compares whether two references point to the same object.</div></div>
-<div class="ttc" id="aclasstr_1_1ref_html_ac4e181c118da5eeb68100374877b1f1b"><div class="ttname"><a href="classtr_1_1ref.html#ac4e181c118da5eeb68100374877b1f1b">tr::ref::operator-&gt;</a></div><div class="ttdeci">constexpr Value * operator-&gt;() const noexcept</div><div class="ttdoc">Dereferences the referenced object.</div><div class="ttdef"><b>Definition</b> ref.hpp:79</div></div>
-<div class="ttc" id="aclasstr_1_1ref_html_aef40923573675ae28909c7ff64c6af2f"><div class="ttname"><a href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">tr::ref::ref</a></div><div class="ttdeci">constexpr ref(Value &amp;ref) noexcept</div><div class="ttdoc">Wraps a reference.</div><div class="ttdef"><b>Definition</b> ref.hpp:21</div></div>
-<div class="ttc" id="anamespacetr_html"><div class="ttname"><a href="namespacetr.html">tr</a></div><div class="ttdoc">Namespace containing all tr functionality.</div><div class="ttdef"><b>Definition</b> audio_buffer.hpp:10</div></div>
+<div class="ttc" id="aclasstr_1_1ref_html_a96fa68c69f985c6a8ca7ede2edec79d9"><div class="ttname"><a href="classtr_1_1ref.html#a96fa68c69f985c6a8ca7ede2edec79d9">tr::ref::operator*</a></div><div class="ttdeci">constexpr Value &amp; operator*() const noexcept</div><div class="ttdoc">Dereferences the referenced object.</div><div class="ttdef"><b>Definition</b> ref.hpp:74</div></div>
+<div class="ttc" id="aclasstr_1_1ref_html_ac4e181c118da5eeb68100374877b1f1b"><div class="ttname"><a href="classtr_1_1ref.html#ac4e181c118da5eeb68100374877b1f1b">tr::ref::operator-&gt;</a></div><div class="ttdeci">constexpr Value * operator-&gt;() const noexcept</div><div class="ttdoc">Dereferences the referenced object.</div><div class="ttdef"><b>Definition</b> ref.hpp:67</div></div>
+<div class="ttc" id="aclasstr_1_1ref_html_adbcb0d4f84be7e8d3cb78a81c9e20b37"><div class="ttname"><a href="classtr_1_1ref.html#adbcb0d4f84be7e8d3cb78a81c9e20b37">tr::ref::ref</a></div><div class="ttdeci">constexpr ref(ref&lt; ValueLike &gt; ref) noexcept</div><div class="ttdoc">Creates a reference from a reference to a similar type.</div><div class="ttdef"><b>Definition</b> ref.hpp:39</div></div>
+<div class="ttc" id="aclasstr_1_1ref_html_aef40923573675ae28909c7ff64c6af2f"><div class="ttname"><a href="classtr_1_1ref.html#aef40923573675ae28909c7ff64c6af2f">tr::ref::ref</a></div><div class="ttdeci">constexpr ref(Value &amp;ref) noexcept</div><div class="ttdoc">Wraps a reference.</div><div class="ttdef"><b>Definition</b> ref.hpp:29</div></div>
+<div class="ttc" id="acommon_8hpp_html"><div class="ttname"><a href="common_8hpp.html">common.hpp</a></div><div class="ttdoc">Provides commonly included headers.</div></div>
+<div class="ttc" id="anamespacetr_html"><div class="ttname"><a href="namespacetr.html">tr</a></div><div class="ttdoc">Namespace containing all tr functionality.</div><div class="ttdef"><b>Definition</b> audio_buffer.hpp:9</div></div>
 <div class="ttc" id="anamespacetr_html_a1ff6a498bf24f988e4028807d2c36ab7"><div class="ttname"><a href="namespacetr.html#a1ff6a498bf24f988e4028807d2c36ab7">tr::operator==</a></div><div class="ttdeci">bool operator==(audio_device_list_view_iterator lhs, audio_device_list_view_iterator rhs) noexcept</div><div class="ttdoc">Compares two audio device list iterators for equality.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

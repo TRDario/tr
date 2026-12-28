@@ -6,9 +6,11 @@ var searchData=
   ['variant_3c_20values_2e_2e_2e_2c_20errors_2e_2e_2e_20_3e_3',['variant&lt; Values..., Errors... &gt;',['../classtr_1_1variant.html',1,'tr']]],
   ['variant_5falternative_3c_20i_2c_20variantlike_20_3e_4',['variant_alternative&lt; I, VariantLike &gt;',['../structstd_1_1variant__alternative_3_01I_00_01VariantLike_01_4.html',1,'std']]],
   ['variant_5fsize_3c_20variantlike_20_3e_5',['variant_size&lt; VariantLike &gt;',['../structstd_1_1variant__size_3_01VariantLike_01_4.html',1,'std']]],
-  ['vertex_5fattribute_6',['vertex_attribute',['../structtr_1_1vertex__attribute.html',1,'tr']]],
-  ['vertex_5fbinding_7',['vertex_binding',['../structtr_1_1vertex__binding.html',1,'tr']]],
-  ['vertex_5fbinding_5ftag_8',['vertex_binding_tag',['../structtr_1_1vertex__binding__tag.html',1,'tr']]],
-  ['vertex_5fformat_9',['vertex_format',['../classtr_1_1vertex__format.html',1,'tr']]],
-  ['vertex_5fshader_10',['vertex_shader',['../classtr_1_1vertex__shader.html',1,'tr']]]
+  ['vector_5fbinary_5fsink_6',['vector_binary_sink',['../classtr_1_1vector__binary__sink.html',1,'tr']]],
+  ['vertex_5farray_7',['vertex_array',['../classtr_1_1vertex__array.html',1,'tr']]],
+  ['vertex_5fattribute_8',['vertex_attribute',['../structtr_1_1vertex__attribute.html',1,'tr']]],
+  ['vertex_5fbinding_9',['vertex_binding',['../structtr_1_1vertex__binding.html',1,'tr']]],
+  ['vertex_5fbinding_5ftag_10',['vertex_binding_tag',['../structtr_1_1vertex__binding__tag.html',1,'tr']]],
+  ['vertex_5fbuffer_5fview_11',['vertex_buffer_view',['../classtr_1_1vertex__buffer__view.html',1,'tr']]],
+  ['vertex_5fshader_12',['vertex_shader',['../classtr_1_1vertex__shader.html',1,'tr']]]
 ];

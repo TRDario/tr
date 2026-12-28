@@ -1,6 +1,6 @@
 var chrono_8hpp =
 [
-    [ "tr::duration", "namespacetr.html#a0a06575d52c3090c44755b9a8174f146", null ],
+    [ "tr::duration", "group__chrono.html#ga0a06575d52c3090c44755b9a8174f146", null ],
     [ "tr::aliases::chrono_aliases::secs", "namespacetr_1_1aliases_1_1chrono__aliases.html#adbd43724ed6e1464d7e9601c4353aa20", null ],
     [ "tr::aliases::chrono_aliases::fsecs", "namespacetr_1_1aliases_1_1chrono__aliases.html#a83b95a8c03cf278276131bc7b19db47c", null ],
     [ "tr::aliases::chrono_aliases::dsecs", "namespacetr_1_1aliases_1_1chrono__aliases.html#aa48c7e7336924c3c7b71e13854daa430", null ],
@@ -19,6 +19,6 @@ var chrono_8hpp =
     [ "tr::aliases::chrono_aliases::insecs", "namespacetr_1_1aliases_1_1chrono__aliases.html#a26a3b5e6bbf9f483e33d31c2697344dc", null ],
     [ "tr::literals::chrono_literals::operator\"\"_hz", "namespacetr_1_1literals_1_1chrono__literals.html#a2ef4948d9497f3df15f198c917efffd6", null ],
     [ "tr::literals::chrono_literals::operator\"\"_hz", "namespacetr_1_1literals_1_1chrono__literals.html#ae4c3fc5407f301d06c4086de6d63ca4c", null ],
-    [ "tr::ratio", "namespacetr.html#a655d6b45d021a02814d9364b1a6e7580", null ],
-    [ "tr::localtime", "namespacetr.html#ac45fedac45bd7da2557d89a637e770af", null ]
+    [ "tr::ratio", "group__chrono.html#ga655d6b45d021a02814d9364b1a6e7580", null ],
+    [ "tr::localtime", "group__chrono.html#gac45fedac45bd7da2557d89a637e770af", null ]
 ];

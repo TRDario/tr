@@ -1,8 +1,9 @@
 var searchData=
 [
-  ['uncapped_5fupdate_5ffrequency_0',['uncapped_update_frequency',['../namespacetr.html#ad84b4a51051e612d3e1a71629412f0b9',1,'tr']]],
-  ['unknown_5floop_5fpoint_1',['unknown_loop_point',['../classtr_1_1audio__stream.html#ab5945fe521d8fcded9eaa6a374d1d108',1,'tr::audio_stream']]],
-  ['unlimited_5fwidth_2',['unlimited_width',['../namespacetr.html#a75a77d450281a7313d484846dbbe7ea8',1,'tr']]],
-  ['up_3',['up',['../structtr_1_1orientation.html#ad4cf1e6d05a00013cfcba986f0ce5aac',1,'tr::orientation']]],
-  ['url_4',['url',['../structtr_1_1application__metadata.html#ad2cfd2375cc97a232f33ff1a19f96136',1,'tr::application_metadata']]]
+  ['v_0',['v',['../structtr_1_1hsv.html#aa19c821ccf773d6882e5a173da5e9b4e',1,'tr::hsv']]],
+  ['value_1',['value',['../structtr_1_1is__applicable.html#a35a8cba133cd9fe1274e3e2ee015bd32',1,'tr::is_applicable::value'],['../structtr_1_1is__specialization__of.html#ae746e477f75c6fa3bce878b39cb497b7',1,'tr::is_specialization_of::value'],['../structtr_1_1is__specialization__of__c.html#a6ecba12ed811207910e3d42a31e3a660',1,'tr::is_specialization_of_c::value'],['../structtr_1_1is__specialization__of__ct.html#ab0730851a80f0c5c57dcb1b2b3997c09',1,'tr::is_specialization_of_ct::value'],['../structtr_1_1is__specialization__of__tc.html#a65b987948aee94bc5ef541870857faa6',1,'tr::is_specialization_of_tc::value']]],
+  ['variant_5fsize_2',['variant_size',['../classtr_1_1variant.html#ac3fc9eb62a14ecb92c9f3b4595343c5a',1,'tr::variant']]],
+  ['vendor_3',['vendor',['../structtr_1_1graphics__context__info.html#a4d93b916ad1dcd1d975961c24e6c4e61',1,'tr::graphics_context_info']]],
+  ['version_4',['version',['../structtr_1_1application__metadata.html#ae9297858a05f8db0768bf9cc4e238746',1,'tr::application_metadata']]],
+  ['view_5',['view',['../structtr_1_1orientation.html#ab26bbbe0a39e5e6cb0288caa945a87bb',1,'tr::orientation']]]
 ];

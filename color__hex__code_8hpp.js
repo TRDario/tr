@@ -1,11 +1,10 @@
 var color__hex__code_8hpp =
 [
-    [ "tr::invalid_hex_code", "classtr_1_1invalid__hex__code.html", "classtr_1_1invalid__hex__code" ],
-    [ "tr::from_hex_code", "namespacetr.html#a642fbdd022b8f2fb36e724d5295da35e", null ],
-    [ "tr::literals::color_literals::operator\"\"_rgb8", "namespacetr_1_1literals_1_1color__literals.html#a09e726e245574c85ad4cf512fb2c1764", null ],
-    [ "tr::literals::color_literals::operator\"\"_rgbf", "namespacetr_1_1literals_1_1color__literals.html#a5a757928267f0ce7991b22a1f4302bed", null ],
-    [ "tr::literals::color_literals::operator\"\"_rgb", "namespacetr_1_1literals_1_1color__literals.html#af9b3eb356f3d564b68a68f669dec4df8", null ],
-    [ "tr::literals::color_literals::operator\"\"_rgba8", "namespacetr_1_1literals_1_1color__literals.html#a9f1cc0e9d1bc4e0a77e2642e65da23f4", null ],
-    [ "tr::literals::color_literals::operator\"\"_rgbaf", "namespacetr_1_1literals_1_1color__literals.html#a53af997566cc6e639dc4c2833e5307fd", null ],
-    [ "tr::literals::color_literals::operator\"\"_rgba", "namespacetr_1_1literals_1_1color__literals.html#a2626e6ceb6f6c2e68e95d20ce40f861e", null ]
+    [ "tr::from_hex_code", "group__color__hex__code.html#ga642fbdd022b8f2fb36e724d5295da35e", null ],
+    [ "tr::literals::color_literals::operator\"\"_rgb8", "namespacetr_1_1literals_1_1color__literals.html#a7036643588aeff3c0711adfd9504baf0", null ],
+    [ "tr::literals::color_literals::operator\"\"_rgbf", "namespacetr_1_1literals_1_1color__literals.html#adafad78158353ceaa63d9ccbaba707e4", null ],
+    [ "tr::literals::color_literals::operator\"\"_rgb", "namespacetr_1_1literals_1_1color__literals.html#ad8a9650b763692fcd0c7a4f21b3ac469", null ],
+    [ "tr::literals::color_literals::operator\"\"_rgba8", "namespacetr_1_1literals_1_1color__literals.html#a709c4fb37595572700b65e724a7d7db4", null ],
+    [ "tr::literals::color_literals::operator\"\"_rgbaf", "namespacetr_1_1literals_1_1color__literals.html#a0eae1f2090e376228d29729230293b49", null ],
+    [ "tr::literals::color_literals::operator\"\"_rgba", "namespacetr_1_1literals_1_1color__literals.html#a82e4061f6ce2f9334c07b8f412b17629", null ]
 ];
