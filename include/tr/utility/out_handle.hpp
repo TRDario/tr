@@ -41,7 +41,7 @@ namespace tr
 
 		/// @brief Returns a pointer that can be used by a function writing a handle.
 		/// @return Pointer that can be used by a function writing a handle.
-		[[nodiscard]] operator SmartHandle::handle_type*() noexcept
+		[[nodiscard]] operator typename SmartHandle::handle_type*() noexcept
 		{
 			return &m_temporary;
 		}

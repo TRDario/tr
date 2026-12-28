@@ -3,6 +3,7 @@
 
 #include <SDL3/SDL.h>
 #include <tr/sysgfx/clipboard.hpp>
+#include <tr/utility/defer.hpp>
 
 //
 

@@ -78,6 +78,7 @@ target_sources(tr_utility PRIVATE
 )
 target_link_libraries(tr_utility PUBLIC glm::glm lz4::lz4 boost_unordered)
 target_link_libraries(tr INTERFACE tr::utility)
+target_precompile_headers(tr_utility PRIVATE <tr/utility/common.hpp>)
 
 ################################################################## SYSGFX #################################################################
 
@@ -134,7 +135,7 @@ if(TR_BUILD_SYSGFX)
 		src/sysgfx/window.cpp
 	)
 	target_compile_definitions(tr_sysgfx PUBLIC TR_HAS_SYSGFX)
-	target_link_libraries(tr_sysgfx PUBLIC tr_utility SDL3::SDL3 SDL3_ttf::SDL3_ttf SDL3_image::SDL3_image)
+	target_link_libraries(tr_sysgfx PUBLIC tr::utility SDL3::SDL3 SDL3_ttf::SDL3_ttf SDL3_image::SDL3_image)
 	target_link_libraries(tr INTERFACE tr::sysgfx)
 	target_precompile_headers(tr_sysgfx PRIVATE <tr/utility.hpp>)
 endif()
