@@ -14,7 +14,7 @@
 /// If `TR_ENABLE_CHECKED_GRAPHICS` is not defined, the macro does nothing.
 ///
 /// Error formatting is done through `std::format`, so `fmt` must be a valid format string and all further arguments must be formattable.
-/// @param condition Condition that must evalutate to `true`.
+/// @param condition Condition that must evaluate to `true`.
 /// @param fmt Error message format string.
 /// @param ... Formatting arguments.
 /// @hideinitializer

@@ -1,14 +1,21 @@
 /// @file
-/// @brief Provides a window graphics context class and related datatypes.
+/// @brief Provides `tr::graphics_context` and related functionality.
+
+/// @ingroup graphics
+/// @defgroup context Context
+/// @brief Contains `tr::graphics_context` and related functionality.
 
 #pragma once
 #include <tr/sysgfx/blending.hpp>
-#include <tr/sysgfx/internal/graphics_object_id.hpp>
+#include <tr/sysgfx/internal/graphics_context_state.hpp>
 #include <tr/sysgfx/internal/opengl.hpp>
 #include <tr/sysgfx/logger.hpp>
 #include <tr/sysgfx/render_target.hpp>
-#include <tr/sysgfx/vertex_format.hpp>
+#include <tr/sysgfx/vertex_array.hpp>
 #include <tr/utility/zstring_view.hpp>
+#ifdef TR_ENABLE_CHECKED_GRAPHICS
+#include <tr/sysgfx/internal/graphics_object_registry.hpp>
+#endif
 
 struct SDL_GLContextState;
 struct SDL_Window;
@@ -23,32 +30,45 @@ namespace tr
 
 namespace tr
 {
-	/// Rendering primitives.
+	/// @ingroup context
+	/// @brief Draw call primitive type.
 	enum class primitive
 	{
-		/// The vertices are drawn as individual points.
+		/// @brief Vertices are interpreted as a list of individually drawn points.
 		points,
 
-		/// The vertices are drawn in pairs as lines.
+		/// @brief Vertices are interpreted as a list of pairs of points defining drawn lines.
 		lines,
 
-		/// The vertices are drawn as a continuous line loop.
+		/// @brief Vertices are interpreted as a list of points defining a continuous line loop.
 		line_loop,
 
-		/// The vertices are drawn as a continuous line strip.
+		/// @brief Vertices are interpreted as a list of points defining a continuous line strip.
 		line_strip,
 
-		/// The vertices are drawn in groups of three as triangles.
-		tris,
+		/// @brief Vertices are interpreted as a list of groups of three points defining drawn triangles.
+		triangles,
 
-		/// The vertices are drawn as a continuous triangle strip.
-		tri_strip,
+		/// @brief Vertices are interpreted as a list of points defining a continuous triangle strip.
+		triangle_strip,
 
-		/// The vertices are drawn as a continuous triangle fan.
-		tri_fan,
+		/// @brief Vertices are interpreted as a list of points defining a continuous triangle fan.
+		triangle_fan,
+	};
 
-		/// The vertices are sent to the tessellation shaders as patches.
-		patches = 14
+	/// @ingroup context
+	/// @brief Information about a graphics context.
+	/// @invalidation A graphics context info structure is invalidated when an operation invalidates the graphics context it refers to.
+	struct graphics_context_info
+	{
+		/// @brief Context vendor name.
+		zstring_view vendor;
+
+		/// @brief Context renderer name.
+		zstring_view renderer;
+
+		/// @brief Context OpenGL version.
+		zstring_view gl_version;
 	};
 
 	/// @ingroup context
@@ -86,142 +106,78 @@ namespace tr
 		std::string m_description;
 	};
 
-	/// Window graphics context.
+	/// @ingroup context
+	/// @brief Object managing a window graphics context.
 	/// @details
-	/// Graphics contexts are associated with a window and their properties depend on the graphics properties set during window
-	/// construction.
+	/// Graphics contexts are objects managing OpenGL context and state. All other graphical objects are ultimately stored on and associated
+	/// with a graphics context. Graphics contexts themselves, on the other hand, are associated with a window and their properties depend
+	/// on the graphics properties set during window construction.
+	///
+	/// `tr::graphics_context` objects are associated with a window and are not allowed to outlive their parent window.
 	class graphics_context
 	{
 	  public:
-		/// Info returned by `info()`.
-		struct info
-		{
-			/// Context vendor name.
-			zstring_view vendor;
-
-			/// Context renderer name.
-			zstring_view renderer;
-
-			/// Context OpenGL version.
-			zstring_view gl_version;
-		};
-
 		/// @name Constructors, destructors, and assignment operators
 		/// @{
 
-		/// Creates a graphics context on a window.
-		/// @param window Window to create the graphics context for.
+		/// @brief Constructs a graphics context.
+		/// @param window Window to create the graphics context on.
 		/// @exception graphics_context_init_error If creating the graphics context failed.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		[[nodiscard]] graphics_context(window_view window);
 
-		/// Graphics contexts are not copyable.
+		/// @brief Graphics contexts are not copyable.
 		graphics_context(const graphics_context&) = delete;
 
-		/// Graphics contexts are not movable.
-		graphics_context(graphics_context&&) = delete;
-
-		/// @}
-		/// @name Assignment operators
-		/// @{
-
-		/// Graphics contexts are not copyable.
+		/// @brief Graphics contexts are not copyable.
 		graphics_context& operator=(const graphics_context&) = delete;
 
-		/// Graphics contexts are not movable.
+		/// @brief Graphics contexts are not movable.
+		graphics_context(graphics_context&&) = delete;
+
+		/// @brief Graphics contexts are not movable.
 		graphics_context& operator=(graphics_context&&) = delete;
 
 		/// @}
-		/// @name Information
+		/// @name Modifiers
 		/// @{
 
-		/// Gets info about the context.
-		/// @return Info about the context.
-		[[nodiscard]] info info() const noexcept;
+		/// @brief Sets whether rendering should be done as a wireframe.
+		/// @details If the desired state change matches the current state, this function does nothing.
+		/// @param enabled `true` to enable wireframe rendering, `false` otherwise.
+		void set_wireframe_mode(bool enabled) noexcept;
 
-		/// @}
-		/// @name Getters
-		/// @{
+		/// @brief Sets whether face culling should be used.
+		/// @details If the desired state change matches the current state, this function does nothing.
+		/// @param enabled `true` to enable face culling, `false` otherwise.
+		void set_face_culling(bool enabled) noexcept;
 
-		/// Gets a view to the window the context is on.
-		/// @return View to the window the context is on.
-		[[nodiscard]] window_view window() const noexcept;
+		/// @brief Sets whether depth testing should be used.
+		/// @details If the desired state change matches the current state, this function does nothing.
+		/// @param enabled `true` to enable depth testing, `false` otherwise.
+		void set_depth_testing(bool enabled) noexcept;
 
-		/// Gets a render target spanning the entire backbuffer.
-		/// @return Render target spanning the entire backbuffer.
-		[[nodiscard]] render_target backbuffer() const noexcept;
+		/// @brief Sets whether blending is enabled.
+		/// @details If the desired state change matches the current state, this function does nothing.
+		/// @param enabled `true` to enable blending, `false` otherwise.
+		void set_blending(bool enabled) noexcept;
 
-		/// @}
-		/// @name Wireframe mode
-		/// @{
+		/// @brief Sets the active blending mode.
+		/// @details If the desired state change matches the current state, this function does nothing.
+		/// @param blending_mode Blending mode to set as active.
+		void set_blending_mode(const blending_mode& blending_mode) noexcept;
 
-		/// Gets whether wireframe rendering is enabled.
-		/// @return `true` if wireframe rendering is enabled, `false` otherwise.
-		[[nodiscard]] bool wireframe_mode_enabled() const noexcept;
-
-		/// Sets whether rendering should be done as a wireframe.
-		/// @param enable Whether to enable wireframe rendering.
-		void set_wireframe_mode(bool enable) noexcept;
-
-		/// @}
-		/// @name Face culling
-		/// @{
-
-		/// Gets whether face culling is enabled.
-		/// @return `true` if face culling is enabled, `false` otherwise.
-		[[nodiscard]] bool face_culling_enabled() const noexcept;
-
-		/// Sets whether face culling should be used.
-		/// @param enable Whether to enable face culling.
-		void set_face_culling(bool enable) noexcept;
-
-		/// @}
-		/// @name Depth testing
-		/// @{
-
-		/// Gets whether depth testing is enabled.
-		/// @return `true` if depth testing is enabled, `false` otherwise.
-		[[nodiscard]] bool depth_testing_enabled() const noexcept;
-
-		/// Sets whether depth testing should be used.
-		/// @param enable Whether to enable depth testing.
-		void set_depth_testing(bool enable) noexcept;
-
-		/// @}
-		/// @name Render target
-		/// @{
-
-		/// Sets the active render target.
+		/// @brief Sets the active render target.
+		/// @details If the desired state change matches the current state, this function does nothing.
 		/// @param target Render target to set as active.
-		void set_render_target(const render_target& target) noexcept;
+		/// @pre `target` must refer to a valid render target associated with this context.
+		void set_render_target(render_target target) noexcept;
 
-		/// @}
-		/// @name Shader pipeline
-		/// @{
-
-		/// Sets the active shader pipeline.
+		/// @brief Sets the active shader pipeline.
+		/// @details If the desired state change matches the current state, this function does nothing.
 		/// @param pipeline Pipeline to set as active.
+		/// @pre `pipeline` must be complete and associated with this context.
 		void set_shader_pipeline(const shader_pipeline& pipeline) noexcept;
-
-		/// Dispatches a compute shader.
-		/// @param shader Compute shader to dispatch.
-		/// @param groups Number of groups to launch in all 3 dimensions.
-		void dispatch_compute_shader(const compute_shader& shader, glm::uvec3 groups) noexcept;
-
-		/// @}
-		/// @name Blending
-		/// @{
-
-		/// Gets the active blending mode.
-		/// @return Reference to the active blending mode.
-		const blend_mode& blend_mode() const noexcept;
-
-		/// Sets the active blending mode.
-		/// @param blend_mode Blending mode to set as active.
-		void set_blend_mode(const tr::blend_mode& blend_mode) noexcept;
-
-		/// @}
-		/// @name Vertex array
-		/// @{
 
 		/// @brief Sets the active vertex array.
 		/// @details If the desired state change matches the current state, this function does nothing.
@@ -230,248 +186,183 @@ namespace tr
 		void set_vertex_array(const vertex_array& array) noexcept;
 
 		/// @}
-		/// @name Clearing
+		/// @name Observers
 		/// @{
 
-		/// Clears the backbuffer's color.
-		/// @param color Color to clear the backbuffer to.
-		void clear_backbuffer(rgba<float> color = {0, 0, 0, 0}) noexcept;
+		/// @brief Returns a structure holding info strings about the context.
+		/// @return Structure holding info strings about the context.
+		[[nodiscard]] graphics_context_info info() const noexcept;
 
-		/// Clears the backbuffer.
-		/// @param color Color to clear the backbuffer to.
-		/// @param depth Depth to clear the backbuffer to.
-		/// @param stencil Stencil to clear the backbuffer to.
-		void clear_backbuffer(rgba<float> color, double depth, int stencil) noexcept;
+		/// @brief Returns a view to the window the context is on.
+		/// @return View to the window the context is on.
+		[[nodiscard]] window_view window() const noexcept;
 
-		/// Clears a backbuffer region's color.
-		/// @param region Region of the backbuffer to clear.
-		/// @param color Color to clear the backbuffer region to.
-		void clear_backbuffer_region(rectangle<int> region, rgba<float> color = {0, 0, 0, 0}) noexcept;
+		/// @brief Returns a render target spanning the entire backbuffer.
+		/// @return Render target spanning the entire backbuffer.
+		[[nodiscard]] render_target backbuffer() const noexcept;
 
-		/// Clears a backbuffer region.
-		/// @param region Region of the backbuffer to clear.
-		/// @param color Color to clear the backbuffer region to.
-		/// @param depth Depth to clear the backbuffer region to.
-		/// @param stencil Stencil to clear the backbuffer region to.
-		void clear_backbuffer_region(rectangle<int> region, rgba<float> color, double depth, int stencil) noexcept;
+		/// @brief Checks whether wireframe rendering is enabled.
+		/// @details `false` by default.
+		/// @return `true` if wireframe rendering is enabled, `false` otherwise.
+		[[nodiscard]] bool wireframe_mode_enabled() const noexcept;
 
-		/// @}
-		/// @name Drawing
-		/// @{
+		/// @brief Checks whether face culling is enabled.
+		/// @details `false` by default.
+		/// @return `true` if face culling is enabled, `false` otherwise.
+		[[nodiscard]] bool face_culling_enabled() const noexcept;
 
-		/// Draws a mesh from a vertex buffer.
-		/// @param type Primitive type to draw.
-		/// @param offset Starting offset within the vertex buffer.
-		/// @param vertices Number of vertices to draw.
-		void draw(primitive type, usize offset, usize vertices) noexcept;
+		/// @brief Checks whether depth testing is enabled.
+		/// @details `false` by default.
+		/// @return `true` if depth testing is enabled, `false` otherwise.
+		[[nodiscard]] bool depth_testing_enabled() const noexcept;
 
-		/// Draws an instanced mesh from a vertex buffer.
-		/// @param type Primitive type to draw.
-		/// @param offset Starting offset within the vertex buffer.
-		/// @param vertices Number of vertices to draw.
-		/// @param instances Number of instances to draw.
-		void draw_instances(primitive type, usize offset, usize vertices, int instances) noexcept;
+		/// @brief Checks whether blending is enabled.
+		/// @details `false` by default.
+		/// @return `true` if blending is enabled, `false` otherwise.
+		[[nodiscard]] bool blending_enabled() const noexcept;
 
-		/// Draws an indexed mesh.
-		/// @param type Primitive type to draw.
-		/// @param offset Starting offset within the index buffer.
-		/// @param indices Number of indices to draw.
-		void draw_indexed(primitive type, usize offset, usize indices) noexcept;
+		/// @brief Returns the active blending mode.
+		/// @return Active blending mode.
+		[[nodiscard]] const blending_mode& active_blending_mode() const noexcept;
 
-		/// Draws an instanced indexed mesh.
-		/// @param type Primitive type to draw.
-		/// @param offset Starting offset within the index buffer.
-		/// @param indices Number of indices to draw.
-		/// @param instances Number of instances to draw.
-		void draw_indexed_instances(primitive type, usize offset, usize indices, int instances) noexcept;
-
-		/// @}
 		/// @cond sdl_interop
-		/// @name SDL interoperability
-		/// @{
-
-		/// Unwraps the SDL OpenGL context pointer.
-		/// @note This does not release the pointer.
-		/// @return Pointer to the SDL OpenGL context.
-		[[nodiscard]] SDL_GLContextState* unwrap() const noexcept;
-
-		/// @}
+		/// @brief Returns a pointer to the underlying SDL OpenGL context.
+		/// @return Pointer to the underlying SDL OpenGL context.
+		[[nodiscard]] SDL_GLContextState* sdl_context() const noexcept;
 		/// @endcond
-		/// @cond implementation_details
-		/// @name Implementation details
-		/// @{
 
-		/// Sets the context as current and returns the OpenGL API.
-		/// @return Refernce to the OpenGL API functions.
+		/// @cond implementation_details
+		/// @brief Sets the context as current and returns a reference to a structure holding the OpenGL API.
+		/// @return Reference to a structure holding the OpenGL API
 		[[nodiscard]] const internal::opengl& gl() const noexcept;
 
 #ifdef TR_ENABLE_CHECKED_GRAPHICS
-		/// Gets the set of framebuffers registered on this context.
-		/// @return Reference to the set of framebuffers registered on this context.
-		[[nodiscard]] boost::unordered_flat_set<internal::graphics_object_id>& registered_framebuffers() noexcept;
+		/// @brief Returns the registry holding IDs associated with valid graphics objects.
+		/// @return Registry holding IDs associated with valid graphics objects.
+		[[nodiscard]] internal::graphics_object_registry& registry() noexcept;
 
-		/// Gets the set of shaders registered on this context.
-		/// @return Reference to the set of shaders registered on this context.
-		[[nodiscard]] boost::unordered_flat_set<internal::graphics_object_id>& registered_shaders() noexcept;
-
-		/// Gets the set of shader pipelines registered on this context.
-		/// @return Reference to the set of shader pipelines registered on this context.
-		[[nodiscard]] boost::unordered_flat_set<internal::graphics_object_id>& registered_shader_pipelines() noexcept;
-
-		/// Gets the set of vertex formats registered on this context.
-		/// @return Reference to the set of vertex formats registered on this context.
-		[[nodiscard]] boost::unordered_flat_set<internal::graphics_object_id>& registered_vertex_formats() noexcept;
-
-		/// Gets the set of buffers registered on this context.
-		/// @return Reference to the set of buffers registered on this context.
-		[[nodiscard]] boost::unordered_flat_set<internal::graphics_object_id>& registered_buffers() noexcept;
+		/// @brief Returns the registry holding IDs associated with valid graphics objects.
+		/// @return Registry holding IDs associated with valid graphics objects.
+		[[nodiscard]] const internal::graphics_object_registry& registry() const noexcept;
 #endif
-
-		//
-
-		/// Allocates a texture unit.
-		/// @return Allocated texture unit index.
-		int allocate_texture_unit() noexcept;
-
-		/// Frees a texture unit.
-		/// @param texture_unit Index of the texture unit.
-		void free_texture_unit(int texture_unit) noexcept;
-
-		//
-
-		/// Allocates an image unit.
-		/// @return Allocated image unit index.
-		unsigned int allocate_image_unit() noexcept;
-
-		/// Frees an image unit.
-		/// @param image_unit Index of the image unit.
-		void free_image_unit(unsigned int image_unit) noexcept;
-
-		//
-
-		/// Moves a label from one object to another.
-		/// @param type OpenGL object type.
-		/// @param old_id Old object ID.
-		/// @param new_id New object ID.
-		void move_label(unsigned int type, unsigned int old_id, unsigned int new_id);
-
-		/// @}
 		/// @endcond
 
+		/// @}
+		/// @name Operations
+		/// @{
+
+		/// @brief Clears the set render target.
+		/// @param color Color to clear the render target to.
+		void clear(rgba<float> color = {0, 0, 0, 0}) noexcept;
+
+		/// @brief Clears the set render target.
+		/// @param color Color to clear the render target to.
+		/// @param depth Depth to clear the render target to.
+		/// @param stencil Stencil to clear the render target to.
+		void clear(rgba<float> color, double depth, int stencil) noexcept;
+
+		/// @brief Draws a mesh from a vertex buffer to the set render target.
+		/// @param type Primitive type to draw.
+		/// @param offset Starting offset within the vertex buffer.
+		/// @param vertices Number of vertices to draw.
+		/// @pre The context must be in a valid state for a drawing operation. This includes having a valid set render target, shader
+		/// pipeline, and vertex array.
+		void draw(primitive type, usize offset, usize vertices) noexcept;
+
+		/// @brief Draws an instanced mesh from a vertex buffer to the set render target.
+		/// @param type Primitive type to draw.
+		/// @param offset Starting offset within the vertex buffer.
+		/// @param vertices Number of vertices to draw.
+		/// @param instances Number of instances to draw.
+		/// @pre The context must be in a valid state for a drawing operation. This includes having a valid set render target, shader
+		/// pipeline, and vertex array.
+		void draw_instances(primitive type, usize offset, usize vertices, int instances) noexcept;
+
+		/// @brief Draws an indexed mesh to the set render target.
+		/// @param type Primitive type to draw.
+		/// @param offset Starting offset within the index buffer.
+		/// @param indices Number of indices to draw.
+		/// @pre The context must be in a valid state for an indexed drawing operation. This includes having a valid set render target,
+		/// shader pipeline, and vertex array.
+		void draw_indexed(primitive type, usize offset, usize indices) noexcept;
+
+		/// @brief Draws an instanced indexed mesh to the set render target.
+		/// @param type Primitive type to draw.
+		/// @param offset Starting offset within the index buffer.
+		/// @param indices Number of indices to draw.
+		/// @param instances Number of instances to draw.
+		/// @pre The context must be in a valid state for an indexed drawing operation. This includes having a valid set render target,
+		/// shader pipeline, and vertex array.
+		void draw_indexed_instances(primitive type, usize offset, usize indices, int instances) noexcept;
+
+		/// @brief Dispatches a compute shader.
+		/// @param shader Compute shader to dispatch.
+		/// @param groups Number of groups to launch in all 3 dimensions.
+		/// @pre `shader` must not be empty and must be associated with this context.
+		void dispatch_compute_shader(const compute_shader& shader, glm::uvec3 groups) noexcept;
+
+		/// @}
+		/// @name Allocators
+		/// @{
+
+		/// @cond implementation_details
+		/// @brief Allocates a texture unit.
+		/// @pre There cannot already be 80 allocated texture units.
+		/// @return Allocated texture unit index.
+		[[nodiscard]] int allocate_texture_unit() noexcept;
+
+		/// @brief Allocates an image unit.
+		/// @pre There cannot already be 80 allocated image units.
+		/// @return Allocated image unit index.
+		[[nodiscard]] unsigned int allocate_image_unit() noexcept;
+
+		/// @brief Frees a texture unit.
+		/// @param texture_unit Index of the texture unit.
+		/// @pre `texture_unit` must be a texture unit previously allocated with `allocate_texture_unit()` that hasn't already been freed.
+		void free_texture_unit(int texture_unit) noexcept;
+
+		/// @brief Frees an image unit.
+		/// @param image_unit Index of the image unit.
+		/// @pre `image_unit` must be an image unit previously allocated with `allocate_image_unit()` that hasn't already been freed.
+		void free_image_unit(unsigned int image_unit) noexcept;
+		/// @endcond
+
+		/// @}
+
 	  private:
-		/// Context deleter.
-		struct deleter
+		/// @brief SDL OpenGL context deleter.
+		struct sdl_gl_context_deleter
 		{
 #ifdef TR_ENABLE_CHECKED_GRAPHICS
-			/// Set of active registered framebuffer IDs.
-			boost::unordered_flat_set<internal::graphics_object_id> registered_framebuffers;
-
-			/// Set of active registered shader IDs.
-			boost::unordered_flat_set<internal::graphics_object_id> registered_shaders;
-
-			/// Set of active registered shader pipeline IDs.
-			boost::unordered_flat_set<internal::graphics_object_id> registered_shader_pipelines;
-
-			/// Set of active registered vertex format IDs.
-			boost::unordered_flat_set<internal::graphics_object_id> registered_vertex_formats;
-
-			/// Set of active registered buffer IDs.
-			boost::unordered_flat_set<internal::graphics_object_id> registered_buffers;
+			/// @brief Registry holding IDs associated with valid graphics objects.
+			internal::graphics_object_registry registry;
 #endif
 
 			//
 
-			/// Destroys a graphics context.
+			/// @brief Destroys a graphics context.
 			/// @param context Pointer to the SDL OpenGL context.
 			void operator()(SDL_GLContextState* context) const noexcept;
 		};
 
-		/// Information about a bound vertex buffer.
-		struct bound_vertex_buffer_info
-		{
-			/// Unique graphics object ID of the vertex buffer.
-			internal::graphics_object_id id{internal::graphics_object_id::invalid};
-
-			/// Starting offset within the buffer.
-			ssize offset{};
-
-			/// Stride between the elements of the vertex buffer.
-			int stride{};
-
-#ifdef TR_ENABLE_CHECKED_GRAPHICS
-			/// Vertex attributes of the element type of the vertex buffer.
-			std::span<const vertex_attribute> vertex_attributes{};
-#endif
-		};
-
 		//
 
-		/// Pointer to the window the context was created on.
+		/// @brief Pointer to the SDL window the context was created on.
 		SDL_Window* m_window;
 
-		/// Pointer to the SDL OpenGL context.
-		std::unique_ptr<SDL_GLContextState, deleter> m_ptr;
+		/// @brief Managed pointer to the SDL OpenGL context.
+		std::unique_ptr<SDL_GLContextState, sdl_gl_context_deleter> m_context;
 
-		/// OpenGL function pointers.
+		/// @brief OpenGL function pointers.
 		internal::opengl m_gl;
 
-		/// Tracks which texture units are allocated.
+		/// @brief Bitset tracking which texture units are allocated.
 		std::bitset<80> m_allocated_texture_units;
 
-		/// Tracks which image units are allocated.
+		/// @brief Bitset tracking which image units are allocated.
 		std::bitset<80> m_allocated_image_units;
 
-		/// Whether wireframe mode is enabled.
-		bool m_wireframe_mode_enabled{false};
-
-		/// Whether face culling is enabled.
-		bool m_face_culling_enabled{false};
-
-		/// Whether depth testing is enabled.
-		bool m_depth_testing_enabled{false};
-
-		/// Unique graphics object ID of the bound framebuffer ('invalid' is a valid value representing the backbuffer).
-		internal::graphics_object_id m_bound_framebuffer{internal::graphics_object_id::invalid};
-
-		/// Active viewport.
-		rectangle<u16> m_viewport;
-
-		/// Active scissor box.
-		rectangle<u16> m_scissor_box;
-
-		/// Unique graphics object ID of the bound shader pipeline.
-		internal::graphics_object_id m_bound_shader_pipeline{internal::graphics_object_id::invalid};
-
-		/// Unique graphics object ID of the bound shader.
-		internal::graphics_object_id m_bound_shader{internal::graphics_object_id::invalid};
-
-		/// Active blending mode.
-		tr::blend_mode m_blend_mode{blend_multiplier::one, blend_fn::add, blend_multiplier::zero,
-									blend_multiplier::one, blend_fn::add, blend_multiplier::zero};
-
-		/// Unique graphics object ID of the bound vertex array.
-		internal::graphics_object_id m_bound_vertex_array{internal::graphics_object_id::invalid};
-
-		//
-
-#ifdef TR_ENABLE_CHECKED_GRAPHICS
-		/// Checks whether a vertex buffer's type's attribute match those of the current vertex format.
-		/// @param label Label of the vertex buffer.
-		/// @param slot Slot the vertex buffer is being set to.
-		/// @param vertex_attributes Vertex attribute list of the elements of the vertex buffer.
-		void check_typed_vertex_buffer(const std::string& label, int slot, std::span<const vertex_attribute> vertex_attributes) noexcept;
-
-		//
-
-		/// Whether to check the set index buffer.
-		enum class check_index_buffer : bool
-		{
-			no,
-			yes
-		};
-
-		/// Asserts the validity of objects set to the graphics context.
-		void assert_valid_drawing_state(check_index_buffer check_index_buffer) noexcept;
-#endif
+		/// @brief Tracked context state.
+		internal::graphics_context_state m_state;
 	};
 } // namespace tr

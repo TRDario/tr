@@ -11,7 +11,6 @@ tr::internal::opengl::opengl() noexcept
 	: allocate_2d_texture_storage{loaded_opengl_function{"glTextureStorage2D"}}
 	, allocate_buffer_storage{loaded_opengl_function{"glNamedBufferStorage"}}
 	, begin_query{loaded_opengl_function{"glBeginQuery"}}
-	, bind_buffer{loaded_opengl_function{"glBindBuffer"}}
 	, bind_buffer_base{loaded_opengl_function{"glBindBufferBase"}}
 	, bind_buffer_range{loaded_opengl_function{"glBindBufferRange"}}
 	, bind_framebuffer{loaded_opengl_function{"glBindFramebuffer"}}
@@ -19,7 +18,6 @@ tr::internal::opengl::opengl() noexcept
 	, bind_program_pipeline{loaded_opengl_function{"glBindProgramPipeline"}}
 	, bind_textures{loaded_opengl_function{"glBindTextures"}}
 	, bind_vertex_array{loaded_opengl_function{"glBindVertexArray"}}
-	, bind_vertex_buffer{loaded_opengl_function{"glBindVertexBuffer"}}
 	, clear{loaded_opengl_function{"glClear"}}
 	, clear_texture_image{loaded_opengl_function{"glClearTexImage"}}
 	, clear_texture_sub_image{loaded_opengl_function{"glClearTexSubImage"}}
@@ -47,7 +45,6 @@ tr::internal::opengl::opengl() noexcept
 	, enable_vertex_array_attribute{loaded_opengl_function{"glEnableVertexArrayAttrib"}}
 	, end_query{loaded_opengl_function{"glEndQuery"}}
 	, generate_queries{loaded_opengl_function{"glGenQueries"}}
-	, generate_texture_mipmap{loaded_opengl_function{"glGenerateTextureMipmap"}}
 	, get_error{loaded_opengl_function{"glGetError"}}
 	, get_buffer_parameter_iv{loaded_opengl_function{"glGetNamedBufferParameteriv"}}
 	, get_integer_v{loaded_opengl_function{"glGetIntegerv"}}
@@ -115,6 +112,8 @@ tr::internal::opengl::opengl() noexcept
 	, set_vertex_array_attribute_binding{loaded_opengl_function{"glVertexArrayAttribBinding"}}
 	, set_vertex_array_attribute_format{loaded_opengl_function{"glVertexArrayAttribFormat"}}
 	, set_vertex_array_binding_divisor{loaded_opengl_function{"glVertexArrayBindingDivisor"}}
+	, set_vertex_array_element_buffer{loaded_opengl_function{"glVertexArrayElementBuffer"}}
+	, set_vertex_array_vertex_buffer{loaded_opengl_function{"glVertexArrayVertexBuffer"}}
 	, set_viewport{loaded_opengl_function{"glViewport"}}
 	, unmap_buffer{loaded_opengl_function{"glUnmapNamedBuffer"}}
 	, use_program{loaded_opengl_function{"glUseProgram"}}
