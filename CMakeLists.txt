@@ -89,23 +89,24 @@ if(TR_BUILD_SYSGFX)
 	message("-- tr: Building system and graphics module")
 	target_sources(tr_sysgfx PRIVATE
 		src/sysgfx/application.cpp
+		src/sysgfx/basic_graphics_buffer.cpp
 		src/sysgfx/bitmap.cpp
 		src/sysgfx/clipboard.cpp
 		src/sysgfx/cursor.cpp
 		src/sysgfx/display.cpp
-		src/sysgfx/dynamic_index_buffer.cpp
 		src/sysgfx/event_types.cpp
 		src/sysgfx/event_view.cpp
 		src/sysgfx/file_dialog.cpp
 		src/sysgfx/framebuffer.cpp
+		src/sysgfx/gl_buffer_object_unmapper.cpp
+		src/sysgfx/graphics_buffer_view.cpp
 		src/sysgfx/graphics_object_id.cpp
-		src/sysgfx/graphics_buffer.cpp
+		src/sysgfx/graphics_object_registry.cpp
 		src/sysgfx/graphics_context.cpp
 		src/sysgfx/image_unit.cpp
 		src/sysgfx/keyboard.cpp
 		src/sysgfx/log_sink.cpp
 		src/sysgfx/logger.cpp
-		src/sysgfx/mapped_untyped_graphics_buffer_span.cpp
 		src/sysgfx/message_box.cpp
 		src/sysgfx/mutable_texture_view.cpp
 		src/sysgfx/opengl.cpp
@@ -119,7 +120,7 @@ if(TR_BUILD_SYSGFX)
 		src/sysgfx/render_target.cpp
 		src/sysgfx/shader_pipeline.cpp
 		src/sysgfx/shader.cpp
-		src/sysgfx/static_index_buffer.cpp
+		src/sysgfx/sized_graphics_buffer_view.cpp
 		src/sysgfx/sub_bitmap.cpp
 		src/sysgfx/texture.cpp
 		src/sysgfx/texture_target.cpp
@@ -127,11 +128,8 @@ if(TR_BUILD_SYSGFX)
 		src/sysgfx/texture_view.cpp
 		src/sysgfx/timer_query.cpp
 		src/sysgfx/ttfont.cpp
-		src/sysgfx/untyped_dynamic_vertex_buffer.cpp
-		src/sysgfx/untyped_shader_buffer.cpp
-		src/sysgfx/untyped_static_vertex_buffer.cpp
-		src/sysgfx/untyped_uniform_buffer.cpp
-		src/sysgfx/vertex_format.cpp
+		src/sysgfx/vertex_buffer_view.cpp
+		src/sysgfx/vertex_array.cpp
 		src/sysgfx/window_view.cpp
 		src/sysgfx/window.cpp
 	)

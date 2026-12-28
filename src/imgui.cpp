@@ -13,13 +13,13 @@
 
 void tr::ImGui::Init(graphics_context& context)
 {
-	ImGui_ImplSDL3_InitForOpenGL(context.window().unwrap(), context.unwrap());
+	ImGui_ImplSDL3_InitForOpenGL(context.window().sdl_window(), context.sdl_context());
 	ImGui_ImplOpenGL3_Init("#version 150");
 }
 
 void tr::ImGui::ProcessEvent(event_view event)
 {
-	ImGui_ImplSDL3_ProcessEvent(&event.unwrap());
+	ImGui_ImplSDL3_ProcessEvent(&event.sdl_event());
 }
 
 void tr::ImGui::Shutdown()

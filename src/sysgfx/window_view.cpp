@@ -50,7 +50,7 @@ void tr::window_view::set_icon(const bitmap& bitmap) const
 {
 	TR_ASSERT(!bitmap.empty(), "Tried to set empty bitmap as icon of window '{}'", title());
 
-	if (!SDL_SetWindowIcon(m_window, bitmap.unwrap())) {
+	if (!SDL_SetWindowIcon(m_window, bitmap.sdl_surface())) {
 		throw window_error{"Failed to set icon of window '{}'", title()};
 	}
 }

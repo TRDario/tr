@@ -17,33 +17,40 @@ namespace tr
 
 namespace tr
 {
-	/// Immutable bitmap pixel iterator.
+	/// @ingroup bitmap
+	/// @brief Iterator to an immutable bitmap pixel.
+	/// @details When iterated with one-dimensional offsets, pixels are iterated left-to-right, top-to-bottom. Pixel iterators may also be
+	/// advanced directly in 2D. Pixel iterators model a random access iterator.
 	class const_pixel_iterator : public iterator_interface<const_pixel_iterator, glm::ivec2>
 	{
 	  public:
-		/// Value type used by the iterator.
+		/// @name Iterator traits
+		/// @{
+
+		/// @brief Value type used by the iterator.
 		using value_type = const_pixel_proxy;
 
-		/// Pointer type used by the iterator.
+		/// @brief Pointer type used by the iterator.
 		using pointer = const value_type*;
 
-		/// Difference type used by the iterator.
+		/// @brief Difference type used by the iterator.
 		using difference_type = int;
 
-		/// Iterator category of the iterator.
+		/// @brief Iterator category of the iterator.
 		using iterator_category = std::random_access_iterator_tag;
 
-		/// Iterator concept of the iterator.
+		/// @brief Iterator concept of the iterator.
 		using iterator_concept = std::random_access_iterator_tag;
 
-		/// @cond implementation_details
+		/// @}
 		/// @name Constructors, destructors, and assignment operators
 		/// @{
 
-		/// Constructs a singular iterator.
+		/// @cond implementation_details
+		/// @brief Constructs a singular iterator.
 		[[nodiscard]] const_pixel_iterator() noexcept = default;
 
-		/// Constructs an iterator to a bitmap pixel.
+		/// @brief Constructs an iterator to a bitmap pixel.
 		/// @param bitmap_begin Pointer to the beginning of the bitmap pixel data.
 		/// @param bitmap_pitch Pitch of the bitmap in bytes.
 		/// @param bitmap_width Width of the bitmap in pixels.
@@ -51,117 +58,151 @@ namespace tr
 		/// @param byte_offset Byte offset within the bitmap pixel data.
 		[[nodiscard]] const_pixel_iterator(const std::byte* bitmap_begin, int bitmap_pitch, int bitmap_width, pixel_format bitmap_format,
 										   int byte_offset) noexcept;
-
-		/// @}
 		/// @endcond
-		/// @name Comparison operators
-		/// @{
-
-		/// Compares iterators.
-		/// @param rhs Iterator to compare with.
-		/// @return Ordering of the iterators.
-		[[nodiscard]] std::strong_ordering operator<=>(const const_pixel_iterator& rhs) const noexcept;
-
-		/// Compares iterators for equality.
-		/// @param rhs Iterator to compare with.
-		/// @return Whether the iterators are equal.
-		[[nodiscard]] bool operator==(const const_pixel_iterator& rhs) const noexcept;
 
 		/// @}
-		/// @name Other operators
+		/// @name Modifiers
 		/// @{
 
-		/// Dereferences the iterator.
-		/// @return Pixel reference.
-		[[nodiscard]] value_type operator*() const noexcept;
-
-		/// Increments the iterator.
+		/// @brief Increments the iterator.
+		/// @pre The iterator must not be singular.
 		/// @return Reference to `*this`.
 		const_pixel_iterator& operator++() noexcept;
 
-		/// Advances the iterator.
+		/// @brief Advances the iterator.
 		/// @param diff Amount to advance the iterator by.
+		/// @pre The iterator must not be singular.
 		/// @return Reference to `*this`.
 		const_pixel_iterator& operator+=(difference_type diff) noexcept;
 
-		/// Advances an iterator.
+		/// @brief Advances an iterator.
 		/// @param diff Amount to advance the iterator by.
+		/// @pre The iterator must not be singular.
 		/// @return Reference to `*this`.
 		const_pixel_iterator& operator+=(glm::ivec2 diff) noexcept;
 
-		/// Decrements the iterator.
+		/// @brief Decrements the iterator.
+		/// @pre The iterator must not be singular.
 		/// @return Reference to `*this`.
 		const_pixel_iterator& operator--() noexcept;
 
+		/// @brief Advances the iterator backwards.
+		/// @param diff Amount to advance the iterator backwards by.
+		/// @pre The iterator must not be singular.
+		/// @return Reference to `*this`.
+		const_pixel_iterator& operator-=(difference_type diff) noexcept;
+
+		/// @brief Advances an iterator backwards.
+		/// @param diff Amount to advance the iterator backwards by.
+		/// @pre The iterator must not be singular.
+		/// @return Reference to `*this`.
+		const_pixel_iterator& operator-=(glm::ivec2 diff) noexcept;
+
 		/// @}
-		/// @name Position
+		/// @name Observers
 		/// @{
 
-		/// Gets the 2D position of the iterator within the bitmap.
-		/// @return Psosition of the iterator within the bitmap.
-		[[nodiscard]] glm::ivec2 pos() const noexcept;
+		/// @brief Dereferences the iterator.
+		/// @pre The iterator must not be singular.
+		/// @return Reference to the pixel the iterator points to.
+		[[nodiscard]] value_type operator*() const noexcept;
+
+		/// @brief Returns the 2D position of the iterator within the bitmap.
+		/// @pre The iterator must not be singular.
+		/// @return Position of the iterator within the bitmap.
+		[[nodiscard]] glm::ivec2 position() const noexcept;
+
+		/// @}
+		/// @name Comparison
+		/// @{
+
+		/// @brief Compares pixel iterators.
+		/// @param lhs, rhs Iterators to compare.
+		/// @pre The iterators must refer to the same top-level bitmap.
+		/// @return Ordering of the iterators.
+		friend std::strong_ordering operator<=>(const const_pixel_iterator& lhs, const const_pixel_iterator& rhs) noexcept;
+
+		/// @brief Compares pixel iterators for equality.
+		/// @param lhs, rhs Iterators to compare.
+		/// @pre The iterators must refer to the same top-level bitmap.
+		/// @return `true` if the iterators point to the same pixel, `false` otherwise.
+		friend bool operator==(const const_pixel_iterator& lhs, const const_pixel_iterator& rhs) noexcept;
+
+		/// @brief Returns the distance between two iterators.
+		/// @param lhs, rhs Iterators to get the distance between.
+		/// @pre The iterators must refer to the same top-level bitmap.
+		/// @return Distance between `lhs` and `rhs`.
+		friend difference_type operator-(const const_pixel_iterator& lhs, const const_pixel_iterator& rhs) noexcept;
 
 		/// @}
 
 	  private:
-		/// Pointer to the beginning of the bitmap's pixel data.
+		/// @brief Pointer to the beginning of the top-level bitmap's pixel data.
 		const std::byte* m_bitmap_begin;
 
-		/// Pitch of the bitmap in bytes.
+		/// @brief Pitch of the bitmap in bytes.
 		int m_bitmap_pitch;
 
-		/// Width of the bitmap in pixels.
+		/// @brief Width of the bitmap in pixels.
 		int m_bitmap_width;
 
-		/// Pixel format of the bitmap.
+		/// @brief Pixel format of the bitmap.
 		pixel_format m_bitmap_format;
 
-		/// Byte offset within the bitmap.
+		/// @brief Byte offset within the bitmap.
 		int m_byte_offset;
 
-		//
+		/// @name Observers
+		/// @{
 
-		/// Computes the pixel offset from the beginning of the bitmap.
+		/// @brief Returns the pixel offset from the beginning of the bitmap.
+		/// @pre The iterator must not be singular.
+		/// @return Pixel offset of the iterator from the beginning of the bitmap.
 		[[nodiscard]] difference_type pixel_offset() const noexcept;
 
-		//
-
-		friend difference_type operator-(const const_pixel_iterator& lhs, const const_pixel_iterator& rhs) noexcept;
+		/// @}
 	};
 
-	/// Mutable bitmap pixel iterator.
+	/// @ingroup bitmap
+	/// @brief Iterator to a mutable bitmap pixel.
+	/// @details When iterated with one-dimensional offsets, pixels are iterated left-to-right, top-to-bottom. Pixel iterators may also be
+	/// advanced directly in 2D. Pixel iterators model a random access iterator.
 	class pixel_iterator : public iterator_interface<pixel_iterator, glm::ivec2>
 	{
 	  public:
-		/// Value type used by the iterator.
+		/// @name Iterator traits
+		/// @{
+
+		/// @brief Value type used by the iterator.
 		using value_type = pixel_proxy;
 
-		/// Reference type used by the iterator.
+		/// @brief Reference type used by the iterator.
 		using reference = pixel_proxy;
 
-		/// Constant reference type used by the iterator.
+		/// @brief Constant reference type used by the iterator.
 		using const_reference = const pixel_proxy;
 
-		/// Pointer type used by the iterator.
+		/// @brief Pointer type used by the iterator.
 		using pointer = const value_type*;
 
-		/// Difference type used by the iterator.
+		/// @brief Difference type used by the iterator.
 		using difference_type = int;
 
-		/// Iterator category of the iterator.
+		/// @brief Iterator category of the iterator.
 		using iterator_category = std::random_access_iterator_tag;
 
-		/// Iterator concept of the iterator.
+		/// @brief Iterator concept of the iterator.
 		using iterator_concept = std::random_access_iterator_tag;
 
-		/// @cond implementation_details
+		/// @}
 		/// @name Constructors, destructors, and assignment operators
 		/// @{
 
-		/// Constructs a singular iterator.
+		/// @cond implementation_details
+		/// @brief Constructs a singular iterator.
 		[[nodiscard]] pixel_iterator() noexcept = default;
 
-		/// Constructs an iterator to a bitmap pixel.
+		/// @brief Constructs an iterator to a bitmap pixel.
 		/// @param bitmap_begin Pointer to the beginning of the bitmap pixel data.
 		/// @param bitmap_pitch Pitch of the bitmap in bytes.
 		/// @param bitmap_width Width of the bitmap in pixels.
@@ -169,100 +210,112 @@ namespace tr
 		/// @param byte_offset Byte offset within the bitmap pixel data.
 		[[nodiscard]] pixel_iterator(std::byte* bitmap_begin, int bitmap_pitch, int bitmap_width, pixel_format bitmap_format,
 									 int byte_offset) noexcept;
-
-		/// @}
 		/// @endcond
-		/// @name Comparison operators
-		/// @{
-
-		/// Compares iterators.
-		/// @param rhs Iterator to compare with.
-		/// @return Ordering of the iterators.
-		[[nodiscard]] std::strong_ordering operator<=>(const pixel_iterator& rhs) const noexcept;
-
-		/// Compares iterators for equality.
-		/// @param rhs Iterator to compare with.
-		/// @return Whether the iterators are equal.
-		[[nodiscard]] bool operator==(const pixel_iterator& rhs) const noexcept;
 
 		/// @}
-		/// @name Other operators
+		/// @name Modifiers
 		/// @{
 
-		/// Dereferences the iterator.
-		/// @return Pixel reference.
-		[[nodiscard]] value_type operator*() const noexcept;
-
-		/// Increments the iterator.
+		/// @brief Increments the iterator.
+		/// @pre The iterator must not be singular.
 		/// @return Reference to `*this`.
 		pixel_iterator& operator++() noexcept;
 
-		/// Advances the iterator.
+		/// @brief Advances the iterator.
 		/// @param diff Amount to advance the iterator by.
+		/// @pre The iterator must not be singular.
 		/// @return Reference to `*this`.
 		pixel_iterator& operator+=(difference_type diff) noexcept;
 
-		/// Advances an iterator.
+		/// @brief Advances an iterator.
 		/// @param diff Amount to advance the iterator by.
+		/// @pre The iterator must not be singular.
 		/// @return Reference to `*this`.
 		pixel_iterator& operator+=(glm::ivec2 diff) noexcept;
 
-		/// Decrements the iterator.
+		/// @brief Decrements the iterator.
+		/// @pre The iterator must not be singular.
 		/// @return Reference to `*this`.
 		pixel_iterator& operator--() noexcept;
 
-		/// Gets the difference between two iterators.
-		/// @param lhs, rhs Iterators to get the difference of.
-		/// @return Distance between `lhs` and `rhs`.
+		/// @brief Advances the iterator backwards.
+		/// @param diff Amount to advance the iterator backwards by.
+		/// @pre The iterator must not be singular.
+		/// @return Reference to `*this`.
+		pixel_iterator& operator-=(difference_type diff) noexcept;
+
+		/// @brief Advances an iterator backwards.
+		/// @param diff Amount to advance the iterator backwards by.
+		/// @pre The iterator must not be singular.
+		/// @return Reference to `*this`.
+		pixel_iterator& operator-=(glm::ivec2 diff) noexcept;
 
 		/// @}
-		/// @name Position
+		/// @name Observers
 		/// @{
 
-		/// Gets the 2D position of the iterator within the bitmap.
-		/// @return Psosition of the iterator within the bitmap.
-		[[nodiscard]] glm::ivec2 pos() const noexcept;
+		/// @brief Dereferences the iterator.
+		/// @pre The iterator must not be singular.
+		/// @return Reference to the pixel the iterator points to.
+		[[nodiscard]] value_type operator*() const noexcept;
+
+		/// @brief Returns the 2D position of the iterator within the bitmap.
+		/// @pre The iterator must not be singular.
+		/// @return Position of the iterator within the bitmap.
+		[[nodiscard]] glm::ivec2 position() const noexcept;
+
+		/// @brief Converts the pixel iterator into a constant pixel iterator.
+		/// @return Equivalent constant pixel iterator.
+		[[nodiscard]] operator const_pixel_iterator() const noexcept;
+
+		/// @}
+		/// @name Comparison
+		/// @{
+
+		/// @brief Compares pixel iterators.
+		/// @param lhs, rhs Iterators to compare.
+		/// @pre The iterators must refer to the same top-level bitmap.
+		/// @return Ordering of the iterators.
+		friend std::strong_ordering operator<=>(const pixel_iterator& lhs, const pixel_iterator& rhs) noexcept;
+
+		/// @brief Compares pixel iterators for equality.
+		/// @param lhs, rhs Iterators to compare.
+		/// @pre The iterators must refer to the same top-level bitmap.
+		/// @return `true` if the iterators point to the same pixel, `false` otherwise.
+		friend bool operator==(const pixel_iterator& lhs, const pixel_iterator& rhs) noexcept;
+
+		/// @brief Returns the distance between two iterators.
+		/// @param lhs, rhs Iterators to get the distance between.
+		/// @pre The iterators must refer to the same top-level bitmap.
+		/// @return Distance between `lhs` and `rhs`.
+		friend difference_type operator-(const pixel_iterator& lhs, const pixel_iterator& rhs) noexcept;
 
 		/// @}
 
 	  private:
-		/// Pointer to the beginning of the bitmap's pixel data.
+		/// @brief Pointer to the beginning of the bitmap's pixel data.
 		std::byte* m_bitmap_begin;
 
-		/// Pitch of the bitmap in bytes.
+		/// @brief Pitch of the bitmap in bytes.
 		int m_bitmap_pitch;
 
-		/// Width of the bitmap in pixels.
+		/// @brief Width of the bitmap in pixels.
 		int m_bitmap_width;
 
-		/// Pixel format of the bitmap.
+		/// @brief Pixel format of the bitmap.
 		pixel_format m_bitmap_format;
 
-		/// Byte offset within the bitmap.
+		/// @brief Byte offset within the bitmap.
 		int m_byte_offset;
 
-		//
+		/// @name Observers
+		/// @{
 
-		/// Computes the pixel offset from the beginning of the bitmap.
+		/// @brief Returns the pixel offset from the beginning of the bitmap.
+		/// @pre The iterator must not be singular.
+		/// @return Pixel offset of the iterator from the beginning of the bitmap.
 		[[nodiscard]] difference_type pixel_offset() const noexcept;
 
-		//
-
-		friend difference_type operator-(const pixel_iterator& lhs, const pixel_iterator& rhs) noexcept;
+		/// @}
 	};
-
-	/// @name Pixel iterator operators
-	/// @{
-
-	/// Gets the difference between two iterators.
-	/// @param lhs, rhs Iterators to get the difference of.
-	/// @return Distance between `lhs` and `rhs`.
-	const_pixel_iterator::difference_type operator-(const const_pixel_iterator& lhs, const const_pixel_iterator& rhs) noexcept;
-
-	/// Gets the difference between two iterators.
-	/// @param lhs, rhs Iterators to get the difference of.
-	/// @return Distance between `lhs` and `rhs`.
-	pixel_iterator::difference_type operator-(const pixel_iterator& lhs, const pixel_iterator& rhs) noexcept;
-
-	/// @}
 } // namespace tr
