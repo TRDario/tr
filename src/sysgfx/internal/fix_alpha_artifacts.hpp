@@ -10,9 +10,8 @@ namespace tr::internal
 {
 	/// @brief Fixes alpha artifacts in transparent text.
 	/// @param bitmap Rendered text bitmap.
-	/// @param max_alpah Maximum allowed alpha.
-	/// @return Bitmap with fixed alpha artifacts.
-	[[nodiscard]] inline bitmap fix_alpha_artifacts(bitmap&& bitmap, u8 max_alpha) noexcept
+	/// @param max_alpha Maximum allowed alpha.
+	inline void fix_alpha_artifacts(bitmap& bitmap, u8 max_alpha) noexcept
 	{
 		// We know the bitmap is ARGB_8888.
 		u8* row_it{reinterpret_cast<u8*>(bitmap.data())};
@@ -22,6 +21,5 @@ namespace tr::internal
 			}
 			row_it += bitmap.pitch();
 		}
-		return std::move(bitmap);
 	}
 } // namespace tr::internal
