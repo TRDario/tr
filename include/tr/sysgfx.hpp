@@ -37,7 +37,6 @@
 #include <tr/sysgfx/message_box.hpp>                         // IWYU pragma: export
 #include <tr/sysgfx/mouse.hpp>                               // IWYU pragma: export
 #include <tr/sysgfx/mutable_texture_view.hpp>                // IWYU pragma: export
-#include <tr/sysgfx/owning_shader_pipeline.hpp>              // IWYU pragma: export
 #include <tr/sysgfx/path.hpp>                                // IWYU pragma: export
 #include <tr/sysgfx/ping_pong_target.hpp>                    // IWYU pragma: export
 #include <tr/sysgfx/pixel_format.hpp>                        // IWYU pragma: export

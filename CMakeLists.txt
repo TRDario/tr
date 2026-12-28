@@ -111,7 +111,6 @@ if(TR_BUILD_SYSGFX)
 		src/sysgfx/opengl.cpp
 		src/sysgfx/opengl_debug_callback.cpp
 		src/sysgfx/opengl_texture_format.cpp
-		src/sysgfx/owning_shader_pipeline.cpp
 		src/sysgfx/path.cpp
 		src/sysgfx/ping_pong_target.cpp
 		src/sysgfx/pixel_format.cpp
