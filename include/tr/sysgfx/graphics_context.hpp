@@ -55,6 +55,41 @@ namespace tr
 		patches = 14
 	};
 
+	/// @ingroup context
+	/// @brief Graphics context initialization error.
+	class graphics_context_init_error : public exception
+	{
+	  public:
+		/// @name Constructors, destructors, and assignment operators
+		/// @{
+
+		/// @brief Constructs a graphics context initialization error.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		[[nodiscard]] graphics_context_init_error();
+
+		/// @}
+		/// @name Observers
+		/// @{
+
+		/// @brief Returns the name of the error.
+		/// @return `"Graphics context opening error"`.
+		[[nodiscard]] std::string_view name() const noexcept override;
+
+		/// @brief Returns the description of the error.
+		/// @return Description of the error.
+		[[nodiscard]] std::string_view description() const noexcept override;
+
+		/// @brief Returns further details about the error.
+		/// @return Always empty.
+		[[nodiscard]] std::string_view details() const noexcept override;
+
+		/// @}
+
+	  private:
+		/// @brief Description of the error.
+		std::string m_description;
+	};
+
 	/// Window graphics context.
 	/// @details
 	/// Graphics contexts are associated with a window and their properties depend on the graphics properties set during window

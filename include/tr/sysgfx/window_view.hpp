@@ -8,7 +8,6 @@
 namespace tr
 {
 	class bitmap;
-	class bitmap_view;
 } // namespace tr
 
 struct SDL_Window;
@@ -17,6 +16,58 @@ struct SDL_Window;
 
 namespace tr
 {
+	/// @ingroup window
+	/// @brief Window operation error.
+	class window_error : public exception
+	{
+	  public:
+		/// @name Constructors, destructors, and assignment operators
+		/// @{
+
+		/// @brief Constructs a window error.
+		/// @param description Description of the error.
+		[[nodiscard]] window_error(std::string&& description) noexcept;
+
+		/// @brief Constructs a window error.
+		/// @tparam DescriptionFormatArgs Types of the formatting arguments.
+		/// @param description_format_string Description format string.
+		/// @param description_format_args Description formatting arguments.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		template <typename... DescriptionFormatArgs>
+		[[nodiscard]] explicit window_error(std::format_string<DescriptionFormatArgs...> description_format_string,
+											DescriptionFormatArgs&&... description_format_args)
+			: window_error{std::format(description_format_string, std::forward<DescriptionFormatArgs>(description_format_args)...)}
+		{
+		}
+
+		/// @}
+		/// @name Observers
+		/// @{
+
+		/// @brief Returns the name of the error.
+		/// @return `"Window error"`.
+		[[nodiscard]] std::string_view name() const noexcept override;
+
+		/// @brief Returns the description of the error.
+		/// @return Description of the error.
+		[[nodiscard]] std::string_view description() const noexcept override;
+
+		/// @brief Returns further details about the error.
+		/// @return Details of the error.
+		[[nodiscard]] std::string_view details() const noexcept override;
+
+		/// @}
+
+	  private:
+		/// @brief Description of the error.
+		std::string m_description;
+
+		/// @brief Details of the error.
+		std::string_view m_details;
+	};
+
+	//
+
 	/// V-sync modes.
 	enum class vsync : i8
 	{
@@ -67,11 +118,6 @@ namespace tr
 		/// @param bitmap Icon bitmap.
 		/// @exception window_error If setting the window icon failed.
 		void set_icon(const bitmap& bitmap) const;
-
-		/// Sets the icon of the window.
-		/// @param bitmap Icon bitmap view.
-		/// @exception window_error If setting the window icon failed.
-		void set_icon(const bitmap_view& bitmap) const;
 
 		/// @}
 		/// @name Size

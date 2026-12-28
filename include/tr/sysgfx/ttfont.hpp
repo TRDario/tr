@@ -16,6 +16,133 @@ namespace tr
 
 namespace tr
 {
+	/// @ingroup ttfont
+	/// @brief Error thrown when font loading fails.
+	class ttfont_load_error : public exception
+	{
+	  public:
+		/// @name Constructors, destructors, and assignment operators
+		/// @{
+
+		/// @brief Constructs an exception.
+		/// @param path Path to the file that failed to load.
+		/// @param details Details of the error.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		[[nodiscard]] ttfont_load_error(std::string_view path, std::string&& details);
+
+		/// @}
+		/// @name Observers
+		/// @{
+
+		/// @brief Returns the name of the error.
+		/// @return `"TrueType font loading error"`.
+		[[nodiscard]] std::string_view name() const noexcept override;
+
+		/// @brief Returns the description of the error.
+		/// @return Description of the error.
+		[[nodiscard]] std::string_view description() const noexcept override;
+
+		/// @brief Returns further details about the error.
+		/// @return Details of the error.
+		[[nodiscard]] std::string_view details() const noexcept override;
+
+		/// @}
+
+	  private:
+		/// @brief Description of the error.
+		std::string m_description;
+
+		/// @brief Details of the error.
+		std::string m_details;
+	};
+
+	/// @ingroup ttfont
+	/// @brief Error thrown when font bitmap rendering fails.
+	class ttfont_render_error : public exception
+	{
+	  public:
+		/// @name Constructors, destructors, and assignment operators
+		/// @{
+
+		/// @brief Constructs an exception.
+		/// @param description Description of the error.
+		[[nodiscard]] ttfont_render_error(std::string_view description) noexcept;
+
+		/// @}
+		/// @name Observers
+		/// @{
+
+		/// @brief Returns the name of the error.
+		/// @return `"TrueType font rendering error"`.
+		[[nodiscard]] std::string_view name() const noexcept override;
+
+		/// @brief Returns the description of the error.
+		/// @return Description of the error.
+		[[nodiscard]] std::string_view description() const noexcept override;
+
+		/// @brief Returns further details about the error.
+		/// @return Always empty.
+		[[nodiscard]] std::string_view details() const noexcept override;
+
+		/// @}
+
+	  private:
+		/// @brief Description of the error.
+		std::string_view m_description;
+	};
+
+	/// @ingroup ttfont
+	/// @brief Error thrown when font manipulation fails.
+	class ttfont_error : public exception
+	{
+	  public:
+		/// @name Constructors, destructors, and assignment operators
+		/// @{
+
+		/// @brief Constructs a font error.
+		/// @param description Description of the error.
+		[[nodiscard]] ttfont_error(std::string&& description) noexcept;
+
+		/// @brief Constructs a font error.
+		/// @tparam DescriptionFormatArgs Types of the description formatting arguments.
+		/// @param description_format_string Error description format string.
+		/// @param description_format_args Error description formatting arguments.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		template <typename... DescriptionFormatArgs>
+		[[nodiscard]] ttfont_error(std::format_string<DescriptionFormatArgs...> description_format_string,
+								   DescriptionFormatArgs&&... description_format_args)
+			: ttfont_error{std::format(description_format_string, std::forward<DescriptionFormatArgs>(description_format_args)...)}
+		{
+		}
+
+		/// @}
+		/// @name Observers
+		/// @{
+
+		/// @brief Returns the name of the error.
+		/// @return `"TrueType font error"`.
+		[[nodiscard]] std::string_view name() const noexcept override;
+
+		/// @brief Returns the description of the error.
+		/// @return Description of the error.
+		[[nodiscard]] std::string_view description() const noexcept override;
+
+		/// @brief Returns further details about the error.
+		/// @return Details of the error.
+		[[nodiscard]] std::string_view details() const noexcept override;
+
+		/// @}
+
+	  private:
+		/// @brief Description of the error.
+		std::string m_description;
+
+		/// @brief Details of the error.
+		std::string_view m_details;
+	};
+
+	//
+
 	/// Font style types (may be ORed together).
 	enum class ttf_style : u8
 	{

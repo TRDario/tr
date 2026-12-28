@@ -3,9 +3,30 @@
 
 #include <SDL3/SDL.h>
 #include <tr/sysgfx/bitmap.hpp>
-#include <tr/sysgfx/bitmap_view.hpp>
 #include <tr/sysgfx/cursor.hpp>
-#include <tr/sysgfx/exception.hpp>
+
+//
+
+tr::cursor_error::cursor_error(std::string_view description) noexcept
+	: m_description{description}
+	, m_details{SDL_GetError()}
+{
+}
+
+std::string_view tr::cursor_error::name() const noexcept
+{
+	return "Cursor error";
+}
+
+std::string_view tr::cursor_error::description() const noexcept
+{
+	return m_description;
+}
+
+std::string_view tr::cursor_error::details() const noexcept
+{
+	return m_details;
+}
 
 //
 
@@ -29,11 +50,6 @@ tr::cursor::cursor(sys_cursor icon)
 
 tr::cursor::cursor(const bitmap& bitmap, glm::ivec2 focus)
 	: cursor{SDL_CreateColorCursor(bitmap.unwrap(), focus.x, focus.y)}
-{
-}
-
-tr::cursor::cursor(const bitmap_view& view, glm::ivec2 focus)
-	: cursor{SDL_CreateColorCursor(view.unwrap(), focus.x, focus.y)}
 {
 }
 

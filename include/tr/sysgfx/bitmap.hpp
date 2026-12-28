@@ -6,11 +6,11 @@
 #include <tr/utility/integer.hpp>
 #include <tr/utility/rectangle.hpp>
 #include <tr/utility/rgba.hpp>
+#include <tr/utility/zstring_view.hpp>
 
 struct SDL_Surface;
 namespace tr
 {
-	class bitmap_view;
 	class const_pixel_iterator;
 	class const_pixel_proxy;
 	class pixel_iterator;
@@ -22,6 +22,88 @@ namespace tr
 
 namespace tr
 {
+	/// @ingroup bitmap
+	/// @brief Bitmap loading error.
+	class bitmap_load_error : public exception
+	{
+	  public:
+		/// @name Constructors, destructors, and assignment operators
+		/// @{
+
+		/// @brief Constructs an exception.
+		/// @param path Path to the bitmap file.
+		/// @param details Details of the error.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		[[nodiscard]] bitmap_load_error(std::string_view path, std::string&& details);
+
+		/// @}
+		/// @name Observers
+		/// @{
+
+		/// @brief Returns the name of the error.
+		/// @return `"Bitmap loading error"`.
+		[[nodiscard]] std::string_view name() const noexcept override;
+
+		/// @brief Returns the description of the error.
+		/// @return Description of the error.
+		[[nodiscard]] std::string_view description() const noexcept override;
+
+		/// @brief Returns further details about the error.
+		/// @return Details of the error.
+		[[nodiscard]] std::string_view details() const noexcept override;
+
+		/// @}
+
+	  private:
+		/// @brief Description of the error.
+		std::string m_description;
+
+		/// @brief Details of the error.
+		std::string m_details;
+	};
+
+	/// @ingroup bitmap
+	/// @brief Bitmap saving error.
+	class bitmap_save_error : public exception
+	{
+	  public:
+		/// @name Constructors, destructors, and assignment operators
+		/// @{
+
+		/// @brief Constructs an exception.
+		/// @param path Path to the bitmap file.
+		/// @param details Details of the error.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		[[nodiscard]] bitmap_save_error(std::string_view path, std::string&& details);
+
+		/// @}
+		/// @name Observers
+		/// @{
+
+		/// @brief Returns the name of the error.
+		/// @return `"Bitmap saving error"`.
+		[[nodiscard]] std::string_view name() const noexcept override;
+
+		/// @brief Returns the description of the error.
+		/// @return Description of the error.
+		[[nodiscard]] std::string_view description() const noexcept override;
+
+		/// @brief Returns further details about the error.
+		/// @return Details of the error.
+		[[nodiscard]] std::string_view details() const noexcept override;
+
+		/// @}
+
+	  private:
+		/// @brief Description of the error.
+		std::string m_description;
+
+		/// @brief Details of the error.
+		std::string m_details;
+	};
+
+	//
+
 	///  Two-dimensional bitmap image.
 	/// @details
 	/// Moved-from instances of `tr::bitmap` are left in a special 'invalid' state. Invalid `tr::bitmap` instances may not be interacted

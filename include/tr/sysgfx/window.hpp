@@ -35,6 +35,42 @@ struct SDL_Window;
 
 namespace tr
 {
+	/// @ingroup window
+	/// @brief Window opening error.
+	class window_open_error : public exception
+	{
+	  public:
+		/// @name Constructors, destructors, and assignment operators
+		/// @{
+
+		/// @brief Constructs a window opening error.
+		[[nodiscard]] explicit window_open_error() noexcept;
+
+		/// @}
+		/// @name Observers
+		/// @{
+
+		/// @brief Returns the name of the error.
+		/// @return `"Window opening error"`.
+		[[nodiscard]] std::string_view name() const noexcept override;
+
+		/// @brief Returns the description of the error.
+		/// @return Description of the error.
+		[[nodiscard]] std::string_view description() const noexcept override;
+
+		/// @brief Returns further details about the error.
+		/// @return Always empty.
+		[[nodiscard]] std::string_view details() const noexcept override;
+
+		/// @}
+
+	  private:
+		/// @brief Description of the error.
+		std::string m_description;
+	};
+
+	//
+
 	/// Marks a window as maximized.
 	constexpr glm::ivec2 maximized{};
 

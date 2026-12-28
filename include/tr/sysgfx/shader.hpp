@@ -29,6 +29,46 @@ namespace tr
 
 namespace tr
 {
+	/// @ingroup shader
+	/// @brief Shader loading error.
+	class shader_load_error : public exception
+	{
+	  public:
+		/// @name Constructors, destructors, and assignment operators
+		/// @{
+
+		/// @brief Constructs a shader loading exception.
+		/// @param path Path to the file that failed to load.
+		/// @param details Shader loading error details.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		[[nodiscard]] shader_load_error(std::string_view path, std::string&& details);
+
+		/// @}
+		/// @name Observers
+		/// @{
+
+		/// @brief Returns the name of the error.
+		/// @return `"Shader loading error"`.
+		[[nodiscard]] std::string_view name() const noexcept override;
+
+		/// @brief Returns the description of the error.
+		/// @return Description of the error.
+		[[nodiscard]] std::string_view description() const noexcept override;
+
+		/// @brief Returns further details about the error.
+		/// @return Details of the error.
+		[[nodiscard]] std::string_view details() const noexcept override;
+
+		/// @}
+
+	  private:
+		/// @brief Description of the error.
+		std::string m_description;
+
+		/// @brief Details of the error.
+		std::string m_details;
+	};
+
 	/// Base shader program class.
 	/// @details
 	/// Shader programs are small programs run on the GPU during a step of the graphics pipeline. tr allows the creation and use of custom

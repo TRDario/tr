@@ -8,6 +8,36 @@
 
 namespace tr
 {
+	/// @ingroup path
+	/// @brief Error thrown when getting a path failed.
+	class path_error : public exception
+	{
+	  public:
+		/// Creates a path error.
+		/// @param description Description of the error.
+		[[nodiscard]] path_error(std::string_view description) noexcept;
+
+		//
+
+		/// @brief Returns the name of the error.
+		/// @return `"Path error"`.
+		[[nodiscard]] std::string_view name() const noexcept override;
+
+		/// @brief Returns the description of the error.
+		/// @return Description of the error.
+		[[nodiscard]] std::string_view description() const noexcept override;
+
+		/// @brief Returns further details about the error.
+		/// @return Always empty.
+		[[nodiscard]] std::string_view details() const noexcept override;
+
+	  private:
+		/// Description of the error.
+		std::string_view m_description;
+	};
+
+	//
+
 	/// @name Paths
 	/// @{
 

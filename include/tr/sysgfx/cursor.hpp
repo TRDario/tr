@@ -2,7 +2,7 @@
 /// @brief Provides a mouse cursor class and related functionality.
 
 #pragma once
-#include <tr/utility/common.hpp>
+#include <tr/utility/exception.hpp>
 
 struct SDL_Cursor;
 namespace tr
@@ -15,6 +15,44 @@ namespace tr
 
 namespace tr
 {
+	/// @ingroup cursor
+	/// @brief Cursor operation error.
+	class cursor_error : public exception
+	{
+	  public:
+		/// @name Constructors, destructors, and assignment operators
+		/// @{
+
+		/// @brief Constructs a cursor error.
+		/// @param description Description of the error.
+		[[nodiscard]] cursor_error(std::string_view description) noexcept;
+
+		/// @}
+		/// @name Observers
+		/// @{
+
+		/// @brief Returns the name of the error.
+		/// @return `"Cursor error"`.
+		[[nodiscard]] std::string_view name() const noexcept override;
+
+		/// @brief Returns the description of the error.
+		/// @return Description of the error.
+		[[nodiscard]] std::string_view description() const noexcept override;
+
+		/// @brief Returns further details about the error.
+		/// @return Always empty.
+		[[nodiscard]] std::string_view details() const noexcept override;
+
+		/// @}
+
+	  private:
+		/// @brief Description of the error.
+		std::string_view m_description;
+
+		/// @brief Details of the error.
+		std::string_view m_details;
+	};
+
 	/// System mouse cursor icons.
 	enum class sys_cursor
 	{

@@ -28,6 +28,28 @@ namespace tr::internal
 
 //
 
+tr::graphics_context_init_error::graphics_context_init_error()
+	: m_description{SDL_GetError()}
+{
+}
+
+std::string_view tr::graphics_context_init_error::name() const noexcept
+{
+	return "Graphics context opening error";
+}
+
+std::string_view tr::graphics_context_init_error::description() const noexcept
+{
+	return m_description;
+}
+
+std::string_view tr::graphics_context_init_error::details() const noexcept
+{
+	return std::string_view{};
+}
+
+//
+
 tr::graphics_context::graphics_context(window_view window)
 	: m_window{window.unwrap()}
 	, m_ptr{SDL_GL_CreateContext(m_window)}
