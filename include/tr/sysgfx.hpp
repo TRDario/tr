@@ -9,7 +9,6 @@
 /// include the classes and functions in `application`, `bitmap`, `file_dialog`, `logger`, `message_box`, and `path`.
 
 #pragma once
-#include <tr/sysgfx/access.hpp>                     // IWYU pragma: export
 #include <tr/sysgfx/application.hpp>                // IWYU pragma: export
 #include <tr/sysgfx/basic_graphics_buffer.hpp>      // IWYU pragma: export
 #include <tr/sysgfx/bitmap.hpp>                     // IWYU pragma: export

@@ -501,7 +501,7 @@ void tr::shader::set_sampler_uniform(int index, texture_view value)
 	unit_it->second.set(value);
 }
 
-void tr::shader::set_image_uniform(int index, mutable_texture_view texture, access access)
+void tr::shader::set_image_uniform(int index, mutable_texture_view texture, image_access access)
 {
 	TR_ASSERT(!empty(), "Tried to set a uniform on an empty shader.");
 #ifdef TR_ENABLE_CHECKED_GRAPHICS

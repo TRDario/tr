@@ -7,7 +7,7 @@
 
 namespace tr
 {
-	enum class access : u32;
+	enum class image_access : u32;
 	class graphics_context;
 	class mutable_texture_view;
 } // namespace tr
@@ -36,7 +36,7 @@ namespace tr::internal
 		/// @brief Sets a texture to the image unit.
 		/// @param texture Texture to set on the image unit.
 		/// @param access Access type of the image.
-		void set(mutable_texture_view texture, access access) noexcept;
+		void set(mutable_texture_view texture, image_access access) noexcept;
 
 		/// @}
 		/// @name Observers

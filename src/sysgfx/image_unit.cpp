@@ -21,7 +21,7 @@ void tr::internal::image_unit::graphics_context_image_unit_freer::operator()(uns
 
 //
 
-void tr::internal::image_unit::set(mutable_texture_view texture, access access) noexcept
+void tr::internal::image_unit::set(mutable_texture_view texture, image_access access) noexcept
 {
 	const unsigned int gl_access{std::to_underlying(access) + GL_READ_ONLY - 1};
 	m_handle.get_deleter().context->gl().bind_image_texture(m_handle.get(), texture.gl_texture(), 0, false, 0, gl_access,

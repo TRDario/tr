@@ -18,6 +18,10 @@ namespace tr
 	class graphics_context;
 	class sized_graphics_buffer_view;
 	class texture_view;
+	namespace internal
+	{
+		struct opengl;
+	}
 } // namespace tr
 
 //
@@ -62,6 +66,23 @@ namespace tr
 
 		/// @brief Details of the error.
 		std::string m_details;
+	};
+
+	/// @ingroup sysgfx
+	/// @brief Shader image access type.
+	enum class image_access : u32
+	{
+		/// @brief Read-only image access.
+		/// @hideinitializer
+		read_only = 1,
+
+		/// @brief Write-only image access.
+		/// @hideinitializer
+		write_only = 2,
+
+		/// @brief Read-write image access.
+		/// @hideinitializer
+		read_write = 3
 	};
 
 	/// @ingroup shader
@@ -528,7 +549,7 @@ namespace tr
 		/// The shader must not be empty.
 		///
 		/// The uniform at index `index` must exist and be of a matching type.
-		void set_image_uniform(int index, mutable_texture_view texture, access access);
+		void set_image_uniform(int index, mutable_texture_view texture, image_access access);
 
 		/// @brief Sets a shader storage buffer.
 		/// @param index Storage buffer location index.
