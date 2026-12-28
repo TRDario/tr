@@ -13,7 +13,6 @@
 #include <tr/sysgfx/application.hpp>                         // IWYU pragma: export
 #include <tr/sysgfx/bitmap.hpp>                              // IWYU pragma: export
 #include <tr/sysgfx/bitmap_atlas.hpp>                        // IWYU pragma: export
-#include <tr/sysgfx/bitmap_view.hpp>                         // IWYU pragma: export
 #include <tr/sysgfx/blending.hpp>                            // IWYU pragma: export
 #include <tr/sysgfx/clipboard.hpp>                           // IWYU pragma: export
 #include <tr/sysgfx/cursor.hpp>                              // IWYU pragma: export

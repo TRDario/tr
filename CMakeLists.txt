@@ -90,7 +90,6 @@ if(TR_BUILD_SYSGFX)
 	target_sources(tr_sysgfx PRIVATE
 		src/sysgfx/application.cpp
 		src/sysgfx/bitmap.cpp
-		src/sysgfx/bitmap_view.cpp
 		src/sysgfx/clipboard.cpp
 		src/sysgfx/cursor.cpp
 		src/sysgfx/display.cpp
