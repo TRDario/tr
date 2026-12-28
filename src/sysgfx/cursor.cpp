@@ -30,46 +30,34 @@ std::string_view tr::cursor_error::details() const noexcept
 
 //
 
-tr::cursor::cursor()
-	: cursor{SDL_GetDefaultCursor()}
+tr::cursor::cursor(cursor_icon icon)
+	: m_cursor{SDL_CreateSystemCursor(static_cast<SDL_SystemCursor>(icon))}
 {
-}
-
-tr::cursor::cursor(SDL_Cursor* ptr)
-{
-	if (!ptr) {
+	if (!m_cursor) {
 		throw out_of_memory{"cursor allocation"};
 	}
-	m_ptr.reset(ptr);
-}
-
-tr::cursor::cursor(sys_cursor icon)
-	: cursor{SDL_CreateSystemCursor(SDL_SystemCursor(icon))}
-{
 }
 
 tr::cursor::cursor(const bitmap& bitmap, glm::ivec2 focus)
-	: cursor{SDL_CreateColorCursor(bitmap.unwrap(), focus.x, focus.y)}
 {
+	TR_ASSERT(!bitmap.empty(), "Tried to construct a cursor from an empty bitmap.");
+
+	m_cursor.reset(SDL_CreateColorCursor(bitmap.sdl_surface(), focus.x, focus.y));
+	if (!m_cursor) {
+		throw out_of_memory{"cursor allocation"};
+	}
 }
 
-void tr::cursor::deleter::operator()(SDL_Cursor* ptr) noexcept
+void tr::cursor::sdl_cursor_deleter::operator()(SDL_Cursor* cursor) noexcept
 {
-	SDL_DestroyCursor(ptr);
+	SDL_DestroyCursor(cursor);
 }
 
 //
 
-bool tr::cursor::valid() const noexcept
+SDL_Cursor* tr::cursor::sdl_cursor() const noexcept
 {
-	return static_cast<bool>(m_ptr);
-}
-
-//
-
-SDL_Cursor* tr::cursor::unwrap() const noexcept
-{
-	return m_ptr.get();
+	return m_cursor.get();
 }
 
 //
@@ -90,9 +78,15 @@ void tr::hide_cursor()
 
 void tr::set_cursor(const cursor& cursor)
 {
-	TR_ASSERT(cursor.valid(), "Tried to set a cursor in an invalid state.");
+	SDL_Cursor* sdl_cursor{cursor.sdl_cursor()};
+	if (!sdl_cursor) {
+		sdl_cursor = SDL_GetDefaultCursor();
+		if (!sdl_cursor) {
+			throw cursor_error("Failed to set default mouse cursor.");
+		}
+	}
 
-	if (!SDL_SetCursor(cursor.unwrap())) {
+	if (!SDL_SetCursor(sdl_cursor)) {
 		throw cursor_error("Failed to set mouse cursor.");
 	}
 }

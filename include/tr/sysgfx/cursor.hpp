@@ -1,14 +1,17 @@
 /// @file
-/// @brief Provides a mouse cursor class and related functionality.
+/// @brief Provides `tr::cursor` and related functionality.
 
 #pragma once
 #include <tr/utility/exception.hpp>
+
+/// @ingroup sysgfx
+/// @defgroup cursor Cursors
+/// @brief Provides `tr::cursor` and related functionality.
 
 struct SDL_Cursor;
 namespace tr
 {
 	class bitmap;
-	class bitmap_view;
 } // namespace tr
 
 //
@@ -53,153 +56,149 @@ namespace tr
 		std::string_view m_details;
 	};
 
-	/// System mouse cursor icons.
-	enum class sys_cursor
+	/// @ingroup cursor
+	/// @brief System mouse cursor icon.
+	enum class cursor_icon
 	{
-		/// Default arrow cursor.
+		/// @brief Default arrow cursor.
 		arrow,
 
-		/// I-shaped cursor.
+		/// @brief I-shaped cursor.
 		ibeam,
 
-		/// Waiting cursor.
+		/// @brief Waiting cursor.
 		wait,
 
-		/// Crosshair cursor.
+		/// @brief Crosshair cursor.
 		crosshair,
 
-		/// Waiting arrow cursor.
+		/// @brief Waiting arrow cursor.
 		wait_arrow,
 
-		/// Resizing (northwest-southeast) cursor.
+		/// @brief Resizing (northwest-southeast) cursor.
 		size_nwse,
 
-		/// Resizing (northeast-southwest) cursor.
+		/// @brief Resizing (northeast-southwest) cursor.
 		size_nesw,
 
-		/// Resizing (west-east) cursor.
+		/// @brief Resizing (west-east) cursor.
 		size_we,
 
-		/// Resizing (north-south) cursor.
+		/// @brief Resizing (north-south) cursor.
 		size_ns,
 
-		/// Resizing (all directions) cursor.
+		/// @brief Resizing (all directions) cursor.
 		size_all,
 
-		/// Forbidden action cursor.
+		/// @brief Forbidden action cursor.
 		no,
 
-		/// Pointing hand cursor.
+		/// @brief Pointing hand cursor.
 		hand
 	};
 
-	/// Mouse cursor image.
+	/// @ingroup cursor
+	/// @brief Container managing a mouse cursor image.
 	/// @details
-	/// Moved-from instances of `tr::cursor` are left in a special 'invalid' state. Invalid `tr::cursor` instances may not be interacted
-	/// with besides moving a new value into them and checking for validity using `valid()`.
+	/// `tr::cursor` objects manage mouse cursor images, which may be generated from pre-existing system cursor icons, or custom bitmaps.
 	class cursor
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators
 		/// @{
 
-		/// Creates a default mouse cursor.
-		[[nodiscard]] cursor();
+		/// @brief Constructs a default mouse cursor.
+		[[nodiscard]] constexpr cursor() noexcept = default;
 
-		/// @cond sdl_interop
-
-		/// Wraps an SDL_Cursor pointer.
-		/// @param ptr Pointer to wrap.
-		[[nodiscard]] explicit cursor(SDL_Cursor* ptr);
-
-		/// @endcond
-
-		/// Creates a system cursor.
+		/// @brief Constructs a system cursor.
 		/// @param icon Icon to use.
-		[[nodiscard]] cursor(sys_cursor icon);
+		/// @threadsafety This function should only be called from the main thread.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		[[nodiscard]] cursor(cursor_icon icon);
 
-		/// Creates a cursor from a bitmap.
-		/// @param bitmap Cursor bitmap. The bitmap does not have to stay alive after this.
+		/// @brief Constructs a cursor from a bitmap.
+		/// @details `bitmap` does not have to remain valid after the cursor is constructed.
+		/// @param bitmap Cursor bitmap.
 		/// @param focus Focus point on the bitmap.
+		/// @pre `bitmap` must not be empty.
+		/// @threadsafety This function should only be called from the main thread.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		[[nodiscard]] cursor(const bitmap& bitmap, glm::ivec2 focus);
 
-		/// Creates a cursor from a bitmap view.
-		/// @param view Cursor bitmap view. The view does not have to stay alive after this.
-		/// @param focus Focus point on the bitmap.
-		[[nodiscard]] cursor(const bitmap_view& view, glm::ivec2 focus);
-
-		/// Cursors are not copyable.
+		/// @brief Cursors are not copyable.
 		cursor(const cursor&) = delete;
 
-		/// Moves a cursor.
-		/// @details `rhs` is left in an invalid state after the move as per the class description.
-		/// @param rhs Cursor to move.
-		[[nodiscard]] cursor(cursor&& rhs) noexcept;
-
-		/// @}
-		/// @name Assignment operators
-		/// @{
-
-		/// Cursors are not copyable.
+		/// @brief Cursors are not copyable.
 		cursor& operator=(const cursor&) = delete;
 
-		/// Moves a cursor.
-		/// @details `rhs` is left in an invalid state after the move as per the class description.
-		/// @param rhs Cursor to move.
+		/// @brief Constructs a cursor by moving the contents of `rhs`.
+		/// @param rhs Cursor to move from.
+		/// @post `rhs` is replaced with a default cursor after the move.
+		[[nodiscard]] cursor(cursor&& rhs) noexcept;
+
+		/// @brief Replaces the cursor with one moved from `rhs`.
+		/// @param rhs Cursor to move from.
+		/// @post `rhs` is replaced with a default cursor after the move.
 		/// @return Reference to `*this`.
 		cursor& operator=(cursor&& rhs) noexcept = default;
 
+		/// @brief Destroys the cursor.
+		/// @threadsafety This function should only be called on the main thread.
+		~cursor() noexcept = default;
+
 		/// @}
-		/// @name Validity
+		/// @name Observers
 		/// @{
 
-		/// Gets whether the cursor is in a valid state.
-		/// @return `true` if the cursor is in a valid state, `false` otherwise.
-		[[nodiscard]] bool valid() const noexcept;
-
-		/// @}
 		/// @cond sdl_interop
-		/// @name SDL interoperability
-		/// @{
-
-		/// Unwraps the SDL cursor pointer.
-		/// @note This does not release the pointer.
-		/// @return Pointer to the SDL cursor.
-		[[nodiscard]] SDL_Cursor* unwrap() const noexcept;
-
-		/// @}
+		/// @brief Returns a pointer to the underlying SDL cursor.
+		/// @return Pointer to the underlying SDL cursor.
+		[[nodiscard]] SDL_Cursor* sdl_cursor() const noexcept;
 		/// @endcond
 
+		/// @}
+
 	  private:
-		/// Cursor deleter.
-		struct deleter
+		/// @brief SDL cursor deleter.
+		struct sdl_cursor_deleter
 		{
-			/// Deletes a cursor.
-			/// @param ptr Pointer to the cursor.
-			static void operator()(SDL_Cursor* ptr) noexcept;
+			/// @brief Deletes an SDL cursor.
+			/// @param cursor Pointer to the cursor.
+			static void operator()(SDL_Cursor* cursor) noexcept;
 		};
 
 		//
 
-		/// Handle to the SDL cursor.
-		std::unique_ptr<SDL_Cursor, deleter> m_ptr;
+		/// @brief Managed pointer to an SDL cursor.
+		std::unique_ptr<SDL_Cursor, sdl_cursor_deleter> m_cursor;
 	};
 
-	/// @name Cursor
-	/// @{
+	/// @ingroup cursor
+	/// @brief Default mouse cursor.
+	inline constexpr cursor default_cursor;
 
-	/// Shows the cursor.
+	//
+
+	/// @ingroup cursor
+	/// @brief Shows the cursor.
+	/// @threadsafety This function should only be called from the main thread.
 	/// @exception cursor_error If showing the cursor failed.
+	/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 	void show_cursor();
 
-	/// Hides the cursor.
+	/// @ingroup cursor
+	/// @brief Hides the cursor.
+	/// @threadsafety This function should only be called from the main thread.
 	/// @exception cursor_error If hiding the cursor failed.
+	/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 	void hide_cursor();
 
-	/// Sets the mouse cursor.
-	/// @param cursor Cursor to set. The cursor does not have to stay alive after this.
+	/// @ingroup cursor
+	/// @brief Sets the mouse cursor.
+	/// @details `cursor` does not have to stay valid after it is set.
+	/// @param cursor Cursor to set.
+	/// @threadsafety This function should only be called from the main thread.
 	/// @exception cursor_error If setting the cursor failed.
+	/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 	void set_cursor(const cursor& cursor);
-
-	/// @}
 } // namespace tr
