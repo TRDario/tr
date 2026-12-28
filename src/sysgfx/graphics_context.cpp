@@ -512,18 +512,9 @@ int tr::graphics_context::allocate_texture_unit() noexcept
 			return static_cast<int>(free_index);
 		}
 	}
-	TR_ASSERT(false, "Tried to allocate more than 80 texture units simultaneously.");
+	TR_ASSERT(false, "Tried to allocate more than 80 texture units simultaneously on a graphics context.");
 	TR_UNREACHABLE;
 }
-
-void tr::graphics_context::free_texture_unit(int texture_unit) noexcept
-{
-	TR_ASSERT(m_allocated_texture_units[texture_unit], "Tried to free already free texture unit.");
-
-	m_allocated_texture_units[texture_unit] = false;
-}
-
-//
 
 unsigned int tr::graphics_context::allocate_image_unit() noexcept
 {
@@ -533,8 +524,15 @@ unsigned int tr::graphics_context::allocate_image_unit() noexcept
 			return free_index;
 		}
 	}
-	TR_ASSERT(false, "Tried to allocate more than 80 image units simultaneously.");
+	TR_ASSERT(false, "Tried to allocate more than 80 image units simultaneously on a graphics context.");
 	TR_UNREACHABLE;
+}
+
+void tr::graphics_context::free_texture_unit(int texture_unit) noexcept
+{
+	TR_ASSERT(m_allocated_texture_units[texture_unit], "Tried to free already free texture unit.");
+
+	m_allocated_texture_units[texture_unit] = false;
 }
 
 void tr::graphics_context::free_image_unit(unsigned int image_unit) noexcept
