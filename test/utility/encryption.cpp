@@ -54,10 +54,8 @@ TEST(EncryptionTest, RejectsDecryptingInvalidPayload)
 /// @brief Tests the various decryption overloads and asserts they produce the same result.
 TEST(EncryptionTest, Decrypts)
 {
-	const std::vector<std::byte> input{
-		std::byte{'t'}, std::byte{'r'}, std::byte{0},   std::byte{83},  std::byte{90},  std::byte{86},  std::byte{86},
-		std::byte{86},  std::byte{150}, std::byte{202}, std::byte{187}, std::byte{201}, std::byte{202},
-	};
+	const std::array<char, 4> raw{'t', 'e', 's', 't'};
+	const std::vector<std::byte> input{tr::encrypt(raw)};
 
 	std::vector<std::byte> out0;
 	tr::decrypt_to(out0, input);

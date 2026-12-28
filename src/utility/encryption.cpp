@@ -42,15 +42,18 @@ void tr::encrypt_to(std::vector<std::byte>& out, std::span<const std::byte> raw)
 	const std::byte key{static_cast<std::byte>(generate_random_seed())};
 
 	out.resize(LZ4_compressBound(static_cast<int>(raw.size())) + header_size);
-	span_binary_sink header{std::views::take(out, header_size)};
+	span_binary_sink header{std::span{out}.first<header_size>()};
 	write_binary_magic(header, "tr");
 	write_binary(header, key, static_cast<u8>(static_cast<u8>(key) - 3), static_cast<u32>(raw.size()));
 
-	const std::span<char> compressed{reinterpret_span<char>(std::span{out}).subspan(header_size)};
+	const std::span<char> compressed{reinterpret_span<char>(std::span{out}).subspan<header_size>()};
 	const int used_size{LZ4_compress_default(reinterpret_cast<const char*>(raw.data()), compressed.data(), static_cast<int>(raw.size()),
 											 static_cast<int>(compressed.size()))};
-	out.resize(used_size + header_size);
-	for (std::byte& byte : std::views::drop(out, 3)) {
+	if (used_size < 0 || (used_size == 0 && !raw.empty())) {
+		throw std::bad_alloc{};
+	}
+	out.resize(static_cast<usize>(used_size) + header_size);
+	for (std::byte& byte : std::views::drop(out, header_size)) {
 		byte = static_cast<std::byte>(static_cast<u8>(byte ^ key) - 170);
 	}
 }
@@ -70,22 +73,22 @@ void tr::decrypt_to(std::vector<std::byte>& out, std::vector<std::byte> encrypte
 		throw decryption_error{"Invalid or missing encrypted data header."};
 	}
 
-	span_binary_source header{std::views::take(encrypted, header_size)};
-	const std::span<const char> compressed{reinterpret_span<const char>(std::span{encrypted}).subspan(header_size)};
+	span_binary_source header{std::span{encrypted}.first<header_size>()};
 	if (!check_binary_magic(header, "tr")) {
 		throw decryption_error{"Invalid encrypted data header."};
 	}
 
 	const std::byte key{read_binary<std::byte>(header)};
-	for (std::byte& byte : std::views::drop(encrypted, 3)) {
-		byte = static_cast<std::byte>(static_cast<u8>(byte) + 170) ^ key;
-	}
-
 	if (static_cast<std::byte>(read_binary<u8>(header) + 3) != key) {
 		throw decryption_error{"Invalid encrypted data header."};
 	}
 
+	for (std::byte& byte : std::views::drop(encrypted, header_size)) {
+		byte = static_cast<std::byte>(static_cast<u8>(byte) + 170) ^ key;
+	}
+
 	out.resize(read_binary<u32>(header));
+	const std::span<const char> compressed{reinterpret_span<const char>(std::span{encrypted}).subspan<header_size>()};
 	const int real_size{LZ4_decompress_safe(compressed.data(), reinterpret_cast<char*>(out.data()), static_cast<int>(compressed.size()),
 											static_cast<int>(out.size()))};
 	if (static_cast<usize>(real_size) != out.size()) {
