@@ -51,7 +51,7 @@ add_library(tr::tr ALIAS tr)
 
 add_library(tr_utility STATIC)
 add_library(tr::utility ALIAS tr_utility)
-tr_target_template(tr_utility)
+tr_impl_target_template(tr_utility)
 
 target_include_directories(tr_utility PUBLIC include)
 target_sources(tr_utility PRIVATE
@@ -82,7 +82,7 @@ target_link_libraries(tr INTERFACE tr::utility)
 if(TR_BUILD_SYSGFX)
 	add_library(tr_sysgfx STATIC)
 	add_library(tr::sysgfx ALIAS tr_sysgfx)
-	tr_target_template(tr_sysgfx)
+	tr_impl_target_template(tr_sysgfx)
 
 	message("-- tr: Building system and graphics module")
 	target_sources(tr_sysgfx PRIVATE
@@ -139,6 +139,7 @@ if(TR_BUILD_SYSGFX)
 	target_compile_definitions(tr_sysgfx PUBLIC TR_HAS_SYSGFX)
 	target_link_libraries(tr_sysgfx PUBLIC tr_utility SDL3::SDL3 SDL3_ttf::SDL3_ttf SDL3_image::SDL3_image)
 	target_link_libraries(tr INTERFACE tr::sysgfx)
+	target_precompile_headers(tr_sysgfx PRIVATE <tr/utility.hpp>)
 endif()
 
 ################################################################## AUDIO ##################################################################
@@ -146,7 +147,7 @@ endif()
 if(TR_BUILD_AUDIO)
 	add_library(tr_audio STATIC)
 	add_library(tr::audio ALIAS tr_audio)
-	tr_target_template(tr_audio)
+	tr_impl_target_template(tr_audio)
 
 	message("-- tr: Building audio module")
 	target_sources(tr_audio PRIVATE
@@ -163,6 +164,7 @@ if(TR_BUILD_AUDIO)
 	target_compile_definitions(tr_audio PUBLIC AL_LIBTYPE_STATIC TR_HAS_AUDIO)
 	target_link_libraries(tr_audio PUBLIC tr::utility OpenAL::OpenAL vorbis vorbisenc vorbisfile)
 	target_link_libraries(tr INTERFACE tr::audio)
+	target_precompile_headers(tr_audio PRIVATE <tr/utility.hpp>)
 endif()
 
 ################################################################## IMGUI ##################################################################
@@ -170,12 +172,12 @@ endif()
 if(TR_BUILD_IMGUI)
 	add_library(tr_imgui STATIC)
 	add_library(tr::imgui ALIAS tr_imgui)
-	tr_target_template(tr_imgui)
+	tr_impl_target_template(tr_imgui)
 
 	message("-- tr: Building Dear ImGui module")
 	target_sources(tr_imgui PRIVATE src/imgui.cpp)
 	target_compile_definitions(tr_imgui PUBLIC AL_LIBTYPE_STATIC TR_HAS_IMGUI)
-	target_link_libraries(tr_imgui PUBLIC imgui)
+	target_link_libraries(tr_imgui PUBLIC tr::sysgfx imgui)
 	target_link_libraries(tr INTERFACE tr::imgui)
 endif()
 

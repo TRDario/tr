@@ -14,8 +14,7 @@
 ##                                                                                                                                       ##
 ###########################################################################################################################################
 
-# Sets a target's properties.
-function(tr_target_template TARGET)
+function(tr_impl_target_template TARGET)
 	set_target_properties (${TARGET} PROPERTIES DEBUG_POSTFIX "d")
 	target_compile_features(${TARGET} PUBLIC cxx_std_23)
 
@@ -78,11 +77,11 @@ function(tr_target_template TARGET)
 		$<$<CONFIG:Debug>:TR_ENABLE_CHECKED_GRAPHICS>
 		$<$<CONFIG:Debug>:TR_ENABLE_ASSERTS>$<$<CONFIG:RelWithDebInfo>:TR_ENABLE_ASSERTS>
 	)
+endfunction()
 
-	if(NOT ${TARGET} STREQUAL "tr")
-		target_link_libraries(${TARGET} PUBLIC tr::tr)
-		target_precompile_headers(${TARGET} PUBLIC <tr/utility/common.hpp>)
-	else()
-		target_precompile_headers(${TARGET} PUBLIC include/tr/utility/common.hpp)
-	endif()
+# Sets a target's properties.
+function(tr_target_template TARGET)
+	tr_impl_target_template(${TARGET})
+	target_link_libraries(${TARGET} PUBLIC tr::tr)
+	target_precompile_headers(${TARGET} PUBLIC <tr/utility.hpp>)
 endfunction()
