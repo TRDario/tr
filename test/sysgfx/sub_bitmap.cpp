@@ -33,12 +33,12 @@ TEST(SubBitmapTest, AccessesElements)
 
 	EXPECT_TRUE(rs::all_of(vs::enumerate(sub_bitmap), [](std::tuple<std::size_t, tr::const_pixel_proxy> value) {
 		const auto& [index, pixel]{value};
-		return rgba8(pixel) == ((index % 8 >= 4 ^ index / 8 >= 4) ? rgba8{255, 0, 255, 255} : rgba8{0, 0, 0, 255});
+		return rgba8(pixel) == ((index % 8 >= 4) ^ (index / 8 >= 4) ? rgba8{255, 0, 255, 255} : rgba8{0, 0, 0, 255});
 	}));
 
 	for (int i = 0; i < 8; ++i) {
 		for (int j = 0; j < 8; ++j) {
-			EXPECT_TRUE(rgba8(sub_bitmap[i, j]) == ((i >= 4 ^ j >= 4) ? rgba8{255, 0, 255, 255} : rgba8{0, 0, 0, 255}));
+			EXPECT_TRUE(rgba8(sub_bitmap[i, j]) == ((i >= 4) ^ (j >= 4) ? rgba8{255, 0, 255, 255} : rgba8{0, 0, 0, 255}));
 		}
 	}
 }

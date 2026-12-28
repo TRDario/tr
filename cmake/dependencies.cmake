@@ -154,7 +154,7 @@ if(TR_BUILD_AUDIO)
 
 		FetchContent_Declare(
 			openal-soft
-			URL https://github.com/kcat/openal-soft/archive/refs/tags/1.25.2.zip
+			URL https://github.com/kcat/openal-soft/archive/refs/tags/1.24.3.zip
 			DOWNLOAD_EXTRACT_TIMESTAMP true
 		)
 
