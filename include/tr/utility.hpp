@@ -62,6 +62,7 @@
 #include <tr/utility/temporary_file.hpp>            // IWYU pragma: export
 #include <tr/utility/timer.hpp>                     // IWYU pragma: export
 #include <tr/utility/type_name.hpp>                 // IWYU pragma: export
+#include <tr/utility/unicode.hpp>                   // IWYU pragma: export
 #include <tr/utility/unique_handle.hpp>             // IWYU pragma: export
 #include <tr/utility/utf8.hpp>                      // IWYU pragma: export
 #include <tr/utility/variant.hpp>                   // IWYU pragma: export

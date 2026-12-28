@@ -55,6 +55,7 @@ add_executable(
 	temporary_file.cpp
 	timer.cpp
 	type_name.cpp
+	unicode.cpp
 	unique_handle.cpp
 	utf8.cpp
 	variant.cpp

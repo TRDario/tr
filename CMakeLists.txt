@@ -40,6 +40,7 @@ endif()
 include(cmake/dependencies.cmake)
 include(cmake/defines.cmake)
 include(cmake/generate_embeddable.cmake)
+include(cmake/generate_unicode_tables.cmake)
 include(cmake/target_template.cmake)
 
 #################################################################### TR ###################################################################
@@ -54,6 +55,7 @@ add_library(tr::utility ALIAS tr_utility)
 tr_impl_target_template(tr_utility)
 
 target_include_directories(tr_utility PUBLIC include)
+tr_impl_generate_unicode_case_folding_table(tr_utility PUBLIC data/unicode/CaseFolding.txt case_folding_table.hpp case_folding_table)
 target_sources(tr_utility PRIVATE
 	src/utility/atlas_packer.cpp
 	src/utility/benchmark.cpp

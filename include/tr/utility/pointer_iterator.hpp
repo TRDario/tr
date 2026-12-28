@@ -213,7 +213,7 @@ namespace tr
 
 		/// @brief Unwraps the iterator.
 		/// @return Base pointer.
-		[[nodiscard]] Pointer base() const noexcept
+		[[nodiscard]] constexpr Pointer base() const noexcept
 		{
 			return m_base;
 		}
