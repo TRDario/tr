@@ -3,8 +3,10 @@
 
 #include <SDL3/SDL.h>
 #include <tr/sysgfx/bitmap.hpp>
+#include <tr/sysgfx/display.hpp>
 #include <tr/sysgfx/window.hpp>
 #include <tr/sysgfx/window_view.hpp>
+#include <tr/utility/defer.hpp>
 #ifdef _WIN32
 #include <tr/sysgfx/mouse.hpp>
 #endif
@@ -35,23 +37,12 @@ std::string_view tr::window_open_error::details() const noexcept
 
 tr::window::window(zstring_view title, window_parameters parameters)
 {
-	SDL_WindowFlags window_flags{SDL_WINDOW_HIDDEN | SDL_WINDOW_OPENGL | SDL_WINDOW_HIGH_PIXEL_DENSITY};
-	if (parameters.fullscreen) {
-		window_flags |= SDL_WINDOW_FULLSCREEN;
-	}
-	if (parameters.size == tr::maximized) {
-		window_flags |= SDL_WINDOW_MAXIMIZED;
-		parameters.size = parameters.min_size != not_resizable ? parameters.min_size : glm::ivec2{640, 480};
-	}
-	if (parameters.min_size != not_resizable) {
-		window_flags |= SDL_WINDOW_RESIZABLE;
-	}
-
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 4);
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 5);
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_FLAGS,
 						SDL_GL_CONTEXT_FORWARD_COMPATIBLE_FLAG | (parameters.debug_graphics_context * SDL_GL_CONTEXT_DEBUG_FLAG));
+	SDL_GL_SetAttribute(SDL_GL_CONTEXT_NO_ERROR, !parameters.debug_graphics_context);
 	SDL_GL_SetAttribute(SDL_GL_ACCELERATED_VISUAL, true);
 	SDL_GL_SetAttribute(SDL_GL_RED_SIZE, 8);
 	SDL_GL_SetAttribute(SDL_GL_GREEN_SIZE, 8);
@@ -63,191 +54,214 @@ tr::window::window(zstring_view title, window_parameters parameters)
 	SDL_GL_SetAttribute(SDL_GL_MULTISAMPLESAMPLES, parameters.multisamples);
 	SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, true);
 
-	m_ptr.reset(SDL_CreateWindow(title.c_str(), parameters.size.x, parameters.size.y, window_flags));
-	if (!m_ptr) {
+	SDL_PropertiesID window_properties{SDL_CreateProperties()};
+	TR_DEFER(SDL_DestroyProperties(window_properties));
+	if (!SDL_SetStringProperty(window_properties, SDL_PROP_WINDOW_CREATE_TITLE_STRING, title.c_str()) ||
+		!SDL_SetNumberProperty(window_properties, SDL_PROP_WINDOW_CREATE_X_NUMBER, parameters.position.x) ||
+		!SDL_SetNumberProperty(window_properties, SDL_PROP_WINDOW_CREATE_Y_NUMBER, parameters.position.y) ||
+		!SDL_SetBooleanProperty(window_properties, SDL_PROP_WINDOW_CREATE_HIDDEN_BOOLEAN, true) ||
+		!SDL_SetBooleanProperty(window_properties, SDL_PROP_WINDOW_CREATE_OPENGL_BOOLEAN, true) ||
+		!SDL_SetBooleanProperty(window_properties, SDL_PROP_WINDOW_CREATE_HIGH_PIXEL_DENSITY_BOOLEAN, true) ||
+		!SDL_SetBooleanProperty(window_properties, SDL_PROP_WINDOW_CREATE_RESIZABLE_BOOLEAN, parameters.min_size != not_resizable) ||
+		!SDL_SetBooleanProperty(window_properties, SDL_PROP_WINDOW_CREATE_BORDERLESS_BOOLEAN,
+								parameters.display_mode == display_mode::fullscreen)) {
+		throw window_open_error{};
+	}
+
+	if (parameters.size == tr::maximized) {
+		const glm::ivec2 size{parameters.min_size != not_resizable ? parameters.min_size : glm::ivec2{640, 480}};
+		if (!SDL_SetBooleanProperty(window_properties, SDL_PROP_WINDOW_CREATE_MAXIMIZED_BOOLEAN, true) ||
+			!SDL_SetNumberProperty(window_properties, SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, size.x) ||
+			!SDL_SetNumberProperty(window_properties, SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER, size.y)) {
+			throw window_open_error{};
+		}
+	}
+	else {
+		if (!SDL_SetNumberProperty(window_properties, SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, parameters.size.x) ||
+			!SDL_SetNumberProperty(window_properties, SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER, parameters.size.y)) {
+			throw window_open_error{};
+		}
+	}
+	m_window.reset(SDL_CreateWindowWithProperties(window_properties));
+	if (!m_window) {
 		throw window_open_error{};
 	}
 	if (parameters.min_size != not_resizable) {
-		SDL_SetWindowMinimumSize(m_ptr.get(), parameters.min_size.x, parameters.min_size.y);
+		SDL_SetWindowMinimumSize(m_window.get(), parameters.min_size.x, parameters.min_size.y);
 	}
 }
 
-void tr::window::deleter::operator()(SDL_Window* window) noexcept
+void tr::window::sdl_window_deleter::operator()(SDL_Window* window) noexcept
 {
 	SDL_DestroyWindow(window);
 }
 
 //
 
-bool tr::window::valid() const noexcept
-{
-	return static_cast<bool>(m_ptr);
-}
-
-//
-
-tr::window::operator tr::window_view() noexcept
-{
-	return view();
-}
-
-tr::window_view tr::window::view() noexcept
-{
-	return window_view{m_ptr.get()};
-}
-
-tr::window_view tr::window::view() const noexcept
-{
-	return window_view{m_ptr.get()};
-}
-
-//
-
-tr::zstring_view tr::window::title() const noexcept
-{
-	return view().title();
-}
-
 void tr::window::set_title(zstring_view title)
 {
-	view().set_title(title);
-}
+	TR_ASSERT(!empty(), "Tried to set the title of an empty window.");
 
-//
+	window_view{m_window.get()}.set_title(title);
+}
 
 void tr::window::set_icon(const bitmap& bitmap)
 {
-	view().set_icon(bitmap);
-}
+	TR_ASSERT(!empty(), "Tried to set the icon of an empty window.");
 
-void tr::window::set_icon(const bitmap_view& bitmap)
-{
-	view().set_icon(bitmap);
-}
-
-//
-
-glm::ivec2 tr::window::size() const
-{
-	return view().size();
-}
-
-float tr::window::pixel_density() const
-{
-	return view().pixel_density();
+	window_view{m_window.get()}.set_icon(bitmap);
 }
 
 void tr::window::set_size(glm::ivec2 size)
 {
-	view().set_size(size);
+	TR_ASSERT(!empty(), "Tried to set the size of an empty window.");
+
+	window_view{m_window.get()}.set_size(size);
 }
 
-//
-
-bool tr::window::fullscreen() const noexcept
+void tr::window::set_position(glm::ivec2 position)
 {
-	return view().fullscreen();
+	TR_ASSERT(!empty(), "Tried to set the position of an empty window.");
+
+	window_view{m_window.get()}.set_position(position);
 }
 
-void tr::window::set_fullscreen(bool fullscreen)
+void tr::window::set_display_mode(tr::display_mode display_mode)
 {
-	view().set_fullscreen(fullscreen);
-}
+	TR_ASSERT(!empty(), "Tried to set the display mode of an empty window.");
 
-//
+	window_view{m_window.get()}.set_display_mode(display_mode);
+}
 
 void tr::window::show()
 {
-	view().show();
+	TR_ASSERT(!empty(), "Tried to show an empty window.");
+
+	window_view{m_window.get()}.show();
 }
 
 void tr::window::hide()
 {
-	view().hide();
-}
+	TR_ASSERT(!empty(), "Tried to hide an empty window.");
 
-//
-
-bool tr::window::maximized() const noexcept
-{
-	return view().maximized();
-}
-
-bool tr::window::minimized() const noexcept
-{
-	return view().minimized();
-}
-
-bool tr::window::has_focus() const noexcept
-{
-	return view().has_focus();
+	window_view{m_window.get()}.hide();
 }
 
 void tr::window::raise()
 {
-	view().raise();
-}
+	TR_ASSERT(!empty(), "Tried to raise an empty window.");
 
-//
+	window_view{m_window.get()}.raise();
+}
 
 void tr::window::enable_text_input() noexcept
 {
-	view().enable_text_input();
+	TR_ASSERT(!empty(), "Tried to enable text input on an empty window.");
+
+	window_view{m_window.get()}.enable_text_input();
 }
 
 void tr::window::disable_text_input() noexcept
 {
-	view().disable_text_input();
-}
+	TR_ASSERT(!empty(), "Tried to disable text input on an empty window.");
 
-//
+	window_view{m_window.get()}.disable_text_input();
+}
 
 void tr::window::set_vsync(vsync vsync)
 {
-	view().set_vsync(vsync);
-}
+	TR_ASSERT(!empty(), "Tried to set the vertical synchronisation configuration of an empty window.");
 
-//
+	window_view{m_window.get()}.set_vsync(vsync);
+}
 
 void tr::window::set_mouse_mode(mouse_mode mode)
 {
-	TR_ASSERT(valid(), "Tried to set mouse mode of window in an invalid state.");
+	TR_ASSERT(!empty(), "Tried to set the mouse mode of an empty window.");
 
-	if (!SDL_SetWindowRelativeMouseMode(m_ptr.get(), std::to_underlying(mode))) {
-		throw window_error("Failed to set mouse mode on window '{}'.", title());
-	}
+	window_view{m_window.get()}.set_mouse_mode(mode);
+}
 
-	// Workaround for an SDL bug where the cursor does not properly disappear sometimes in relative mode on Windows.
-#ifdef _WIN32
-	switch (mode) {
-	case mouse_mode::absolute:
-		m_cursor_reset_timer.reset();
-		break;
-	case mouse_mode::relative:
-		if (!m_cursor_reset_timer) {
-			m_cursor_reset_timer.emplace(std::chrono::seconds{1}, [this] {
-				float x, y;
-				SDL_GetMouseState(&x, &y);
-				SDL_SetWindowRelativeMouseMode(m_ptr.get(), false);
-				const bool cursor_visible{SDL_CursorVisible()};
-				if (cursor_visible) {
-					SDL_HideCursor();
-				}
-				SDL_WarpMouseInWindow(m_ptr.get(), x, y);
-				if (cursor_visible) {
-					SDL_ShowCursor();
-				}
-				SDL_SetWindowRelativeMouseMode(m_ptr.get(), true);
-			});
-		}
-		break;
-	}
-#endif
+void tr::window::flip_backbuffer() noexcept
+{
+	TR_ASSERT(!empty(), "Tried to flip the backbuffer of an empty window.");
+
+	window_view{m_window.get()}.flip_backbuffer();
 }
 
 //
 
-void tr::window::flip_backbuffer() noexcept
+bool tr::window::empty() const noexcept
 {
-	view().flip_backbuffer();
+	return !m_window;
+}
+
+tr::zstring_view tr::window::title() const noexcept
+{
+	TR_ASSERT(!empty(), "Tried to get the title of an empty window.");
+
+	return window_view{m_window.get()}.title();
+}
+
+glm::ivec2 tr::window::size() const
+{
+	TR_ASSERT(!empty(), "Tried to get the size of an empty window.");
+
+	return window_view{m_window.get()}.size();
+}
+
+glm::ivec2 tr::window::backbuffer_size() const
+{
+	TR_ASSERT(!empty(), "Tried to get the backbuffer size of an empty window.");
+
+	return window_view{m_window.get()}.backbuffer_size();
+}
+
+float tr::window::pixel_density() const
+{
+	TR_ASSERT(!empty(), "Tried to get the pixel density of an empty window.");
+
+	return window_view{m_window.get()}.pixel_density();
+}
+
+tr::display_view tr::window::display() const
+{
+	TR_ASSERT(!empty(), "Tried to get the display of an empty window.");
+
+	return window_view{m_window.get()}.display();
+}
+
+tr::display_mode tr::window::display_mode() const noexcept
+{
+	TR_ASSERT(!empty(), "Tried to get the display mode of an empty window.");
+
+	return window_view{m_window.get()}.display_mode();
+}
+
+bool tr::window::maximized() const noexcept
+{
+	TR_ASSERT(!empty(), "Tried to check if an empty window is maximized.");
+
+	return window_view{m_window.get()}.maximized();
+}
+
+bool tr::window::minimized() const noexcept
+{
+	TR_ASSERT(!empty(), "Tried to check if an empty window is minimized.");
+
+	return window_view{m_window.get()}.minimized();
+}
+
+bool tr::window::has_focus() const noexcept
+{
+	TR_ASSERT(!empty(), "Tried to check if an empty window has focus.");
+
+	return window_view{m_window.get()}.has_focus();
+}
+
+tr::window::operator tr::window_view() noexcept
+{
+	TR_ASSERT(!empty(), "Tried to get a view to an empty window.");
+
+	return window_view{m_window.get()};
 }
