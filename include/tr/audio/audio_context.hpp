@@ -142,7 +142,7 @@ namespace tr
 		/// @name Implementation details
 		/// @{
 
-		/// Gets a reference to the the OpenAL API.
+		/// Gets a reference to the OpenAL API.
 		/// @return Refernce to the OpenAL API functions.
 		const internal::openal& al() const noexcept;
 

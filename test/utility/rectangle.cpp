@@ -87,7 +87,7 @@ TEST(RectangleTest, ContainsPointsOnEdge)
 	EXPECT_TRUE(rectangle.contains(glm::vec2{100, 300}));
 }
 
-/// @brief Tests that the the single point of a zero-size rectangle is reported contained.
+/// @brief Tests that the single point of a zero-size rectangle is reported contained.
 TEST(RectangleTest, ZeroSizeContainsSinglePoint)
 {
 	const tr::rectangle<float> rectangle{100, 150, 0, 0};

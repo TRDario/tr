@@ -430,7 +430,7 @@ TEST(InplaceVectorTest, CorrectlyHandlesElementLifetimes)
 	EXPECT_EQ(tracked_int::constructed + tracked_int::copy_constructed + tracked_int::move_constructed, tracked_int::destroyed);
 }
 
-/// @brief Tests roundtripped an inplace vector through binary IO.
+/// @brief Tests roundtripping an inplace vector through binary IO.
 TEST(InplaceVectorTest, BinaryIoRoundtrips)
 {
 	tr::vector_binary_sink sink;
