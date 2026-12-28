@@ -6,12 +6,9 @@
 #include "internal/opengl_definitions.hpp"
 #include <SDL3/SDL.h>
 #include <tr/sysgfx/blending.hpp>
-#include <tr/sysgfx/dynamic_index_buffer.hpp>
-#include <tr/sysgfx/exception.hpp>
 #include <tr/sysgfx/graphics_context.hpp>
 #include <tr/sysgfx/shader.hpp>
 #include <tr/sysgfx/shader_pipeline.hpp>
-#include <tr/sysgfx/static_index_buffer.hpp>
 #include <tr/sysgfx/texture.hpp>
 #include <tr/sysgfx/window_view.hpp>
 
@@ -328,7 +325,7 @@ void tr::graphics_context::set_vertex_buffer(const untyped_static_vertex_buffer&
 	}
 }
 
-void tr::graphics_context::set_vertex_buffer(const untyped_dynamic_vertex_buffer& buffer, int slot, ssize offset, int stride) noexcept
+void tr::graphics_context::set_vertex_buffer(usize slot, vertex_buffer_view buffer) noexcept
 {
 	TR_ASSERT(buffer.valid(), "Tried to set a vertex buffer in an invalid state to a graphics context.");
 	TR_ASSERT(&buffer.context() == this, "Tried to set vertex buffer {} to a context it is not associated with.", buffer);
@@ -339,38 +336,26 @@ void tr::graphics_context::set_vertex_buffer(const untyped_dynamic_vertex_buffer
 
 	bound_vertex_buffer_info& bound_vertex_buffer{m_bound_vertex_buffers[slot]};
 	if (internal::graphics_object_id id{buffer.id()};
-		bound_vertex_buffer.id != id || bound_vertex_buffer.offset != offset || bound_vertex_buffer.stride != stride) {
+		bound_vertex_buffer.id != id || bound_vertex_buffer.offset != buffer.offset() || bound_vertex_buffer.stride != buffer.stride()) {
 		TR_LOG_TRACE("gfx", "Binding vertex buffer {} to context.", buffer);
-		gl().bind_vertex_buffer(slot, buffer.unwrap(), offset, stride);
+		gl().bind_vertex_buffer(slot, buffer.gl_buffer(), buffer.offset(), buffer.stride());
 		bound_vertex_buffer.id = id;
-		bound_vertex_buffer.offset = offset;
-		bound_vertex_buffer.stride = stride;
+		bound_vertex_buffer.offset = buffer.offset();
+		bound_vertex_buffer.stride = buffer.stride();
 #ifdef TR_ENABLE_CHECKED_GRAPHICS
-		bound_vertex_buffer.vertex_attributes = {};
+		bound_vertex_buffer.vertex_attributes = buffer.vertex_attributes();
 #endif
 	}
 }
 
-void tr::graphics_context::set_index_buffer(const static_index_buffer& buffer) noexcept
+void tr::graphics_context::set_index_buffer(graphics_buffer_view buffer) noexcept
 {
 	TR_ASSERT(buffer.valid(), "Tried to set invalid index buffer to a graphics context.");
 	TR_ASSERT(&buffer.context() == this, "Tried to set index buffer {} to a context it is not associated with.", buffer);
 
 	if (internal::graphics_object_id id{buffer.id()}; m_bound_index_buffer != id) {
 		TR_LOG_TRACE("gfx", "Binding index buffer {} to context.", buffer);
-		gl().bind_buffer(GL_ELEMENT_ARRAY_BUFFER, buffer.unwrap());
-		m_bound_index_buffer = id;
-	}
-}
-
-void tr::graphics_context::set_index_buffer(const dynamic_index_buffer& buffer) noexcept
-{
-	TR_ASSERT(buffer.valid(), "Tried to set invalid index buffer to a graphics context.");
-	TR_ASSERT(&buffer.context() == this, "Tried to set index buffer {} to a context it is not associated with.", buffer);
-
-	if (internal::graphics_object_id id{buffer.id()}; m_bound_index_buffer != id) {
-		TR_LOG_TRACE("gfx", "Binding index buffer {} to context.", buffer);
-		gl().bind_buffer(GL_ELEMENT_ARRAY_BUFFER, buffer.unwrap());
+		gl().bind_buffer(GL_ELEMENT_ARRAY_BUFFER, buffer.gl_buffer());
 		m_bound_index_buffer = id;
 	}
 }

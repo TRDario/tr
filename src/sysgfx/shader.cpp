@@ -3,12 +3,12 @@
 
 #include "internal/checked_graphics_assert.hpp"
 #include "internal/opengl_definitions.hpp"
+#include <tr/sysgfx/graphics_buffer_view.hpp>
 #include <tr/sysgfx/graphics_context.hpp>
 #include <tr/sysgfx/mutable_texture_view.hpp>
 #include <tr/sysgfx/shader.hpp>
-#include <tr/sysgfx/shader_buffer.hpp>
+#include <tr/sysgfx/sized_graphics_buffer_view.hpp>
 #include <tr/sysgfx/texture_view.hpp>
-#include <tr/sysgfx/uniform_buffer.hpp>
 #include <tr/utility/hash_map.hpp>
 #include <tr/utility/iostream.hpp>
 
@@ -531,37 +531,20 @@ void tr::shader::set_image_uniform(int index, mutable_texture_view texture, acce
 	unit_it->second.set(texture, access);
 }
 
-//
-
-void tr::shader::set_storage_buffer(unsigned int index, unsigned int buffer_id, std::intptr_t buffer_size) noexcept
+void tr::shader::set_storage_buffer(unsigned int index, sized_graphics_buffer_view buffer) noexcept
 {
-	TR_ASSERT(valid(), "Tried to set a storage buffer on a shader in an invalid state.");
+	TR_ASSERT(!empty(), "Tried to set a storage buffer on an empty shader.");
+	TR_ASSERT(&context() == &buffer.context(), "Tried to set a storage buffer to shader on a different context.");
 
-	context().gl().bind_buffer_range(GL_SHADER_STORAGE_BUFFER, index, buffer_id, 0, buffer_size);
+	context().gl().bind_buffer_range(GL_SHADER_STORAGE_BUFFER, index, buffer.gl_buffer(), 0, buffer.size());
 }
 
-void tr::shader::set_storage_buffer(unsigned int index, untyped_shader_buffer& buffer) noexcept
+void tr::shader::set_uniform_buffer(unsigned int index, graphics_buffer_view buffer) noexcept
 {
-	set_storage_buffer(index, buffer.unwrap(), buffer.header_size() + buffer.array_size());
-}
+	TR_ASSERT(!empty(), "Tried to set a uniform buffer on an empty shader.");
+	TR_ASSERT(&context() == &buffer.context(), "Tried to set a uniform buffer to shader on a different context.");
 
-void tr::shader::set_uniform_buffer(unsigned int index, unsigned int buffer_id) noexcept
-{
-	TR_ASSERT(valid(), "Tried to set a uniform buffer on a shader in an invalid state.");
-
-	context().gl().bind_buffer_base(GL_UNIFORM_BUFFER, index, buffer_id);
-}
-
-void tr::shader::set_uniform_buffer(unsigned int index, const untyped_uniform_buffer& buffer) noexcept
-{
-	set_uniform_buffer(index, buffer.unwrap());
-}
-
-//
-
-bool tr::shader::valid() const noexcept
-{
-	return static_cast<bool>(m_handle);
+	context().gl().bind_buffer_base(GL_UNIFORM_BUFFER, index, buffer.gl_buffer());
 }
 
 //

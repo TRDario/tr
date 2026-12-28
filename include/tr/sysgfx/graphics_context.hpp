@@ -3,12 +3,10 @@
 
 #pragma once
 #include <tr/sysgfx/blending.hpp>
-#include <tr/sysgfx/dynamic_vertex_buffer.hpp>
 #include <tr/sysgfx/internal/graphics_object_id.hpp>
 #include <tr/sysgfx/internal/opengl.hpp>
 #include <tr/sysgfx/logger.hpp>
 #include <tr/sysgfx/render_target.hpp>
-#include <tr/sysgfx/static_vertex_buffer.hpp>
 #include <tr/sysgfx/vertex_format.hpp>
 #include <tr/utility/zstring_view.hpp>
 
@@ -17,9 +15,7 @@ struct SDL_Window;
 namespace tr
 {
 	class compute_shader;
-	class dynamic_index_buffer;
 	class shader_pipeline;
-	class static_index_buffer;
 	class window_view;
 } // namespace tr
 
@@ -232,97 +228,19 @@ namespace tr
 		void set_vertex_format(const vertex_format& format) noexcept;
 
 		/// @}
-		/// @name Vertex buffers
+		/// @name Buffers
 		/// @{
 
-		/// Sets an active vertex buffer.
-		/// @param buffer Buffer to set as active.
+		/// @brief Sets a vertex buffer on the context.
 		/// @param slot Slot to set the buffer in.
-		/// @param offset Starting offset within the buffer to set.
-		/// @param stride Stride between the elements of the vertex buffer.
-		void set_vertex_buffer(const untyped_static_vertex_buffer& buffer, int slot, ssize offset, int stride) noexcept;
+		/// @param buffer View to the buffer to set as active.
+		/// @pre `buffer` must be associated with this context and must be compatible with the set vertex format.
+		void set_vertex_buffer(usize slot, vertex_buffer_view buffer) noexcept;
 
-		/// Sets an active vertex buffer.
-		/// @param buffer Buffer to set as active.
-		/// @param slot Slot to set the buffer in.
-		/// @param offset Starting offset within the buffer to set.
-		/// @param stride Stride between the elements of the vertex buffer.
-		void set_vertex_buffer(const untyped_dynamic_vertex_buffer& buffer, int slot, ssize offset, int stride) noexcept;
-
-		/// Sets an active vertex buffer.
-		/// @tparam Element Type of the vertex buffer elements.
-		/// @param buffer Buffer to set as active.
-		/// @param slot Slot to set the buffer in.
-		/// @param offset Starting offset within the buffer to set.
-		template <typename Element>
-		void set_vertex_buffer(const static_vertex_buffer<Element>& buffer, int slot, int offset) noexcept
-		{
-			TR_ASSERT(buffer.valid(), "Tried to set a vertex buffer in an invalid state to a graphics context.");
-			TR_ASSERT(&buffer.context() == this, "Tried to set vertex buffer {} to a context it is not associated with.", buffer);
-
-#ifdef TR_ENABLE_CHECKED_GRAPHICS
-			check_typed_vertex_buffer(buffer.label(), slot, as_vertex_attribute_list<Element>);
-#endif
-			if (m_bound_vertex_buffers.size() <= static_cast<usize>(slot)) {
-				m_bound_vertex_buffers.resize(slot + 1);
-			}
-
-			bound_vertex_buffer_info& bound_vertex_buffer{m_bound_vertex_buffers[slot]};
-			if (internal::graphics_object_id id{buffer.id()};
-				bound_vertex_buffer.id != id || bound_vertex_buffer.offset != offset || bound_vertex_buffer.stride != sizeof(Element)) {
-				TR_LOG_TRACE("gfx", "Setting vertex buffer {} to context.", buffer);
-				gl().bind_vertex_buffer(slot, buffer.unwrap(), offset * sizeof(Element), sizeof(Element));
-				bound_vertex_buffer.id = id;
-				bound_vertex_buffer.offset = offset * sizeof(Element);
-				bound_vertex_buffer.stride = sizeof(Element);
-#ifdef TR_ENABLE_CHECKED_GRAPHICS
-				bound_vertex_buffer.vertex_attributes = {};
-#endif
-			}
-		}
-
-		/// Sets an active vertex buffer.
-		/// @tparam Element Type of the vertex buffer elements.
-		/// @param buffer Buffer to set as active.
-		/// @param slot Slot to set the buffer in.
-		/// @param offset Starting offset within the buffer to set.
-		template <typename Element>
-		void set_vertex_buffer(const dynamic_vertex_buffer<Element>& buffer, int slot, int offset) noexcept
-		{
-			TR_ASSERT(buffer.valid(), "Tried to set a vertex buffer in an invalid state to a graphics context.");
-			TR_ASSERT(&buffer.context() == this, "Tried to set vertex buffer {} to a context it is not associated with.", buffer);
-
-#ifdef TR_ENABLE_CHECKED_GRAPHICS
-			check_typed_vertex_buffer(buffer.label(), slot, as_vertex_attribute_list<Element>);
-#endif
-			if (m_bound_vertex_buffers.size() <= static_cast<usize>(slot)) {
-				m_bound_vertex_buffers.resize(slot + 1);
-			}
-
-			bound_vertex_buffer_info& bound_vertex_buffer{m_bound_vertex_buffers[slot]};
-			if (internal::graphics_object_id id{buffer.id()};
-				bound_vertex_buffer.id != id || bound_vertex_buffer.offset != offset || bound_vertex_buffer.stride != sizeof(Element)) {
-				TR_LOG_TRACE("gfx", "Setting vertex buffer {} to context.", buffer);
-				gl().bind_vertex_buffer(slot, buffer.unwrap(), offset * sizeof(Element), sizeof(Element));
-				bound_vertex_buffer.id = id;
-				bound_vertex_buffer.offset = offset * sizeof(Element);
-				bound_vertex_buffer.stride = sizeof(Element);
-#ifdef TR_ENABLE_CHECKED_GRAPHICS
-				bound_vertex_buffer.vertex_attributes = {};
-#endif
-			}
-		}
-
-		/// @name Index buffer
-		/// @{
-
-		/// Sets the active index buffer.
-		/// @param buffer Buffer to set as active.
-		void set_index_buffer(const static_index_buffer& buffer) noexcept;
-
-		/// Sets the active index buffer.
-		/// @param buffer Buffer to set as active.
-		void set_index_buffer(const dynamic_index_buffer& buffer) noexcept;
+		/// @brief Sets the index buffer on the context.
+		/// @param buffer View to the buffer to set as active.
+		/// @pre `buffer` must be associated with this context.
+		void set_index_buffer(graphics_buffer_view buffer) noexcept;
 
 		/// @}
 		/// @name Clearing

@@ -5,10 +5,7 @@
 #include <tr/sysgfx/internal/graphics_object_id.hpp>
 #include <tr/sysgfx/internal/image_unit.hpp>
 #include <tr/sysgfx/internal/texture_unit.hpp>
-#include <tr/sysgfx/shader_array.hpp>
-#include <tr/sysgfx/shader_buffer.hpp>
-#include <tr/sysgfx/uniform_buffer.hpp>
-#include <tr/utility/ref.hpp>
+#include <tr/utility/opt_ref.hpp>
 #include <tr/utility/zstring_view.hpp>
 
 #ifdef TR_ENABLE_CHECKED_GRAPHICS
@@ -17,12 +14,10 @@
 
 namespace tr
 {
+	class graphics_buffer_view;
 	class graphics_context;
+	class sized_graphics_buffer_view;
 	class texture_view;
-	namespace internal
-	{
-		struct opengl;
-	}
 } // namespace tr
 
 //
@@ -416,46 +411,27 @@ namespace tr
 		/// @name Storage buffers
 		/// @{
 
-		/// Sets a shader storage buffer.
+		/// @brief Sets a shader storage buffer.
 		/// @param index Storage buffer location index.
 		/// @param buffer Buffer to set.
-		void set_storage_buffer(unsigned int index, untyped_shader_buffer& buffer) noexcept;
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// There must be a buffer at index `index`.
+		///
+		/// `buffer` must be on the same graphics context as the shader program.
+		void set_storage_buffer(unsigned int index, sized_graphics_buffer_view buffer) noexcept;
 
-		/// Sets a shader storage buffer.
-		/// @tparam Header Type of the header object stored at the front of the buffer.
-		/// @tparam ArrayElement Type of the buffer dynamic array elements.
+		/// @brief Sets a uniform storage buffer.
 		/// @param index Storage buffer location index.
-		/// @param buffer Buffer to set.
-		template <typename Header, typename ArrayElement>
-		void set_storage_buffer(unsigned int index, shader_buffer<Header, ArrayElement>& buffer) noexcept
-		{
-			set_storage_buffer(index, buffer.unwrap(), sizeof(Header) + sizeof(ArrayElement) * buffer.array_size());
-		}
-
-		/// Sets a shader storage buffer.
-		/// @tparam Element Type of the array elements.
-		/// @param index Storage buffer location index.
-		/// @param buffer Buffer to set.
-		template <typename Element>
-		void set_storage_buffer(unsigned int index, shader_array<Element>& buffer) noexcept
-		{
-			set_storage_buffer(index, buffer.unwrap(), sizeof(Element) * buffer.size());
-		}
-
-		/// Sets a uniform storage buffer.
-		/// @param index Storage buffer location index.
-		/// @param buffer Buffer to set.
-		void set_uniform_buffer(unsigned int index, const untyped_uniform_buffer& buffer) noexcept;
-
-		/// Sets a uniform storage buffer.
-		/// @tparam Object Objet contained in the buffer.
-		/// @param index Storage buffer location index.
-		/// @param buffer Buffer to set.
-		template <typename Object>
-		void set_uniform_buffer(unsigned int index, const uniform_buffer<Object>& buffer) noexcept
-		{
-			set_uniform_buffer(index, buffer.unwrap());
-		}
+		/// @param buffer View to the buffer to set.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// There must be a buffer at index `index`.
+		///
+		/// `buffer` must be on the same graphics context as the shader program.
+		void set_uniform_buffer(unsigned int index, graphics_buffer_view buffer) noexcept;
 
 		/// @}
 		/// @name State

@@ -2,134 +2,239 @@
 /// @brief Provides `tr::graphics_buffer`.
 
 #pragma once
-#include <tr/sysgfx/internal/graphics_object_id.hpp>
-#include <tr/utility/ref.hpp>
-#include <tr/utility/unique_handle.hpp>
-
-namespace tr
-{
-	class graphics_context;
-}
+#include <tr/sysgfx/basic_graphics_buffer.hpp>
+#include <tr/sysgfx/sized_graphics_buffer_view.hpp>
+#include <tr/sysgfx/vertex_attribute.hpp>
+#include <tr/sysgfx/vertex_buffer_view.hpp>
 
 //
 
 namespace tr
 {
-	/// Base class for buffers living on a graphics context.
+	/// @ingroup buffer
+	/// @brief Object managing a typed buffer on the graphics device.
 	/// @details
-	/// @note `tr::graphics_buffer` isn't intended to be directly instanced, it is merely documented because some buffers inherit methods
-	/// from it.
+	/// Graphics buffers represent a memory allocation on the graphics device. Such allocations are primarily intended for use in graphical
+	/// operations and do not model a standard container by default. When that is required, graphics buffers may be mapped to allow CPU-side
+	/// access to their content. Empty buffers cannot be mapped, and only one map may be associated with a buffer at any time.
 	///
-	/// Every instance of `tr::graphics_buffer` is associated with a graphics context and cannot outlive its parent context.
+	/// `tr::graphics_buffer` is the typed version of `tr::basic_graphics_buffer`.
 	///
-	/// Moved-from instances of `tr::graphics_buffer` are left in a special 'invalid' state. Invalid `tr::graphics_buffer` instances may
-	/// not be interacted with besides moving a new value into them and checking for validity using `valid()`.
+	/// Graphics buffers may be empty, i.e. in a state where they are not associated with a graphics device memory allocation. They remain
+	/// mostly usable in this state, other than mapping.
+	///
+	/// `tr::graphics_buffer` objects are associated with a graphics context and are not allowed to outlive their parent context.
+	/// @tparam Element Type of the elements of the buffer.
+	template <typename Element>
+		requires std::is_standard_layout_v<Element>
 	class graphics_buffer
 	{
 	  public:
-		/// @name Constructors, destructors, and assignment operators
+		/// @name Container traits
 		/// @{
 
-		/// Constructs an empty graphics buffer.
-		/// @param context Graphics context to create the buffer on.
+		/// @brief Element type used by the buffer.
+		using element_type = Element;
+
+		/// @}
+		/// @name Element access
+		/// @{
+
+		/// @brief Returns a view to the buffer.
+		/// @return View to the buffer.
+		[[nodiscard]] operator graphics_buffer_view() const noexcept
+		{
+			return graphics_buffer_view{m_buffer};
+		}
+
+		/// @brief Returns a sized view to the buffer.
+		/// @return Sized view to the buffer.
+		[[nodiscard]] operator sized_graphics_buffer_view() const noexcept
+		{
+			return sized_graphics_buffer_view{m_buffer};
+		}
+
+		/// @brief Returns a vertex buffer view to the buffer.
+		/// @return Vertex buffer view to the buffer.
+		[[nodiscard]] operator vertex_buffer_view() const noexcept
+		{
+			return m_buffer.vertex_buffer_view(0, sizeof(element_type), tr::as_vertex_attribute_list<element_type>);
+		}
+
+		/// @brief Returns a vertex buffer view to the buffer.
+		/// @param offset Starting offset within the buffer.
+		/// @pre `offset` must be within the bounds of the buffer.
+		/// @return Vertex buffer view to the buffer.
+		[[nodiscard]] vertex_buffer_view vertex_buffer_view(usize offset) const noexcept
+		{
+			return m_buffer.vertex_buffer_view(offset * sizeof(element_type), sizeof(element_type),
+											   tr::as_vertex_attribute_list<element_type>);
+		}
+
+		/// @}
+		/// @name Modifiers
+		/// @{
+
+		/// @brief Allocates a new storage for the buffer.
+		/// @param size Size of the buffer.
+		/// @param attributes Attributes of the buffer storage.
+		/// @pre The buffer must not be mapped.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		void allocate(usize size, graphics_buffer_storage_attribute attributes)
+		{
+			m_buffer.allocate(size * sizeof(element_type), attributes);
+		}
+
+		/// @brief Allocates a new storage for the buffer and uploads initial data into it.
+		/// @param data Data to upload into the buffer.
+		/// @param attributes Attributes of the buffer storage.
+		/// @pre The buffer must not be mapped.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		void upload(std::span<const element_type> data, graphics_buffer_storage_attribute attributes)
+		{
+			m_buffer.upload(std::as_bytes(data), attributes);
+		}
+
+		/// @brief Invalidates the data of the buffer when it is no longer needed.
+		/// @details This may allow the graphics driver to optimize for performance by allocating a fresh block of memory for the buffer.
+		/// This does not invalidate any views or bindings.
+		/// @pre The buffer must not be mapped.
+		void invalidate() noexcept
+		{
+			m_buffer.invalidate();
+		}
+
+		/// @brief Uploads data to a region of the buffer.
+		/// @param offset Starting offset within the buffer.
+		/// @param data Data to upload into the buffer.
+		/// @pre
+		/// The entire region from `offset` to `offset + %data.size()` must be within the bounds of the buffer.
+		///
+		/// The buffer must not be mapped.
+		void upload_region(usize offset, std::span<const element_type> data) noexcept
+		{
+			m_buffer.upload_region(offset * sizeof(element_type), std::as_bytes(data));
+		}
+
+		/// @brief Maps the buffer to CPU memory.
+		/// @param attributes Attributes of the map.
+		/// @pre
+		/// The buffer must not be empty.
+		///
+		/// The buffer must not already be mapped.
+		///
+		/// `attributes` must be compatible with the storage attributes of the buffer.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @return Map of the buffer in CPU memory.
+		[[nodiscard]] graphics_buffer_map<element_type> map(graphics_buffer_map_attribute attributes)
+		{
+			return graphics_buffer_map<element_type>{m_buffer.map(attributes)};
+		}
+
+		/// @brief Maps a region of the buffer to CPU memory.
+		/// @param offset Offset to the beginning of the mapped region.
+		/// @param attributes Attributes of the map.
+		/// @param size Size of the mapped region.
+		/// @pre
+		/// The buffer must not be empty.
+		///
+		/// `%size` must be greater than 0 and the entire region from `offset` to `offset + %size` must be within the bounds of the buffer.
+		///
+		/// The buffer must not already be mapped.
+		///
+		/// `attributes` must be compatible with the storage attributes of the buffer.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @return Map of a region of the buffer in CPU memory.
+		[[nodiscard]] graphics_buffer_map<element_type> map_region(usize offset, usize size, graphics_buffer_map_attribute attributes)
+		{
+			return graphics_buffer_map<element_type>{
+				m_buffer.map_region(offset * sizeof(element_type), size * sizeof(element_type), attributes),
+			};
+		}
+
+		/// @brief Sets the label of the buffer.
 		/// @param label Label of the buffer.
-		[[nodiscard]] explicit graphics_buffer(graphics_context& context, std::string_view label = {}) noexcept;
-
-		/// Graphics buffers are not copyable.
-		graphics_buffer(const graphics_buffer&) = delete;
-
-		/// Moves a graphics buffer.
-		/// @details `rhs` is left in an invalid state after the move as per the class description.
-		/// @param rhs Graphics buffer to move.
-		[[nodiscard]] graphics_buffer(graphics_buffer&& rhs) noexcept = default;
+		void set_label(std::string_view label) noexcept
+		{
+			m_buffer.set_label(label);
+		}
 
 		/// @}
-		/// @name Assignment operators
+		/// @name Observers
 		/// @{
 
-		/// Graphics buffers are not copyable.
-		graphics_buffer& operator=(const graphics_buffer&) = delete;
-
-		/// Moves a graphics buffer.
-		/// @details `rhs` is left in an invalid state after the move as per the class description.
-		/// @param rhs Graphics buffer to move.
-		/// @return Reference to `*this`.
-		graphics_buffer& operator=(graphics_buffer&& rhs) noexcept = default;
-
-		/// @}
-		/// @name Context
-		/// @{
-
-		/// Gets a reference to the graphics context the buffer is on.
+		/// @brief Returns a reference to the graphics context the buffer is on.
 		/// @return Reference to the graphics context the buffer is on.
-		[[nodiscard]] graphics_context& context() const noexcept;
+		[[nodiscard]] graphics_context& context() const noexcept
+		{
+			return m_buffer.context();
+		}
 
-		/// @}
-		/// @name State
-		/// @{
+		/// @brief Checks whether the buffer is empty.
+		/// @return `true` if the buffer is empty, `false` otherwise.
+		[[nodiscard]] bool empty() const noexcept
+		{
+			return m_buffer.empty();
+		}
 
-		/// Gets whether the buffer is in a valid state.
-		/// @return `true` if the buffer is in a valid state, `false` if it is in an invalid state.
-		[[nodiscard]] bool valid() const noexcept;
+		/// @brief Returns the number of elements in the buffer.
+		/// @return Number of elements in the buffer.
+		[[nodiscard]] usize size() const noexcept
+		{
+			return m_buffer.size() / sizeof(element_type);
+		}
 
-		/// @}
-		/// @name Label
-		/// @{
+		/// @brief Checks whether the buffer is mapped.
+		/// @return `true` if the buffer is mapped, `false` otherwise.
+		[[nodiscard]] bool mapped() const noexcept
+		{
+			return m_buffer.mapped();
+		}
 
-		/// Gets the label of the buffer.
+		/// @brief Returns the label of the buffer.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		/// @return Label of the buffer, or "<unnamed>".
-		[[nodiscard]] std::string label() const;
-
-		/// Sets the label of the buffer.
-		/// @param label Label of the buffer.
-		void set_label(std::string_view label) noexcept;
-
-		/// @}
-		/// @cond gl_interop
-		/// @name OpenGL interoperability
-		/// @{
-
-		/// Unwraps the OpenGL buffer object.
-		/// @note This does not release the buffer object.
-		/// @return OpenGL buffer object ID.
-		[[nodiscard]] unsigned int unwrap() const noexcept;
+		[[nodiscard]] std::string label() const
+		{
+			return m_buffer.label();
+		}
 
 		/// @}
-		/// @endcond
-		/// @cond implementation_details
-		/// @name Implementation details
-		/// @{
-
-		/// Reallocates the buffer while preserving its label (if applicable).
-		void reallocate();
-
-		/// Gets the unique graphics object ID of the buffer.
-		/// @return Unique graphics object ID of the buffer.
-		[[nodiscard]] internal::graphics_object_id id() const noexcept;
-
-		/// @}
-		/// @endcond
 
 	  private:
-		/// Buffer deleter.
-		struct deleter
-		{
-			/// Reference to the context the buffer is on.
-			ref<graphics_context> context;
-
-			/// Handle to the unique graphics object ID of the buffer.
-			internal::graphics_object_id_handle id{};
-
-			//
-
-			/// Deletes a buffer.
-			/// @param id OpenGL buffer ID.
-			void operator()(unsigned int bo) const noexcept;
-		};
-
-		//
-
-		/// Handle to the OpenGL buffer.
-		unique_handle<unsigned int, 0, deleter> m_handle;
+		/// @brief Underlying graphics buffer.
+		basic_graphics_buffer m_buffer;
 	};
 } // namespace tr
+
+//
+
+/// @ingroup buffer
+/// @brief Graphics buffer formatter.
+template <typename Element>
+struct std::formatter<tr::graphics_buffer<Element>>
+{
+	/// @brief Parses the format specification.
+	/// @tparam ParseContext Parsing context type.
+	/// @param context Parsing context.
+	/// @return Iterator to the end of the parsed specification.
+	template <typename ParseContext>
+	constexpr ParseContext::iterator parse(ParseContext& context)
+	{
+		if (context.begin() != context.end() && *context.begin() != '}') {
+			throw std::format_error{"Invalid graphics buffer format specification."};
+		}
+		return context.begin();
+	}
+
+	/// @brief Formats a graphics buffer.
+	/// @tparam FormatContext Formatting context type.
+	/// @param buffer Graphics buffer to format.
+	/// @param context Formatting context.
+	/// @return Iterator to the end of the output range.
+	template <typename FormatContext>
+	FormatContext::iterator format(const tr::graphics_buffer<Element>& buffer, FormatContext& context) const
+	{
+		return std::format_to(context.out(), "{}", tr::graphics_buffer_view{buffer});
+	}
+};
