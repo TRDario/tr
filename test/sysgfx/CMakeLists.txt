@@ -1,5 +1,6 @@
 add_executable(
 	sysgfx_test
+	clipboard.cpp
 	file_dialog.cpp
 	keyboard.cpp
     logger.cpp
