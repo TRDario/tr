@@ -48,6 +48,33 @@ namespace tr
 		/// @brief Constructs an empty atlas.
 		[[nodiscard]] atlas_entries() = default;
 
+		/// @brief Constructs an atlas by copying the contents of another atlas.
+		/// @param rhs Atlas to copy from.
+		/// @complexity At most linear time with respect to the number of elements in `rhs`.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		[[nodiscard]] atlas_entries(const atlas_entries& rhs) = default;
+
+		/// @brief Replaces the contents of the atlas with a copy of those of another atlas.
+		/// @param rhs Atlas to copy from.
+		/// @complexity At most linear time with respect to the number of elements in `rhs`.
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @return Reference to `*this`.
+		atlas_entries& operator=(const atlas_entries& rhs) = default;
+
+		/// @brief Constructs an atlas by moving the contents of another atlas.
+		/// @param rhs Atlas to move from.
+		/// @exceptionsafety If an exception is thrown, `*this` and `rhs` are left in a valid, but unspecified state (basic exception
+		/// guarantee).
+		/// @post `rhs` is left empty after the move.
+		[[nodiscard]] atlas_entries(atlas_entries&& rhs) = default;
+
+		/// @brief Replaces the contents of the atlas with those moved from another atlas.
+		/// @param rhs Atlas packer to move from.
+		/// @exceptionsafety If an exception is thrown, `*this` and `rhs` are left in a valid, but unspecified state (basic exception
+		/// guarantee).
+		/// @post `rhs` is left empty after the move.
+		atlas_entries& operator=(atlas_entries&& rhs) = default;
+
 		/// @}
 		/// @name Capacity
 		/// @{
@@ -79,8 +106,7 @@ namespace tr
 		/// @param extra_args Extra arguments associated with the rectangle value.
 		/// @pre `texture_size` must be equal to or greater than its value on the previous `try_insert()` call. When calling for the first
 		/// time after construction or clearing, it may be any value, including (0, 0).
-		/// @par Exception safety
-		/// If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
 		/// @return Position of the top-left corner of the rectangle, if found.
 		template <hash_keylike<Key, Hash, Pred> Keylike, typename... Args>
 			requires std::constructible_from<Value, tr::rectangle<u16>, Args...>
@@ -98,9 +124,9 @@ namespace tr
 				}
 				return packing_result;
 			}
-			catch (std::exception& error) {
+			catch (...) {
 				clear();
-				throw error;
+				throw;
 			}
 		}
 
@@ -111,8 +137,7 @@ namespace tr
 		/// @brief Checks whether the atlas contains a key.
 		/// @tparam Keylike Type compatible with the atlas hasher and key equality predicate.
 		/// @param key Key to look up in the atlas.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		/// @return `true` if a value associated with `key` existed, `false` otherwise.
 		template <hash_keylike<Key, Hash, Pred> Keylike>
 		[[nodiscard]] bool contains(Keylike&& key) const
@@ -124,8 +149,7 @@ namespace tr
 		/// @tparam Keylike Type compatible with the atlas hasher and key equality predicate.
 		/// @param key Key to look up in the atlas.
 		/// @pre `key` must be present in the atlas.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		/// @return Constant reference to the value associated with `key`.
 		template <hash_keylike<Key, Hash, Pred> Keylike>
 		[[nodiscard]] const Value& operator[](Keylike&& key) const
