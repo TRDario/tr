@@ -23,10 +23,36 @@ namespace tr
 		/// @name Constructors, destructors, and assignment operators
 		/// @{
 
-		/// @brief Creates an empty packer.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @brief Constructs an empty packer.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		[[nodiscard]] atlas_packer();
+
+		/// @brief Constructs an atlas packer by copying the contents of another atlas packer.
+		/// @param rhs Atlas packer to copy from.
+		/// @complexity At most linear time with respect to the number of insertions into `rhs`.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		[[nodiscard]] atlas_packer(const atlas_packer& rhs) = default;
+
+		/// @brief Replaces the contents of the atlas packer with a copy of those of another atlas packer.
+		/// @param rhs Atlas packer to copy from.
+		/// @complexity At most linear time with respect to the number of insertions into `rhs`.
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @return Reference to `*this`.
+		atlas_packer& operator=(const atlas_packer& rhs) = default;
+
+		/// @brief Constructs an atlas packer by moving the contents of another atlas packer.
+		/// @param rhs Atlas packer to move from.
+		/// @exceptionsafety If an exception is thrown, `*this` and `rhs` are left in a valid, but unspecified state (basic exception
+		/// guarantee).
+		/// @post `rhs` is left in a default-constructed state after the move.
+		[[nodiscard]] atlas_packer(atlas_packer&& rhs);
+
+		/// @brief Replaces the contents of the atlas packer with those moved from another atlas packer.
+		/// @param rhs Atlas packer to move from.
+		/// @exceptionsafety If an exception is thrown, `*this` and `rhs` are left in a valid, but unspecified state (basic exception
+		/// guarantee).
+		/// @post `rhs` is left in a default-constructed state after the move.
+		atlas_packer& operator=(atlas_packer&& rhs);
 
 		/// @}
 		/// @name Modifiers
@@ -41,8 +67,7 @@ namespace tr
 		/// @param texture_size Size of the texture to insert the rectangle into.
 		/// @pre `texture_size` must be equal to or greater than its value on the previous `try_insert()` call. When calling for the first
 		/// time after construction or clearing, it may be any value, including (0, 0).
-		/// @par Exception safety
-		/// If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
 		/// @return Position of the top-left corner of the rectangle, if found.
 		[[nodiscard]] std::optional<glm::u16vec2> try_insert(glm::u16vec2 size, glm::u16vec2 texture_size);
 

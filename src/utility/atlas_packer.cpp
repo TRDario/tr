@@ -11,6 +11,17 @@ tr::atlas_packer::atlas_packer()
 {
 }
 
+tr::atlas_packer::atlas_packer(atlas_packer&& rhs)
+	: m_skyline{std::exchange(rhs.m_skyline, std::vector<glm::u16vec2>{glm::u16vec2{0, 0}})}
+{
+}
+
+tr::atlas_packer& tr::atlas_packer::operator=(atlas_packer&& rhs)
+{
+	m_skyline = std::exchange(rhs.m_skyline, std::vector<glm::u16vec2>{glm::u16vec2{0, 0}});
+	return *this;
+}
+
 //
 
 void tr::atlas_packer::clear() noexcept
@@ -70,9 +81,9 @@ std::optional<glm::u16vec2> tr::atlas_packer::try_insert(glm::u16vec2 size, glm:
 			m_skyline.emplace(best_end_it, br);
 		}
 	}
-	catch (std::exception& error) {
+	catch (...) {
 		clear();
-		throw error;
+		throw;
 	}
 
 	return best;
