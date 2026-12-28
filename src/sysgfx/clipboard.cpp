@@ -36,10 +36,11 @@ bool tr::clipboard_empty() noexcept
 std::string tr::clipboard_text()
 {
 	char* const raw_result{SDL_GetClipboardText()};
+	TR_DEFER(SDL_free(raw_result));
+
 	std::string result;
 	if (raw_result) {
-		result = raw_result;
-		SDL_free(raw_result);
+		result.assign(raw_result);
 	}
 	return result;
 }
