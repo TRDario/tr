@@ -108,7 +108,7 @@ if(TR_BUILD_SYSGFX)
 		)
 
 		FetchContent_Declare(
-			sdl3_ttf
+			sdl3_image
 			GIT_REPOSITORY https://github.com/libsdl-org/SDL_image.git
 			GIT_TAG release-3.4.10
 			GIT_SHALLOW true
