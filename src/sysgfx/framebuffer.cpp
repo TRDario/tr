@@ -10,77 +10,59 @@
 //
 
 tr::framebuffer::framebuffer(graphics_context& context, std::string_view label) noexcept
-	: m_handle{deleter{context}}
+	: m_framebuffer{gl_framebuffer_object_deleter{context}}
 {
-	context.gl().create_framebuffers(1, out_handle{m_handle});
+	context.gl().create_framebuffers(1, out_handle{m_framebuffer});
 #ifdef TR_ENABLE_CHECKED_GRAPHICS
-	context.registered_framebuffers().emplace(id());
+	context.registry().register_id(m_framebuffer.get_deleter().id.get(), internal::graphics_object_type::framebuffer);
 #endif
 	if (!label.empty()) {
 		set_label(label);
 	}
 }
 
-void tr::framebuffer::deleter::operator()(unsigned int fbo) const noexcept
+void tr::framebuffer::gl_framebuffer_object_deleter::operator()(unsigned int handle) const noexcept
 {
 #ifdef TR_ENABLE_CHECKED_GRAPHICS
-	context->registered_framebuffers().erase(id);
+	context->registry().unregister_id(id.get());
 #endif
-	context->gl().delete_framebuffers(1, &fbo);
-}
-
-//
-
-tr::graphics_context& tr::framebuffer::context() const noexcept
-{
-	TR_ASSERT(valid(), "Tried to get context of a framebuffer in an invalid state.");
-
-	return m_handle.get_deleter().context;
+	context->gl().delete_framebuffers(1, &handle);
 }
 
 //
 
 void tr::framebuffer::attach(attachment attachment, texture_view texture) noexcept
 {
-	TR_ASSERT(valid(), "Tried to attach to a framebuffer in an invalid state.");
-
-	context().gl().set_framebuffer_texture(unwrap(), std::to_underlying(attachment), texture.unwrap(), 0);
+	context().gl().set_framebuffer_texture(gl_framebuffer(), std::to_underlying(attachment), texture.gl_texture(), 0);
 }
 
 void tr::framebuffer::detach(attachment attachment) noexcept
 {
-	TR_ASSERT(valid(), "Tried to detach from a framebuffer in an invalid state.");
-
-	context().gl().set_framebuffer_texture(unwrap(), std::to_underlying(attachment), 0, 0);
+	context().gl().set_framebuffer_texture(gl_framebuffer(), std::to_underlying(attachment), 0, 0);
 }
-
-//
-
-bool tr::framebuffer::valid() const noexcept
-{
-	return static_cast<bool>(m_handle);
-}
-
-//
 
 void tr::framebuffer::set_label(std::string_view label) noexcept
 {
-	TR_ASSERT(valid(), "Tried to set the label of a framebuffer in an invalid state");
+	context().gl().set_object_label(GL_FRAMEBUFFER, gl_framebuffer(), static_cast<int>(label.size()), label.data());
+}
 
-	context().gl().set_object_label(GL_FRAMEBUFFER, unwrap(), static_cast<int>(label.size()), label.data());
+//
+
+tr::graphics_context& tr::framebuffer::context() const noexcept
+{
+	return *m_framebuffer.get_deleter().context;
 }
 
 std::string tr::framebuffer::label() const
 {
-	TR_ASSERT(valid(), "Tried to get the label of a framebuffer in an invalid state");
-
+	const unsigned int gl_framebuffer{this->gl_framebuffer()};
 	const internal::opengl& gl{context().gl()};
 
 	int label_length;
-	gl.get_object_label(GL_FRAMEBUFFER, unwrap(), 0, &label_length, nullptr);
+	gl.get_object_label(GL_FRAMEBUFFER, gl_framebuffer, 0, &label_length, nullptr);
 	if (label_length > 0) {
 		std::string label_string(label_length, '\0');
-		gl.get_object_label(GL_FRAMEBUFFER, unwrap(), label_length + 1, nullptr, label_string.data());
+		gl.get_object_label(GL_FRAMEBUFFER, gl_framebuffer, label_length + 1, nullptr, label_string.data());
 		return label_string;
 	}
 	else {
@@ -88,14 +70,22 @@ std::string tr::framebuffer::label() const
 	}
 }
 
-//
-
-unsigned int tr::framebuffer::unwrap() const noexcept
+unsigned int tr::framebuffer::gl_framebuffer() const noexcept
 {
-	return m_handle.get();
+	if (!m_framebuffer) {
+		context().gl().create_framebuffers(1, out_handle{m_framebuffer});
+	}
+	return m_framebuffer.get();
 }
 
 tr::internal::graphics_object_id tr::framebuffer::id() const noexcept
 {
-	return m_handle.get_deleter().id;
+	unique_handle<internal::graphics_object_id, internal::graphics_object_id::invalid>& id_handle{m_framebuffer.get_deleter().id};
+	if (!id_handle) {
+		id_handle.reset(internal::generate_graphics_object_id());
+#ifdef TR_ENABLE_CHECKED_GRAPHICS
+		context().registry().register_id(id_handle.get(), internal::graphics_object_type::framebuffer);
+#endif
+	}
+	return id_handle.get();
 }

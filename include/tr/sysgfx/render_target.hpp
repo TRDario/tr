@@ -20,11 +20,18 @@ namespace tr
 
 namespace tr
 {
-	/// Reference to a rendering target.
+	/// @ingroup render_target
+	/// @brief Non-owning view to a generic render target.
 	/// @details
-	/// `tr::render_target` is a reference to a specific rendering target. It is designed to be cheap to pass around by value.
+	/// A render target is made up of a reference to a framebuffer object along with a defined viewport and scissor box. Altogether this
+	/// defines a rectangular region of one or more buffers and/or textures to which rendering is done. The viewport and scissor box are
+	/// anchored to the top-left of the framebuffer, and positive y is down.
 	///
-	/// The render target reference should not outlive the framebuffer object it is pointing at, as it will otherwise become dangling.
+	/// `tr::render_target` objects act as lightweight references to render targets, and are intended to be passed around by value.
+	///
+	/// There is no such thing as an 'empty' render target view and creating a view over an empty framebuffer is not valid.
+	/// @invalidation A render target is invalidated when an operation invalidates the framebuffer it refers to, or when an attachment on
+	/// the framebuffer is modified.
 	class render_target
 	{
 	  public:
@@ -32,121 +39,157 @@ namespace tr
 		/// @{
 
 		/// @cond implementation_details
-
-		/// Constructs a render target.
-		/// @param context Context the render target is on.
-		/// @param framebuffer_id Unique graphics object ID of the framebuffer the render target is on.
-		/// @param framebuffer_fbo OpenGL framebuffer object ID of the framebuffer the render target is on.
-		/// @param framebuffer_height Height of the framebuffer the render target is on.
+		/// @brief Constructs a render target.
+		/// @param context Graphics context of the render target.
+		/// @param framebuffer_id ID uniquely identifying the framebuffer of the render target.
+		/// @param framebuffer_handle Handle to the OpenGL framebuffer object of the render target.
+		/// @param framebuffer_height Height of the framebuffer of the render target.
 		/// @param viewport Viewport of the render target.
 		/// @param scissor_box Scissor box of the render target.
 		[[nodiscard]] render_target(const graphics_context& context, internal::graphics_object_id framebuffer_id,
-									unsigned int framebuffer_fbo, int framebuffer_height, rectangle<u16> viewport,
+									unsigned int framebuffer_handle, int framebuffer_height, rectangle<u16> viewport,
 									rectangle<u16> scissor_box) noexcept;
-
 		/// @endcond
 
-		/// Constructs a backbuffer render target.
-		/// @note This is equivalent to calling `context.backbuffer()`.
-		/// @param context Graphics context whose backbuffer to create the render target for.
+		/// @brief Constructs a backbuffer render target.
+		/// @details This is equivalent to calling `context.backbuffer()`.
+		/// @param context Graphics context to create a backbuffer render target for.
 		[[nodiscard]] explicit render_target(const graphics_context& context) noexcept;
 
-		/// Creates a render target on a framebuffer.
+		/// @brief Constructs a framebuffer render target.
 		/// @param framebuffer Framebuffer the render target is on.
 		/// @param framebuffer_size Size of the framebuffer the render target is on.
+		/// @pre `framebuffer` must not be empty.
 		[[nodiscard]] render_target(const framebuffer& framebuffer, glm::ivec2 framebuffer_size) noexcept;
 
-		/// Creates a render target on a framebuffer.
+		/// @brief Constructs a framebuffer render target.
 		/// @param framebuffer Framebuffer the render target is on.
 		/// @param framebuffer_height Height of the framebuffer the render target is on.
 		/// @param viewport Viewport of the framebuffer.
 		/// @param scissor_box Scissor box of the framebuffer.
+		/// @pre `framebuffer` must not be empty.
 		[[nodiscard]] render_target(const framebuffer& framebuffer, int framebuffer_height, rectangle<u16> viewport,
 									rectangle<u16> scissor_box) noexcept;
 
-		/// Render targets are trivially copyable.
-		[[nodiscard]] render_target(const render_target&) noexcept = default;
+		/// @brief Constructs a render target by copying another render target.
+		/// @details Render targets are trivially copyable.
+		/// @param rhs Render target to copy from.
+		[[nodiscard]] render_target(const render_target& rhs) noexcept = default;
 
-		/// @}
-		/// @name Assignment operators
-		/// @{
-
-		/// Render targets are trivially copyable.
+		/// @brief Replaces the render target with a copy of another render target.
+		/// @details Render targets are trivially copyable.
+		/// @param rhs Render target to copy from.
 		/// @return Reference to `*this`.
-		render_target& operator=(const render_target&) noexcept = default;
+		render_target& operator=(const render_target& rhs) noexcept = default;
 
 		/// @}
-		/// @name Properties
+		/// @name Observers
 		/// @{
 
-		/// Gets the size of the render target.
-		/// @return Size of the render target.
+		/// @brief Returns a reference to the graphics context the render target is on.
+		/// @return Reference to the graphics context the render target is on.
+		[[nodiscard]] const graphics_context& context() const noexcept;
+
+		/// @brief Returns the size of the render target's viewport.
+		/// @return Size of the render target's viewport.
 		[[nodiscard]] glm::ivec2 size() const noexcept;
 
-		/// Gets the viewport of the render target within the target framebuffer.
+		/// @brief Returns the viewport rectangle of the render target within the target framebuffer.
 		/// @return Viewport rectangle of the render target within the target framebuffer.
 		[[nodiscard]] rectangle<u16> viewport() const noexcept;
 
-		/// Gets the scissor box of the render target within the target framebuffer.
+		/// @brief Returns the scissor box rectangle of the render target within the target framebuffer.
 		/// @return Scissor box rectangle of the render target within the target framebuffer.
 		[[nodiscard]] rectangle<u16> scissor_box() const noexcept;
 
+		/// @brief Returns the label of the render target's framebuffer.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @return Label of the render target's framebuffer, or "<unnamed>".
+		[[nodiscard]] std::string label() const;
+
+		/// @cond implementation_details
+
+		/// @brief Returns the ID uniquely identifying the framebuffer of the render target.
+		/// @return ID uniquely identifying the framebuffer of the render target.
+		[[nodiscard]] internal::graphics_object_id framebuffer_id() const noexcept;
+
+		/// @brief Returns the handle to the OpenGL framebuffer object of the render target.
+		/// @return Handle to the OpenGL framebuffer object of the render target.
+		[[nodiscard]] unsigned int gl_framebuffer() const noexcept;
+
+		/// @brief Returns the height of the framebuffer the render target is on.
+		/// @return Height of the framebuffer the render target is on.
+		[[nodiscard]] int framebuffer_height() const noexcept;
+		/// @endcond
+
 		/// @}
-		/// @name Subtargets
+		/// @name Operations
 		/// @{
 
-		/// Creates a new render target with a cropped viewport and full scissor box.
+		/// @brief Returns a new render target with a cropped viewport and full scissor box.
 		/// @param viewport Viewport of the render target.
-		/// @return New subtarget.
+		/// @pre The viewport must be entirely within the bounds of the render target.
+		/// @return Cropped render target.
 		[[nodiscard]] render_target cropped(rectangle<u16> viewport) const noexcept;
 
-		/// Creates a new render target with the same viewport and a different scissor box.
+		/// @brief Returns a new render target with the same viewport and a different scissor box.
 		/// @param scissor_box Scissor box of the render target.
-		/// @return New subtarget.
+		/// @pre The scissor box must be entirely within the bounds of the render target.
+		/// @return Render target with a different scissor box.
 		[[nodiscard]] render_target scissored(rectangle<u16> scissor_box) const noexcept;
 
 		/// @}
-		/// @cond implementation_details
-
-#ifdef TR_ENABLE_CHECKED_GRAPHICS
-		/// Gets a reference to the graphics context the render target is on.
-		/// @return Reference to the graphics context the render target is on.
-		[[nodiscard]] const graphics_context& context() const noexcept;
-#endif
-
-		/// Gets the unique graphics object ID of the framebuffer the render target is on.
-		/// @return Unique graphics object ID of the framebuffer the render target is on.
-		[[nodiscard]] internal::graphics_object_id framebuffer_id() const noexcept;
-
-		/// Gets the OpenGL framebuffer object ID of the framebuffer the render target is on.
-		/// @return OpenGL framebuffer object ID of the framebuffer the render target is on.
-		[[nodiscard]] unsigned int framebuffer_fbo() const noexcept;
-
-		/// Gets the height of the framebuffer the render target is on.
-		/// @return Height of the framebuffer the render target is on.
-		[[nodiscard]] int framebuffer_height() const noexcept;
-
-		/// @endcond
 
 	  private:
-#ifdef TR_ENABLE_CHECKED_GRAPHICS
-		/// Reference to the graphics context the render target is on.
+		/// @brief Reference to the graphics context the render target is on.
 		ref<const graphics_context> m_context;
-#endif
 
-		/// Unique graphics object ID of the framebuffer the render target is on.
+		/// @brief ID uniquely identifying the framebuffer of the render target.
 		internal::graphics_object_id m_framebuffer_id;
 
-		/// OpenGL framebuffer object ID of the framebuffer the render target is on.
-		unsigned int m_framebuffer_fbo;
+		/// @brief Handle to the OpenGL framebuffer object of the render target.
+		unsigned int m_framebuffer_handle;
 
-		/// Height of the framebuffer the render target is on.
+		/// @brief Height of the framebuffer of the render target.
 		int m_framebuffer_height;
 
-		/// Viewport of the render target.
+		/// @brief Viewport of the render target.
 		rectangle<u16> m_viewport;
 
-		/// Scissor box of the render target.
+		/// @brief Scissor box of the render target.
 		rectangle<u16> m_scissor_box;
 	};
 } // namespace tr
+
+//
+
+/// @ingroup render_target
+/// @brief Render target formatter.
+template <>
+struct std::formatter<tr::render_target>
+{
+	/// @brief Parses the format specification.
+	/// @tparam ParseContext Parsing context type.
+	/// @param context Parsing context.
+	/// @return Iterator to the end of the parsed specification.
+	template <typename ParseContext>
+	constexpr ParseContext::iterator parse(ParseContext& context)
+	{
+		if (context.begin() != context.end() && *context.begin() != '}') {
+			throw std::format_error{"Invalid render target format specification."};
+		}
+		return context.begin();
+	}
+
+	/// @brief Formats a render target.
+	/// @tparam FormatContext Formatting context type.
+	/// @param render_target Render target to format.
+	/// @param context Formatting context.
+	/// @return Iterator to the end of the output range.
+	template <typename FormatContext>
+	FormatContext::iterator format(const tr::render_target& render_target, FormatContext& context) const
+	{
+		return std::format_to(context.out(), "\"{}\" (ID: {}, FBO: {})", render_target.label(),
+							  std::to_underlying(render_target.framebuffer_id()), render_target.gl_framebuffer());
+	}
+};

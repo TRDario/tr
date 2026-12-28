@@ -83,6 +83,11 @@
 		/// @ingroup graphics
 		/// @defgroup buffer Buffers
 		/// @brief Contains graphics buffer management classes and utilities.
+
+		/// @ingroup graphics
+		/// @defgroup render_target Render targets
+		/// @brief Contains render target management classes and utilities.
+
 		/// @ingroup graphics
 		/// @defgroup shader Shaders
 		/// @brief Contains shader program and pipeline functionality.
