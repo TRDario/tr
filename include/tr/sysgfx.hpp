@@ -68,3 +68,17 @@
 #include <tr/sysgfx/vertex_format.hpp>                       // IWYU pragma: export
 #include <tr/sysgfx/window.hpp>                              // IWYU pragma: export
 #include <tr/sysgfx/window_view.hpp>                         // IWYU pragma: export
+
+// clang-format off
+/// @defgroup sysgfx System and graphics module
+/// @brief Contains functionality from the system and graphics module.
+/// @details
+/// The system and graphics module provides a system and graphics API based on SDL3 and OpenGL.
+///
+/// Most classes and functions in this module cannot be used outside of the callbacks run by `tr::run_application()`. Exceptions to this
+/// include the classes and functions in the application, dialog, logger, and path subgroups.
+
+	/// @ingroup sysgfx
+	/// @defgroup logger Logging
+	/// @brief Contains logging functionality.
+// clang-format on
