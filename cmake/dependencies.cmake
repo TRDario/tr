@@ -32,7 +32,7 @@ else()
 	)
 	FetchContent_Declare(
 		lz4
-		URL https://github.com/lz4/lz4/archive/refs/tags/v1.10.0.zip
+		URL https://github.com/lz4/lz4/archive/refs/tags/v1.12.0.zip
 		SOURCE_SUBDIR build/cmake
 		DOWNLOAD_EXTRACT_TIMESTAMP true
 	)
@@ -43,7 +43,7 @@ endif()
 FetchContent_Declare(
 	boost_unordered
 	GIT_REPOSITORY https://github.com/MikePopoloski/boost_unordered
-	GIT_TAG v1.88.0
+	GIT_TAG v1.91.0
 	GIT_SHALLOW ON
 )
 FetchContent_MakeAvailable(boost_unordered)
@@ -95,7 +95,7 @@ if(TR_BUILD_SYSGFX)
 
 		FetchContent_Declare(
 			sdl3
-			URL https://github.com/libsdl-org/SDL/archive/refs/tags/release-3.4.0.zip
+			URL https://github.com/libsdl-org/SDL/archive/refs/tags/release-3.4.22.zip
 			OVERRIDE_FIND_PACKAGE
 			DOWNLOAD_EXTRACT_TIMESTAMP true
 		)
@@ -109,7 +109,7 @@ if(TR_BUILD_SYSGFX)
 
 		FetchContent_Declare(
 			sdl3_image
-			URL https://github.com/libsdl-org/SDL_image/archive/refs/tags/release-3.2.6.zip
+			URL https://github.com/libsdl-org/SDL_image/archive/refs/tags/release-3.4.10.zip
 			DOWNLOAD_EXTRACT_TIMESTAMP true
 		)
 
@@ -153,7 +153,7 @@ if(TR_BUILD_AUDIO)
 
 		FetchContent_Declare(
 			openal-soft
-			URL https://github.com/kcat/openal-soft/archive/refs/tags/1.25.0.zip
+			URL https://github.com/kcat/openal-soft/archive/refs/tags/1.25.2.zip
 			DOWNLOAD_EXTRACT_TIMESTAMP true
 		)
 
@@ -167,7 +167,7 @@ if(TR_BUILD_IMGUI)
 	FetchContent_Declare(
 		imgui
 		GIT_REPOSITORY https://github.com/ocornut/imgui.git
-		GIT_TAG v1.92.5
+		GIT_TAG v1.93.1
 	)
 	FetchContent_MakeAvailable(imgui)
 
