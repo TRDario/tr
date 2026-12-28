@@ -17,10 +17,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-26.04
+          - os: ubuntu-24.04
             compiler: GCC
-            c_compiler: gcc-15
-            cxx_compiler: g++-15
+            c_compiler: gcc-14
+            cxx_compiler: g++-14
           - os: ubuntu-26.04
             compiler: Clang
             c_compiler: clang-22
