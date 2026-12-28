@@ -120,6 +120,20 @@
 #define TR_ASSERT(condition, fmt, ...) void(0)
 #endif
 
+/// @ingroup meta
+/// @brief Custom assertion variable macro.
+/// @details
+/// If `TR_ENABLE_ASSERTS` is defined, the variable is decalred and initialized as written.
+///
+/// If `TR_ENABLE_ASSERTS` is not defined, the macro does nothing.
+/// @param ... Variable declaration.
+/// @hideinitializer
+#ifdef TR_ENABLE_ASSERTS
+#define TR_ASSERT_VARIABLE(...) __VA_ARGS__
+#else
+#define TR_ASSERT_VARIABLE(...) void(0)
+#endif
+
 //
 
 /// @ingroup meta
