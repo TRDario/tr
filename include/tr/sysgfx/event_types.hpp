@@ -43,18 +43,6 @@ namespace tr
 		[[nodiscard]] explicit key_down_event(event_view event) noexcept;
 
 		/// @}
-		/// @name Chords
-		/// @{
-
-		/// Gets the pressed scan chord.
-		/// @return Pressed scan chord.
-		[[nodiscard]] scan_chord scan_chord() const noexcept;
-
-		/// Gets the pressed key chord.
-		/// @return Pressed key chord.
-		[[nodiscard]] key_chord key_chord() const noexcept;
-
-		/// @}
 	};
 
 	/// Event emitted when a key is release.

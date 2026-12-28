@@ -6,30 +6,17 @@
 
 //
 
-std::string tr::name(keycode key)
+tr::zstring_view tr::name(scancode key) noexcept
 {
-	return SDL_GetKeyName(std::to_underlying(key));
+	return SDL_GetScancodeName(static_cast<SDL_Scancode>(key));
 }
 
-tr::keycode tr::internal::to_keycode(zstring_view str) noexcept
+tr::zstring_view tr::localized_name(scancode key) noexcept
 {
-	return static_cast<keycode>(SDL_GetKeyFromName(str.c_str()));
+	return SDL_GetKeyName(SDL_GetKeyFromScancode(static_cast<SDL_Scancode>(key), 0, false));
 }
 
-//
-
-std::string tr::key_chord::name() const
+tr::zstring_view tr::name(keycode key) noexcept
 {
-	std::string str;
-	if (mods & keymod::ctrl) {
-		str.append("Ctrl+");
-	}
-	if (mods & keymod::alt) {
-		str.append("Alt+");
-	}
-	if (mods & keymod::shift) {
-		str.append("Shift+");
-	}
-	str.append(tr::name(key));
-	return str;
+	return SDL_GetKeyName(static_cast<SDL_Keycode>(key));
 }

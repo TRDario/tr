@@ -1,6 +1,7 @@
 add_executable(
 	sysgfx_test
 	file_dialog.cpp
+	keyboard.cpp
     logger.cpp
 )
 tr_target_template(sysgfx_test)
