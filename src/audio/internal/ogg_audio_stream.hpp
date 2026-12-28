@@ -19,8 +19,7 @@ namespace tr::internal
 		/// @brief Loads an Ogg stream from file.
 		/// @param path Path to the Ogg file.
 		/// @exception audio_file_open_error If opening the Ogg file failed.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		[[nodiscard]] ogg_audio_stream(const std::filesystem::path& path);
 
 		/// @brief Closes the Ogg stream.

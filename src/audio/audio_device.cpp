@@ -18,12 +18,8 @@ tr::audio_device::audio_device(zstring_view name)
 
 void tr::audio_device::deleter::operator()(ALCdevice* device) noexcept
 {
-#ifdef TR_ENABLE_ASSERTS
-	TR_ASSERT(alcCloseDevice(device), "Tried to close audio device '{}' which still has active contexts.",
-			  alcGetString(device, ALC_DEVICE_SPECIFIER));
-#else
-	alcCloseDevice(device);
-#endif
+	[[maybe_unused]] const ALCboolean closed{alcCloseDevice(device)};
+	TR_ASSERT(closed, "Tried to close audio device '{}' which still has active contexts.", alcGetString(device, ALC_DEVICE_SPECIFIER));
 }
 
 //

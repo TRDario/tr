@@ -13,7 +13,7 @@ namespace tr
 	/// Exception thrown when audio device opening fails.
 	struct audio_device_open_error final : public tr::exception
 	{
-		/// @name Information
+		/// @name Observers
 		/// @{
 
 		/// @brief Returns the name of the error.
@@ -39,11 +39,11 @@ namespace tr
 		/// @{
 
 		/// Creates an audio context initialization error.
-		/// @param device Pointer to the audio device the error occured on.
+		/// @param device Pointer to the audio device the error occurred on.
 		[[nodiscard]] audio_context_init_error(ALCdevice* device) noexcept;
 
 		/// @}
-		/// @name Information
+		/// @name Observers
 		/// @{
 
 		/// @brief Returns the name of the error.
@@ -77,7 +77,7 @@ namespace tr
 		[[nodiscard]] audio_file_open_error(std::string&& description) noexcept;
 
 		/// @}
-		/// @name Information
+		/// @name Observers
 		/// @{
 
 		/// @brief Returns the name of the error.
