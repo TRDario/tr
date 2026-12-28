@@ -225,7 +225,7 @@ void tr::graphics_context::set_shader_pipeline(const shader_pipeline& pipeline) 
 	}
 	if (internal::graphics_object_id id{pipeline.id()}; m_bound_shader_pipeline != id) {
 		TR_LOG_TRACE("gfx", "Setting shader pipeline {} on context.", pipeline);
-		gl.bind_program_pipeline(pipeline.unwrap());
+		gl.bind_program_pipeline(pipeline.gl_pipeline());
 		m_bound_shader_pipeline = id;
 	}
 }
@@ -238,7 +238,7 @@ void tr::graphics_context::dispatch_compute_shader(const compute_shader& shader,
 	const internal::opengl& gl{this->gl()};
 	if (internal::graphics_object_id id{shader.id()}; m_bound_shader != id) {
 		TR_LOG_TRACE("gfx", "Setting shader program {} on context.", shader);
-		gl.use_program(shader.unwrap());
+		gl.use_program(shader.gl_program());
 		m_bound_shader = id;
 	}
 	gl.dispatch_compute_shader(groups.x, groups.y, groups.z);

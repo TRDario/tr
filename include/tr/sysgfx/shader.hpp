@@ -1,5 +1,5 @@
 /// @file
-/// @brief Provides `tr::vertex_shader`, `tr::fragment_shader`, and related functionality.
+/// @brief Provides shader classes and related functionality.
 
 #pragma once
 #include <tr/sysgfx/internal/graphics_object_id.hpp>
@@ -64,352 +64,471 @@ namespace tr
 		std::string m_details;
 	};
 
-	/// Base shader program class.
+	/// @ingroup shader
+	/// @brief Object representing a shader program.
 	/// @details
 	/// Shader programs are small programs run on the GPU during a step of the graphics pipeline. tr allows the creation and use of custom
-	/// vertex and fragment shader programs written in the OpenGL shading language (GLSL).
+	/// vertex, fragment, and compute shader programs written in the OpenGL shading language (GLSL).
 	///
-	/// Objects of this type may not be instantiated directly. Rather, vertex and fragment shaders are subclassed as `tr::vertex_shader` and
-	/// `tr::fragment_shader` respectively.
+	/// `tr::shader` objects manage shader program objects. No two `tr::shader` objects may represent the same shader program. Objects of
+	/// this type should not be instantiated directly. Rather, vertex, fragment, and compute shaders are subclassed as `tr::vertex_shader`,
+	/// `tr::fragment_shader`, and `tr::compute_shader` respectively.
 	///
-	/// Strictly speaking, shader objects are only containers for the underlying shader programs. This means, for example, that setting a
-	/// shader on a shader pipeline object does not set the literal shader object at a specific location in memory, but rather the value it
-	/// contains. If the value is moved to a different shader object, that value will still be set on the pipeline. If the object is
-	/// overriden with a new value, the old value is destroyed and the pipeline reverts to an incomplete state.
+	/// `tr::shader` objects may be 'empty', i.e. in a state where they do not actually represent any shader programs. Most operations are
+	/// not allowed on empty `tr::shader` objects.
 	///
-	/// Every shader object is associated with a graphics context and cannot outlive its parent context.
-	///
-	/// Moved-from instances of shader objects are left in a special 'invalid' state. Invalid shader objects may not be interacted with
-	/// besides moving a new value into them and checking for validity using `valid()`.
-	///
-	/// Shader objects may be labeled and are formattable. Example format output: `"My %shader" (ID: 3, PO: 3)`.
+	/// Non-empty `tr::shader` objects are associated with a graphics context and are not allowed to outlive their parent context.
 	class shader
 	{
 	  public:
-		/// @cond implementation_details
 		/// @name Constructors, destructors, and assignment operators
 		/// @{
 
-		/// Constructs a shader.
+		/// @cond implementation_details
+		/// @brief Constructs an empty shader.
+		[[nodiscard]] shader() noexcept = default;
+
+		/// @brief Constructs a shader.
 		/// @param context Graphics context to create the shader on.
 		/// @param source Shader GLSL source code.
 		/// @param type Shader type (`GL_VERTEX_SHADER` or `GL_FRAGMENT_SHADER`).
 		/// @param label Label of the shader.
 		/// @exception shader_load_error If loading the shader failed.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		[[nodiscard]] shader(graphics_context& context, zstring_view source, unsigned int type, std::string_view label);
+		/// @endcond
 
-		/// Shaders are not copyable.
+		/// @brief Shaders are not copyable.
 		shader(const shader&) = delete;
 
-		/// Moves a shader.
-		/// @details `rhs` is left in an invalid state after the move as per the class description.
-		/// @param rhs Shader to move.
-		[[nodiscard]] shader(shader&& rhs) noexcept = default;
-
-		/// @}
-		/// @endcond
-		/// @name Assignment operators
-		/// @{
-
-		/// Shaders are not copyable.
+		/// @brief Shaders are not copyable.
 		shader& operator=(const shader&) = delete;
 
-		/// Moves a shader.
-		/// @details `rhs` is left in an invalid state after the move as per the class description.
-		/// @param rhs Shader to move.
+		/// @brief Constructs a shader by transferring ownership from another `tr::shader`.
+		/// @param rhs Shader to move from.
+		/// @invalidation All bindings previously associated with `rhs` remain valid, but are now associated with `*this`.
+		/// @post `rhs` is left empty after the move.
+		[[nodiscard]] shader(shader&& rhs) noexcept = default;
+
+		/// @brief Destroys the currently held shader and replaces it with one moved from another `tr::shader`.
+		/// @param rhs Shader to move from.
+		/// @invalidation
+		/// All bindings previously associated with `*this` are invalidated.
+		///
+		/// All bindings previously associated with `rhs` remain valid, but are now associated with `*this`.
+		/// @post `rhs` is left empty after the move.
 		/// @return Reference to `*this`.
 		shader& operator=(shader&& rhs) noexcept = default;
-
-		/// @}
-		/// @name Context
-		/// @{
-
-		/// Gets a reference to the graphics context the shader is on.
-		/// @return Reference to the graphics context the shader is on.
-		[[nodiscard]] graphics_context& context() const noexcept;
 
 		/// @}
 		/// @name Uniforms
 		/// @{
 
-		/// Sets a boolean uniform.
+		/// @brief Sets a boolean uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, bool value) noexcept;
 
-		/// Sets an integer uniform.
+		/// @brief Sets an integer uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, int value) noexcept;
 
-		/// Sets an integer array uniform.
+		/// @brief Sets an integer array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const int> value) noexcept;
 
-		/// Sets an ivec2 uniform.
+		/// @brief Sets an ivec2 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, glm::ivec2 value) noexcept;
 
-		/// Sets an ivec2 array uniform.
+		/// @brief Sets an ivec2 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::ivec2> value) noexcept;
 
-		/// Sets an ivec3 uniform.
+		/// @brief Sets an ivec3 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, glm::ivec3 value) noexcept;
 
-		/// Sets an ivec3 array uniform.
+		/// @brief Sets an ivec3 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::ivec3> value) noexcept;
 
-		/// Sets an ivec4 uniform.
+		/// @brief Sets an ivec4 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, glm::ivec4 value) noexcept;
 
-		/// Sets an ivec4 array uniform.
+		/// @brief Sets an ivec4 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::ivec4> value) noexcept;
 
-		/// Sets an unsigned integer uniform.
+		/// @brief Sets an unsigned integer uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, unsigned int value) noexcept;
 
-		/// Sets an unsigned integer array uniform.
+		/// @brief Sets an unsigned integer array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const unsigned int> value) noexcept;
 
-		/// Sets a uvec2 uniform.
+		/// @brief Sets a uvec2 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, glm::uvec2 value) noexcept;
 
-		/// Sets a uvec2 array uniform.
+		/// @brief Sets a uvec2 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::uvec2> value) noexcept;
 
-		/// Sets a uvec3 uniform.
+		/// @brief Sets a uvec3 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, glm::uvec3 value) noexcept;
 
-		/// Sets a uvec3 array uniform.
+		/// @brief Sets a uvec3 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::uvec3> value) noexcept;
 
-		/// Sets a uvec4 uniform.
+		/// @brief Sets a uvec4 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, glm::uvec4 value) noexcept;
 
-		/// Sets a uvec4 array uniform.
+		/// @brief Sets a uvec4 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::uvec4> value) noexcept;
 
-		/// Sets a float uniform.
+		/// @brief Sets a float uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, float value) noexcept;
 
-		/// Sets a float array uniform.
+		/// @brief Sets a float array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const float> value) noexcept;
 
-		/// Sets a vec2 uniform.
+		/// @brief Sets a vec2 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, glm::vec2 value) noexcept;
 
-		/// Sets a vec2 array uniform.
+		/// @brief Sets a vec2 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::vec2> value) noexcept;
 
-		/// Sets a vec3 uniform.
+		/// @brief Sets a vec3 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, glm::vec3 value) noexcept;
 
-		/// Sets a vec3 array uniform.
+		/// @brief Sets a vec3 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::vec3> value) noexcept;
 
-		/// Sets a vec4 uniform.
+		/// @brief Sets a vec4 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, glm::vec4 value) noexcept;
 
-		/// Sets a vec4 array uniform.
+		/// @brief Sets a vec4 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::vec4> value) noexcept;
 
-		/// Sets a mat2 uniform.
+		/// @brief Sets a mat2 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, const glm::mat2& value) noexcept;
 
-		/// Sets a mat2 array uniform.
+		/// @brief Sets a mat2 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::mat2> value) noexcept;
 
-		/// Sets a mat3 uniform.
+		/// @brief Sets a mat3 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, const glm::mat3& value) noexcept;
 
-		/// Sets a mat3 array uniform.
+		/// @brief Sets a mat3 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::mat3> value) noexcept;
 
-		/// Sets a mat4 uniform.
+		/// @brief Sets a mat4 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, const glm::mat4& value) noexcept;
 
-		/// Sets a mat4 array uniform.
+		/// @brief Sets a mat4 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::mat4> value) noexcept;
 
-		/// Sets a mat2x3 uniform.
+		/// @brief Sets a mat2x3 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, const glm::mat2x3& value) noexcept;
 
-		/// Sets a mat2x3 array uniform.
+		/// @brief Sets a mat2x3 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::mat2x3> value) noexcept;
 
-		/// Sets a mat2x4 uniform.
+		/// @brief Sets a mat2x4 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, const glm::mat2x4& value) noexcept;
 
-		/// Sets a mat2x4 array uniform.
+		/// @brief Sets a mat2x4 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::mat2x4> value) noexcept;
 
-		/// Sets a mat3x2 uniform.
+		/// @brief Sets a mat3x2 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, const glm::mat3x2& value) noexcept;
 
-		/// Sets a mat3x2 array uniform.
+		/// @brief Sets a mat3x2 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::mat3x2> value) noexcept;
 
-		/// Sets a mat3x4 uniform.
+		/// @brief Sets a mat3x4 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, const glm::mat3x4& value) noexcept;
 
-		/// Sets a mat3x4 uniform.
+		/// @brief Sets a mat3x4 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::mat3x4> value) noexcept;
 
-		/// Sets a mat4x2 uniform.
+		/// @brief Sets a mat4x2 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, const glm::mat4x2& value) noexcept;
 
-		/// Sets a mat4x2 array uniform.
+		/// @brief Sets a mat4x2 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::mat4x2> value) noexcept;
 
-		/// Sets a mat4x3 uniform.
+		/// @brief Sets a mat4x3 uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_uniform(int index, const glm::mat4x3& value) noexcept;
 
-		/// Sets a mat4x3 array uniform.
+		/// @brief Sets a mat4x3 array uniform.
 		/// @param index Uniform location index.
 		/// @param value Uniform value.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type and size.
 		void set_uniform(int index, std::span<const glm::mat4x3> value) noexcept;
 
-		/// @}
-		/// @name Texture uniforms
-		/// @{
-
-		/// Sets a texture sampler uniform.
+		/// @brief Sets a texture sampler uniform.
 		/// @param index Uniform location index.
 		/// @param texture Texture to set.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_sampler_uniform(int index, texture_view texture);
 
-		/// Sets a texture image uniform.
+		/// @brief Sets a texture image uniform.
 		/// @param index Uniform location index.
 		/// @param texture Texture to set.
 		/// @param access Image access type.
-		/// @pre The uniform at index `index` must exist and be of a matching type.
+		/// @pre
+		/// The shader must not be empty.
+		///
+		/// The uniform at index `index` must exist and be of a matching type.
 		void set_image_uniform(int index, mutable_texture_view texture, access access);
-
-		/// @}
-		/// @name Storage buffers
-		/// @{
 
 		/// @brief Sets a shader storage buffer.
 		/// @param index Storage buffer location index.
@@ -434,216 +553,337 @@ namespace tr
 		void set_uniform_buffer(unsigned int index, graphics_buffer_view buffer) noexcept;
 
 		/// @}
-		/// @name State
+		/// @name Modifiers
 		/// @{
 
-		/// Gets whether the shader is in a valid state.
-		/// @return `true` if the shader is in a valid state, `false` if it is in an invalid state.
-		[[nodiscard]] bool valid() const noexcept;
-
-		/// @}
-		/// @name Label
-		/// @{
-
-		/// Sets the debug label of the shader.
-		/// @param label Debug label of the shader.
+		/// @brief Sets the label of the shader.
+		/// @param label Label of the shader.
+		/// @pre The shader must not be empty.
 		void set_label(std::string_view label) noexcept;
 
-		/// Gets the debug label of the shader.
-		/// @return Debug label of the shader.
-		[[nodiscard]] std::string label() const;
-
 		/// @}
-		/// @cond gl_interop
-		/// @name OpenGL interoperability
-
-		/// Unwraps the OpenGL shader program.
-		/// @note This does not release the shader program.
-		/// @return OpenGL shader program ID.
-		[[nodiscard]] unsigned int unwrap() const noexcept;
-
-		/// @}
-		/// @endcond
-		/// @cond implementation_details
-		/// @name Implementation details
+		/// @name Observers
 		/// @{
 
-		/// Gets the unique graphics object ID of the shader.
-		/// @return Unique graphics object ID of the shader.
+		/// @brief Checks whether the `tr::shader` represents a shader program.
+		/// @return `true` if the `tr::shader` represents a shader program, `false` otherwise.
+		[[nodiscard]] bool empty() const noexcept;
+
+		/// @brief Returns a reference to the graphics context the shader is on.
+		/// @return Reference to the graphics context the shader is on.
+		[[nodiscard]] graphics_context& context() const noexcept;
+
+		/// @brief Returns the label of the shader.
+		/// @pre The shader must not be empty.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @return Label of the shader.
+		[[nodiscard]] std::string label() const;
+
+		/// @cond gl_interop
+		/// @brief Returns a handle to the underlying OpenGL program object.
+		/// @return Handle to the underlying OpenGL program object.
+		[[nodiscard]] unsigned int gl_program() const noexcept;
+		/// @endcond
+
+		/// @cond implementation_details
+		/// @brief Returns the ID uniquely identifying the shader.
+		/// @pre The shader must not be empty.
+		/// @return ID uniquely identifying the shader.
 		[[nodiscard]] internal::graphics_object_id id() const noexcept;
 
 #ifdef TR_ENABLE_CHECKED_GRAPHICS
-		/// Gets the shader's inputs.
-		/// @return Map of shader inputs.
+		/// @brief Returns a map describing the shader's inputs.
+		/// @pre The shader must not be empty.
+		/// @return Map describing the shader's inputs.
 		[[nodiscard]] const boost::unordered_flat_map<unsigned int, internal::glsl_variable>& inputs() const noexcept;
 
-		/// Gets the shader's outputs.
-		/// @return Map of shader outputs.
+		/// @brief Returns a map describing the shader's outputs.
+		/// @pre The shader must not be empty.
+		/// @return Map describing the shader's outputs.
 		[[nodiscard]] const boost::unordered_flat_map<unsigned int, internal::glsl_variable>& outputs() const noexcept;
 #endif
-
-		/// @}
 		/// @endcond
 
+		/// @}
+
 	  private:
-		/// Shader program deleter.
-		struct deleter
+		/// @brief OpenGL program object deleter.
+		struct gl_program_object_deleter
 		{
-			/// Reference to the graphics context the shader is on.
-			ref<graphics_context> context;
+			/// @brief Reference to the graphics context the shader is on.
+			opt_ref<graphics_context> context;
 
-			/// Handle to the unique graphics object ID of the shader.
-			internal::graphics_object_id_handle id{};
+			/// @brief ID uniquely identifying the shader.
+			unique_handle<internal::graphics_object_id, internal::graphics_object_id::invalid> id{internal::generate_graphics_object_id()};
 
-			//
+			/// @name Constructors, destructors, and assignment operators
+			/// @{
 
-			/// Deletes the shader program.
-			/// @param id OpenGL shader program ID.
-			void operator()(unsigned int id) const noexcept;
+			/// @brief Constructs an empty OpenGL program object deleter.
+			[[nodiscard]] gl_program_object_deleter() noexcept = default;
+
+			/// @brief Constructs a OpenGL program object deleter.
+			[[nodiscard]] gl_program_object_deleter(graphics_context& context) noexcept;
+
+			/// @}
+			/// @{
+
+			/// @brief Deletes a program object.
+			/// @param program OpenGL program object handle.
+			void operator()(unsigned int program) const noexcept;
+
+			/// @}
 		};
 
-		/// Handle to the OpenGL program.
-		unique_handle<unsigned int, 0, deleter> m_handle;
+		/// @brief Managed handle to an OpenGL program object.
+		unique_handle<unsigned int, 0, gl_program_object_deleter> m_program;
 
-		/// Texture units allocated to this shader.
+		/// @brief Texture units allocated to and managed by this shader.
 		boost::unordered_flat_map<int, internal::texture_unit> m_texture_units;
 
-		/// Image units allocated to this shader.
+		/// @brief Image units allocated to and managed by this shader.
 		boost::unordered_flat_map<int, internal::image_unit> m_image_units;
 
 #ifdef TR_ENABLE_CHECKED_GRAPHICS
-		/// List of non-block uniforms obtained by introspection.
+		/// @brief Description of the non-block uniforms of the shader.
 		boost::unordered_flat_map<unsigned int, internal::glsl_variable> m_uniforms;
 
-		/// List of input variables obtained by introspection.
+		/// @brief Description of the input variables of the shader.
 		boost::unordered_flat_map<unsigned int, internal::glsl_variable> m_inputs;
 
-		/// List of output variables obtained by introspection.
+		/// @brief Description of the output variables of the shader.
 		boost::unordered_flat_map<unsigned int, internal::glsl_variable> m_outputs;
 #endif
 
-		//
+		/// @name Introspection
+		/// @{
 
 #ifdef TR_ENABLE_CHECKED_GRAPHICS
-		/// Finds the uniforms of the shader using introspection.
+		/// @brief Finds the uniforms of the shader using introspection and stores them in `m_uniforms`.
 		/// @param gl Structure holding the OpenGL API.
+		/// @pre The shader must not be empty.
 		void find_uniforms(const internal::opengl& gl);
 
-		/// Finds the input variables of the shader using introspection.
+		/// @brief Finds the input variables of the shader using introspection and stores them in `m_inputs`.
 		/// @param gl Structure holding the OpenGL API.
+		/// @pre The shader must not be empty.
 		void find_inputs(const internal::opengl& gl);
 
-		/// Finds the output variables of the shader using introspection.
+		/// @brief Finds the output variables of the shader using introspection and stores them in `m_outputs`.
 		/// @param gl Structure holding the OpenGL API.
+		/// @pre The shader must not be empty.
 		void find_outputs(const internal::opengl& gl);
 #endif
 
-		//
-
-		/// Sets a shader storage buffer.
-		/// @param index Storage buffer location index.
-		/// @param buffer_id ID of the buffer to set.
-		/// @param buffer_size Size of the buffer.
-		void set_storage_buffer(unsigned int index, unsigned int buffer_id, std::intptr_t buffer_size) noexcept;
-
-		/// Sets a uniform storage buffer.
-		/// @param index Storage buffer location index.
-		/// @param buffer_id ID of the buffer to set.
-		void set_uniform_buffer(unsigned int index, unsigned int buffer_id) noexcept;
+		/// @}
 	};
 
 	//
 
-	/// Vertex shader program.
+	/// @ingroup shader
+	/// @brief Object representing a vertex shader program.
 	/// @details
-	/// A vertex shader is a shader program that transforms vertices passed to the drawing operation and outputs data passed along to the
-	/// fragment shader.
+	/// Shader programs are small programs run on the GPU during a step of the graphics pipeline. tr allows the creation and use of custom
+	/// vertex, fragment, and compute shader programs written in the OpenGL shading language (GLSL). A vertex shader is a shader program
+	/// that transforms vertices passed to the drawing operation and outputs data passed along to the fragment shader.
 	///
-	/// Everything brought up in the description of `tr::shader` applies to this class as well.
+	/// `tr::vertex_shader` objects manage vertex shader program objects. No two `tr::vertex_shader` objects may represent the same vertex
+	/// shader program.
+	///
+	/// `tr::vertex_shader` objects may be 'empty', i.e. in a state where they do not actually represent any vertex shader programs. Most
+	/// operations are not allowed on empty `tr::vertex_shader` objects.
+	///
+	/// Non-empty `tr::vertex_shader` objects are associated with a graphics context and are not allowed to outlive their parent context.
 	class vertex_shader : public shader
 	{
 	  public:
-		/// Creates a vertex shader from source code.
+		/// @name Constructors, destructors, and assignment operators
+		/// @{
+
+		/// @brief Constructs a vertex shader.
 		/// @param context Graphics context to create the vertex shader on.
 		/// @param source Vertex shader GLSL source code.
 		/// @param label Label of the shader.
 		/// @exception shader_load_error If loading the shader failed.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		[[nodiscard]] vertex_shader(graphics_context& context, zstring_view source, std::string_view label = {});
+
+		/// @brief Vertex shaders are not copyable.
+		vertex_shader(const vertex_shader&) = delete;
+
+		/// @brief Vertex shaders are not copyable.
+		vertex_shader& operator=(const vertex_shader&) = delete;
+
+		/// @brief Constructs a vertex shader by transferring ownership from another `tr::vertex_shader`.
+		/// @param rhs Vertex shader to move from.
+		/// @invalidation All bindings previously associated with `rhs` remain valid, but are now associated with `*this`.
+		/// @post `rhs` is left empty after the move.
+		[[nodiscard]] vertex_shader(vertex_shader&& rhs) noexcept = default;
+
+		/// @brief Destroys the currently held vertex shader and replaces it with one moved from another `tr::vertex_shader`.
+		/// @param rhs Vertex shader to move from.
+		/// @invalidation
+		/// All bindings previously associated with `*this` are invalidated.
+		///
+		/// All bindings previously associated with `rhs` remain valid, but are now associated with `*this`.
+		/// @post `rhs` is left empty after the move.
+		/// @return Reference to `*this`.
+		vertex_shader& operator=(vertex_shader&& rhs) noexcept = default;
+
+		/// @}
 	};
 
-	/// Fragment shader program.
+	/// @ingroup shader
+	/// @brief Object representing a fragment shader program.
 	/// @details
-	/// A vertex shader is a shader program that calculates the final color of a fragment (in most cases a pixel) given data output by the
-	/// vertex shader and interpolated along a primitive.
+	/// Shader programs are small programs run on the GPU during a step of the graphics pipeline. tr allows the creation and use of custom
+	/// vertex, fragment, and compute shader programs written in the OpenGL shading language (GLSL). A fragment shader is a shader program
+	/// that calculates the final color of a fragment (in most cases a pixel) given data output by the vertex shader and interpolated along
+	/// a primitive.
 	///
-	/// Everything brought up in the description of `tr::shader` applies to this class as well.
+	/// `tr::fragment_shader` objects manage fragment shader program objects. No two `tr::fragment_shader` objects may represent the same
+	/// fragment shader program.
+	///
+	/// `tr::fragment_shader` objects may be 'empty', i.e. in a state where they do not actually represent any fragment shader programs.
+	/// Most operations are not allowed on empty `tr::fragment_shader` objects.
+	///
+	/// Non-empty `tr::fragment_shader` objects are associated with a graphics context and are not allowed to outlive their parent context.
 	class fragment_shader : public shader
 	{
 	  public:
-		/// Creates a fragment shader from source code.
+		/// @name Constructors, destructors, and assignment operators
+		/// @{
+
+		/// @brief Constructs a fragment shader.
 		/// @param context Graphics context to create the fragment shader on.
 		/// @param source Fragment shader GLSL source code.
 		/// @param label Label of the shader.
 		/// @exception shader_load_error If loading the shader failed.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		[[nodiscard]] fragment_shader(graphics_context& context, zstring_view source, std::string_view label = {});
+
+		/// @brief Fragment shaders are not copyable.
+		fragment_shader(const fragment_shader&) = delete;
+
+		/// @brief Fragment shaders are not copyable.
+		fragment_shader& operator=(const fragment_shader&) = delete;
+
+		/// @brief Constructs a fragment shader by transferring ownership from another `tr::fragment_shader`.
+		/// @param rhs Fragment shader to move from.
+		/// @invalidation All bindings previously associated with `rhs` remain valid, but are now associated with `*this`.
+		/// @post `rhs` is left empty after the move.
+		[[nodiscard]] fragment_shader(fragment_shader&& rhs) noexcept = default;
+
+		/// @brief Destroys the currently held fragment shader and replaces it with one moved from another `tr::fragment_shader`.
+		/// @param rhs Fragment shader to move from.
+		/// @invalidation
+		/// All bindings previously associated with `*this` are invalidated.
+		///
+		/// All bindings previously associated with `rhs` remain valid, but are now associated with `*this`.
+		/// @post `rhs` is left empty after the move.
+		/// @return Reference to `*this`.
+		fragment_shader& operator=(fragment_shader&& rhs) noexcept = default;
+
+		/// @}
 	};
 
-	/// Compute shader program.
+	/// @ingroup shader
+	/// @brief Object representing a compute shader program.
 	/// @details
-	/// A compute shader is a shader program that is executed to compute arbitrary information independently of the regular shader pipeline.
+	/// Shader programs are small programs run on the GPU during a step of the graphics pipeline. tr allows the creation and use of custom
+	/// vertex, fragment, and compute shader programs written in the OpenGL shading language (GLSL). A compute shader is a shader program
+	/// that is executed to compute arbitrary information independently of the regular shader pipeline.
 	///
-	/// Everything brought up in the description of `tr::shader` applies to this class as well.
+	/// `tr::compute_shader` objects manage compute shader program objects. No two `tr::compute_shader` objects may represent the same
+	/// compute shader program.
+	///
+	/// `tr::compute_shader` objects may be 'empty', i.e. in a state where they do not actually represent any compute shader programs.
+	/// Most operations are not allowed on empty `tr::compute_shader` objects.
+	///
+	/// Non-empty `tr::compute_shader` objects are associated with a graphics context and are not allowed to outlive their parent context.
 	class compute_shader : public shader
 	{
 	  public:
-		/// Creates a compute shader from source code.
+		/// @name Constructors, destructors, and assignment operators
+		/// @{
+
+		/// @brief Constructs a compute shader.
 		/// @param context Graphics context to create the compute shader on.
 		/// @param source Compute shader GLSL source code.
 		/// @param label Label of the shader.
 		/// @exception shader_load_error If loading the shader failed.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		[[nodiscard]] compute_shader(graphics_context& context, zstring_view source, std::string_view label = {});
+
+		/// @brief Compute shaders are not copyable.
+		compute_shader(const compute_shader&) = delete;
+
+		/// @brief Compute shaders are not copyable.
+		compute_shader& operator=(const compute_shader&) = delete;
+
+		/// @brief Constructs a compute shader by transferring ownership from another `tr::compute_shader`.
+		/// @param rhs Compute shader to move from.
+		/// @invalidation All bindings previously associated with `rhs` remain valid, but are now associated with `*this`.
+		/// @post `rhs` is left empty after the move.
+		[[nodiscard]] compute_shader(compute_shader&& rhs) noexcept = default;
+
+		/// @brief Destroys the currently held compute shader and replaces it with one moved from another `tr::compute_shader`.
+		/// @param rhs Compute shader to move from.
+		/// @invalidation
+		/// All bindings previously associated with `*this` are invalidated.
+		///
+		/// All bindings previously associated with `rhs` remain valid, but are now associated with `*this`.
+		/// @post `rhs` is left empty after the move.
+		/// @return Reference to `*this`.
+		compute_shader& operator=(compute_shader&& rhs) noexcept = default;
+
+		/// @}
 	};
 
-	/// @name Shaders
-	/// @{
+	//
 
-	/// Loads a vertex shader from file.
+	/// @ingroup shader
+	/// @brief Loads a vertex shader from a source file.
 	/// @param context Graphics context to create the vertex shader on.
 	/// @param path Path to the shader GLSL source code file.
 	/// @param label Label of the shader.
 	/// @exception shader_load_error If loading the shader failed.
+	/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 	/// @return Loaded vertex shader.
 	[[nodiscard]] vertex_shader load_vertex_shader(graphics_context& context, const std::filesystem::path& path,
 												   std::string_view label = {});
 
-	/// Loads a fragment shader from file.
+	/// @ingroup shader
+	/// @brief Loads a fragment shader from a source file.
 	/// @param context Graphics context to create the fragment shader on.
 	/// @param path Path to the shader GLSL source code file.
 	/// @param label Label of the shader.
 	/// @exception shader_load_error If loading the shader failed.
-	/// @return Loaded frament shader.
+	/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+	/// @return Loaded fragment shader.
 	[[nodiscard]] fragment_shader load_fragment_shader(graphics_context& context, const std::filesystem::path& path,
 													   std::string_view label = {});
 
-	/// Loads a compute shader from file.
+	/// @ingroup shader
+	/// @brief Loads a compute shader from a source file.
 	/// @param context Graphics context to create the compute shader on.
 	/// @param path Path to the shader GLSL source code file.
 	/// @param label Label of the shader.
 	/// @exception shader_load_error If loading the shader failed.
+	/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 	/// @return Loaded compute shader.
 	[[nodiscard]] compute_shader load_compute_shader(graphics_context& context, const std::filesystem::path& path,
 													 std::string_view label = {});
-
-	/// @}
 } // namespace tr
 
 //
 
-/// Shader formatter.
+/// @ingroup shader
+/// @brief Shader formatter.
 template <>
 struct std::formatter<tr::shader>
 {
-	/// Parses the format specification.
+	/// @brief Parses the format specification.
 	/// @tparam ParseContext Parsing context type.
 	/// @param context Parsing context.
 	/// @return Iterator to the end of the parsed specification.
@@ -656,7 +896,7 @@ struct std::formatter<tr::shader>
 		return context.begin();
 	}
 
-	/// Formats a shader.
+	/// @brief Formats a shader.
 	/// @tparam FormatContext Formatting context type.
 	/// @param shader Shader to format.
 	/// @param context Formatting context.
@@ -664,21 +904,22 @@ struct std::formatter<tr::shader>
 	template <typename FormatContext>
 	FormatContext::iterator format(const tr::shader& shader, FormatContext& context) const
 	{
-		if (shader.valid()) {
+		if (!shader.empty()) {
 			return std::format_to(context.out(), "\"{}\" (ID: {}, PO: {})", shader.label(), std::to_underlying(shader.id()),
-								  shader.unwrap());
+								  shader.gl_program());
 		}
 		else {
-			return std::format_to(context.out(), "<invalid shader at {}>", static_cast<const void*>(&shader));
+			return std::format_to(context.out(), "<empty shader at {}>", static_cast<const void*>(&shader));
 		}
 	}
 };
 
-/// Vertex shader formatter.
+/// @ingroup shader
+/// @brief Vertex shader formatter.
 template <>
 struct std::formatter<tr::vertex_shader>
 {
-	/// Parses the format specification.
+	/// @brief Parses the format specification.
 	/// @tparam ParseContext Parsing context type.
 	/// @param context Parsing context.
 	/// @return Iterator to the end of the parsed specification.
@@ -691,7 +932,7 @@ struct std::formatter<tr::vertex_shader>
 		return context.begin();
 	}
 
-	/// Formats a vertex shader.
+	/// @brief Formats a vertex shader.
 	/// @tparam FormatContext Formatting context type.
 	/// @param shader Vertex shader to format.
 	/// @param context Formatting context.
@@ -699,21 +940,22 @@ struct std::formatter<tr::vertex_shader>
 	template <typename FormatContext>
 	FormatContext::iterator format(const tr::vertex_shader& shader, FormatContext& context) const
 	{
-		if (shader.valid()) {
+		if (!shader.empty()) {
 			return std::format_to(context.out(), "\"{}\" (ID: {}, PO: {})", shader.label(), std::to_underlying(shader.id()),
-								  shader.unwrap());
+								  shader.gl_program());
 		}
 		else {
-			return std::format_to(context.out(), "<invalid vertex shader at {}>", static_cast<const void*>(&shader));
+			return std::format_to(context.out(), "<empty vertex shader at {}>", static_cast<const void*>(&shader));
 		}
 	}
 };
 
-/// Fragment shader formatter.
+/// @ingroup shader
+/// @brief Fragment shader formatter.
 template <>
 struct std::formatter<tr::fragment_shader>
 {
-	/// Parses the format specification.
+	/// @brief Parses the format specification.
 	/// @tparam ParseContext Parsing context type.
 	/// @param context Parsing context.
 	/// @return Iterator to the end of the parsed specification.
@@ -726,7 +968,7 @@ struct std::formatter<tr::fragment_shader>
 		return context.begin();
 	}
 
-	/// Formats a fragment shader.
+	/// @brief Formats a fragment shader.
 	/// @tparam FormatContext Formatting context type.
 	/// @param shader Fragment shader to format.
 	/// @param context Formatting context.
@@ -734,21 +976,22 @@ struct std::formatter<tr::fragment_shader>
 	template <typename FormatContext>
 	FormatContext::iterator format(const tr::fragment_shader& shader, FormatContext& context) const
 	{
-		if (shader.valid()) {
+		if (!shader.empty()) {
 			return std::format_to(context.out(), "\"{}\" (ID: {}, PO: {})", shader.label(), std::to_underlying(shader.id()),
-								  shader.unwrap());
+								  shader.gl_program());
 		}
 		else {
-			return std::format_to(context.out(), "<invalid fragment shader at {}>", static_cast<const void*>(&shader));
+			return std::format_to(context.out(), "<empty fragment shader at {}>", static_cast<const void*>(&shader));
 		}
 	}
 };
 
-/// Compute shader formatter.
+/// @ingroup shader
+/// @brief Compute shader formatter.
 template <>
 struct std::formatter<tr::compute_shader>
 {
-	/// Parses the format specification.
+	/// @brief Parses the format specification.
 	/// @tparam ParseContext Parsing context type.
 	/// @param context Parsing context.
 	/// @return Iterator to the end of the parsed specification.
@@ -761,7 +1004,7 @@ struct std::formatter<tr::compute_shader>
 		return context.begin();
 	}
 
-	/// Formats a compute shader.
+	/// @brief Formats a compute shader.
 	/// @tparam FormatContext Formatting context type.
 	/// @param shader Compute shader to format.
 	/// @param context Formatting context.
@@ -769,12 +1012,12 @@ struct std::formatter<tr::compute_shader>
 	template <typename FormatContext>
 	FormatContext::iterator format(const tr::compute_shader& shader, FormatContext& context) const
 	{
-		if (shader.valid()) {
+		if (!shader.empty()) {
 			return std::format_to(context.out(), "\"{}\" (ID: {}, PO: {})", shader.label(), std::to_underlying(shader.id()),
-								  shader.unwrap());
+								  shader.gl_program());
 		}
 		else {
-			return std::format_to(context.out(), "<invalid compute shader at {}>", static_cast<const void*>(&shader));
+			return std::format_to(context.out(), "<empty compute shader at {}>", static_cast<const void*>(&shader));
 		}
 	}
 };

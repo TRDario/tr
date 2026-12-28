@@ -5,8 +5,8 @@
 ///
 /// Using this module requires the option TR_BUILD_SYSGFX to be turned on in CMake.
 ///
-/// Most classes and functions in this module cannot be used outside of the callbacks run by `tr::run_main_loops()`. Exceptions to this
-/// include the classes and functions in application, dialog.hpp, logger.hpp, and path.hpp.
+/// Most classes and functions in this module cannot be used outside of the callbacks run by `tr::run_application()`. Exceptions to this
+/// include the classes and functions in `application`, `bitmap`, `file_dialog`, `logger`, `message_box`, and `path`.
 
 #pragma once
 #include <tr/sysgfx/access.hpp>                     // IWYU pragma: export
@@ -69,6 +69,10 @@
 /// include the classes and functions in the application, dialog, logger, and path subgroups.
 
 	/// @ingroup sysgfx
+	/// @defgroup bitmap Bitmaps
+	/// @brief Contains two-dimensional bitmap image management utilities.
+
+	/// @ingroup sysgfx
 	/// @defgroup event Events
 	/// @brief Contains system event types and related functionality.
 
@@ -79,6 +83,10 @@
 		/// @ingroup graphics
 		/// @defgroup buffer Buffers
 		/// @brief Contains graphics buffer management classes and utilities.
+		/// @ingroup graphics
+		/// @defgroup shader Shaders
+		/// @brief Contains shader program and pipeline functionality.
+
 
 		/// @ingroup graphics
 		/// @defgroup vertex_array Vertex arrays
@@ -87,4 +95,8 @@
 	/// @ingroup sysgfx
 	/// @defgroup logger Logging
 	/// @brief Contains logging functionality.
+	
+	/// @ingroup sysgfx
+	/// @defgroup window Windows
+	/// @brief Contains classes that manage application windows.
 // clang-format on
