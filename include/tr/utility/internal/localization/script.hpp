@@ -196,9 +196,8 @@ namespace tr::internal::localization
 	/// @param begin Iterator to the beginning of the character range.
 	/// @param end Iterator to the end of the character range.
 	/// @param chunk_name Name of the parsed chunk.
-	/// @par Exception safety
-	/// If an exception is thrown, `error_out` is left in a valid, but unspecified state (basic exception guarantee). The function has no
-	/// other effects if an exception is thrown.
+	/// @exceptionsafety If an exception is thrown, `error_out` is left in a valid, but unspecified state (basic exception guarantee). The
+	/// function has no other effects if an exception is thrown.
 	/// @return List of localization key-value pairs.
 	template <std::output_iterator<localization_script_error> ErrorOut, input_iterator_to<char> Iterator,
 			  std::sentinel_for<Iterator> Sentinel>

@@ -113,7 +113,7 @@ namespace tr
 	/// @ingroup circle
 	/// @brief Returns an element from a circle.
 	/// @tparam Index Index of the element to return.
-	/// @tparam Rectangle Potentially cvref-qualified instance of `tr::circle`.
+	/// @tparam Circle Potentially cvref-qualified instance of `tr::circle`.
 	/// @param circle Circle to return an element from.
 	/// @return Element from `circle`.
 	template <usize Index, typename Circle>

@@ -284,8 +284,7 @@ namespace tr
 	/// @tparam Container Vector-like container type.
 	/// @param container Container to erase from.
 	/// @param where Element in the container to erase.
-	/// @par Complexity
-	/// Constant time.
+	/// @complexity Constant time.
 	template <typename Container>
 		requires std::ranges::contiguous_range<Container> && std::movable<std::ranges::range_value_t<Container>> &&
 				 requires(Container& v) { v.pop_back(); }

@@ -27,8 +27,7 @@ namespace tr
 		/// @param start_position Starting position of the read that threw the error.
 		/// @param expected_bytes Number of bytes expected to be read.
 		/// @param read_bytes Number of bytes actually read.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		[[nodiscard]] binary_read_error(usize start_position, usize expected_bytes, usize read_bytes);
 
 		/// @}
@@ -84,8 +83,7 @@ namespace tr
 		/// @param start_position Starting position of the write that triggered the error.
 		/// @param expected_bytes Number of bytes expected to be written.
 		/// @param written_bytes Number of bytes actually written.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		binary_write_error(usize start_position, usize expected_bytes, usize written_bytes);
 
 		/// @name Observers

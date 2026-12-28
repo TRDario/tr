@@ -80,14 +80,12 @@ namespace tr
 			[[nodiscard]] friend bool operator==(iterator lhs, iterator rhs) noexcept = default;
 
 			/// @brief Increments the iterator.
-			/// @par Complexity
-			/// Linear time with respect to the length of the pointed-to string.
+			/// @complexity Linear time with respect to the length of the pointed-to string.
 			/// @return Reference to `*this`.
 			iterator& operator++() noexcept;
 
 			/// @brief Decrements the iterator.
-			/// @par Complexity
-			/// Linear time with respect to the length of the previous string.
+			/// @complexity Linear time with respect to the length of the previous string.
 			/// @return Reference to `*this`.
 			iterator& operator--() noexcept;
 
@@ -179,36 +177,30 @@ namespace tr
 
 		/// @brief Constructs a string pool by copying the contents of another pool.
 		/// @param rhs Pool to copy the contents of.
-		/// @par Complexity
-		/// Linear time with respect to `rhs.size_bytes()`.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @complexity Linear time with respect to `rhs.size_bytes()`.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		[[nodiscard]] string_pool(const string_pool& rhs) = default;
 
 		/// @brief Replaces the contents of the pool with a copy of those of another pool.
 		/// @param rhs Pool to copy the contents of.
 		/// @pre There may not be an active string builder associated with this pool at the time this function is called.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and views to strings previously stored in `*this` are invalidated.
-		/// @par Complexity
-		/// Linear time with respect to `rhs.size_bytes()`.
-		/// @par Exception safety
-		/// If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @invalidation All iterators (including `end()`) and views to strings previously stored in `*this` are invalidated.
+		/// @complexity Linear time with respect to `rhs.size_bytes()`.
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
 		/// @return Reference to `*this`.
 		string_pool& operator=(const string_pool& rhs);
 
 		/// @brief Constructs a string pool by moving the contents of another pool.
 		/// @param rhs Pool to move the contents of.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and views to strings previously stored in `rhs` stay valid, but now point to the equivalent
-		/// strings stored in `*this`.
+		/// @invalidation All iterators (including `end()`) and views to strings previously stored in `rhs` stay valid, but now point to the
+		/// equivalent strings stored in `*this`.
 		/// @post `rhs` is left in a valid, but unspecified state after the move.
 		[[nodiscard]] string_pool(string_pool&& rhs) noexcept = default;
 
 		/// @brief Replaces the contents of the pool with those moved from another pool.
 		/// @param rhs Pool to move the contents of.
 		/// @pre There may not be an active string builder associated with `*this` or `rhs` at the time this function is called.
-		/// @par Invalidation
+		/// @invalidation
 		/// All iterators (including `end()`) and views to strings previously stored in the pool are invalidated.
 		///
 		/// All iterators (including `end()`) and views to strings previously stored in `rhs` stay valid, but now point to the equivalent
@@ -253,13 +245,10 @@ namespace tr
 		///
 		/// The capacity of a string pool may never shrink, so reserving a capacity smaller than `capacity_bytes()` does nothing.
 		/// @param capacity Desired capacity (in bytes) of the pool.
-		/// @par Invalidation
-		/// If `capacity` exceeds `capacity_bytes()`, all iterators (including `end()`) and views to strings stored in the pool are
-		/// invalidated. Otherwise, no iterators or references are invalidated.
-		/// @par Complexity
-		/// At most linear time with respect to `capacity`.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @invalidation If `capacity` exceeds `capacity_bytes()`, all iterators (including `end()`) and views to strings stored in the
+		/// pool are invalidated. Otherwise, no iterators or references are invalidated.
+		/// @complexity At most linear time with respect to `capacity`.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		void reserve_bytes(usize capacity);
 
 		/// @}
@@ -269,42 +258,36 @@ namespace tr
 		/// @brief Erases all strings from the pool.
 		/// @details The `capacity_bytes()` of the pool stays unchanged.
 		/// @pre There may not be an active string builder associated with this pool at the time this function is called.
-		/// @par Invalidation
-		/// All iterators and views to strings stored in the pool are invalidated.
+		/// @invalidation All iterators and views to strings stored in the pool are invalidated.
 		void clear() noexcept;
 
 		/// @brief Appends a string to the end of the pool.
 		/// @param string String to append.
 		/// @pre `string` may not contain any embedded NUL characters.
 		/// @pre There may not be an active string builder associated with this pool at the time this function is called.
-		/// @par Invalidation
-		/// If `size_bytes() + string.size() + 1` exceeds `capacity()`, all iterators (including `end()`) and views to strings stored in the
-		/// pool are invalidated. Otherwise, only the `end()` iterator is invalidated.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @invalidation If `size_bytes() + string.size() + 1` exceeds `capacity()`, all iterators (including `end()`) and views to strings
+		/// stored in the pool are invalidated. Otherwise, only the `end()` iterator is invalidated.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		/// @return Iterator to the appended string.
 		iterator append(std::string_view string);
 
 		/// @brief Constructs a string builder object that allows inplace string emplacement into the pool.
 		/// @pre There may not already be an active string builder associated with this pool at the time this function is called.
-		/// @par Invalidation
-		/// If `capacity_bytes()` is exceeded at any point during the emplacement, all iterators (including `end()`) and views to strings
-		/// stored in the pool are invalidated. Otherwise, only `end()` is invalidated once the string builder goes out of scope.
+		/// @invalidation If `capacity_bytes()` is exceeded at any point during the emplacement, all iterators (including `end()`) and views
+		/// to strings stored in the pool are invalidated. Otherwise, only `end()` is invalidated once the string builder goes out of scope.
 		/// @return String builder object that allows inplace string emplacement into the pool.
 		[[nodiscard]] string_builder_t string_builder() noexcept;
 
 		/// Erases a string from the pool.
 		/// @param where Iterator to the erased string.
 		/// @pre `where` cannot be the `end()` iterator.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and views to strings at and after `where` are invalidated.
+		/// @invalidation All iterators (including `end()`) and views to strings at and after `where` are invalidated.
 		/// @return Iterator to the string following the erased string, or `end()` if the erased string was the last in the pool.
 		iterator erase(iterator where) noexcept;
 
 		/// Erases a range of strings from the pool.
 		/// @param begin, end Pair of iterators defining the range of strings to erase.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and views to strings at and after `%begin` are invalidated if `begin != end`.
+		/// @invalidation All iterators (including `end()`) and views to strings at and after `%begin` are invalidated if `begin != end`.
 		/// @return Iterator to the string following the last erased string, or `end()` if `%end` pointed to the previous `end()`.
 		iterator erase(iterator begin, iterator end) noexcept;
 

@@ -90,8 +90,7 @@ namespace tr
 		/// @param path Path to the source file.
 		/// @exception file_not_found If the source file was not found.
 		/// @exception file_open_error If opening the source file failed.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		[[nodiscard]] file_binary_source(const std::filesystem::path& path);
 
 		/// @brief File binary sources are not copyable.
@@ -144,8 +143,7 @@ namespace tr
 		/// @param path Path to the source file.
 		/// @exception file_not_found If the source file was not found.
 		/// @exception file_open_error If opening the source file failed.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		void open(const std::filesystem::path& path);
 
 		/// @brief Closes the associated source file, if one is open.

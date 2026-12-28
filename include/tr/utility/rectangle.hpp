@@ -104,7 +104,8 @@ namespace tr
 		template <arithmetic RhsRep = Rep>
 		[[nodiscard]] constexpr bool contains(const rectangle<RhsRep>& rectangle) const noexcept
 		{
-			return contains(rectangle.tl) && contains(rectangle.tl + rectangle.size);
+			return (rectangle.tl.x >= tl.x && rectangle.tl.x + rectangle.size.x <= tl.x + size.x) &&
+				   (rectangle.tl.y >= tl.y && rectangle.tl.y + rectangle.size.y <= tl.y + size.y);
 		}
 
 		/// @}

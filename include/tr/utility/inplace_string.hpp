@@ -100,8 +100,7 @@ namespace tr
 		/// @param size Initial size of the string.
 		/// @param character Character to fill the string with.
 		/// @pre `%size` must not exceed the capacity of the string.
-		/// @par Complexity
-		/// Linear time with respect to `%size`.
+		/// @complexity Linear time with respect to `%size`.
 		[[nodiscard]] explicit constexpr basic_inplace_string(size_type size, value_type character = CharT{0}) noexcept
 			: m_size{size}
 		{
@@ -112,8 +111,7 @@ namespace tr
 		/// @tparam Size Size of the string literal.
 		/// @param literal String literal to copy.
 		/// @pre The size of the copied string literal (not counting the NUL terminator) must not exceed the capacity of the string.
-		/// @par Complexity
-		/// Linear time with respect to the size of the copied string literal.
+		/// @complexity Linear time with respect to the size of the copied string literal.
 		template <usize Size>
 		[[nodiscard]] constexpr basic_inplace_string(const value_type (&literal)[Size]) noexcept
 			: m_buffer{}
@@ -127,8 +125,7 @@ namespace tr
 		/// @brief Constructs a string by copying the contents of another string.
 		/// @param string String to copy.
 		/// @pre The size of the copied string must not exceed the capacity of the string.
-		/// @par Complexity
-		/// Linear time with respect to the size of the copied string.
+		/// @complexity Linear time with respect to the size of the copied string.
 		[[nodiscard]] explicit constexpr basic_inplace_string(std::basic_string_view<CharT, Traits> string) noexcept
 			: m_buffer{}
 			, m_size{static_cast<size_type>(string.size())}
@@ -141,8 +138,7 @@ namespace tr
 		/// @brief Constructs a string by copying the contents of another string.
 		/// @param string String to copy.
 		/// @pre The size of the copied string must not exceed the capacity of the string.
-		/// @par Complexity
-		/// Linear time with respect to the size of the copied string.
+		/// @complexity Linear time with respect to the size of the copied string.
 		template <std::convertible_to<std::basic_string_view<CharT, Traits>> String>
 		[[nodiscard]] explicit constexpr basic_inplace_string(String&& string) noexcept
 			: basic_inplace_string{std::basic_string_view<CharT, Traits>{std::forward<String>(string)}}
@@ -152,8 +148,7 @@ namespace tr
 		/// @brief Replaces the contents of the string with a copy of those of another string.
 		/// @param string String to copy.
 		/// @pre The size of the copied string must not exceed the capacity of the string.
-		/// @par Complexity
-		/// Linear time with respect to the size of the copied string.
+		/// @complexity Linear time with respect to the size of the copied string.
 		template <std::convertible_to<std::basic_string_view<CharT, Traits>> String>
 		[[nodiscard]] constexpr basic_inplace_string& operator=(String&& string) noexcept
 		{
@@ -269,8 +264,7 @@ namespace tr
 		}
 
 		/// @brief Returns a standard string copy of the string.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		/// @return Standard string copy of the string.
 		[[nodiscard]] constexpr explicit operator std::basic_string<CharT, Traits>() const
 		{
@@ -353,8 +347,7 @@ namespace tr
 		/// @{
 
 		/// @brief Erases all characters from the string.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to characters stored in the string are invalidated.
+		/// @invalidation All iterators (including `end()`) and references to characters stored in the string are invalidated.
 		constexpr void clear() noexcept
 		{
 			m_size = 0;
@@ -363,8 +356,7 @@ namespace tr
 		/// @brief Appends a character to the string.
 		/// @param character Character to append to the string.
 		/// @pre The string must not already be at capacity.
-		/// @par Invalidation
-		/// The `end()` iterator is invalidated.
+		/// @invalidation The `end()` iterator is invalidated.
 		constexpr void push_back(value_type character) noexcept
 		{
 			TR_ASSERT(m_size < Capacity, "Tried to push back into an inplace string that is already at its capacity of {}.", Capacity);
@@ -374,8 +366,7 @@ namespace tr
 		/// @brief Appends a character to the string.
 		/// @param character Character to append to the string.
 		/// @pre The string must not already be at capacity.
-		/// @par Invalidation
-		/// The `end()` iterator is invalidated.
+		/// @invalidation The `end()` iterator is invalidated.
 		constexpr void append(value_type character) noexcept
 		{
 			push_back(character);
@@ -384,8 +375,7 @@ namespace tr
 		/// @brief Appends a character to the string.
 		/// @param character Character to append to the string.
 		/// @pre The string must not already be at capacity.
-		/// @par Invalidation
-		/// The `end()` iterator is invalidated.
+		/// @invalidation The `end()` iterator is invalidated.
 		/// @return Reference to `*this`.
 		constexpr basic_inplace_string& operator+=(value_type character) noexcept
 		{
@@ -398,12 +388,9 @@ namespace tr
 		/// @tparam Sentinel Sentinel for `Iterator`.
 		/// @param first, last Pair of iterators defining the range of characters to append.
 		/// @pre The combined sizes of the string and `[first, last)` must not exceed the capacity of the string.
-		/// @par Invalidation
-		/// The `end()` iterator is invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the size of `[first, last)`.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @invalidation The `end()` iterator is invalidated.
+		/// @complexity Linear time with respect to the size of `[first, last)`.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		template <forward_iterator_to<value_type> Iterator, std::sentinel_for<Iterator> Sentinel>
 		constexpr void append(Iterator first, Sentinel last) noexcept(noexcept(std::ranges::copy(first, last, end())))
 		{
@@ -419,10 +406,8 @@ namespace tr
 		/// @brief Appends a substring to the string.
 		/// @param string String to append.
 		/// @pre The combined sizes of the string and `string` must not exceed the capacity of the string.
-		/// @par Invalidation
-		/// The `end()` iterator is invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the size of `string`.
+		/// @invalidation The `end()` iterator is invalidated.
+		/// @complexity Linear time with respect to the size of `string`.
 		/// @return Reference to `*this`.
 		constexpr basic_inplace_string& append(std::basic_string_view<CharT, Traits> string) noexcept
 		{
@@ -437,10 +422,8 @@ namespace tr
 		/// @brief Appends a substring to the string.
 		/// @param string String to append.
 		/// @pre The combined sizes of the string and `string` must not exceed the capacity of the string.
-		/// @par Invalidation
-		/// The `end()` iterator is invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the size of `string`.
+		/// @invalidation The `end()` iterator is invalidated.
+		/// @complexity Linear time with respect to the size of `string`.
 		/// @return Reference to `*this`.
 		constexpr basic_inplace_string& operator+=(std::basic_string_view<CharT, Traits> string) noexcept
 		{
@@ -451,10 +434,8 @@ namespace tr
 		/// @param where Position within the string to insert the character.
 		/// @param character Character to insert into the string.
 		/// @pre The string must not already be at capacity.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to characters stored at or after `where` are invalidated.
-		/// @par Complexity
-		/// At most linear time with respect to the size of the string.
+		/// @invalidation All iterators (including `end()`) and references to characters stored at or after `where` are invalidated.
+		/// @complexity At most linear time with respect to the size of the string.
 		/// @return Iterator to the position where the character was inserted.
 		constexpr iterator insert(const_iterator where, value_type character) noexcept
 		{
@@ -474,10 +455,9 @@ namespace tr
 		/// @param where Position within the string to insert the range.
 		/// @param first, last Pair of iterators defining the range of characters to insert.
 		/// @pre The combined sizes of the string and `[first, last)` must not exceed the capacity of the string.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to characters stored at or after `where` are invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the size of `[first, last)` and at most linear time with respect to the size of the string.
+		/// @invalidation All iterators (including `end()`) and references to characters stored at or after `where` are invalidated.
+		/// @complexity Linear time with respect to the size of `[first, last)` and at most linear time with respect to the size of the
+		/// string.
 		/// @return Iterator to the position where the range was inserted.
 		template <forward_iterator_to<value_type> Iterator, std::sentinel_for<Iterator> Sentinel>
 		constexpr iterator insert(const_iterator where, Iterator first, Sentinel last)
@@ -500,10 +480,8 @@ namespace tr
 		/// @param where Position within the string to insert the substring.
 		/// @param string String to insert.
 		/// @pre The combined sizes of the string and `string` must not exceed the capacity of the string.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to characters stored at or after `where` are invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the size of `string` and at most linear time with respect to the size of the string.
+		/// @invalidation All iterators (including `end()`) and references to characters stored at or after `where` are invalidated.
+		/// @complexity Linear time with respect to the size of `string` and at most linear time with respect to the size of the string.
 		/// @return Iterator to the position where the substring was inserted.
 		constexpr iterator insert(const_iterator where, std::basic_string_view<CharT, Traits> string) noexcept
 		{
@@ -520,8 +498,8 @@ namespace tr
 
 		/// @brief Erases a character from the end of the string.
 		/// @pre The string must not be empty.
-		/// @par Invalidation
-		/// Iterators and references to the previous last character in the string, as well as the `end()` iterator, are invalidated.
+		/// @invalidation Iterators and references to the previous last character in the string, as well as the `end()` iterator, are
+		/// invalidated.
 		constexpr void pop_back() noexcept
 		{
 			TR_ASSERT(!empty(), "Tried to pop back from an empty inplace string.");
@@ -532,10 +510,8 @@ namespace tr
 		/// @brief Erases a character from the string.
 		/// @param where Iterator to the character to erase.
 		/// @pre `where` must not be equal to `end()`.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to characters stored at or after `where` are invalidated.
-		/// @par Complexity
-		/// At most linear with respect to the size of the string.
+		/// @invalidation All iterators (including `end()`) and references to characters stored at or after `where` are invalidated.
+		/// @complexity At most linear with respect to the size of the string.
 		/// @return Iterator to the position where the character was erased.
 		constexpr iterator erase(const_iterator where) noexcept
 		{
@@ -549,10 +525,9 @@ namespace tr
 
 		/// @brief Erases a portion of the string.
 		/// @param first, last Pair of iterators defining the range of characters to erase.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to characters stored at or after `first` are invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the size of `[first, last)` and at most linear time with respect to the size of the string.
+		/// @invalidation All iterators (including `end()`) and references to characters stored at or after `first` are invalidated.
+		/// @complexity Linear time with respect to the size of `[first, last)` and at most linear time with respect to the size of the
+		/// string.
 		/// @return Iterator to the position where the first character was erased.
 		constexpr iterator erase(const_iterator first, const_iterator last) noexcept
 		{
@@ -569,12 +544,10 @@ namespace tr
 		/// @param size New size of the string.
 		/// @param chr Character to fill the string with.
 		/// @pre `%size` must be less than or equal to the capacity of the string.
-		/// @par Invalidation
-		/// If `%size` is less than the current size of the string, all iterators (including `end()`) and references to characters at or
-		/// after `begin() + %size` are invalidated. Otherwise, if `%size` is greater than the current size of the string, only the `end()`
-		/// iterator is invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the number of newly added characters.
+		/// @invalidation If `%size` is less than the current size of the string, all iterators (including `end()`) and references to
+		/// characters at or after `begin() + %size` are invalidated. Otherwise, if `%size` is greater than the current size of the string,
+		/// only the `end()` iterator is invalidated.
+		/// @complexity Linear time with respect to the number of newly added characters.
 		constexpr void resize(size_type size, value_type chr = '\0') noexcept
 		{
 			TR_ASSERT(size <= Capacity, "Tried to resize an inplace string past its capacity of {}.", Capacity);
@@ -609,8 +582,7 @@ namespace tr
 	/// @tparam LhsCapacity, RhsCapacity Maximum capacity of the inplace strings.
 	/// @tparam Traits Character traits used by the strings.
 	/// @param lhs, rhs Strings to compare.
-	/// @par Complexity
-	/// Linear time with respect to `lhs.size()` and `rhs.size()`.
+	/// @complexity Linear time with respect to `lhs.size()` and `rhs.size()`.
 	/// @return Lexicographical ordering of the strings.
 	template <typename CharT, usize LhsCapacity, usize RhsCapacity, typename Traits>
 	[[nodiscard]] constexpr std::strong_ordering operator<=>(const basic_inplace_string<CharT, LhsCapacity, Traits>& lhs,
@@ -625,8 +597,7 @@ namespace tr
 	/// @tparam Capacity Maximum capacity of the inplace string.
 	/// @tparam Traits Character traits used by the strings.
 	/// @param lhs, rhs Strings to compare.
-	/// @par Complexity
-	/// Linear time with respect to `lhs.size()` and `rhs.size()`.
+	/// @complexity Linear time with respect to `lhs.size()` and `rhs.size()`.
 	/// @return Lexicographical ordering of the strings.
 	template <typename CharT, tr::usize Capacity, typename Traits>
 	[[nodiscard]] constexpr std::strong_ordering operator<=>(const basic_inplace_string<CharT, Capacity, Traits>& lhs,
@@ -641,8 +612,7 @@ namespace tr
 	/// @tparam LhsCapacity, RhsCapacity Maximum capacity of the inplace strings.
 	/// @tparam Traits Character traits used by the strings.
 	/// @param lhs, rhs Strings to compare.
-	/// @par Complexity
-	/// Linear time with respect to `lhs.size()` and `rhs.size()`.
+	/// @complexity Linear time with respect to `lhs.size()` and `rhs.size()`.
 	/// @return `true` if the contents of the strings are identical, `false` otherwise.
 	template <typename CharT, usize LhsCapacity, usize RhsCapacity, typename Traits>
 	[[nodiscard]] constexpr bool operator==(const basic_inplace_string<CharT, LhsCapacity, Traits>& lhs,
@@ -657,8 +627,7 @@ namespace tr
 	/// @tparam Capacity Maximum capacity of the inplace string.
 	/// @tparam Traits Character traits used by the strings.
 	/// @param lhs, rhs Strings to compare.
-	/// @par Complexity
-	/// Linear time with respect to `lhs.size()` and `rhs.size()`.
+	/// @complexity Linear time with respect to `lhs.size()` and `rhs.size()`.
 	/// @return `true` if the contents of the strings are identical, `false` otherwise.
 	template <typename CharT, tr::usize Capacity, typename Traits>
 	[[nodiscard]] constexpr bool operator==(const basic_inplace_string<CharT, Capacity, Traits>& lhs,

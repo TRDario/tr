@@ -158,8 +158,7 @@ namespace tr
 		}
 
 		/// @brief Converts the view into a standard path.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		/// @return Standard path equivalent to `*this`.
 		[[nodiscard]] explicit operator std::filesystem::path() const
 		{
@@ -196,8 +195,7 @@ namespace tr
 		}
 
 		/// @brief Returns the length of the string view.
-		/// @par Complexity
-		/// Linear time with respect to the length of the string view.
+		/// @complexity Linear time with respect to the length of the string view.
 		/// @return Length of the string view.
 		[[nodiscard]] constexpr usize length() const noexcept
 		{

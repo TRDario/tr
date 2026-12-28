@@ -163,8 +163,7 @@ namespace tr
 		}
 
 		/// @brief Returns the length of the span.
-		/// @par Complexity
-		/// Linear time with respect to the length of the span.
+		/// @complexity Linear time with respect to the length of the span.
 		/// @return Length of the span.
 		[[nodiscard]] constexpr usize length() const noexcept
 		{

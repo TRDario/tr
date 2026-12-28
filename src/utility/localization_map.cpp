@@ -23,9 +23,9 @@ tr::localization_map& tr::localization_map::operator=(const localization_map& rh
 		}
 		return *this;
 	}
-	catch (std::exception& error) {
+	catch (...) {
 		clear();
-		throw error;
+		throw;
 	}
 }
 

@@ -9,6 +9,7 @@
 #include <tr/utility/arithmetic_concepts.hpp>
 #include <tr/utility/binary_io.hpp>
 #include <tr/utility/color_cast.hpp>
+#include <tr/utility/norm_cast.hpp>
 
 //
 

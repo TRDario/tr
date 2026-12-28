@@ -105,8 +105,7 @@ namespace tr::utf8
 	/// @tparam Iterator Input iterator type.
 	/// @param it Iterator to the current character.
 	/// @param n Number of steps to move forward by.
-	/// @par Complexity
-	/// Linear time with respect to `n`.
+	/// @complexity Linear time with respect to `n`.
 	/// @return Iterator to the beginning of the `n`th next character.
 	template <input_iterator Iterator>
 	[[nodiscard]] constexpr Iterator next(Iterator it, usize n) noexcept(noexcept(*++it))
@@ -134,8 +133,7 @@ namespace tr::utf8
 	/// @tparam Iterator Input iterator type.
 	/// @param it Iterator to the current character.
 	/// @param n Number of steps to move backward by.
-	/// @par Complexity
-	/// Linear time with respect to `n`.
+	/// @complexity Linear time with respect to `n`.
 	/// @return Iterator to the beginning of the `n`th previous character.
 	template <bidirectional_iterator Iterator>
 	[[nodiscard]] constexpr Iterator prev(Iterator it, usize n) noexcept(noexcept(*--it))
@@ -152,8 +150,7 @@ namespace tr::utf8
 	/// @param str String to insert the UTF-8 sequence into.
 	/// @param where Location to insert the UTF-8 sequence.
 	/// @param cp Codepoint to insert as a UTF-8 sequence.
-	/// @par Exception safety
-	/// Directly inherited from `str.insert()`.
+	/// @exceptionsafety Directly inherited from `str.insert()`.
 	/// @return Iterator to the location where the sequence was inserted.
 	template <output_string String>
 	constexpr String::iterator insert(String& str, typename String::iterator where, codepoint cp)
@@ -491,8 +488,7 @@ namespace tr::utf8
 	/// @ingroup utf8
 	/// @brief Returns an indexed ending codepoint iterator for a UTF-8 string view.
 	/// @param str String to get the iterator for.
-	/// @par Complexity
-	/// Linear time with respect to `tr::utf8::length(str)`.
+	/// @complexity Linear time with respect to the UTF-8 length of `str`.
 	/// @return Indexed ending codepoint iterator for `str`.
 	[[nodiscard]] constexpr indexed_iterator iend(std::string_view str) noexcept
 	{
@@ -514,8 +510,7 @@ namespace tr::utf8
 	/// @ingroup utf8
 	/// @brief Returns the number of unicode characters in a UTF-8 string view.
 	/// @param str String to get the length for.
-	/// @par Complexity
-	/// Linear time with respect to `str.size()`.
+	/// @complexity Linear time with respect to the size of `str`.
 	/// @return Number of unicode characters in `str`.
 	[[nodiscard]] constexpr usize length(std::string_view str) noexcept
 	{

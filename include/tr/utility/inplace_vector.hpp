@@ -99,8 +99,7 @@ namespace tr
 		/// @brief Constructs a vector with a default-initialized elements.
 		/// @param size Initial size of the vector.
 		/// @pre `%size` must not exceed the capacity of the vector.
-		/// @par Complexity
-		/// Linear time with respect to `%size`.
+		/// @complexity Linear time with respect to `%size`.
 		[[nodiscard]] explicit inplace_vector(size_type size) noexcept(std::is_nothrow_default_constructible_v<Element>)
 			requires std::default_initializable<Element>
 			: m_size{size}
@@ -114,8 +113,7 @@ namespace tr
 		/// @param size Initial size of the vector.
 		/// @param value Value to initialize the elements of the vector with.
 		/// @pre `%size` must not exceed the capacity of the vector.
-		/// @par Complexity
-		/// Linear time with respect to `%size`.
+		/// @complexity Linear time with respect to `%size`.
 		[[nodiscard]] inplace_vector(size_type size, const Element& value) noexcept(std::is_nothrow_copy_constructible_v<Element>)
 			requires std::copy_constructible<Element>
 			: m_size{size}
@@ -130,8 +128,7 @@ namespace tr
 		/// @tparam Sentinel Sentinel for `Iterator`.
 		/// @param first, last Pair of iterators defining the range of elements to copy from.
 		/// @pre The size of `[first, last)` must not exceed the capacity of the vector.
-		/// @par Complexity
-		/// Linear time with respect to the size of `[first, last)`.
+		/// @complexity Linear time with respect to the size of `[first, last)`.
 		template <forward_iterator_to<Element> Iterator, std::sentinel_for<Iterator> Sentinel>
 		[[nodiscard]] inplace_vector(Iterator first, Sentinel last) noexcept(nothrow_forward_iterator_to<Iterator, Element>)
 			: m_size{static_cast<size_type>(std::ranges::distance(first, last))}
@@ -143,8 +140,7 @@ namespace tr
 		/// @tparam Range Forward range type to elements convertible to `Element`.
 		/// @param range Range of elements to copy from.
 		/// @pre The size of `range` must not exceed the capacity of the vector.
-		/// @par Complexity
-		/// Linear time with respect to the size of `range`.
+		/// @complexity Linear time with respect to the size of `range`.
 		template <forward_range_to<Element> Range>
 		[[nodiscard]] explicit inplace_vector(Range&& range) noexcept(nothrow_forward_range_to<Range, Element>)
 			: inplace_vector{std::ranges::begin(range), std::ranges::end(range)}
@@ -154,8 +150,7 @@ namespace tr
 		/// @brief Constructs a vector by copying elements from an initializer list.
 		/// @param list Initializer list of elements to copy from.
 		/// @pre The size of `list` must not exceed the capacity of the vector.
-		/// @par Complexity
-		/// Linear time with respect to the size of `list`.
+		/// @complexity Linear time with respect to the size of `list`.
 		[[nodiscard]] inplace_vector(std::initializer_list<Element> list) noexcept(std::is_nothrow_copy_constructible_v<Element>)
 			requires std::copy_constructible<Element>
 			: inplace_vector{list.begin(), list.end()}
@@ -164,8 +159,7 @@ namespace tr
 
 		/// @brief Constructs a vector by copying elements from another vector.
 		/// @param rhs Vector to copy from.
-		/// @par Complexity
-		/// Linear time with respect to the size of `rhs`.
+		/// @complexity Linear time with respect to the size of `rhs`.
 		[[nodiscard]] inplace_vector(const inplace_vector& rhs) noexcept(std::is_nothrow_copy_constructible_v<Element>)
 			requires std::copy_constructible<Element>
 			: inplace_vector{rhs.begin(), rhs.end()}
@@ -174,10 +168,8 @@ namespace tr
 
 		/// @brief Replaces the contents of the vector with a copy of those from another vector.
 		/// @param rhs Vector to copy the contents of.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to elements previously stored in `*this` are invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the size of `rhs` and at most linear time with respect to the size of `*this`.
+		/// @invalidation All iterators (including `end()`) and references to elements previously stored in `*this` are invalidated.
+		/// @complexity Linear time with respect to the size of `rhs` and at most linear time with respect to the size of `*this`.
 		/// @return Reference to `*this`.
 		inplace_vector& operator=(const inplace_vector& rhs) noexcept(std::is_nothrow_copy_constructible_v<Element>)
 			requires std::copy_constructible<Element>
@@ -190,10 +182,8 @@ namespace tr
 
 		/// @brief Constructs a vector by moving elements from another vector.
 		/// @param rhs Vector to move from.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to elements previously stored in `rhs` are invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the size of `rhs`.
+		/// @invalidation All iterators (including `end()`) and references to elements previously stored in `rhs` are invalidated.
+		/// @complexity Linear time with respect to the size of `rhs`.
 		/// @post `rhs` will be left empty.
 		[[nodiscard]] inplace_vector(inplace_vector&& rhs) noexcept(std::is_nothrow_move_constructible_v<Element>)
 			requires std::move_constructible<Element>
@@ -204,10 +194,9 @@ namespace tr
 
 		/// @brief Replaces the contents of the vector with those moved from another vector.
 		/// @param rhs Vector to move the contents of.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to elements previously stored in `*this` and `rhs` are invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the size of `rhs` and at most linear time with respect to the size of `*this`.
+		/// @invalidation All iterators (including `end()`) and references to elements previously stored in `*this` and `rhs` are
+		/// invalidated.
+		/// @complexity Linear time with respect to the size of `rhs` and at most linear time with respect to the size of `*this`.
 		/// @return Reference to `*this`.
 		inplace_vector& operator=(inplace_vector&& rhs) noexcept(std::is_nothrow_move_constructible_v<Element>)
 			requires std::move_constructible<Element>
@@ -225,8 +214,7 @@ namespace tr
 		= default;
 
 		/// @brief Destroys the vector and all remaining elements in it.
-		/// @par Complexity
-		/// Linear time with respect to the size of the vector.
+		/// @complexity Linear time with respect to the size of the vector.
 		~inplace_vector() noexcept
 			requires(!std::is_trivially_destructible_v<Element>)
 		{
@@ -437,10 +425,8 @@ namespace tr
 		/// @{
 
 		/// @brief Erases all elements from the vector.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to elements stored in the vector are invalidated.
-		/// @par Complexity
-		/// At most linear time with respect to the size of the vector.
+		/// @invalidation All iterators (including `end()`) and references to elements stored in the vector are invalidated.
+		/// @complexity At most linear time with respect to the size of the vector.
 		void clear() noexcept
 		{
 			std::ranges::destroy(*this);
@@ -451,10 +437,8 @@ namespace tr
 		/// @param where Position within the vector to insert the element.
 		/// @param value Element value to copy into the vector.
 		/// @pre The vector must not already be at capacity.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to elements stored at or after `where` are invalidated.
-		/// @par Complexity
-		/// At most linear time with respect to the size of the vector.
+		/// @invalidation All iterators (including `end()`) and references to elements stored at or after `where` are invalidated.
+		/// @complexity At most linear time with respect to the size of the vector.
 		/// @return Iterator to the position where the element was inserted.
 		iterator insert(const_iterator where, const Element& value)
 			noexcept(std::is_nothrow_move_constructible_v<Element> && std::is_nothrow_move_assignable_v<Element> &&
@@ -468,10 +452,8 @@ namespace tr
 		/// @param where Position within the vector to insert the element.
 		/// @param value Element value to move into the vector.
 		/// @pre The vector must not already be at capacity.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to elements stored at or after `where` are invalidated.
-		/// @par Complexity
-		/// At most linear time with respect to the size of the vector.
+		/// @invalidation All iterators (including `end()`) and references to elements stored at or after `where` are invalidated.
+		/// @complexity At most linear time with respect to the size of the vector.
 		/// @return Iterator to the position where the element was inserted.
 		iterator insert(const_iterator where, Element&& value)
 			noexcept(std::is_nothrow_move_constructible_v<Element> && std::is_nothrow_move_assignable_v<Element>)
@@ -486,10 +468,9 @@ namespace tr
 		/// @param where Position within the vector to insert the range.
 		/// @param first, last Pair of iterator defining the range of elements to copy from.
 		/// @pre The combined sizes of the vector and `[first, last)` must not exceed the capacity of the vector.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to elements stored at or after `where` are invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the size of `[first, last)` and at most linear time with respect to the size of the vector.
+		/// @invalidation All iterators (including `end()`) and references to elements stored at or after `where` are invalidated.
+		/// @complexity Linear time with respect to the size of `[first, last)` and at most linear time with respect to the size of the
+		/// vector.
 		/// @return Iterator to the position where the range was inserted.
 		template <forward_iterator_to<Element> Iterator, std::sentinel_for<Iterator> Sentinel>
 			requires std::move_constructible<Element> && std::is_move_assignable_v<Element>
@@ -527,10 +508,8 @@ namespace tr
 		/// @param where Position within the vector to insert the range.
 		/// @param range Range of elements to copy from.
 		/// @pre The combined sizes of the vector and `range` must not exceed the capacity of the vector.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to elements stored at or after `where` are invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the size of `range` and at most linear time with respect to the size of the vector.
+		/// @invalidation All iterators (including `end()`) and references to elements stored at or after `where` are invalidated.
+		/// @complexity Linear time with respect to the size of `range` and at most linear time with respect to the size of the vector.
 		/// @return Iterator to the position where the range was inserted.
 		template <forward_range_to<Element> Range>
 			requires std::move_constructible<Element> && std::is_move_assignable_v<Element>
@@ -545,10 +524,8 @@ namespace tr
 		/// @param where Position within the vector to insert the list.
 		/// @param list Initializer list to insert.
 		/// @pre The combined sizes of the vector and `list` must not exceed the capacity of the vector.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to elements stored at or after `where` are invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the size of `list` and at most linear time with respect to the size of the vector.
+		/// @invalidation All iterators (including `end()`) and references to elements stored at or after `where` are invalidated.
+		/// @complexity Linear time with respect to the size of `list` and at most linear time with respect to the size of the vector.
 		/// @return Iterator to the position where the list was inserted.
 		iterator insert(const_iterator where, std::initializer_list<Element> list)
 			noexcept(std::is_nothrow_move_constructible_v<Element> && std::is_nothrow_move_assignable_v<Element> &&
@@ -563,10 +540,8 @@ namespace tr
 		/// @param where Position within the vector to emplace the element.
 		/// @param args Arguments to the constructor of the element.
 		/// @pre The vector must not already be at capacity.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to elements stored at or after `where` are invalidated.
-		/// @par Complexity
-		/// At most linear time with respect to the size of the vector.
+		/// @invalidation All iterators (including `end()`) and references to elements stored at or after `where` are invalidated.
+		/// @complexity At most linear time with respect to the size of the vector.
 		/// @return Iterator to the position where the element was inserted.
 		template <typename... Args>
 			requires std::move_constructible<Element> && std::is_move_assignable_v<Element> && std::constructible_from<Element, Args...>
@@ -591,10 +566,8 @@ namespace tr
 		/// @brief Erases an element from the vector.
 		/// @param where Iterator to the element to erase.
 		/// @pre `where` must not be equal to `end()`.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to elements stored at or after `where` are invalidated.
-		/// @par Complexity
-		/// At most linear time with respect to the size of the vector.
+		/// @invalidation All iterators (including `end()`) and references to elements stored at or after `where` are invalidated.
+		/// @complexity At most linear time with respect to the size of the vector.
 		/// @return Iterator to the position where the character was erased.
 		iterator erase(const_iterator where) noexcept(std::is_nothrow_move_assignable_v<Element>)
 			requires std::is_move_assignable_v<Element>
@@ -610,10 +583,9 @@ namespace tr
 
 		/// @brief Erases a range of elements from the vector.
 		/// @param first, last Pair of iterators defining the range of elements to erase.
-		/// @par Invalidation
-		/// All iterators (including `end()`) and references to elements stored at or after `first` are invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the size of `[first, last)` and at most linear time with respect to the size of the vector.
+		/// @invalidation All iterators (including `end()`) and references to elements stored at or after `first` are invalidated.
+		/// @complexity Linear time with respect to the size of `[first, last)` and at most linear time with respect to the size of the
+		/// vector.
 		/// @return Iterator to the position where the first character was erased.
 		iterator erase(const_iterator first, const_iterator last) noexcept(std::is_nothrow_move_assignable_v<Element>)
 			requires std::is_move_assignable_v<Element>
@@ -633,8 +605,7 @@ namespace tr
 		/// @brief Appends an element to the vector.
 		/// @param value Element to copy-append to the vector.
 		/// @pre The vector must not already be at capacity.
-		/// @par Invalidation
-		/// The `end()` iterator is invalidated.
+		/// @invalidation The `end()` iterator is invalidated.
 		/// @return Reference to the appended value.
 		reference push_back(const Element& value) noexcept(std::is_nothrow_copy_constructible_v<Element>)
 			requires std::copy_constructible<Element>
@@ -645,8 +616,7 @@ namespace tr
 		/// @brief Appends an element to the vector.
 		/// @param value Element to move-append to the vector.
 		/// @pre The vector must not already be at capacity.
-		/// @par Invalidation
-		/// The `end()` iterator is invalidated.
+		/// @invalidation The `end()` iterator is invalidated.
 		/// @return Reference to the appended element.
 		reference push_back(Element&& value) noexcept(std::is_nothrow_move_constructible_v<Element>)
 			requires std::move_constructible<Element>
@@ -658,8 +628,7 @@ namespace tr
 		/// @tparam Args Types of the arguments to the constructor of an element.
 		/// @param args Arguments to the constructor of the element.
 		/// @pre The vector must not already be at capacity.
-		/// @par Invalidation
-		/// The `end()` iterator is invalidated.
+		/// @invalidation The `end()` iterator is invalidated.
 		/// @return Reference to the emplaced element.
 		template <typename... Args>
 			requires std::constructible_from<Element, Args...>
@@ -673,10 +642,8 @@ namespace tr
 		/// @tparam Sentinel Sentinel for `Iterator`.
 		/// @param first, last Pair of iterators defining the range of elements to append.
 		/// @pre The combined sizes of the vector and `[first, last)` must not exceed the capacity of the vector.
-		/// @par Invalidation
-		/// The `end()` iterator is invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the size of `[first, last)`.
+		/// @invalidation The `end()` iterator is invalidated.
+		/// @complexity Linear time with respect to the size of `[first, last)`.
 		/// @return Iterator to the position where the first element was appended.
 		template <forward_iterator_to<Element> Iterator, std::sentinel_for<Iterator> Sentinel>
 		iterator append(Iterator first, Sentinel last) noexcept(nothrow_forward_iterator_to<Iterator, Element>)
@@ -688,10 +655,8 @@ namespace tr
 		/// @tparam Range Forward range type to elements convertible to `Element`.
 		/// @param range Range of elements to append.
 		/// @pre The combined sizes of the vector and `range` must not exceed the capacity of the vector.
-		/// @par Invalidation
-		/// The `end()` iterator is invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the size of `range`.
+		/// @invalidation The `end()` iterator is invalidated.
+		/// @complexity Linear time with respect to the size of `range`.
 		/// @return Iterator to the position where the first element was appended.
 		template <forward_range_to<Element> Range>
 		iterator append(Range&& range) noexcept(nothrow_forward_range_to<Range, Element>)
@@ -702,10 +667,8 @@ namespace tr
 		/// @brief Appends an initializer list to the vector.
 		/// @param init Initializer list of elements to append.
 		/// @pre The combined sizes of the vector and `list` must not exceed the capacity of the vector.
-		/// @par Invalidation
-		/// The `end()` iterator is invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the size of `list`.
+		/// @invalidation The `end()` iterator is invalidated.
+		/// @complexity Linear time with respect to the size of `list`.
 		/// @return Iterator to the position where the first element was appended.
 		iterator append(std::initializer_list<Element> init) noexcept(std::is_nothrow_copy_constructible_v<Element>)
 			requires std::copy_constructible<Element>
@@ -715,8 +678,8 @@ namespace tr
 
 		/// @brief Erases an element from the end of the vector.
 		/// @pre The vector must not be empty.
-		/// @par Invalidation
-		/// Iterators and references to the previous last element in the vector, as well as the `end()` iterator, are invalidated.
+		/// @invalidation Iterators and references to the previous last element in the vector, as well as the `end()` iterator, are
+		/// invalidated.
 		void pop_back() noexcept
 		{
 			TR_ASSERT(!empty(), "Tried to pop back from an empty inplace vector.");
@@ -728,12 +691,10 @@ namespace tr
 		/// @brief Resizes the vector, default-constructing elements if necessary.
 		/// @param size New size of the vector.
 		/// @pre `%size` must be less than or equal to the capacity of the vector.
-		/// @par Invalidation
-		/// If `%size` is less than the current size of the vector, all iterators (including `end()`) and references to elements at or after
-		/// `begin() + %size` are invalidated. Otherwise, if `%size` is greater than the current size of the vector, only the `end()`
-		/// iterator is invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the number of newly constructed elements.
+		/// @invalidation If `%size` is less than the current size of the vector, all iterators (including `end()`) and references to
+		/// elements at or after `begin() + %size` are invalidated. Otherwise, if `%size` is greater than the current size of the vector,
+		/// only the `end()` iterator is invalidated.
+		/// @complexity Linear time with respect to the number of newly constructed elements.
 		void resize(size_type size) noexcept(std::is_nothrow_default_constructible_v<Element>)
 			requires std::default_initializable<Element>
 		{
@@ -753,12 +714,10 @@ namespace tr
 		/// @param size New size of the vector.
 		/// @param value Value to fill new elements of the vector with.
 		/// @pre `%size` must be less than or equal to the capacity of the vector.
-		/// @par Invalidation
-		/// If `%size` is less than the current size of the vector, all iterators (including `end()`) and references to elements at or after
-		/// `begin() + %size` are invalidated. Otherwise, if `%size` is greater than the current size of the vector, only the `end()`
-		/// iterator is invalidated.
-		/// @par Complexity
-		/// Linear time with respect to the number of newly constructed elements.
+		/// @invalidation If `%size` is less than the current size of the vector, all iterators (including `end()`) and references to
+		/// elements at or after `begin() + %size` are invalidated. Otherwise, if `%size` is greater than the current size of the vector,
+		/// only the `end()` iterator is invalidated.
+		/// @complexity Linear time with respect to the number of newly constructed elements.
 		void resize(size_type size, const Element& value) noexcept(std::is_nothrow_copy_constructible_v<Element>)
 			requires std::copy_constructible<Element>
 		{

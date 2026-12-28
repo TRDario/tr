@@ -60,8 +60,7 @@ namespace tr
 	/// @brief Encrypts data to a vector.
 	/// @param out Output vector.
 	/// @param raw Raw source data.
-	/// @par Exception safety
-	/// If an exception is thrown, `out` is left in a valid, but unspecified state (basic exception guarantee).
+	/// @exceptionsafety If an exception is thrown, `out` is left in a valid, but unspecified state (basic exception guarantee).
 	void encrypt_to(std::vector<std::byte>& out, std::span<const std::byte> raw);
 
 	/// @ingroup encryption
@@ -69,8 +68,7 @@ namespace tr
 	/// @tparam Range Continuous range type.
 	/// @param out Output vector.
 	/// @param range Raw source range.
-	/// @par Exception safety
-	/// If an exception is thrown, `out` is left in a valid, but unspecified state (basic exception guarantee).
+	/// @exceptionsafety If an exception is thrown, `out` is left in a valid, but unspecified state (basic exception guarantee).
 	template <std::ranges::contiguous_range Range>
 	void encrypt_to(std::vector<std::byte>& out, Range&& range)
 	{
@@ -80,16 +78,14 @@ namespace tr
 	/// @ingroup encryption
 	/// @brief Encrypts data to a new vector.
 	/// @param raw Raw source data.
-	/// @par Exception safety
-	/// If an exception is thrown, this function has no effect (strong exception guarantee).
+	/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 	/// @return Vector containing encrypted data.
 	[[nodiscard]] std::vector<std::byte> encrypt(std::span<const std::byte> raw);
 
 	/// @ingroup encryption
 	/// @brief Encrypts data to a new vector.
 	/// @param range Raw source range.
-	/// @par Exception safety
-	/// If an exception is thrown, this function has no effect (strong exception guarantee).
+	/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 	/// @return Vector containing encrypted data.
 	template <std::ranges::contiguous_range Range>
 	[[nodiscard]] std::vector<std::byte> encrypt(Range&& range)
@@ -104,16 +100,14 @@ namespace tr
 	/// @param out Output vector.
 	/// @param encrypted Encrypted data.
 	/// @exception decryption_error If decryption failed.
-	/// @par Exception safety
-	/// If an exception is thrown, `out` is left in a valid, but unspecified state (basic exception guarantee).
+	/// @exceptionsafety If an exception is thrown, `out` is left in a valid, but unspecified state (basic exception guarantee).
 	void decrypt_to(std::vector<std::byte>& out, std::vector<std::byte> encrypted);
 
 	/// @ingroup encryption
 	/// @brief Decrypts data encrypted by `encrypt()` to a new vector.
 	/// @param encrypted Encrypted data.
 	/// @exception decryption_error If decryption failed.
-	/// @par Exception safety
-	/// If an exception is thrown, this function has no effect (strong exception guarantee).
+	/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 	/// @return Vector containing decrypted data.
 	[[nodiscard]] std::vector<std::byte> decrypt(std::vector<std::byte> encrypted);
 } // namespace tr

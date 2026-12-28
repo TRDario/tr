@@ -47,8 +47,7 @@ namespace tr::internal::localization
 		/// @brief Handles a token.
 		/// @tparam Token Localization token type.
 		/// @param token Token to handle.
-		/// @par Exception safety
-		/// If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
 		/// @return A key-value pair if matched successfully, a parser error if something went wrong, or nothing otherwise.
 		template <token Token>
 		[[nodiscard]] handle_token_result handle_token(Token token)
@@ -114,7 +113,7 @@ namespace tr::internal::localization
 		[[nodiscard]] handle_eof_result handle_eof() noexcept;
 
 	  private:
-		/// @brief Parser states.
+		/// @brief Parser state.
 		enum class state
 		{
 			/// @brief Expecting an expression symbol, or a closing brace if `!m_open_namespaces.empty()`.

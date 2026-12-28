@@ -62,8 +62,7 @@ namespace tr
 	/// @tparam Color Type of the created color.
 	/// @param hex_code Hex code string.
 	/// @exception invalid_hex_code If the hex code string is invalid.
-	/// @par Exception safety
-	/// If an exception is thrown, this function has no effect (strong exception guarantee).
+	/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 	/// @return Color value equivalent to the hex code string.
 	template <typename Color = rgba<u8>>
 		requires indirectly_color_castable_to<rgba<u8>, Color>

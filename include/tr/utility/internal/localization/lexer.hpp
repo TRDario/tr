@@ -39,8 +39,7 @@ namespace tr::internal::localization
 
 		/// @brief Handles a character.
 		/// @param character Character to handle.
-		/// @par Exception safety
-		/// If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
 		/// @return A token if matched successfully, a lexer error if something went wrong, or nothing otherwise.
 		[[nodiscard]] handle_char_result handle_char(char character);
 
@@ -49,7 +48,7 @@ namespace tr::internal::localization
 		[[nodiscard]] handle_eof_result handle_eof() noexcept;
 
 	  private:
-		/// @brief Lexer states.
+		/// @brief Lexer state.
 		enum class state
 		{
 			/// @brief The lexer is ready to match any token.
@@ -96,57 +95,49 @@ namespace tr::internal::localization
 
 		/// @brief Branch of `handle_char()` for `state::matching_any`.
 		/// @param character Character to handle.
-		/// @par Exception safety
-		/// If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
 		/// @return A token if matched successfully, a lexer error if something went wrong, or nothing otherwise.
 		[[nodiscard]] handle_char_result handle_any_char(char character);
 
 		/// @brief Branch of `handle_char()` for `state::matching_comment`.
 		/// @param character Character to handle.
-		/// @par Exception safety
-		/// If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
 		/// @return A token if matched successfully, a lexer error if something went wrong, or nothing otherwise.
 		[[nodiscard]] handle_char_result handle_comment_type_char(char character);
 
 		/// @brief Branch of `handle_char()` for `state::matching_line_comment`.
 		/// @param character Character to handle.
-		/// @par Exception safety
-		/// If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
 		/// @return A token if matched successfully, a lexer error if something went wrong, or nothing otherwise.
 		[[nodiscard]] handle_char_result handle_line_comment_char(char character);
 
 		/// @brief Branch of `handle_char()` for `state::matching_multiline_comment`.
 		/// @param character Character to handle.
-		/// @par Exception safety
-		/// If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
 		/// @return A token if matched successfully, a lexer error if something went wrong, or nothing otherwise.
 		[[nodiscard]] handle_char_result handle_multiline_comment_char(char character);
 
 		/// @brief Branch of `handle_char()` for `state::matching_multiline_comment_asterisk`.
 		/// @param character Character to handle.
-		/// @par Exception safety
-		/// If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
 		/// @return A token if matched successfully, a lexer error if something went wrong, or nothing otherwise.
 		[[nodiscard]] handle_char_result handle_multiline_comment_asterisk_char(char character);
 
 		/// @brief Branch of `handle_char()` for `state::matching_symbol`.
 		/// @param character Character to handle.
-		/// @par Exception safety
-		/// If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
 		/// @return A token if matched successfully, a lexer error if something went wrong, or nothing otherwise.
 		[[nodiscard]] handle_char_result handle_symbol_char(char character);
 
 		/// @brief Branch of `handle_char()` for `state::matching_string`.
 		/// @param character Character to handle.
-		/// @par Exception safety
-		/// If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
 		/// @return A token if matched successfully, a lexer error if something went wrong, or nothing otherwise.
 		[[nodiscard]] handle_char_result handle_string_char(char character);
 
 		/// @brief Branch of `handle_char()` for `state::matching_string_escape_sequence`.
 		/// @param character Character to handle.
-		/// @par Exception safety
-		/// If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
 		/// @return A token if matched successfully, a lexer error if something went wrong, or nothing otherwise.
 		[[nodiscard]] handle_char_result handle_string_escape_sequence_char(char character);
 

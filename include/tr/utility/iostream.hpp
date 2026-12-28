@@ -20,7 +20,7 @@ namespace tr
 		[[nodiscard]] file_not_found(std::string_view path);
 
 		/// @}
-		/// @name Information
+		/// @name Observers
 		/// @{
 
 		/// @brief Returns the name of the error.
@@ -60,7 +60,7 @@ namespace tr
 		[[nodiscard]] file_open_error(std::string_view path);
 
 		/// @}
-		/// @name Information
+		/// @name Observers
 		/// @{
 
 		/// @brief Returns the name of the error.

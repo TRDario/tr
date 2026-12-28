@@ -40,11 +40,9 @@ namespace tr
 	/// @param begin Iterator to the beginning of the character range.
 	/// @param end Iterator to the end of the character range.
 	/// @param chunk_name Name of the parsed chunk.
-	/// @par Complexity
-	/// Linear time with respect to `std::ranges::distance(begin, end)`.
-	/// @par Exception safety
-	/// If an exception is thrown, `error_out` is left in a valid, but unspecified state (basic exception guarantee). The function has no
-	/// other effects if an exception is thrown.
+	/// @complexity Linear time with respect to `std::ranges::distance(begin, end)`.
+	/// @exceptionsafety If an exception is thrown, `error_out` is left in a valid, but unspecified state (basic exception guarantee). The
+	/// function has no other effects if an exception is thrown.
 	/// @return Localization script parsing result.
 	template <std::output_iterator<localization_script_error> ErrorOut, input_iterator_to<char> Iterator,
 			  std::sentinel_for<Iterator> Sentinel>
@@ -66,11 +64,9 @@ namespace tr
 	/// @param error_out Error output iterator.
 	/// @param range Character range to parse.
 	/// @param chunk_name Name of the parsed chunk.
-	/// @par Complexity
-	/// Linear time with respect to `std::ranges::size(range)`.
-	/// @par Exception safety
-	/// If an exception is thrown, `error_out` is left in a valid, but unspecified state (basic exception guarantee). The function has no
-	/// other effects if an exception is thrown.
+	/// @complexity Linear time with respect to the size of `range`.
+	/// @exceptionsafety If an exception is thrown, `error_out` is left in a valid, but unspecified state (basic exception guarantee). The
+	/// function has no other effects if an exception is thrown.
 	/// @return Localization script parsing result.
 	template <std::output_iterator<localization_script_error> ErrorOut, input_range_to<char> Range>
 	[[nodiscard]] parse_localization_script_result<ErrorOut> parse_localization_script(ErrorOut error_out, Range&& range,
@@ -85,13 +81,11 @@ namespace tr
 	/// @tparam ErrorOut Error output iterator type.
 	/// @param error_out Error output iterator.
 	/// @param path Localization file path.
-	/// @par Complexity
-	/// Linear time with respect to the length of the script file.
+	/// @complexity Linear time with respect to the length of the script file.
 	/// @exception file_not_found If the file was not found.
 	/// @exception file_open_error If opening the file failed.
-	/// @par Exception safety
-	/// If an exception is thrown, `error_out` is left in a valid, but unspecified state (basic exception guarantee). The function has no
-	/// other effects if an exception is thrown.
+	/// @exceptionsafety If an exception is thrown, `error_out` is left in a valid, but unspecified state (basic exception guarantee). The
+	/// function has no other effects if an exception is thrown.
 	/// @return Localization script parsing result.
 	template <std::output_iterator<localization_script_error> ErrorOut>
 	[[nodiscard]] parse_localization_script_result<ErrorOut> parse_localization_script_file(ErrorOut error_out,
@@ -116,11 +110,9 @@ namespace tr
 	/// @param begin Iterator to the beginning of the character range.
 	/// @param end Iterator to the end of the character range.
 	/// @param chunk_name Name of the parsed chunk.
-	/// @par Complexity
-	/// Linear time with respect to `std::ranges::distance(begin, end)`.
-	/// @par Exception safety
-	/// If an exception is thrown, `out` and `error_out` are left in valid, but unspecified states (basic exception guarantee). The function
-	/// has no other effects if an exception is thrown.
+	/// @complexity Linear time with respect to the size of `[begin, end)`.
+	/// @exceptionsafety If an exception is thrown, `out` and `error_out` are left in valid, but unspecified states (basic exception
+	/// guarantee). The function has no other effects if an exception is thrown.
 	/// @return End error output iterator.
 	template <std::output_iterator<localization_script_error> ErrorOut, input_iterator_to<char> Iterator,
 			  std::sentinel_for<Iterator> Sentinel>
@@ -144,11 +136,9 @@ namespace tr
 	/// @param error_out Error output iterator.
 	/// @param range Character range to parse.
 	/// @param chunk_name Name of the parsed chunk.
-	/// @par Complexity
-	/// Linear time with respect to `std::ranges::size(range)`.
-	/// @par Exception safety
-	/// If an exception is thrown, `out` and `error_out` are left in valid, but unspecified states (basic exception guarantee). The function
-	/// has no other effects if an exception is thrown.
+	/// @complexity Linear time with respect to the size of `range`.
+	/// @exceptionsafety If an exception is thrown, `out` and `error_out` are left in valid, but unspecified states (basic exception
+	/// guarantee). The function has no other effects if an exception is thrown.
 	/// @return End error output iterator.
 	template <std::output_iterator<localization_script_error> ErrorOut, input_range_to<char> Range>
 	ErrorOut parse_localization_script_to(localization_map& out, ErrorOut error_out, Range&& range,
@@ -164,13 +154,11 @@ namespace tr
 	/// @param out Localization map to output to.
 	/// @param error_out Error output iterator.
 	/// @param path Localization file path.
-	/// @par Complexity
-	/// Linear time with respect to the length of the script file.
+	/// @complexity Linear time with respect to the length of the script file.
 	/// @exception file_not_found If the file was not found.
 	/// @exception file_open_error If opening the file failed.
-	/// @par Exception safety
-	/// If an exception is thrown, `out` and `error_out` are left in valid, but unspecified states (basic exception guarantee). The function
-	/// has no other effects if an exception is thrown.
+	/// @exceptionsafety If an exception is thrown, `out` and `error_out` are left in valid, but unspecified states (basic exception
+	/// guarantee). The function has no other effects if an exception is thrown.
 	/// @return End error output iterator.
 	template <std::output_iterator<localization_script_error> ErrorOut>
 	ErrorOut parse_localization_script_file_to(localization_map& out, ErrorOut error_out, const std::filesystem::path& path)

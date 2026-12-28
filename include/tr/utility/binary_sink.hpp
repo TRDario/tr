@@ -89,14 +89,12 @@ namespace tr
 
 		/// @brief Constructs a vector binary sink with a vector copied from another sink.
 		/// @param rhs Vector binary sink to copy from.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (basic exception guarantee).
+		/// @exceptionsafety If an exception is thrown, this function has no effect (basic exception guarantee).
 		[[nodiscard]] constexpr vector_binary_sink(const vector_binary_sink& rhs) = default;
 
 		/// @brief Replaces the vector of the sink with a copy of a vector of another sink.
 		/// @param rhs Vector binary sink to copy from.
-		/// @par Exception safety
-		/// If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
 		/// @return Reference to `*this`.
 		[[nodiscard]] constexpr vector_binary_sink& operator=(const vector_binary_sink& rhs) = default;
 
@@ -166,8 +164,7 @@ namespace tr
 		/// @brief Opens a binary destination file.
 		/// @param path Path to the destination file.
 		/// @exception file_open_error If opening the destination file failed.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		[[nodiscard]] file_binary_sink(const std::filesystem::path& path);
 
 		/// @brief File binary sinks are not copyable.
@@ -219,8 +216,7 @@ namespace tr
 		/// @brief Opens a new destination file, replacing the currently open one if necessary.
 		/// @param path Path to the destination file.
 		/// @exception file_open_error If opening the destination file failed.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		void open(const std::filesystem::path& path);
 
 		/// @brief Closes the associated destination file, if one is open.

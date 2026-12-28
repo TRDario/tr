@@ -62,10 +62,9 @@ namespace tr
 		/// @tparam Sentinel Sentinel for `Iterator`.
 		/// @param begin, end Pair of iterators defining the range of key-value pairs to copy from.
 		/// @pre The key-value range must not contain duplicate keys.
-		/// @par Complexity
-		/// Linear time with respect to the size of `[begin, end)`.
-		/// @par Exception safety
-		/// If an exception is thrown other than from an iterator operation, this function has no effect (strong exception guarantee).
+		/// @complexity Linear time with respect to the size of `[begin, end)`.
+		/// @exceptionsafety If an exception is thrown other than from an iterator operation, this function has no effect (strong exception
+		/// guarantee).
 		template <std::input_iterator Iterator, std::sentinel_for<Iterator> Sentinel>
 			requires localization_key_value_pair<std::iter_reference_t<Iterator>>
 		[[nodiscard]] localization_map(Iterator begin, Sentinel end)
@@ -108,10 +107,9 @@ namespace tr
 		/// @tparam Range Input range of key-value pairs.
 		/// @param range Range of key-value pairs to copy from.
 		/// @pre `range` must not contain duplicate keys.
-		/// @par Complexity
-		/// Linear time with respect to the size of `range`.
-		/// @par Exception safety
-		/// If an exception is thrown other than from an iterator operation, this function has no effect (strong exception guarantee).
+		/// @complexity Linear time with respect to the size of `range`.
+		/// @exceptionsafety If an exception is thrown other than from an iterator operation, this function has no effect (strong exception
+		/// guarantee).
 		template <std::ranges::input_range Range = std::initializer_list<std::pair<std::string_view, std::string_view>>>
 			requires localization_key_value_pair<std::ranges::range_reference_t<Range>>
 		[[nodiscard]] explicit localization_map(Range&& range)
@@ -121,33 +119,28 @@ namespace tr
 
 		/// @brief Constructs a localization map by copying the contents of another map.
 		/// @param rhs Map to copy the contents of.
-		/// @par Complexity
-		/// Linear time with respect to `rhs.size()`.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @complexity Linear time with respect to the size of `rhs`.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		[[nodiscard]] localization_map(const localization_map& rhs);
 
 		/// @brief Replaces the contents of the localization map with a copy of those of another map.
 		/// @param rhs Map to copy the contents of.
-		/// @par Invalidation
-		/// All views to strings previously stored in `*this` are invalidated.
-		/// @par Complexity
-		/// Linear time with respect to `rhs.size()`.
-		/// @par Exception safety
-		/// If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @invalidation All views to strings previously stored in `*this` are invalidated.
+		/// @complexity Linear time with respect to the size of `rhs`.
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
 		/// @return Reference to `*this`.
 		localization_map& operator=(const localization_map& rhs);
 
 		/// @brief Constructs a localization map by moving the contents of another map.
 		/// @param rhs Map to move the contents of.
-		/// @par Invalidation
-		/// All views to strings previously stored in `rhs` stay valid, but now point to the equivalent strings stored in `*this`.
+		/// @invalidation All views to strings previously stored in `rhs` stay valid, but now point to the equivalent strings stored in
+		/// `*this`.
 		/// @post `rhs` is left in a valid, but unspecified state after the move.
 		[[nodiscard]] localization_map(localization_map&& rhs) noexcept = default;
 
 		/// @brief Replaces the contents of the localization map with those moved from another map.
 		/// @param rhs Map to move the contents of.
-		/// @par Invalidation
+		/// @invalidation
 		/// All views to strings previously stored in `*this` are invalidated.
 		///
 		/// All views to strings previously stored in `rhs` stay valid, but now point to the equivalent strings stored in `*this`.
@@ -169,19 +162,15 @@ namespace tr
 
 		/// @brief Erases all entries from the map.
 		/// @details No allocations made by the map are released by this operation.
-		/// @par Invalidation
-		/// All views to strings previously stored in the map are invalidated.
+		/// @invalidation All views to strings previously stored in the map are invalidated.
 		void clear() noexcept;
 
 		/// @brief Adds or replaces a key-value pair in the map.
 		/// @param key Key string.
 		/// @param value Value string associated with `key`.
-		/// @par Invalidation
-		/// All views to strings previously stored in the map are invalidated.
-		/// @par Complexity
-		/// At most linear time with respect to the size of the map.
-		/// @par Exception safety
-		/// If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @invalidation All views to strings previously stored in the map are invalidated.
+		/// @complexity At most linear time with respect to the size of the map.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		void update(std::string_view key, std::string_view value);
 
 		/// @brief Adds or replaces a range of key-value pairs in the map.
@@ -190,12 +179,10 @@ namespace tr
 		/// @tparam Iterator Forward input iterator to a key-value pair.
 		/// @tparam Sentinel Sentinel for `Iterator`.
 		/// @param begin, end Pair of iterators defining the range of key-value pairs to update from.
-		/// @par Invalidation
-		/// All views to strings previously stored in the map are invalidated.
-		/// @par Complexity
-		/// At most O(n * m) with respect to the size of the map and the size of `[begin, end)`.
-		/// @par Exception safety
-		/// If an exception is thrown other than from an iterator operation, this function has no effect (strong exception guarantee).
+		/// @invalidation All views to strings previously stored in the map are invalidated.
+		/// @complexity At most O(n * m) with respect to the size of the map and the size of `[begin, end)`.
+		/// @exceptionsafety If an exception is thrown other than from an iterator operation, this function has no effect (strong exception
+		/// guarantee).
 		template <std::forward_iterator Iterator, std::sentinel_for<Iterator> Sentinel>
 			requires localization_key_value_pair<std::iter_reference_t<Iterator>>
 		void update(Iterator begin, Sentinel end)
@@ -259,9 +246,9 @@ namespace tr
 					m_pool.append(value_string);
 				}
 			}
-			catch (std::exception& error) {
+			catch (...) {
 				clear();
-				throw error;
+				throw;
 			}
 		}
 
@@ -270,12 +257,9 @@ namespace tr
 		/// @tparam Iterator Input iterator to a key-value pair.
 		/// @tparam Sentinel Sentinel for `Iterator`.
 		/// @param begin, end Pair of iterators defining the range of key-value pairs to update from.
-		/// @par Invalidation
-		/// All views to strings previously stored in the map are invalidated unless the range is empty.
-		/// @par Complexity
-		/// At most O(n * m) with respect to `size()` and `[begin, end)`.
-		/// @par Exception safety
-		/// If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
+		/// @invalidation All views to strings previously stored in the map are invalidated unless the range is empty.
+		/// @complexity At most O(n * m) with respect to `size()` and `[begin, end)`.
+		/// @exceptionsafety If an exception is thrown, `*this` is left in a valid, but unspecified state (basic exception guarantee).
 		template <std::input_iterator Iterator, std::sentinel_for<Iterator> Sentinel>
 			requires localization_key_value_pair<std::iter_reference_t<Iterator>>
 		void update(Iterator begin, Sentinel end)
@@ -319,9 +303,9 @@ namespace tr
 					}
 				}
 			}
-			catch (std::exception& error) {
+			catch (...) {
 				clear();
-				throw error;
+				throw;
 			}
 		}
 
@@ -330,14 +314,11 @@ namespace tr
 		/// allocation size, and once to populate the map. Otherwise, every iterator in `range` is dereferenced exactly once.
 		/// @tparam Range Input range of key-value pairs.
 		/// @param range Range of key-value pairs to update from.
-		/// @par Invalidation
-		/// All views to strings previously stored in the map are invalidated unless the range is empty.
-		/// @par Complexity
-		/// At most linear time with respect to `size()` and the size of `range`.
-		/// @par Exception safety
-		/// If `Range` models `std::ranges::forward_range` and an exception is thrown other than from an iterator operation, this function
-		/// has no effect (strong exception guarantee). Otherwise, `*this` is left in a valid, but unspecified state (basic exception
-		/// guarantee).
+		/// @invalidation All views to strings previously stored in the map are invalidated unless the range is empty.
+		/// @complexity At most linear time with respect to `size()` and the size of `range`.
+		/// @exceptionsafety If `Range` models `std::ranges::forward_range` and an exception is thrown other than from an iterator
+		/// operation, this function has no effect (strong exception guarantee). Otherwise, `*this` is left in a valid, but unspecified
+		/// state (basic exception guarantee).
 		template <std::ranges::input_range Range = std::initializer_list<std::pair<std::string_view, std::string_view>>>
 			requires localization_key_value_pair<std::ranges::range_reference_t<Range>>
 		void update(Range&& range)

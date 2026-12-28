@@ -16,7 +16,7 @@ namespace tr
 	class exception : public std::exception
 	{
 	  public:
-		/// @name Information
+		/// @name Observers
 		/// @{
 
 		/// @brief Returns the name of the error.
@@ -68,7 +68,7 @@ namespace tr
 		}
 
 		/// @}
-		/// @name Information
+		/// @name Observers
 		/// @{
 
 		/// @brief Returns the name of the error.
@@ -105,7 +105,7 @@ namespace tr
 		[[nodiscard]] custom_exception(std::string&& name, std::string&& description, std::string&& details) noexcept;
 
 		/// @}
-		/// @name Information
+		/// @name Observers
 		/// @{
 
 		/// @brief Returns the name of the error.
