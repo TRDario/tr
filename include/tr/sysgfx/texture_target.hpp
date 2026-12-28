@@ -1,5 +1,5 @@
 /// @file
-/// @brief Provides a texture rendering target.
+/// @brief Provides `tr::texture_target`.
 
 #pragma once
 #include <tr/sysgfx/framebuffer.hpp>
@@ -14,213 +14,236 @@ namespace tr
 
 namespace tr
 {
-	/// Two-dimensional texture rendering target.
+	/// @ingroup texture
+	/// @brief Container for a two-dimensional texture rendering target.
 	/// @details
-	/// `tr::texture_target` bundles a `tr::texture` object together with a `tr::framebuffer` object, modelling a texture that can be used
-	/// as a rendering target and sampled at a later time.
+	/// `tr::texture_target` is an extension of `tr::texture` that bundles it together with a `tr::framebuffer` object, modelling a texture
+	/// that can be used as a rendering target and sampled at a later time.
 	///
-	/// All caveats pertaining to the distinction between class instances and the underlying texture objects brought up in the class
-	/// documentation of `tr::texture` holds for `tr::texture_target` as well. Setting a render target of the texture to the graphics
-	/// context and then moving it maintains the set render target, while overwriting it clears the set render target for that context.
+	/// The texture object held in a `tr::texture_target` object may be 'empty', i.e. in a state where it is not associated with any actual
+	/// texture data. Empty texture objects are in a valid state, but are not compatible with operations on textures that expect texture
+	/// data. In the case of `tr::texture_target`, this includes obtaining a render target and rendering to it.
 	///
-	/// `tr::texture_target` has a notion of 'completeness'. An instance of the class may be constructed without allocating actual texture
-	/// data. Such an instance is considered incomplete until the `allocate()` method is invoked. Incomplete textures may not be used for
-	/// most actions.
-	///
-	/// Every instance of `tr::texture_target` is associated with a graphics context and cannot outlive its parent context.
-	///
-	/// Moved-from instances of `tr::texture_target` are left in a special 'invalid' state, distinct from the incomplete state. Invalid
-	/// `tr::texture_target` instances may not be interacted with besides moving a new value into them and checking for validity using
-	/// `valid()`.
+	/// `tr::texture_target` objects are associated with a graphics context and are not allowed to outlive their parent context.
 	class texture_target
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators
 		/// @{
 
-		/// Creates an incomplete texture target.
+		/// @brief Constructs an empty texture target.
 		/// @param context Graphics context to create the texture target on.
 		/// @param label Label of the texture target.
 		[[nodiscard]] explicit texture_target(graphics_context& context, std::string_view label = {}) noexcept;
 
-		/// Allocates an uninitialized texture target.
+		/// @brief Constructs an uninitialized texture target.
 		/// @param context Graphics context to create the texture target on.
 		/// @param size Size of the texture.
-		/// @param mipmaps Whether to generate mipmaps for the texture.
 		/// @param format Pixel format of the texture.
 		/// @param label Label of the texture target.
-		[[nodiscard]] texture_target(graphics_context& context, glm::ivec2 size, mipmaps mipmaps = mipmaps::disabled,
-									 pixel_format format = pixel_format::rgba32, std::string_view label = {});
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		[[nodiscard]] texture_target(graphics_context& context, glm::ivec2 size, pixel_format format = pixel_format::rgba32,
+									 std::string_view label = {});
 
-		/// Allocates an uninitialized texture target.
+		/// @brief Constructs an uninitialized texture target.
 		/// @param context Graphics context to create the texture target on.
 		/// @param size Size of the texture.
 		/// @param label Label of the texture target.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		[[nodiscard]] texture_target(graphics_context& context, glm::ivec2 size, std::string_view label = {});
 
-		/// Constructs a texture target with data uploaded from a bitmap.
+		/// @brief Constructs a texture target with data uploaded from a bitmap.
 		/// @param context Graphics context to create the texture target on.
 		/// @param bitmap Bitmap data to copy to the texture.
-		/// @param mipmaps Whether to generate mipmaps for the texture.
 		/// @param format Pixel format of the texture.
 		/// @param label Label of the texture target.
-		[[nodiscard]] texture_target(graphics_context& context, sub_bitmap bitmap, mipmaps mipmaps = mipmaps::disabled,
-									 std::optional<pixel_format> format = std::nullopt, std::string_view label = {});
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		[[nodiscard]] texture_target(graphics_context& context, sub_bitmap bitmap, std::optional<pixel_format> format = std::nullopt,
+									 std::string_view label = {});
 
-		/// Constructs a texture target with data uploaded from a bitmap.
+		/// @brief Constructs a texture target with data uploaded from a bitmap.
 		/// @param context Graphics context to create the texture target on.
 		/// @param bitmap Bitmap data to copy to the texture.
 		/// @param label Label of the texture target.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		[[nodiscard]] texture_target(graphics_context& context, sub_bitmap bitmap, std::string_view label = {});
 
-		/// Texture targets are not copyable.
+		/// @brief Texture targets are not copyable.
 		texture_target(const texture_target&) = delete;
 
-		/// Moves a texture target.
-		/// @details `rhs` is left in an invalid state after the move as per the class description.
-		/// @param rhs Texture target to move from.
-		[[nodiscard]] texture_target(texture_target&& rhs) noexcept = default;
-
-		/// @}
-		/// @name Assignment operators
-		/// @{
-
-		/// Texture targets are not copyable.
+		/// @brief Texture targets are not copyable.
 		texture_target& operator=(const texture_target&) noexcept = delete;
 
-		/// Moves a texture target.
-		/// @details `rhs` is left in an invalid state after the move as per the class description.
+		/// @brief Constructs a texture target by transferring ownership from another `tr::texture_target`.
+		/// @invalidation All texture views, render targets, and bindings previously associated with `rhs` remain valid, but are now
+		/// associated with `*this`.
 		/// @param rhs Texture target to move from.
+		/// @post `rhs` is left empty after the move.
+		[[nodiscard]] texture_target(texture_target&& rhs) noexcept = default;
+
+		/// @brief Destroys the currently held texture target and replaces it with one moved from another `tr::texture_target`.
+		/// @invalidation
+		/// All texture views, render targets, and bindings previously associated with `*this` are invalidated.
+		///
+		/// All texture views, render targets, and bindings previously associated with `rhs` remain valid, but are now associated with
+		/// `*this`.
+		/// @param rhs Texture target to move from.
+		/// @post `rhs` is left empty after the move.
 		/// @return Reference to `*this`.
-		texture_target& operator=(texture_target&& rhs) = default;
+		texture_target& operator=(texture_target&& rhs) noexcept = default;
 
 		/// @}
-		/// @name View
+		/// @name Element access
 		/// @{
 
-		/// Gets a mutable view to the texture.
-		/// @return Mutable view to the texture.
-		[[nodiscard]] operator mutable_texture_view() noexcept;
-
-		/// Gets a view to the texture.
-		/// @return View to the texture.
-		[[nodiscard]] operator texture_view() const noexcept;
-
-		/// Gets a mutable view to the texture.
+		/// @brief Returns a mutable view to the texture.
 		/// @return Mutable view to the texture.
 		[[nodiscard]] mutable_texture_view view() noexcept;
 
-		/// Gets a view to the texture.
+		/// @brief Returns a view to the texture.
 		/// @return View to the texture.
 		[[nodiscard]] texture_view view() const noexcept;
 
-		/// @}
-		/// @name Render target
-		/// @{
-
-		/// Creates a render target spanning the texture.
-		/// @return Render target spanning the texture.
-		[[nodiscard]] operator render_target() noexcept;
-
-		/// Creates a render target spanning the texture.
+		/// @brief Returns a render target spanning the texture.
+		/// @pre The texture target must not be empty.
 		/// @return Render target spanning the texture.
 		[[nodiscard]] render_target target() noexcept;
 
-		/// @}
-		/// @name Context
-		/// @{
+		/// @brief Returns a mutable view to the texture.
+		/// @return Mutable view to the texture.
+		[[nodiscard]] operator mutable_texture_view() noexcept;
 
-		/// Gets a reference to the graphics context the texture target is on.
-		/// @return Reference to the graphics context the texture target is on.
-		[[nodiscard]] graphics_context& context() const noexcept;
+		/// @brief Returns a view to the texture.
+		/// @return View to the texture.
+		[[nodiscard]] operator texture_view() const noexcept;
 
-		/// @}
-		/// @name State
-		/// @{
-
-		/// Gets whether the texture target is in a valid state.
-		/// @return `true` if the texture target is in a valid state, `false` if it is in an invalid state.
-		[[nodiscard]] bool valid() const noexcept;
-
-		/// Gets whether the texture target is complete.
-		/// @return `true` if the texture target is complete, `false` otherwise.
-		[[nodiscard]] bool complete() const noexcept;
-
-		/// Gets the size of the texture target.
-		/// @return Size of the texture target.
-		[[nodiscard]] glm::ivec2 size() const noexcept;
+		/// @brief Returns a render target spanning the texture.
+		/// @pre The texture target must not be empty.
+		/// @return Render target spanning the texture.
+		[[nodiscard]] operator render_target() noexcept;
 
 		/// @}
-		/// @name Allocation
+		/// @name Modifiers
 		/// @{
 
-		/// Allocates a texture and releases the previously held storage as a new texture.
+		/// @brief Allocates the texture and releases the previously held storage.
 		/// @param size Size of the texture.
-		/// @param mipmaps Whether to generate mipmaps for the texture.
 		/// @param format Pixel format of the texture.
-		/// @return Previously held storage as a new texture.
-		texture allocate(glm::ivec2 size, mipmaps mipmaps = mipmaps::disabled, pixel_format format = pixel_format::rgba32);
+		/// @pre Both components of `%size` must be greater than 0.
+		/// @invalidation All texture views, render targets, and bindings previously associated with `*this` are invalidated.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @return Texture holding the previously held storage (may be empty).
+		texture allocate(glm::ivec2 size, pixel_format format = pixel_format::rgba32);
 
-		/// @}
-		/// @name Attributes
-		/// @{
-
-		/// Sets the filters used by the texture sampler.
+		/// @brief Sets the filters used by the texture sampler.
 		/// @param min_filter Minifying filter to use.
 		/// @param mag_filter Magnifying filter to use.
-		void set_filtering(min_filter min_filter, mag_filter mag_filter) noexcept;
+		void set_filtering(texture_filter min_filter, texture_filter mag_filter) noexcept;
 
-		/// Sets the wrapping used by the texture sampler.
-		/// @param wrap Wrapping type to use.
+		/// @brief Sets the wrapping configuration used by the texture sampler.
+		/// @param wrap Wrapping configuration to use.
 		void set_wrap(wrap wrap) noexcept;
 
-		/// Sets the border color of the texture sampler (used when `wrap::BORDER_CLAMP` is in use).
+		/// @brief Sets the border color of the texture sampler (used when `wrap::border_clamp` is in use).
 		/// @param color Border color to use.
 		void set_border_color(rgba<float> color) noexcept;
 
-		/// @}
-		/// @name Clearing & setting
-		/// @{
-
-		/// Clears the texture target.
+		/// @brief Clears the texture.
 		/// @param color Color to clear the texture to.
 		void clear(rgba<float> color = {0, 0, 0, 0}) noexcept;
 
-		/// Clears a region of the texture target.
+		/// @brief Clears a region of the texture.
 		/// @param region Region of the texture to clear.
 		/// @param color Color to clear the texture region to.
+		/// @pre The target region must be entirely within the bounds of the destination texture.
 		void clear_region(rectangle<int> region, rgba<float> color = {0, 0, 0, 0}) noexcept;
 
-		/// Copies a region from another texture.
+		/// @brief Copies a region from another texture.
 		/// @param tl Top-left corner of the copied region within the target texture.
 		/// @param src Source texture view.
 		/// @param region Region from the texture to copy.
+		/// @pre
+		/// `src` must not be empty.
+		///
+		/// The target region must be entirely within the bounds of the destination texture.
 		void copy_region(glm::ivec2 tl, texture_view src, rectangle<int> region) noexcept;
 
-		/// Sets a region of the texture target.
+		/// @brief Sets a region of the texture.
+		/// @details If `bitmap` is empty, this function does nothing.
 		/// @param tl Top-left corner of the copied region within the target texture.
 		/// @param bitmap Bitmap data to copy to the texture.
+		/// @pre The target region must be entirely within the bounds of the destination texture.
 		void set_region(glm::ivec2 tl, sub_bitmap bitmap) noexcept;
 
+		/// @brief Sets the label of the texture target.
+		/// @param label Label of the texture target.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		void set_label(std::string_view label);
+
 		/// @}
-		/// @name Label
+		/// @name Observers
 		/// @{
 
-		/// Gets the debug label of the texture target.
-		/// @return Debug label of the texture target.
-		[[nodiscard]] std::string label() const;
+		/// @brief Returns a reference to the graphics context the texture target is on.
+		/// @return Reference to the graphics context the texture target is on.
+		[[nodiscard]] graphics_context& context() const noexcept;
 
-		/// Sets the debug label of the texture target.
-		/// @param label Debug label of the texture target.
-		void set_label(std::string_view label);
+		/// @brief Checks whether the texture target has an associated image.
+		/// @return `true` if the texture target has an associated image, `false` otherwise.
+		[[nodiscard]] bool empty() const noexcept;
+
+		/// @brief Returns the size of the texture target.
+		/// @return Size of the texture target.
+		[[nodiscard]] glm::ivec2 size() const noexcept;
+
+		/// @brief Returns the pixel format of the texture target.
+		/// @return Pixel format of the texture target.
+		[[nodiscard]] pixel_format format() const noexcept;
+
+		/// @brief Returns the label of the texture target.
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
+		/// @return Label of the texture target.
+		[[nodiscard]] std::string label() const;
 
 		/// @}
 
 	  private:
-		/// Base texture.
+		/// @brief Base texture container.
 		texture m_texture;
 
-		/// Framebuffer used by the texture.
+		/// @brief Texture target framebuffer.
 		framebuffer m_framebuffer;
 	};
 } // namespace tr
+
+//
+
+/// @ingroup texture
+/// @brief Texture target formatter.
+template <>
+struct std::formatter<tr::texture_target>
+{
+	/// @brief Parses the format specification.
+	/// @tparam ParseContext Parsing context type.
+	/// @param context Parsing context.
+	/// @return Iterator to the end of the parsed specification.
+	template <typename ParseContext>
+	constexpr ParseContext::iterator parse(ParseContext& context)
+	{
+		if (context.begin() != context.end() && *context.begin() != '}') {
+			throw std::format_error{"Invalid texture target format specification."};
+		}
+		return context.begin();
+	}
+
+	/// @brief Formats a texture target.
+	/// @tparam FormatContext Formatting context type.
+	/// @param target Texture target to format.
+	/// @param context Formatting context.
+	/// @return Iterator to the end of the output range.
+	template <typename FormatContext>
+	FormatContext::iterator format(const tr::texture_target& target, FormatContext& context) const
+	{
+		return std::format_to(context.out(), "\"{}\"", target.label());
+	}
+};

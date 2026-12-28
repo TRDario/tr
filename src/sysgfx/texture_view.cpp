@@ -5,8 +5,8 @@
 
 //
 
-tr::texture_view::texture_view(unsigned int id) noexcept
-	: m_id{id}
+tr::texture_view::texture_view(unsigned int handle) noexcept
+	: m_texture{handle}
 {
 }
 
@@ -14,12 +14,10 @@ tr::texture_view::texture_view(unsigned int id) noexcept
 
 bool tr::texture_view::empty() const noexcept
 {
-	return m_id == 0;
+	return m_texture == 0;
 }
 
-//
-
-unsigned int tr::texture_view::unwrap() const noexcept
+unsigned int tr::texture_view::gl_texture() const noexcept
 {
-	return m_id;
+	return m_texture;
 }

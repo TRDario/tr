@@ -32,7 +32,7 @@ void tr::ImGui::Shutdown()
 
 ImTextureID tr::ImGui::GetTextureID(texture_view texture) noexcept
 {
-	return texture.unwrap();
+	return texture.gl_texture();
 }
 
 void tr::ImGui::NewFrame()

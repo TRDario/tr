@@ -92,6 +92,9 @@
 		/// @defgroup shader Shaders
 		/// @brief Contains shader program and pipeline functionality.
 
+		/// @ingroup graphics
+		/// @defgroup texture Textures
+		/// @brief Contains texture management classes and utilities.
 
 		/// @ingroup graphics
 		/// @defgroup vertex_array Vertex arrays
