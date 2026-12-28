@@ -77,6 +77,14 @@
 /// include the classes and functions in the application, dialog, logger, and path subgroups.
 
 	/// @ingroup sysgfx
+	/// @defgroup graphics Graphics
+	/// @brief Contains graphics management classes and utilities.
+
+		/// @ingroup graphics
+		/// @defgroup vertex_array Vertex arrays
+		/// @brief Contains `tr::vertex_array` and vertex format description utilities.
+
+	/// @ingroup sysgfx
 	/// @defgroup logger Logging
 	/// @brief Contains logging functionality.
 // clang-format on
