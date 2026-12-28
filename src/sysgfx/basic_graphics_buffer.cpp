@@ -78,8 +78,8 @@ tr::vertex_buffer_view tr::basic_graphics_buffer::vertex_buffer_view(usize offse
 #endif
 }
 
-tr::vertex_buffer_view tr::basic_graphics_buffer::vertex_buffer_view(usize offset, usize stride,
-																	 std::span<const vertex_attribute> attributes) const noexcept
+tr::vertex_buffer_view tr::basic_graphics_buffer::vertex_buffer_view(
+	usize offset, usize stride, [[maybe_unused]] std::span<const vertex_attribute> attributes) const noexcept
 {
 	TR_ASSERT(offset < m_size, "Tried to create a vertex buffer view with a starting offset of {} in graphics buffer {} of size {}.",
 			  offset, *this, m_size);
