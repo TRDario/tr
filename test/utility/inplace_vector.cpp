@@ -89,6 +89,14 @@ namespace
 		/// @param lhs, rhs Tracked integers to compare.
 		/// @return `true` if the integers are equal, `false` otherwise.
 		[[nodiscard]] friend bool operator==(const tracked_int& lhs, const tracked_int& rhs) noexcept = default;
+
+		/// @brief Compares a tracked integer with an integer for equality.
+		/// @param lhs, rhs Integer to compare.
+		/// @return `true` if the integers are equal, `false` otherwise.
+		[[nodiscard, maybe_unused]] friend bool operator==(const tracked_int& lhs, int rhs) noexcept
+		{
+			return lhs.value == rhs;
+		}
 	};
 } // namespace
 
