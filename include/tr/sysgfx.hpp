@@ -52,10 +52,10 @@
 #include <tr/sysgfx/texture_view.hpp>               // IWYU pragma: export
 #include <tr/sysgfx/timer_query.hpp>                // IWYU pragma: export
 #include <tr/sysgfx/ttfont.hpp>                     // IWYU pragma: export
+#include <tr/sysgfx/vertex_array.hpp>               // IWYU pragma: export
 #include <tr/sysgfx/vertex_attribute.hpp>           // IWYU pragma: export
 #include <tr/sysgfx/vertex_binding.hpp>             // IWYU pragma: export
 #include <tr/sysgfx/vertex_buffer_view.hpp>         // IWYU pragma: export
-#include <tr/sysgfx/vertex_format.hpp>              // IWYU pragma: export
 #include <tr/sysgfx/window.hpp>                     // IWYU pragma: export
 #include <tr/sysgfx/window_view.hpp>                // IWYU pragma: export
 

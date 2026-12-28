@@ -220,27 +220,14 @@ namespace tr
 		void set_blend_mode(const tr::blend_mode& blend_mode) noexcept;
 
 		/// @}
-		/// @name Vertex format
+		/// @name Vertex array
 		/// @{
 
-		/// Sets the active vertex format.
-		/// @param format Vertex format to set as active.
-		void set_vertex_format(const vertex_format& format) noexcept;
-
-		/// @}
-		/// @name Buffers
-		/// @{
-
-		/// @brief Sets a vertex buffer on the context.
-		/// @param slot Slot to set the buffer in.
-		/// @param buffer View to the buffer to set as active.
-		/// @pre `buffer` must be associated with this context and must be compatible with the set vertex format.
-		void set_vertex_buffer(usize slot, vertex_buffer_view buffer) noexcept;
-
-		/// @brief Sets the index buffer on the context.
-		/// @param buffer View to the buffer to set as active.
-		/// @pre `buffer` must be associated with this context.
-		void set_index_buffer(graphics_buffer_view buffer) noexcept;
+		/// @brief Sets the active vertex array.
+		/// @details If the desired state change matches the current state, this function does nothing.
+		/// @param array Vertex array to set as active.
+		/// @pre `array` must not be empty and must be associated with this context.
+		void set_vertex_array(const vertex_array& array) noexcept;
 
 		/// @}
 		/// @name Clearing
@@ -462,19 +449,8 @@ namespace tr
 		tr::blend_mode m_blend_mode{blend_multiplier::one, blend_fn::add, blend_multiplier::zero,
 									blend_multiplier::one, blend_fn::add, blend_multiplier::zero};
 
-		/// Unique graphics object ID of the bound vertex format.
-		internal::graphics_object_id m_bound_vertex_format{internal::graphics_object_id::invalid};
-
-#ifdef TR_ENABLE_CHECKED_GRAPHICS
-		/// Bindings of the bound vertex format.
-		std::span<const vertex_binding> m_bound_vertex_format_bindings;
-#endif
-
-		/// Information about bound vertex buffers.
-		std::vector<bound_vertex_buffer_info> m_bound_vertex_buffers;
-
-		/// Unique graphics object ID ID of the bound index buffer.
-		internal::graphics_object_id m_bound_index_buffer{internal::graphics_object_id::invalid};
+		/// Unique graphics object ID of the bound vertex array.
+		internal::graphics_object_id m_bound_vertex_array{internal::graphics_object_id::invalid};
 
 		//
 

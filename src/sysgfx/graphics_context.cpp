@@ -263,100 +263,15 @@ void tr::graphics_context::set_blend_mode(const tr::blend_mode& blend_mode) noex
 
 //
 
-void tr::graphics_context::set_vertex_format(const vertex_format& format) noexcept
+void tr::graphics_context::set_vertex_array(const vertex_array& array) noexcept
 {
-	TR_ASSERT(format.valid(), "Tried to set vertex format in an invalid state to a graphics context.");
-	TR_ASSERT(&format.context() == this, "Tried to set vertex format {} to a context it is not associated with.", format);
+	TR_ASSERT(!array.empty(), "Tried to set an empty vertex array to a graphics context.");
+	TR_ASSERT(&array.context() == this, "Tried to set vertex array {} to a context it is not associated with.", array);
 
-	if (internal::graphics_object_id id{format.id()}; m_bound_vertex_format != id) {
-		TR_LOG_TRACE("gfx", "Binding vertex format {} to context.", format);
-		gl().bind_vertex_array(format.unwrap());
-		m_bound_vertex_format = id;
-#ifdef TR_ENABLE_CHECKED_GRAPHICS
-		m_bound_vertex_format_bindings = format.bindings();
-#endif
-	}
-}
-
-#ifdef TR_ENABLE_CHECKED_GRAPHICS
-void tr::graphics_context::check_typed_vertex_buffer(const std::string& label, int slot,
-													 std::span<const vertex_attribute> vertex_attributes) noexcept
-{
-	TR_ASSERT(usize(slot) < m_bound_vertex_format_bindings.size(),
-			  "Tried to set vertex buffer '{}' to invalid slot {} (max in set vertex format: {}).", label, slot,
-			  m_bound_vertex_format_bindings.size());
-
-	const std::span<const vertex_attribute> ref{m_bound_vertex_format_bindings.begin()[slot].attrs};
-	TR_ASSERT(vertex_attributes.size() == ref.size(),
-			  "Tried to set vertex buffer '{}' of a different type from the one in the set vertex format (has {} attributes "
-			  "instead of {}).",
-			  label, vertex_attributes.size(), ref.size());
-	for (usize i = 0; i < vertex_attributes.size(); ++i) {
-		const vertex_attribute& lhs{vertex_attributes.begin()[i]};
-		const vertex_attribute& rhs{ref.begin()[i]};
-		TR_ASSERT(lhs.type == rhs.type && lhs.elements == rhs.elements,
-				  "Tried to set vertex buffer '{}' of a type different from than the one in the set vertex format (expected '{}' in "
-				  "attribute {}, got '{}').",
-				  label, rhs, i, lhs);
-	}
-}
-#endif
-
-void tr::graphics_context::set_vertex_buffer(const untyped_static_vertex_buffer& buffer, int slot, ssize offset, int stride) noexcept
-{
-	TR_ASSERT(buffer.valid(), "Tried to set a vertex buffer in an invalid state to a graphics context.");
-	TR_ASSERT(&buffer.context() == this, "Tried to set vertex buffer {} to a context it is not associated with.", buffer);
-
-	if (m_bound_vertex_buffers.size() <= static_cast<usize>(slot)) {
-		m_bound_vertex_buffers.resize(slot + 1);
-	}
-
-	bound_vertex_buffer_info& bound_vertex_buffer{m_bound_vertex_buffers[slot]};
-	if (internal::graphics_object_id id{buffer.id()};
-		bound_vertex_buffer.id != id || bound_vertex_buffer.offset != offset || bound_vertex_buffer.stride != stride) {
-		TR_LOG_TRACE("gfx", "Binding vertex buffer {} to context.", buffer);
-		gl().bind_vertex_buffer(slot, buffer.unwrap(), offset, stride);
-		bound_vertex_buffer.id = id;
-		bound_vertex_buffer.offset = offset;
-		bound_vertex_buffer.stride = stride;
-#ifdef TR_ENABLE_CHECKED_GRAPHICS
-		bound_vertex_buffer.vertex_attributes = {};
-#endif
-	}
-}
-
-void tr::graphics_context::set_vertex_buffer(usize slot, vertex_buffer_view buffer) noexcept
-{
-	TR_ASSERT(buffer.valid(), "Tried to set a vertex buffer in an invalid state to a graphics context.");
-	TR_ASSERT(&buffer.context() == this, "Tried to set vertex buffer {} to a context it is not associated with.", buffer);
-
-	if (m_bound_vertex_buffers.size() <= static_cast<usize>(slot)) {
-		m_bound_vertex_buffers.resize(slot + 1);
-	}
-
-	bound_vertex_buffer_info& bound_vertex_buffer{m_bound_vertex_buffers[slot]};
-	if (internal::graphics_object_id id{buffer.id()};
-		bound_vertex_buffer.id != id || bound_vertex_buffer.offset != buffer.offset() || bound_vertex_buffer.stride != buffer.stride()) {
-		TR_LOG_TRACE("gfx", "Binding vertex buffer {} to context.", buffer);
-		gl().bind_vertex_buffer(slot, buffer.gl_buffer(), buffer.offset(), buffer.stride());
-		bound_vertex_buffer.id = id;
-		bound_vertex_buffer.offset = buffer.offset();
-		bound_vertex_buffer.stride = buffer.stride();
-#ifdef TR_ENABLE_CHECKED_GRAPHICS
-		bound_vertex_buffer.vertex_attributes = buffer.vertex_attributes();
-#endif
-	}
-}
-
-void tr::graphics_context::set_index_buffer(graphics_buffer_view buffer) noexcept
-{
-	TR_ASSERT(buffer.valid(), "Tried to set invalid index buffer to a graphics context.");
-	TR_ASSERT(&buffer.context() == this, "Tried to set index buffer {} to a context it is not associated with.", buffer);
-
-	if (internal::graphics_object_id id{buffer.id()}; m_bound_index_buffer != id) {
-		TR_LOG_TRACE("gfx", "Binding index buffer {} to context.", buffer);
-		gl().bind_buffer(GL_ELEMENT_ARRAY_BUFFER, buffer.gl_buffer());
-		m_bound_index_buffer = id;
+	if (internal::graphics_object_id id{array.id()}; m_bound_vertex_array != id) {
+		TR_LOG_TRACE("gfx", "Setting vertex array {} to context at {}.", array, static_cast<void*>(this));
+		gl().bind_vertex_array(array.gl_vertex_array());
+		m_bound_vertex_array = id;
 	}
 }
 
