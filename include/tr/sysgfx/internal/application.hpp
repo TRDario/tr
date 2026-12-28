@@ -1,3 +1,6 @@
+/// @file
+/// @brief Provides application internals.
+
 #pragma once
 
 namespace tr
@@ -10,12 +13,14 @@ namespace tr
 
 namespace tr::internal
 {
-	/// Sets application metadata.
+	/// @ingroup application
+	/// @brief Sets application metadata.
 	/// @note This function must be called at least once before you can use `tr::user_directory()`.
 	/// @param metadata Application metadata to set.
 	void set_application_metadata(const application_metadata& metadata);
 
-	/// Executes an application.
+	/// @ingroup application
+	/// @brief Executes an application.
 	/// @param application Application to run.
 	/// @param argc Command-line argument count.
 	/// @param argv Command-line argument values.

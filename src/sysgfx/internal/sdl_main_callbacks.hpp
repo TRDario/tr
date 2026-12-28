@@ -19,6 +19,7 @@ namespace tr::internal
 
 	/// @brief Shows an "Fatal exception" message box.
 	/// @details In case of an out-of-memory error, it frees an emergency buffer to allow for clean-up and logging.
+	/// @threadsafety This function should only be called on the main thread.
 	/// @param error Error to display.
 	void show_fatal_error_message_box(const std::exception& error) noexcept;
 
@@ -26,15 +27,18 @@ namespace tr::internal
 
 	/// @brief Shim around `running_application->initialize()` to make it compatible with SDL.
 	/// @param argc, argv Command-line arguments.
+	/// @threadsafety This function should only be called on the main thread.
 	/// @return SDL app result.
 	[[nodiscard]] SDL_AppResult initialize_application(void**, int argc, char** argv);
 
 	/// @brief Shim around `running_application->handle_event()` to make it compatible with SDL.
 	/// @param sdl_event SDL event to handle.
+	/// @threadsafety This function should only be called on the main thread.
 	/// @return SDL app result.
 	[[nodiscard]] SDL_AppResult handle_application_event(void*, SDL_Event* sdl_event) noexcept;
 
 	/// @brief Shim around `running_application->update()` to make it compatible with SDL.
+	/// @threadsafety This function should only be called on the main thread.
 	/// @return SDL app result.
 	[[nodiscard]] SDL_AppResult update_application(void*) noexcept;
 

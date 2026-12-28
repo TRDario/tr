@@ -100,7 +100,7 @@ SDL_AppResult tr::internal::initialize_application(void**, int, char** argv)
 		const char* const application_name{SDL_GetAppMetadataProperty(SDL_PROP_APP_METADATA_NAME_STRING)};
 		const std::string title{std::format("{} - Fatal Error", application_name)};
 		const std::string message{
-			std::format("A fatal error has occured (Failed to initialize SDL3).\n{}\nPress OK to exit the application.", SDL_GetError()),
+			std::format("A fatal error has occurred (Failed to initialize SDL3).\n{}\nPress OK to exit the application.", SDL_GetError()),
 		};
 		show_message_box(message_box_type::error, tr::message_box_layout::ok, title, message);
 		return SDL_APP_FAILURE;
@@ -148,6 +148,7 @@ void tr::internal::shut_down_application(void*, SDL_AppResult) noexcept
 {
 	running_application.reset();
 	TTF_Quit();
+	SDL_Quit();
 }
 
 int tr::internal::run_application_main_loop(int argc, char** argv) noexcept
