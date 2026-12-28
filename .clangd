@@ -1,4 +1,0 @@
-If:
-  PathMatch: '.*\.(h|hh|hpp|hxx)$'
-CompileFlags:
-  Remove: [-include-pch, -include]
