@@ -1,0 +1,2 @@
+CompileFlags:
+  Add: ["-fcomment-block-commands=invalidation,complexity,threadsafety,exceptionsafety"]
