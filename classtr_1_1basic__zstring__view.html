@@ -173,9 +173,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:acdd7c08ec5e62a5bd2c547d22a60fd07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an empty string view.  <br /></td></tr>
 <tr class="memitem:ab4874bbd51cc59d0bca837bb1bb71df5" id="r_ab4874bbd51cc59d0bca837bb1bb71df5"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#ab4874bbd51cc59d0bca837bb1bb71df5">basic_zstring_view</a> (const CharT *ptr) noexcept</td></tr>
 <tr class="memdesc:ab4874bbd51cc59d0bca837bb1bb71df5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a string view from a NUL-terminated string pointer.  <br /></td></tr>
-<tr class="memitem:a772a9391543969c39931b86f25d8f67d" id="r_a772a9391543969c39931b86f25d8f67d"><td class="memTemplParams" colspan="2">template&lt;typename Allocator&gt; </td></tr>
-<tr class="memitem:a772a9391543969c39931b86f25d8f67d template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a772a9391543969c39931b86f25d8f67d">basic_zstring_view</a> (const std::basic_string&lt; CharT, Traits, Allocator &gt; &amp;str) noexcept</td></tr>
-<tr class="memdesc:a772a9391543969c39931b86f25d8f67d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a string view from a standard string.  <br /></td></tr>
+<tr class="memitem:aad52c457ad0f48f9cc70039e8a85929d" id="r_aad52c457ad0f48f9cc70039e8a85929d"><td class="memTemplParams" colspan="2">template&lt;typename Allocator&gt; </td></tr>
+<tr class="memitem:aad52c457ad0f48f9cc70039e8a85929d template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#aad52c457ad0f48f9cc70039e8a85929d">basic_zstring_view</a> (const std::basic_string&lt; CharT, Traits, Allocator &gt; &amp;string) noexcept</td></tr>
+<tr class="memdesc:aad52c457ad0f48f9cc70039e8a85929d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a string view from a standard string.  <br /></td></tr>
 <tr class="memitem:acac079a9a65745e7f5f55fbd6781bdae" id="r_acac079a9a65745e7f5f55fbd6781bdae"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#acac079a9a65745e7f5f55fbd6781bdae">basic_zstring_view</a> (<a class="el" href="structtr_1_1basic__zstring__view_1_1iterator.html">basic_zstring_view::iterator</a> it) noexcept</td></tr>
 <tr class="memdesc:acac079a9a65745e7f5f55fbd6781bdae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a string view from an iterator to another string view.  <br /></td></tr>
 <tr class="memitem:aaf1837224dd7524a65ae728b4c7b4bea" id="r_aaf1837224dd7524a65ae728b4c7b4bea"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#aaf1837224dd7524a65ae728b4c7b4bea">basic_zstring_view</a> (const basic_zstring_view &amp;rhs) noexcept=default</td></tr>
@@ -424,8 +424,8 @@ template&lt;typename CharT, typename Traits = std::char_traits&lt;CharT&gt;&gt; 
 
 </div>
 </div>
-<a id="a772a9391543969c39931b86f25d8f67d" name="a772a9391543969c39931b86f25d8f67d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a772a9391543969c39931b86f25d8f67d">&#9670;&#160;</a></span>basic_zstring_view() <span class="overload">[3/5]</span></h2>
+<a id="aad52c457ad0f48f9cc70039e8a85929d" name="aad52c457ad0f48f9cc70039e8a85929d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad52c457ad0f48f9cc70039e8a85929d">&#9670;&#160;</a></span>basic_zstring_view() <span class="overload">[3/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -440,7 +440,7 @@ template&lt;typename Allocator&gt; </div>
         <tr>
           <td class="memname"><a class="el" href="classtr_1_1basic__zstring__view.html">tr::basic_zstring_view</a>&lt; CharT, Traits &gt;::basic_zstring_view </td>
           <td>(</td>
-          <td class="paramtype">const std::basic_string&lt; CharT, Traits, Allocator &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td class="paramtype">const std::basic_string&lt; CharT, Traits, Allocator &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>string</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -460,7 +460,7 @@ template&lt;typename Allocator&gt; </div>
 </dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">str</td><td>Standard string. </td></tr>
+    <tr><td class="paramname">string</td><td>Standard string. </td></tr>
   </table>
   </dd>
 </dl>

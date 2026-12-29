@@ -145,14 +145,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('opt__ref_8hpp_
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
 <div class="foldopen" id="foldopen00031" data-start="{" data-end="}">
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classtr_1_1opt__ref.html#ac522b752b6f6e03c04f8d04fb54e0c9d">   31</a></span>        [[nodiscard]] constexpr <a class="code hl_function" href="classtr_1_1opt__ref.html#a55da570fa6cc1f63d3348ccdc45424d2">opt_ref</a>(std::nullopt_t) noexcept</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>            : m_base{<span class="keyword">nullptr</span>}</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>            : m_ptr{<span class="keyword">nullptr</span>}</div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        {</div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        }</div>
 </div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
 <div class="foldopen" id="foldopen00038" data-start="{" data-end="}">
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classtr_1_1opt__ref.html#a639bb59eefba97b115cedc5230a1d1d7">   38</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> <a class="code hl_function" href="classtr_1_1opt__ref.html#a639bb59eefba97b115cedc5230a1d1d7">opt_ref</a>(Value&amp; <a class="code hl_class" href="classtr_1_1ref.html">ref</a>) noexcept</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>            : m_base{std::addressof(<a class="code hl_class" href="classtr_1_1ref.html">ref</a>)}</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>            : m_ptr{std::addressof(<a class="code hl_class" href="classtr_1_1ref.html">ref</a>)}</div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        {</div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        }</div>
 </div>
@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('opt__ref_8hpp_
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
 <div class="foldopen" id="foldopen00048" data-start="{" data-end="}">
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classtr_1_1opt__ref.html#a7315dee8862dbe62c618132a614683ba">   48</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">explicit</span> <a class="code hl_function" href="classtr_1_1opt__ref.html#a7315dee8862dbe62c618132a614683ba">opt_ref</a>(Value* ptr) noexcept</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            : m_base{ptr}</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            : m_ptr{ptr}</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        {</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        }</div>
 </div>
@@ -170,7 +170,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('opt__ref_8hpp_
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>            <span class="keyword">requires</span> std::convertible_to&lt;ValueLike&amp;, Value&amp;&gt;</div>
 <div class="foldopen" id="foldopen00058" data-start="{" data-end="}">
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classtr_1_1opt__ref.html#a8f6a6c63749bdff2b1ee1466755b88b1">   58</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> <a class="code hl_function" href="classtr_1_1opt__ref.html#a8f6a6c63749bdff2b1ee1466755b88b1">opt_ref</a>(<a class="code hl_function" href="classtr_1_1opt__ref.html#a55da570fa6cc1f63d3348ccdc45424d2">opt_ref&lt;ValueLike&gt;</a> <a class="code hl_class" href="classtr_1_1ref.html">ref</a>) noexcept</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            : m_base{<a class="code hl_class" href="classtr_1_1ref.html">ref</a>.<a class="code hl_function" href="classtr_1_1ref.html#a204d5170dcc17e15bb305872706e98f4">as_ptr</a>()}</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            : m_ptr{<a class="code hl_class" href="classtr_1_1ref.html">ref</a>.<a class="code hl_function" href="classtr_1_1ref.html#a204d5170dcc17e15bb305872706e98f4">as_ptr</a>()}</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        {</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        }</div>
 </div>
@@ -179,21 +179,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('opt__ref_8hpp_
 <div class="foldopen" id="foldopen00069" data-start="{" data-end="}">
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classtr_1_1opt__ref.html#a25df68a2d8d2b8577ca518992f9df043">   69</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> Value* <a class="code hl_function" href="classtr_1_1opt__ref.html#a25df68a2d8d2b8577ca518992f9df043">as_ptr</a>() const noexcept</div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        {</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            <span class="keywordflow">return</span> m_base;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            <span class="keywordflow">return</span> m_ptr;</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        }</div>
 </div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span></div>
 <div class="foldopen" id="foldopen00076" data-start="{" data-end="}">
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classtr_1_1opt__ref.html#a2930adb5a2c876cd9f9a4c1cba15b394">   76</a></span>        [[nodiscard]] <span class="keyword">explicit</span> <span class="keyword">constexpr</span> <span class="keyword">operator</span> bool() const noexcept</div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        {</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            <span class="keywordflow">return</span> m_base;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            <span class="keywordflow">return</span> m_ptr;</div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        }</div>
 </div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
 <div class="foldopen" id="foldopen00083" data-start="{" data-end="}">
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="classtr_1_1opt__ref.html#a6b651608a3cf1664700322bbe22fdda9">   83</a></span>        [[nodiscard]] <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classtr_1_1opt__ref.html#a6b651608a3cf1664700322bbe22fdda9">has_value</a>() const noexcept</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        {</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>            <span class="keywordflow">return</span> m_base;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>            <span class="keywordflow">return</span> m_ptr;</div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        }</div>
 </div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('opt__ref_8hpp_
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        {</div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            <a class="code hl_define" href="group__meta.html#ga9524128b336bcd23aef93fde1b1bed05">TR_ASSERT</a>(<a class="code hl_function" href="classtr_1_1opt__ref.html#a6b651608a3cf1664700322bbe22fdda9">has_value</a>(), <span class="stringliteral">&quot;Tried to dereference empty optional reference.&quot;</span>);</div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            <span class="keywordflow">return</span> m_base;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            <span class="keywordflow">return</span> m_ptr;</div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        }</div>
 </div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
@@ -211,13 +211,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('opt__ref_8hpp_
 <div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        {</div>
 <div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>            <a class="code hl_define" href="group__meta.html#ga9524128b336bcd23aef93fde1b1bed05">TR_ASSERT</a>(<a class="code hl_function" href="classtr_1_1opt__ref.html#a6b651608a3cf1664700322bbe22fdda9">has_value</a>(), <span class="stringliteral">&quot;Tried to dereference empty optional reference.&quot;</span>);</div>
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>            <span class="keywordflow">return</span> *m_base;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>            <span class="keywordflow">return</span> *m_ptr;</div>
 <div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        }</div>
 </div>
 <div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
 <div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>      <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        Value* m_base{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        Value* m_ptr{<span class="keyword">nullptr</span>};</div>
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    };</div>
 </div>
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>

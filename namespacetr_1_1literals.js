@@ -51,7 +51,7 @@ var namespacetr_1_1literals =
       [ "operator*", "namespacetr_1_1literals_1_1matrix__operators.html#a38c6f9769bdba6831f98241a2bc229b4", null ]
     ] ],
     [ "zstring_view_literals", "namespacetr_1_1literals_1_1zstring__view__literals.html", [
-      [ "operator\"\"_zsv", "namespacetr_1_1literals_1_1zstring__view__literals.html#aa1c9900b06f2b238149a4f4c6d9511b4", null ]
+      [ "operator\"\"_zsv", "namespacetr_1_1literals_1_1zstring__view__literals.html#ae749caa48dd7b4e845f6ce11fd61f996", null ]
     ] ],
     [ "operator\"\"_scan", "namespacetr_1_1literals_1_1keyboard__literals.html#af5e3c1edf29ef5688b59ae6489cb6391", null ],
     [ "operator\"\"_key", "namespacetr_1_1literals_1_1keyboard__literals.html#aec6e8b23baa240123cf6b58f26db02d0", null ],
@@ -91,5 +91,5 @@ var namespacetr_1_1literals =
     [ "operator\"\"_i64", "namespacetr_1_1literals_1_1integer__literals.html#a4d46a099de943decb7935bde54669bb4", null ],
     [ "operator*", "namespacetr_1_1literals_1_1matrix__operators.html#af4088a44ea911e8aa39f4c473d6931e1", null ],
     [ "operator*", "namespacetr_1_1literals_1_1matrix__operators.html#a38c6f9769bdba6831f98241a2bc229b4", null ],
-    [ "operator\"\"_zsv", "namespacetr_1_1literals_1_1zstring__view__literals.html#aa1c9900b06f2b238149a4f4c6d9511b4", null ]
+    [ "operator\"\"_zsv", "namespacetr_1_1literals_1_1zstring__view__literals.html#ae749caa48dd7b4e845f6ce11fd61f996", null ]
 ];

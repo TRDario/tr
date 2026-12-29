@@ -93,7 +93,7 @@ var namespacetr =
     ] ],
     [ "utf8", "namespacetr_1_1utf8.html", "namespacetr_1_1utf8" ],
     [ "zstring_view_literals", "namespacetr_1_1literals_1_1zstring__view__literals.html", [
-      [ "operator\"\"_zsv", "namespacetr_1_1literals_1_1zstring__view__literals.html#aa1c9900b06f2b238149a4f4c6d9511b4", null ]
+      [ "operator\"\"_zsv", "namespacetr_1_1literals_1_1zstring__view__literals.html#ae749caa48dd7b4e845f6ce11fd61f996", null ]
     ] ],
     [ "angle", "classtr_1_1angle.html", "classtr_1_1angle" ],
     [ "application", "classtr_1_1application.html", "classtr_1_1application" ],
@@ -1017,10 +1017,10 @@ var namespacetr =
     [ "distance2", "group__math.html#ga209182cab42dfc18ebd5dcb916b954ef", null ],
     [ "inverse", "group__math.html#ga1b46403983ecbd979d75ddd43e50da65", null ],
     [ "cross", "group__math.html#ga37431ccb0a329c2f8a893d4e38c1458f", null ],
-    [ "operator\"\"_zsv", "namespacetr_1_1literals_1_1zstring__view__literals.html#aa1c9900b06f2b238149a4f4c6d9511b4", null ],
+    [ "operator\"\"_zsv", "namespacetr_1_1literals_1_1zstring__view__literals.html#ae749caa48dd7b4e845f6ce11fd61f996", null ],
     [ "operator<=>", "group__zstring__view.html#gac0aa763538989d714a428a7359eb235d", null ],
     [ "operator==", "group__zstring__view.html#gab1b2eeb1e8a7936d5d107b4be3c15c53", null ],
-    [ "operator<<", "group__zstring__view.html#ga055a349159a749c1584d15a878c4c17a", null ],
+    [ "operator<<", "group__zstring__view.html#gaef6de45824d053c2d6b5363570dd7245", null ],
     [ "operator/", "group__zstring__view.html#ga8f91fe304a9183adfd9946cdecfa23e9", null ],
     [ "operator/=", "group__zstring__view.html#gaec152ac722f7c4355ffebbe107b16593", null ],
     [ "operator+=", "group__zstring__view.html#ga8714b5e08136b617b4f739b78a3dd35b", null ],
