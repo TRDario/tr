@@ -68,7 +68,7 @@ tr::pixel_format tr::pixel_proxy::format() const noexcept
 	return m_format;
 }
 
-tr::pixel_proxy::operator const_pixel_proxy() const noexcept
+tr::pixel_proxy::operator tr::const_pixel_proxy() const noexcept
 {
 	return const_pixel_proxy{m_data, m_format};
 }

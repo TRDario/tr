@@ -104,6 +104,7 @@ if(TR_BUILD_SYSGFX)
 		src/sysgfx/graphics_object_id.cpp
 		src/sysgfx/graphics_object_registry.cpp
 		src/sysgfx/graphics_context.cpp
+		src/sysgfx/graphics_context_state.cpp
 		src/sysgfx/image_unit.cpp
 		src/sysgfx/keyboard.cpp
 		src/sysgfx/log_sink.cpp

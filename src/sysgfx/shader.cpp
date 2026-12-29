@@ -37,6 +37,14 @@ std::string_view tr::shader_load_error::details() const noexcept
 
 //
 
+tr::shader::gl_program_object_deleter::gl_program_object_deleter(graphics_context& context) noexcept
+	: context{context}
+	, id{internal::generate_graphics_object_id()}
+{
+}
+
+//
+
 tr::shader::shader(graphics_context& context, zstring_view source, unsigned int type, std::string_view label)
 	: m_program{context.gl().create_shader_program_v(type, 1, reinterpret_cast<const char**>(&source)), gl_program_object_deleter{context}}
 {

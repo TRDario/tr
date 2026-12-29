@@ -8,7 +8,7 @@ class TrRefSyntheticProvider:
 		self.update()
 	
 	def update(self) -> bool:
-		self.target_valobj = self.valobj.GetChildMemberWithName("m_base").Dereference()
+		self.target_valobj = self.valobj.GetChildMemberWithName("m_ptr").Dereference()
 		return True
 	
 	def has_children(self) -> bool:

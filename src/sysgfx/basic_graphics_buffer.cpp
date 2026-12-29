@@ -56,12 +56,12 @@ tr::basic_graphics_buffer::~basic_graphics_buffer() noexcept
 
 //
 
-tr::basic_graphics_buffer::operator graphics_buffer_view() const noexcept
+tr::basic_graphics_buffer::operator tr::graphics_buffer_view() const noexcept
 {
 	return graphics_buffer_view{context(), gl_buffer(), id()};
 }
 
-tr::basic_graphics_buffer::operator sized_graphics_buffer_view() const noexcept
+tr::basic_graphics_buffer::operator tr::sized_graphics_buffer_view() const noexcept
 {
 	return sized_graphics_buffer_view{context(), gl_buffer(), id(), m_size};
 }

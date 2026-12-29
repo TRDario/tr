@@ -12,9 +12,9 @@ class TrOptRefSyntheticProvider:
 		self.update()
 	
 	def update(self) -> bool:
-		m_base = self.valobj.GetChildMemberWithName("m_base")
-		if m_base.GetValueAsUnsigned(0) != 0:
-			self.target_valobj = m_base.Dereference()
+		m_ptr = self.valobj.GetChildMemberWithName("m_ptr")
+		if m_ptr.GetValueAsUnsigned(0) != 0:
+			self.target_valobj = m_ptr.Dereference()
 		else:
 			self.target_valobj = None
 		return True

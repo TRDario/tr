@@ -11,7 +11,7 @@ def __lldb_init_module(debugger: lldb.SBDebugger, _):
 
 	files = [
 		"atlas_entries",
-		"basic_zstring_view_zspan"
+		"basic_zstring_view_zspan",
 		"boost_unordered",
 		"graphics_object",
 		"inplace_string",
@@ -19,9 +19,14 @@ def __lldb_init_module(debugger: lldb.SBDebugger, _):
 		"localization_map",
 		"lock_free_queue",
 		"opt_ref",
+		"optional_result",
+		"optional_variant",
 		"ref",
+		"result",
 		"string_pool",
+		"texture_view",
 		"utf8",
+		"variant",
 	]
 	for file in files:
 		debugger.HandleCommand(f'command script import "{os.path.join(directory, f"{file}.py")}"')

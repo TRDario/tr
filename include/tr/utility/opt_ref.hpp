@@ -29,14 +29,14 @@ namespace tr
 
 		/// @brief Creates an empty optional reference.
 		[[nodiscard]] constexpr opt_ref(std::nullopt_t) noexcept
-			: m_base{nullptr}
+			: m_ptr{nullptr}
 		{
 		}
 
 		/// @brief Wraps a reference.
 		/// @param ref Reference to wrap.
 		[[nodiscard]] constexpr opt_ref(Value& ref) noexcept
-			: m_base{std::addressof(ref)}
+			: m_ptr{std::addressof(ref)}
 		{
 		}
 
@@ -46,7 +46,7 @@ namespace tr
 		/// @brief Wraps a pointer.
 		/// @param ptr Pointer to wrap.
 		[[nodiscard]] constexpr explicit opt_ref(Value* ptr) noexcept
-			: m_base{ptr}
+			: m_ptr{ptr}
 		{
 		}
 
@@ -56,7 +56,7 @@ namespace tr
 		template <typename ValueLike>
 			requires std::convertible_to<ValueLike&, Value&>
 		[[nodiscard]] constexpr opt_ref(opt_ref<ValueLike> ref) noexcept
-			: m_base{ref.as_ptr()}
+			: m_ptr{ref.as_ptr()}
 		{
 		}
 
@@ -68,21 +68,21 @@ namespace tr
 		/// @return Pointer equivalent to the optional reference.
 		[[nodiscard]] constexpr Value* as_ptr() const noexcept
 		{
-			return m_base;
+			return m_ptr;
 		}
 
 		/// @brief Checks whether the optional reference holds a reference to an object.
 		/// @return `true` if a reference is contained, `false` otherwise.
 		[[nodiscard]] explicit constexpr operator bool() const noexcept
 		{
-			return m_base;
+			return m_ptr;
 		}
 
 		/// @brief Checks whether the optional reference holds a reference to an object.
 		/// @return `true` if a reference is contained, `false` otherwise.
 		[[nodiscard]] constexpr bool has_value() const noexcept
 		{
-			return m_base;
+			return m_ptr;
 		}
 
 		/// @brief Dereferences the referenced object.
@@ -92,7 +92,7 @@ namespace tr
 		{
 			TR_ASSERT(has_value(), "Tried to dereference empty optional reference.");
 
-			return m_base;
+			return m_ptr;
 		}
 
 		/// @brief Dereferences the referenced object.
@@ -102,14 +102,14 @@ namespace tr
 		{
 			TR_ASSERT(has_value(), "Tried to dereference empty optional reference.");
 
-			return *m_base;
+			return *m_ptr;
 		}
 
 		/// @}
 
 	  private:
 		/// @brief Pointer to the referenced object, or nullptr.
-		Value* m_base{nullptr};
+		Value* m_ptr{nullptr};
 	};
 
 	//

@@ -635,7 +635,7 @@ namespace tr
 			opt_ref<graphics_context> context;
 
 			/// @brief ID uniquely identifying the shader.
-			unique_handle<internal::graphics_object_id, internal::graphics_object_id::invalid> id{internal::generate_graphics_object_id()};
+			unique_handle<internal::graphics_object_id, internal::graphics_object_id::invalid> id;
 
 			/// @name Constructors, destructors, and assignment operators
 			/// @{
@@ -647,6 +647,7 @@ namespace tr
 			[[nodiscard]] gl_program_object_deleter(graphics_context& context) noexcept;
 
 			/// @}
+			/// @name Operations
 			/// @{
 
 			/// @brief Deletes a program object.

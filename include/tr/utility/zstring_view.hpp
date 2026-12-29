@@ -77,7 +77,7 @@ namespace tr
 		/// @brief Constructs a string view from a NUL-terminated string pointer.
 		/// @param ptr Pointer to a NUL-terminated string.
 		[[nodiscard]] constexpr basic_zstring_view(const CharT* ptr) noexcept
-			: m_ptr{ptr}
+			: m_begin{ptr}
 		{
 		}
 
@@ -86,14 +86,14 @@ namespace tr
 		/// @param str Standard string.
 		template <typename Allocator>
 		[[nodiscard]] constexpr basic_zstring_view(const std::basic_string<CharT, Traits, Allocator>& str) noexcept
-			: m_ptr{str.c_str()}
+			: m_begin{str.c_str()}
 		{
 		}
 
 		/// @brief Constructs a string view from an iterator to another string view.
 		/// @param it Iterator to the first character in the string view.
 		[[nodiscard]] explicit constexpr basic_zstring_view(basic_zstring_view::iterator it) noexcept
-			: m_ptr{it.base()}
+			: m_begin{it.base()}
 		{
 		}
 
@@ -116,7 +116,7 @@ namespace tr
 		/// @return Reference to a character within the string.
 		[[nodiscard]] constexpr const_reference operator[](size_type index) const noexcept
 		{
-			return m_ptr[index];
+			return m_begin[index];
 		}
 
 		/// @brief Returns a character in the string.
@@ -125,7 +125,7 @@ namespace tr
 		/// @return Reference to a character within the string.
 		[[nodiscard]] constexpr const_reference at(size_type index) const noexcept
 		{
-			return m_ptr[index];
+			return m_begin[index];
 		}
 
 		/// @brief Returns the first character in the string.
@@ -133,28 +133,28 @@ namespace tr
 		/// @return Reference to the first character in the string.
 		[[nodiscard]] constexpr const_reference front() const noexcept
 		{
-			return *m_ptr;
+			return *m_begin;
 		}
 
 		/// @brief Returns a pointer to the raw data of the string.
 		/// @return Pointer to the first character in the string.
 		[[nodiscard]] constexpr const_pointer data() const noexcept
 		{
-			return m_ptr;
+			return m_begin;
 		}
 
 		/// @brief Returns a pointer to the raw C-string.
 		/// @return Pointer to the first character in the string.
 		[[nodiscard]] constexpr const_pointer c_str() const noexcept
 		{
-			return m_ptr;
+			return m_begin;
 		}
 
 		/// @brief Converts the view into a standard string view.
 		/// @return Standard string view equivalent to `*this`.
 		[[nodiscard]] constexpr operator std::basic_string_view<CharT, Traits>() const noexcept
 		{
-			return !empty() ? m_ptr : std::basic_string_view<CharT, Traits>{};
+			return !empty() ? m_begin : std::basic_string_view<CharT, Traits>{};
 		}
 
 		/// @brief Converts the view into a standard path.
@@ -173,7 +173,7 @@ namespace tr
 		/// @return Iterator to the beginning of the string.
 		[[nodiscard]] constexpr iterator begin() const noexcept
 		{
-			return iterator{m_ptr};
+			return iterator{m_begin};
 		}
 
 		/// @brief Returns an iterator sentinel to the end of the string.
@@ -191,7 +191,7 @@ namespace tr
 		/// @return `true` if the view points to `nullptr` or an empty string, `false` otherwise.
 		[[nodiscard]] constexpr bool empty() const noexcept
 		{
-			return !m_ptr || Traits::eq(*m_ptr, CharT{});
+			return !m_begin || Traits::eq(*m_begin, CharT{});
 		}
 
 		/// @brief Returns the length of the string view.
@@ -210,7 +210,7 @@ namespace tr
 		/// @param n Number of characters to move the start of the view forward by.
 		constexpr void remove_prefix(size_type n) noexcept
 		{
-			m_ptr += n;
+			m_begin += n;
 		}
 
 		/// @}
@@ -222,14 +222,14 @@ namespace tr
 		/// @return Sub-string starting at `pos`.
 		[[nodiscard]] constexpr basic_zstring_view substr(size_type pos = 0) const noexcept
 		{
-			return m_ptr + pos;
+			return m_begin + pos;
 		}
 
 		/// @}
 
 	  private:
 		/// @brief Pointer to a NUL-terminated string.
-		const_pointer m_ptr{nullptr};
+		const_pointer m_begin{nullptr};
 	};
 
 	/// @ingroup zstring_view
@@ -247,11 +247,11 @@ namespace tr
 		inline namespace zstring_view_literals
 		{
 			/// @brief Constructs a null-terminated string view literal.
-			/// @param str Base C-string literal.
+			/// @param string Base C-string literal.
 			/// @return String view literal wrapped in `tr::zstring_view`.
-			[[nodiscard]] constexpr zstring_view operator""_zsv(const char* str, std::size_t) noexcept
+			[[nodiscard]] constexpr zstring_view operator""_zsv(const char* string, std::size_t) noexcept
 			{
-				return str;
+				return string;
 			}
 		} // namespace zstring_view_literals
 	} // namespace literals
@@ -312,9 +312,9 @@ namespace tr
 	/// @param zstr String view to output.
 	/// @return Reference to `os`.
 	template <typename CharT, typename Traits>
-	std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, basic_zstring_view<CharT, Traits> zstr)
+	std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, basic_zstring_view<CharT, Traits> string)
 	{
-		return os << zstr.c_str();
+		return os << string.c_str();
 	}
 
 	/// @ingroup zstring_view

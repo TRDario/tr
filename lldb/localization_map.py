@@ -25,7 +25,7 @@ class TrLocalizationMapSyntheticProvider:
 		for index in range(keys.GetNumChildren()):
 			key = keys.GetChildAtIndex(index)
 			key_name = f'[{_display_value(key)}]'
-			key_string_address = key.EvaluateExpression("(**this).m_ptr").GetValueAsUnsigned()
+			key_string_address = key.EvaluateExpression("(**this).m_begin").GetValueAsUnsigned()
 			key_string = process.ReadCStringFromMemory(key_string_address, 1024, error)
 			self.children.append(target.CreateValueFromExpression(key_name, f"(const char*){key_string_address + len(key_string) + 1}"))
 			self.child_indices[key_name] = index

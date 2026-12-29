@@ -27,7 +27,7 @@ namespace tr
 		/// @brief Wraps a reference.
 		/// @param ref Reference to wrap.
 		[[nodiscard]] constexpr ref(Value& ref) noexcept
-			: m_base{std::addressof(ref)}
+			: m_ptr{std::addressof(ref)}
 		{
 		}
 
@@ -37,7 +37,7 @@ namespace tr
 		template <typename ValueLike>
 			requires std::convertible_to<ValueLike&, Value&>
 		[[nodiscard]] constexpr ref(ref<ValueLike> ref) noexcept
-			: m_base{ref.as_ptr()}
+			: m_ptr{ref.as_ptr()}
 		{
 		}
 
@@ -52,35 +52,35 @@ namespace tr
 		/// @return Pointer equivalent to the reference.
 		[[nodiscard]] constexpr Value* as_ptr() const noexcept
 		{
-			return m_base;
+			return m_ptr;
 		}
 
 		/// @brief Unwraps the reference.
 		/// @return Raw reference to the object.
 		[[nodiscard]] constexpr operator Value&() const noexcept
 		{
-			return *m_base;
+			return *m_ptr;
 		}
 
 		/// @brief Dereferences the referenced object.
 		/// @return Raw pointer to the object.
 		[[nodiscard]] constexpr Value* operator->() const noexcept
 		{
-			return m_base;
+			return m_ptr;
 		}
 
 		/// @brief Dereferences the referenced object.
 		/// @return Raw reference to the object.
 		[[nodiscard]] constexpr Value& operator*() const noexcept
 		{
-			return *m_base;
+			return *m_ptr;
 		}
 
 		/// @}
 
 	  private:
 		/// @brief Pointer to the referenced object.
-		Value* m_base;
+		Value* m_ptr;
 	};
 
 	//

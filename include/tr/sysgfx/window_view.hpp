@@ -391,6 +391,8 @@ struct std::formatter<tr::display_mode>
 			return std::format_to(context.out(), "windowed");
 		case tr::display_mode::fullscreen:
 			return std::format_to(context.out(), "fullscreen");
+		default:
+			TR_UNREACHABLE;
 		}
 	}
 };
