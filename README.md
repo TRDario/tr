@@ -29,8 +29,6 @@ tr is partially covered with unit tests:
  - audio: Almost entirely covered, pending revisions
  - sysgfx: Sparsely covered
 
-Further unit tests are planned to be added at a later date.
-
 ## Licence
 
 All assets and code are under the [Apache License 2.0](https://github.com/TRDario/tr/blob/main/LICENSE.md).

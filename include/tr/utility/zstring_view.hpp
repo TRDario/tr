@@ -83,10 +83,10 @@ namespace tr
 
 		/// @brief Constructs a string view from a standard string.
 		/// @tparam Allocator String allocator.
-		/// @param str Standard string.
+		/// @param string Standard string.
 		template <typename Allocator>
-		[[nodiscard]] constexpr basic_zstring_view(const std::basic_string<CharT, Traits, Allocator>& str) noexcept
-			: m_begin{str.c_str()}
+		[[nodiscard]] constexpr basic_zstring_view(const std::basic_string<CharT, Traits, Allocator>& string) noexcept
+			: m_begin{string.c_str()}
 		{
 		}
 
@@ -309,7 +309,7 @@ namespace tr
 	/// @tparam CharT Character type used by the string.
 	/// @tparam Traits Character traits used by the string.
 	/// @param os Output stream.
-	/// @param zstr String view to output.
+	/// @param string String view to output.
 	/// @return Reference to `os`.
 	template <typename CharT, typename Traits>
 	std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, basic_zstring_view<CharT, Traits> string)

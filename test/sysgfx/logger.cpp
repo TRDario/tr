@@ -126,8 +126,8 @@ TEST_F(LoggerTest, MultipleThreadsLogging)
 	EXPECT_EQ(sink->collected_messages().size(), thread_count * thread_messages);
 	std::array<bool, thread_count * thread_messages> found_messages{};
 	for (const auto& message : sink->collected_messages()) {
-		int thread_id;
-		int message_id;
+		int thread_id{0};
+		int message_id{0};
 		const auto begin{message.string.data()};
 		const auto end{message.string.data() + message.string.size()};
 		const auto message_id_begin{std::from_chars(begin, end, thread_id).ptr + 1};

@@ -110,7 +110,7 @@ void tr::vertex_array::set_vertex_buffer(usize slot_index, vertex_buffer_view bu
 	if (const internal::graphics_object_id id{buffer.id()};
 		slot.buffer_id != id || slot.buffer_offset != buffer.offset() || slot.buffer_stride != buffer.stride()) {
 		TR_LOG_TRACE("gfx", "Setting vertex buffer {} to slot {} of vertex array {}.", buffer, slot_index, *this);
-		context().gl().set_vertex_array_vertex_buffer(m_vertex_array.get(), slot_index, buffer.gl_buffer(),
+		context().gl().set_vertex_array_vertex_buffer(m_vertex_array.get(), static_cast<unsigned int>(slot_index), buffer.gl_buffer(),
 													  static_cast<std::intptr_t>(buffer.offset()), static_cast<int>(buffer.stride()));
 		slot.buffer_id = id;
 		slot.buffer_offset = buffer.offset();
