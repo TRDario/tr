@@ -60,6 +60,7 @@ function(tr_impl_target_template TARGET)
 		)
 	elseif(TR_HAS_MSVC)
 		target_compile_options(${TARGET} PUBLIC
+			/utf-8
 			/Zc:preprocessor
 			/W3 
 			/WX
