@@ -21,7 +21,8 @@ tr::render_target::render_target(const graphics_context& context, internal::grap
 	, m_viewport{viewport}
 	, m_scissor_box{scissor_box}
 {
-	TR_CHECKED_GRAPHICS_ASSERT(context.registry().registered(framebuffer_id, internal::graphics_object_type::framebuffer),
+	TR_CHECKED_GRAPHICS_ASSERT(framebuffer_handle == 0 ||
+								   context.registry().registered(framebuffer_id, internal::graphics_object_type::framebuffer),
 							   "Tried to construct a render target with an invalid framebuffer.");
 	TR_ASSERT(viewport == viewport.canonical(), "Tried to construct a render target with a non-canonical viewport.");
 	TR_ASSERT(scissor_box == scissor_box.canonical(), "Tried to construct a render target with a non-canonical scissor box.");
