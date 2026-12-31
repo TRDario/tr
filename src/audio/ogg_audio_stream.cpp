@@ -2,7 +2,6 @@
 /// @brief Implements internal/ogg_audio_stream.hpp.
 
 #include "internal/ogg_audio_stream.hpp"
-#include <tr/audio/exception.hpp>
 
 //
 
@@ -56,36 +55,34 @@ tr::internal::ogg_audio_stream::~ogg_audio_stream() noexcept
 
 //
 
-tr::usize tr::internal::ogg_audio_stream::length() const
+tr::usize tr::internal::ogg_audio_stream::length() const noexcept
 {
 	return ov_pcm_total(&m_file, -1);
 }
 
-int tr::internal::ogg_audio_stream::channels() const
+int tr::internal::ogg_audio_stream::channels() const noexcept
 {
 	return ov_info(&m_file, -1)->channels;
 }
 
-int tr::internal::ogg_audio_stream::sample_rate() const
+int tr::internal::ogg_audio_stream::sample_rate() const noexcept
 {
 	return ov_info(&m_file, -1)->rate;
 }
 
 //
 
-tr::usize tr::internal::ogg_audio_stream::tell() const
+tr::usize tr::internal::ogg_audio_stream::tell() const noexcept
 {
 	return ov_pcm_tell(&m_file);
 }
 
-void tr::internal::ogg_audio_stream::seek(tr::usize where)
+void tr::internal::ogg_audio_stream::seek(tr::usize where) noexcept
 {
 	ov_pcm_seek(&m_file, where);
 }
 
-//
-
-void tr::internal::ogg_audio_stream::raw_read(std::span<tr::i16> buffer)
+void tr::internal::ogg_audio_stream::raw_read(std::span<tr::i16> buffer) noexcept
 {
 	char* raw_dest{reinterpret_cast<char*>(buffer.data())};
 	int bytes_left{static_cast<int>(buffer.size_bytes())};

@@ -13,5 +13,8 @@
 #include <tr/audio/audio_device_list_view.hpp> // IWYU pragma: export
 #include <tr/audio/audio_source.hpp>           // IWYU pragma: export
 #include <tr/audio/audio_stream.hpp>           // IWYU pragma: export
-#include <tr/audio/exception.hpp>              // IWYU pragma: export
 #include <tr/audio/orientation.hpp>            // IWYU pragma: export
+
+/// @defgroup audio Audio module
+/// @brief Contains functionality from the audio module.
+/// @details The audio module provides a 3D audio API based on OpenAL.

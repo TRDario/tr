@@ -7,7 +7,7 @@
 
 //
 
-/// Tests getting available audio devices.
+/// @brief Tests getting available audio devices.
 TEST(AudioDeviceTest, GetsAvailableAudioDevices)
 {
 	const tr::audio_device_list_view audio_devices{tr::available_audio_devices()};

@@ -156,7 +156,8 @@ if(TR_BUILD_AUDIO)
 		src/audio/audio_device.cpp
 		src/audio/audio_source.cpp
 		src/audio/audio_stream.cpp
-		src/audio/exception.cpp
+		src/audio/buffered_audio_stream.cpp
+		src/audio/buffered_audio_stream_buffer.cpp
 		src/audio/ogg_audio_stream.cpp
 		src/audio/openal.cpp
 	)

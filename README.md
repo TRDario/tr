@@ -26,7 +26,7 @@ Examples are planned to be added at a later date.
 
 tr is partially covered with unit tests:
  - utility: Fully covered
- - audio: Almost entirely covered, pending revisions
+ - audio: Fully covered
  - sysgfx: Sparsely covered
 
 ## Licence

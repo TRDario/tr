@@ -10,22 +10,22 @@ using namespace std::chrono_literals;
 
 //
 
-/// Fixture used to test audio buffers.
+/// @brief Fixture used to test audio buffers.
 class AudioBufferTest : public testing::Test
 {
   protected:
-	/// Device the buffer's context is created on.
+	/// @brief Device the buffer's context is created on.
 	tr::audio_device device;
 
-	/// Context the buffer is created on.
+	/// @brief Context the buffer is created on.
 	tr::audio_context context;
 
-	/// Audio buffer being tested.
+	/// @brief Audio buffer being tested.
 	std::shared_ptr<tr::audio_buffer> buffer;
 
 	//
 
-	/// Constructs the fixture.
+	/// @brief Constructs the fixture.
 	AudioBufferTest()
 		: device{}
 		, context{device}
@@ -36,13 +36,13 @@ class AudioBufferTest : public testing::Test
 
 //
 
-/// Tests getting the context of an audio buffer.
-TEST_F(AudioBufferTest, HasContext)
+/// @brief Tests whether an audio buffer returns its context.
+TEST_F(AudioBufferTest, GetsContext)
 {
 	EXPECT_EQ(&context, &buffer->context());
 }
 
-/// Tests setting mono audio to an audio buffer.
+/// @brief Tests whether mono audio can be set on an audio buffer.
 TEST_F(AudioBufferTest, SetsMonoAudio)
 {
 	constexpr std::array<tr::i16, 44100> data{};
@@ -54,7 +54,7 @@ TEST_F(AudioBufferTest, SetsMonoAudio)
 	EXPECT_EQ(buffer->channels(), 1);
 }
 
-/// Tests setting stereo audio to an audio buffer.
+/// @brief Tests whether stereo audio can be set on an audio buffer.
 TEST_F(AudioBufferTest, SetsStereoAudio)
 {
 	constexpr std::array<tr::i16, 88200> data{};
@@ -64,4 +64,16 @@ TEST_F(AudioBufferTest, SetsStereoAudio)
 	EXPECT_EQ(buffer->length(), 1.0s);
 	EXPECT_EQ(buffer->sample_rate(), 44100);
 	EXPECT_EQ(buffer->channels(), 2);
+}
+
+/// @brief Tests whether a preset audio buffer can be created.
+TEST_F(AudioBufferTest, CreatesSetAudioBuffer)
+{
+	constexpr std::array<tr::i16, 44100> data{};
+
+	const std::shared_ptr<tr::audio_buffer> buffer{tr::create_audio_buffer(context, data, tr::audio_format::mono16, 44100)};
+	EXPECT_EQ(buffer->size(), 44100);
+	EXPECT_EQ(buffer->length(), 1.0s);
+	EXPECT_EQ(buffer->sample_rate(), 44100);
+	EXPECT_EQ(buffer->channels(), 1);
 }

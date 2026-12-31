@@ -16,7 +16,7 @@ namespace tr
 
 namespace tr::internal
 {
-	/// Linearly interpolates a set of values memberwise.
+	/// @brief Linearly interpolates a set of values memberwise.
 	/// @tparam Ts Value types.
 	/// @tparam Is Value indices.
 	/// @param begin, end Sample values.
@@ -29,32 +29,39 @@ namespace tr::internal
 		return std::tuple<Ts...>{tr::lerp(std::get<Is>(begin), std::get<Is>(end), ratio)...};
 	}
 
-	/// Audio command template.
+	//
+
+	/// @brief Audio command template.
 	/// @tparam First, Rest Types of the arguments to the command.
 	template <typename First, typename... Rest>
 	class audio_command
 	{
 	  public:
-		/// Method signature used by the command.
+		/// @name Types
+		/// @{
+
+		/// @brief Method signature used by the command.
 		using method_type = void (audio_source::*)(First, Rest...) noexcept;
 
-		/// command<float>::value_type = float, command<float, float>::value_type = std::tuple<float, float>.
+		/// @brief Value of the command (tuples used to represent multiple variables).
+		/// @details Examples: command<float>::value_type = float, command<float, float>::value_type = std::tuple<float, float>.
 		using value_type = std::conditional_t<sizeof...(Rest), std::tuple<First, Rest...>, First>;
 
-		/// Audio command status returned after execution.
+		/// @brief Audio command status returned after execution.
 		enum class status : bool
 		{
-			/// The command is still ongoing.
+			/// @brief The command is still ongoing.
 			ongoing,
 
-			/// The command is done.
+			/// @brief The command is done.
 			done
 		};
 
+		/// @}
 		/// @name Constructors, destructors, and assignment operators
 		/// @{
 
-		/// Constructs an audio command.
+		/// @brief Constructs an audio command.
 		/// @param source Audio source to command.
 		/// @param method Method the command calls when setting the value.
 		/// @param begin Initial value of the property being set.
@@ -73,10 +80,10 @@ namespace tr::internal
 		}
 
 		/// @}
-		/// @name Source
+		/// @name Observers
 		/// @{
 
-		/// Gets the source being commanded.
+		/// @brief Returns a reference to the source being commanded.
 		/// @return Reference to the source being commanded.
 		[[nodiscard]] audio_source& source() const noexcept
 		{
@@ -84,10 +91,10 @@ namespace tr::internal
 		}
 
 		/// @}
-		/// @name Execution
+		/// @name Operations
 		/// @{
 
-		/// Executes the command.
+		/// @brief Executes the command.
 		/// @return Status of the command after execution.
 		[[nodiscard]] status execute() noexcept
 		{
@@ -110,28 +117,28 @@ namespace tr::internal
 		/// @}
 
 	  private:
-		/// Source being commanded.
+		/// @brief Reference to the source being commanded.
 		ref<audio_source> m_source;
 
-		/// Method the command calls when setting the value.
+		/// @brief Method the command calls when setting the value.
 		method_type m_method;
 
-		/// Initial value of the property being set.
+		/// @brief Initial value of the property being set.
 		value_type m_begin;
 
-		/// Final value of the property being set.
+		/// @brief Final value of the property being set.
 		value_type m_end;
 
-		/// Length of the command.
+		/// @brief Length of the command.
 		duration m_length;
 
-		/// When the last update was.
+		/// @brief Time point of the previous update.
 		std::chrono::steady_clock::time_point m_last_update;
 
-		/// How much time has elapsed for the command.
+		/// @brief Total elapsed duration of the audio command.
 		duration m_elapsed;
 	};
 
-	/// Generic audio command.
+	/// @brief Generic audio command.
 	using generic_audio_command = variant<audio_command<float>, audio_command<angle<float>, angle<float>>, audio_command<glm::vec3>>;
 } // namespace tr::internal

@@ -8,19 +8,19 @@
 
 //
 
-/// Fixture used to test audio contexts.
+/// @brief Fixture used to test audio contexts.
 class AudioContextTest : public testing::Test
 {
   protected:
-	/// Device the context is created on.
+	/// @brief Device the context is created on.
 	tr::audio_device device;
 
-	/// Audio context being tested.
+	/// @brief Audio context being tested.
 	tr::audio_context context;
 
 	//
 
-	/// Constructs the fixture.
+	/// @brief Constructs the fixture.
 	AudioContextTest()
 		: device{}
 		, context{device}
@@ -30,14 +30,14 @@ class AudioContextTest : public testing::Test
 
 //
 
-/// Tests setting and getting the master gain on an audio context.
+/// @brief Tests setting and getting the master gain on an audio context.
 TEST_F(AudioContextTest, ControlsMasterGain)
 {
 	context.set_master_gain(2.0f);
 	EXPECT_EQ(context.master_gain(), 2.0f);
 }
 
-/// Tests setting and getting the class gain on an audio context.
+/// @brief Tests setting and getting the class gain on an audio context.
 TEST_F(AudioContextTest, ControlsClassGain)
 {
 	EXPECT_EQ(context.class_gain(0), 1.0f);
@@ -49,7 +49,7 @@ TEST_F(AudioContextTest, ControlsClassGain)
 	EXPECT_EQ(context.class_gain(1), 1.5f);
 }
 
-/// Tests setting and getting the listener position on an audio context.
+/// @brief Tests setting and getting the listener position on an audio context.
 TEST_F(AudioContextTest, ControlsListenerPosition)
 {
 	const glm::vec3 position{100, 100, 100};
@@ -58,7 +58,7 @@ TEST_F(AudioContextTest, ControlsListenerPosition)
 	EXPECT_EQ(context.listener_position(), position);
 }
 
-/// Tests setting and getting the listener velocity on an audio context.
+/// @brief Tests setting and getting the listener velocity on an audio context.
 TEST_F(AudioContextTest, ControlsListenerVelocity)
 {
 	const glm::vec3 velocity{100, 100, 100};
@@ -67,7 +67,7 @@ TEST_F(AudioContextTest, ControlsListenerVelocity)
 	EXPECT_EQ(context.listener_velocity(), velocity);
 }
 
-/// Tests setting and getting the listener orientation on an audio context.
+/// @brief Tests setting and getting the listener orientation on an audio context.
 TEST_F(AudioContextTest, ControlsListenerOrientation)
 {
 	const tr::orientation orientation{{1, 0, 0}, {0, 1, 0}};

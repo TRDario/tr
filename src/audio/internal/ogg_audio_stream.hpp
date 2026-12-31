@@ -9,6 +9,7 @@
 
 namespace tr::internal
 {
+	/// @ingroup audio_stream
 	/// @brief Ogg audio file backend.
 	class ogg_audio_stream final : public audio_stream
 	{
@@ -29,24 +30,29 @@ namespace tr::internal
 		/// @name Observers
 		/// @{
 
-		[[nodiscard]] usize length() const override;
+		[[nodiscard]] usize length() const noexcept override;
 
-		[[nodiscard]] int channels() const override;
+		[[nodiscard]] int channels() const noexcept override;
 
-		[[nodiscard]] int sample_rate() const override;
+		[[nodiscard]] int sample_rate() const noexcept override;
 
 		/// @}
 		/// @name Operations
 		/// @{
 
-		[[nodiscard]] usize tell() const override;
+		[[nodiscard]] usize tell() const noexcept override;
 
-		void seek(usize where) override;
+		void seek(usize where) noexcept override;
 
 		/// @}
 
 	  protected:
-		void raw_read(std::span<i16> buffer) override;
+		/// @name Operations
+		/// @{
+
+		void raw_read(std::span<i16> buffer) noexcept override;
+
+		/// @}
 
 	  private:
 		/// @brief Handle to the Ogg file.

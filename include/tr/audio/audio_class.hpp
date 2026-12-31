@@ -8,14 +8,17 @@
 
 namespace tr
 {
-	/// Audio class identifier in the range [0, `audio_class_count`).
+	/// @ingroup audio
+	/// @brief Audio class identifier in the range [0, `audio_class_count`).
 	using audio_class_id = u8;
 
-	/// Maximum number of audio classes.
-	constexpr usize audio_class_count{32};
+	/// @ingroup audio
+	/// @brief Maximum number of audio classes.
+	inline constexpr usize audio_class_count{32};
 
 	//
 
-	/// Bitmask of audio class IDs.
+	/// @ingroup audio
+	/// @brief Bitmask of audio class IDs.
 	using audio_class_mask = std::bitset<audio_class_count>;
 } // namespace tr

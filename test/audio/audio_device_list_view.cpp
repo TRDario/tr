@@ -7,7 +7,7 @@
 
 //
 
-/// Tests iterating through an audio device list view.
+/// @brief Tests iterating through an audio device list view.
 TEST(AudioDeviceListViewTest, Iterates)
 {
 	constexpr const char* raw_device_list{"test1\0test2\0test3\0"};
