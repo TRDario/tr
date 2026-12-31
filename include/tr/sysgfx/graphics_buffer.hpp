@@ -37,6 +37,45 @@ namespace tr
 		using element_type = Element;
 
 		/// @}
+		/// @name Constructors, destructors, and assignment operators
+		/// @{
+
+		/// @brief Constructs an empty graphics buffer.
+		/// @param context Graphics context to create the buffer on.
+		/// @param label Initial label of the buffer.
+		[[nodiscard]] explicit graphics_buffer(graphics_context& context, std::string_view label = {}) noexcept
+			: m_buffer{context, label}
+		{
+		}
+
+		/// @brief Graphics buffers are not copyable.
+		graphics_buffer(const basic_graphics_buffer&) = delete;
+
+		/// @brief Graphics buffers are not copyable.
+		graphics_buffer& operator=(const graphics_buffer&) = delete;
+
+		/// @brief Constructs a graphics buffer by moving the contents of `rhs`.
+		/// @param rhs Graphics buffer to move from.
+		/// @invalidation All views, maps, and bindings previously associated with `rhs` remain valid, but are now associated with `*this`.
+		/// @post `rhs` is empty after the move.
+		[[nodiscard]] graphics_buffer(graphics_buffer&& rhs) noexcept = default;
+
+		/// @brief Replaces the graphics buffer with one moved from `rhs`.
+		/// @param rhs Graphics buffer to move from.
+		/// @pre `*this` must not be mapped.
+		/// @invalidation
+		/// All views and bindings previously associated with `*this` are invalidated.
+		///
+		/// All views, maps, and bindings previously associated with `rhs` remain valid, but are now associated with `*this`.
+		/// @post `rhs` is empty after the move.
+		/// @return Reference to `*this`.
+		graphics_buffer& operator=(graphics_buffer&& rhs) noexcept = default;
+
+		/// @brief Destroys the graphics buffer.
+		/// @pre The buffer must not be mapped.
+		~graphics_buffer() noexcept = default;
+
+		/// @}
 		/// @name Element access
 		/// @{
 
