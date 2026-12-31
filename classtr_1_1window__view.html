@@ -343,8 +343,7 @@ Public Member Functions</h2></td></tr>
 <p>The actual pixel size of the window may differ from the size in window units according to the pixel density of the window.</p>
 <p>If the window is fullscreen, this function has no effect.</p>
 <p>This request may be asynchronous and the new window size may not have necessarily been applied by the return of this function.</p>
-<p>When the window size changes, a <span class="tt"><a class="el" href="structtr_1_1backbuffer__resize__event.html" title="Event emitted when the window backbuffer changes size.">tr::backbuffer_resize_event</a></span> event will be emitted with the new dimensions of the window's backbuffer. Note that the new dimensions may not match the exact size requested, as the windowing system could restrict the window size or outright deny the request.</p>
-<p>After the resize, an attempt will be made to center the window on the screen, but this is not guaranteed to work, and fails silently. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>When the window size changes, a <span class="tt"><a class="el" href="structtr_1_1backbuffer__resize__event.html" title="Event emitted when the window backbuffer changes size.">tr::backbuffer_resize_event</a></span> event will be emitted with the new dimensions of the window's backbuffer. Note that the new dimensions may not match the exact size requested, as the windowing system could restrict the window size or outright deny the request. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">size</td><td>New size of the window in window units. </td></tr>
   </table>
