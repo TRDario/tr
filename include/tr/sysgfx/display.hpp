@@ -15,8 +15,8 @@
 namespace tr
 {
 	/// @ingroup display
-	/// @brief Display operation error.
-	class display_error : public exception
+	/// @brief Error thrown when a display operation fails.
+	class display_error final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators

@@ -13,8 +13,8 @@
 namespace tr
 {
 	/// @ingroup path
-	/// @brief Error thrown when getting a path failed.
-	class path_error : public exception
+	/// @brief Error thrown when getting a standard path fails.
+	class path_error final : public exception
 	{
 	  public:
 		/// Creates a path error.

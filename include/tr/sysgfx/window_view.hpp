@@ -19,8 +19,8 @@ struct SDL_Window;
 namespace tr
 {
 	/// @ingroup window
-	/// @brief Window operation error.
-	class window_error : public exception
+	/// @brief Error thrown when a window operation fails.
+	class window_error final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators

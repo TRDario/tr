@@ -10,9 +10,8 @@ namespace tr
 {
 	/// @ingroup utility
 	/// @brief Extension of `std::exception` and base class of tr errors.
-	/// @details
-	/// Instead of having a single "what" message, tr errors are defined with up to three message components: name, description, and
-	/// details. The actual what() method is finalized and combines the three sections into a single message.
+	/// @details Instead of having a single "what" message, tr errors are defined with up to three message components: name, description,
+	/// and details. The actual what() method is finalized and combines the three sections into a single message.
 	class exception : public std::exception
 	{
 	  public:
@@ -43,8 +42,8 @@ namespace tr
 	};
 
 	/// @ingroup utility
-	/// @brief Out-of-memory exception.
-	struct out_of_memory : public exception
+	/// @brief Error thrown when an out-of-memory error occurs.
+	struct out_of_memory final : public exception
 	{
 		/// @name Constructors, destructors, and assignment operators
 		/// @{
@@ -92,7 +91,7 @@ namespace tr
 
 	/// @ingroup utility
 	/// @brief Specialization of tr::exception for one-off exceptions.
-	class custom_exception : public exception
+	class custom_exception final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators

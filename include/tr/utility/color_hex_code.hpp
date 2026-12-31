@@ -16,8 +16,8 @@
 namespace tr
 {
 	/// @ingroup color_hex_code
-	/// @brief Exception thrown for an invalid hex code string in `tr::from_hex_code()`.
-	class invalid_hex_code : public exception
+	/// @brief Error thrown when an invalid hex code string is passed to `tr::from_hex_code()`.
+	class invalid_hex_code final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators

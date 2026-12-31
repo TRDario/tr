@@ -29,8 +29,8 @@ namespace tr
 namespace tr
 {
 	/// @ingroup shader
-	/// @brief Shader loading error.
-	class shader_load_error : public exception
+	/// @brief Error thrown when shader loading fails.
+	class shader_load_error final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators

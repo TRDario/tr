@@ -26,7 +26,7 @@ namespace tr
 namespace tr
 {
 	/// @ingroup audio_context
-	/// @brief Audio context initialization error.
+	/// @brief Error thrown when audio context initialization fails.
 	class audio_context_init_error final : public exception
 	{
 	  public:

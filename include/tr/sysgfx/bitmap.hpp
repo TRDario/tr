@@ -23,8 +23,8 @@ namespace tr
 namespace tr
 {
 	/// @ingroup bitmap
-	/// @brief Bitmap loading error.
-	class bitmap_load_error : public exception
+	/// @brief Error thrown when bitmap loading fails.
+	class bitmap_load_error final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators
@@ -63,8 +63,8 @@ namespace tr
 	};
 
 	/// @ingroup bitmap
-	/// @brief Bitmap saving error.
-	class bitmap_save_error : public exception
+	/// @brief Error thrown when bitmap saving fails.
+	class bitmap_save_error final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators

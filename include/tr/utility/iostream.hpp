@@ -1,5 +1,9 @@
 /// @file
-/// @brief Provides stream utilities.
+/// @brief Provides input/output stream utilities.
+
+/// @ingroup utility
+/// @defgroup iostream Input/output streams
+/// @brief Contains input/output stream utilities.
 
 #pragma once
 #include <tr/utility/exception.hpp>
@@ -8,8 +12,9 @@
 
 namespace tr
 {
-	/// @brief Exception thrown when a file was not found.
-	class file_not_found : public exception
+	/// @ingroup iostream
+	/// @brief Exception thrown when a file is not found.
+	class file_not_found final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators
@@ -48,8 +53,9 @@ namespace tr
 		std::string m_path;
 	};
 
-	/// @brief Exception thrown when a file opening fails.
-	class file_open_error : public exception
+	/// @ingroup iostream
+	/// @brief Exception thrown when file opening fails.
+	class file_open_error final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators
@@ -90,6 +96,7 @@ namespace tr
 
 	//
 
+	/// @ingroup iostream
 	/// @brief Opens a file for writing with extra checks.
 	/// @param path Path to the file to open.
 	/// @param openmode Stream opening mode.
@@ -97,6 +104,7 @@ namespace tr
 	/// @return Output stream to the file at `path`.
 	[[nodiscard]] std::ofstream open_file_w(const std::filesystem::path& path, std::ios::openmode openmode = std::ios::out);
 
+	/// @ingroup iostream
 	/// @brief Opens a file for reading with extra checks.
 	/// @param path Path to the file to open.
 	/// @param openmode Stream opening mode.
@@ -107,6 +115,7 @@ namespace tr
 
 	//
 
+	/// @ingroup iostream
 	/// @brief Checks whether a stream has reached end-of-file.
 	/// @param stream Stream to check for EOF.
 	/// @return `true` if the stream reached EOF, `false` otherwise.

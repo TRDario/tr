@@ -21,7 +21,7 @@ namespace tr
 {
 	/// @ingroup encryption
 	/// @brief Error thrown when a decryption operation fails.
-	class decryption_error : public exception
+	class decryption_error final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators

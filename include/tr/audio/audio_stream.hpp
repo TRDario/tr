@@ -13,7 +13,7 @@
 namespace tr
 {
 	/// @ingroup audio_stream
-	/// @brief Error thrown when opening an audio file failed.
+	/// @brief Error thrown when opening an audio file fails.
 	class audio_file_open_error final : public exception
 	{
 	  public:

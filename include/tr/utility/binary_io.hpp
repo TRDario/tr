@@ -17,7 +17,7 @@ namespace tr
 {
 	/// @ingroup binary_io
 	/// @brief Error thrown when a binary read fails.
-	class binary_read_error : public exception
+	class binary_read_error final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators
@@ -76,7 +76,7 @@ namespace tr
 
 	/// @ingroup binary_io
 	/// @brief Error thrown when a binary write fails.
-	class binary_write_error : public exception
+	class binary_write_error final : public exception
 	{
 	  public:
 		/// @brief Constructs a binary write error.

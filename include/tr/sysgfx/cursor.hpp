@@ -19,8 +19,8 @@ namespace tr
 namespace tr
 {
 	/// @ingroup cursor
-	/// @brief Cursor operation error.
-	class cursor_error : public exception
+	/// @brief Error thrown when a cursor operation fails.
+	class cursor_error final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators

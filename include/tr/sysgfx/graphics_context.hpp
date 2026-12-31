@@ -72,8 +72,8 @@ namespace tr
 	};
 
 	/// @ingroup context
-	/// @brief Graphics context initialization error.
-	class graphics_context_init_error : public exception
+	/// @brief Error thrown when graphics context initialization fails.
+	class graphics_context_init_error final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators

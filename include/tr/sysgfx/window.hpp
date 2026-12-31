@@ -20,8 +20,8 @@
 namespace tr
 {
 	/// @ingroup window
-	/// @brief Window opening error.
-	class window_open_error : public exception
+	/// @brief Error thrown when opening a window fails.
+	class window_open_error final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators

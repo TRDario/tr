@@ -21,8 +21,8 @@ namespace tr
 namespace tr
 {
 	/// @ingroup ttfont
-	/// @brief Error thrown when font loading fails.
-	class ttfont_load_error : public exception
+	/// @brief Error thrown when TrueType font loading fails.
+	class ttfont_load_error final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators
@@ -61,8 +61,8 @@ namespace tr
 	};
 
 	/// @ingroup ttfont
-	/// @brief Error thrown when font bitmap rendering fails.
-	class ttfont_render_error : public exception
+	/// @brief Error thrown when TrueType font bitmap rendering fails.
+	class ttfont_render_error final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators
@@ -96,8 +96,8 @@ namespace tr
 	};
 
 	/// @ingroup ttfont
-	/// @brief Error thrown when font manipulation fails.
-	class ttfont_error : public exception
+	/// @brief Error thrown when a TrueType font operation fails.
+	class ttfont_error final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators

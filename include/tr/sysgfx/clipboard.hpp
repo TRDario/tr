@@ -13,14 +13,14 @@
 namespace tr
 {
 	/// @ingroup clipboard
-	/// @brief Clipboard setting error.
-	class set_clipboard_error : public exception
+	/// @brief Error thrown when clipboard setting fails.
+	class set_clipboard_error final : public exception
 	{
 	  public:
 		/// @name Constructors, destructors, and assignment operators
 		/// @{
 
-		/// Constructs a clipboard setting error.
+		/// @brief Constructs a clipboard setting error.
 		[[nodiscard]] set_clipboard_error() noexcept;
 
 		/// @}
