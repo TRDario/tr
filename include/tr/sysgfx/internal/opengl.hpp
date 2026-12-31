@@ -15,12 +15,6 @@ namespace tr::internal
 	/// @brief Structure holding OpenGL API functions.
 	struct opengl
 	{
-		/// @brief Loads OpenGL function pointers.
-		/// @pre A graphics context must be current on the thread this constructor is called from.
-		[[nodiscard]] opengl() noexcept;
-
-		//
-
 		/// @brief Pointer to glTextureStorage2D.
 		void (*allocate_2d_texture_storage)(unsigned int texture, int levels, unsigned int internalformat, int width, int height) noexcept;
 
@@ -363,5 +357,14 @@ namespace tr::internal
 
 		/// @brief Pointer to glUseProgramStages.
 		void (*use_program_stages)(unsigned int pipeline, unsigned int stages, unsigned int program) noexcept;
+
+		/// @name Constructors, destructors, and assignment operators
+		/// @{
+
+		/// @brief Loads OpenGL function pointers.
+		/// @pre A graphics context must be current on the thread this constructor is called from.
+		[[nodiscard]] opengl() noexcept;
+
+		/// @}
 	};
 } // namespace tr::internal

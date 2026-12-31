@@ -233,7 +233,7 @@ namespace tr
 
 		/// @cond implementation_details
 		/// @brief Sets the context as current and returns a reference to a structure holding the OpenGL API.
-		/// @return Reference to a structure holding the OpenGL API
+		/// @return Reference to a structure holding the OpenGL API.
 		[[nodiscard]] const internal::opengl& gl() const noexcept;
 
 #ifdef TR_ENABLE_CHECKED_GRAPHICS

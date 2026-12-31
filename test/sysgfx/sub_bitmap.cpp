@@ -44,7 +44,7 @@ TEST(SubBitmapTest, AccessesElements)
 }
 
 /// @brief Tests whether a sub-bitmap can return a sub-bitmap of itself.
-TEST(SubBitmapTest, ReturnsSubBitmap)
+TEST(SubBitmapTest, GetsSubBitmap)
 {
 	constexpr tr::rectangle<int> outer_region{128, 128, 128, 128};
 	constexpr tr::rectangle<int> inner_region{192, 192, 64, 64};

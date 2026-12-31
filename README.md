@@ -31,4 +31,6 @@ tr is partially covered with unit tests:
 
 ## Licence
 
-All assets and code are under the [Apache License 2.0](https://github.com/TRDario/tr/blob/main/LICENSE.md).
+Vendored Unicode data files are under the [Unicode License v3](https://www.unicode.org/license.txt).
+
+All other assets and code are under the [Apache License 2.0](https://github.com/TRDario/tr/blob/main/LICENSE.md).

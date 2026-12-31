@@ -154,7 +154,7 @@ TEST(BitmapTest, Fills)
 }
 
 /// @brief Tests whether a bitmap can return a sub-bitmap of itself.
-TEST(BitmapTest, ReturnsSubBitmap)
+TEST(BitmapTest, GetsSubBitmap)
 {
 	constexpr tr::rectangle<int> region{128, 128, 128, 128};
 	constexpr rgba8 region_color{255, 0, 0, 255};
