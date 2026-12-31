@@ -134,87 +134,87 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('exception_8hpp
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacetr.html">tr</a></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>{</div>
-<div class="foldopen" id="foldopen00016" data-start="{" data-end="};">
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="classtr_1_1exception.html">   16</a></span>    <span class="keyword">class </span><a class="code hl_class" href="classtr_1_1exception.html">exception</a> : <span class="keyword">public</span> std::exception</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    {</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>      <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classtr_1_1exception.html#ac44aaad3bc2fca5359317fead7b5831b">   24</a></span>        [[nodiscard]] <span class="keyword">virtual</span> std::string_view <a class="code hl_function" href="classtr_1_1exception.html#ac44aaad3bc2fca5359317fead7b5831b">name</a>() const noexcept = 0;</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="classtr_1_1exception.html#a1da44d607b7e2666fcc24aabae326a9f">   28</a></span>        [[nodiscard]] virtual std::string_view <a class="code hl_function" href="classtr_1_1exception.html#a1da44d607b7e2666fcc24aabae326a9f">description</a>() const noexcept = 0;</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classtr_1_1exception.html#a26b7c5d53aa369a7b52bd650490d558d">   32</a></span>        [[nodiscard]] virtual std::string_view <a class="code hl_function" href="classtr_1_1exception.html#a26b7c5d53aa369a7b52bd650490d558d">details</a>() const noexcept = 0;</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classtr_1_1exception.html#a00892b4abc5abaeb536e960543b7254c">   36</a></span>        [[nodiscard]] const <span class="keywordtype">char</span>* <a class="code hl_function" href="classtr_1_1exception.html#a00892b4abc5abaeb536e960543b7254c">what</a>() const noexcept final;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>      private:</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        static thread_local <a class="code hl_typedef" href="group__inplace__string.html#ga4d681c14ee065f1812f6873bcd1e7850">inplace_string</a>&lt;1024&gt; g_what_buffer;</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    };</div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="};">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="classtr_1_1exception.html">   15</a></span>    <span class="keyword">class </span><a class="code hl_class" href="classtr_1_1exception.html">exception</a> : <span class="keyword">public</span> std::exception</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    {</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>      <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classtr_1_1exception.html#ac44aaad3bc2fca5359317fead7b5831b">   23</a></span>        [[nodiscard]] <span class="keyword">virtual</span> std::string_view <a class="code hl_function" href="classtr_1_1exception.html#ac44aaad3bc2fca5359317fead7b5831b">name</a>() const noexcept = 0;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classtr_1_1exception.html#a1da44d607b7e2666fcc24aabae326a9f">   27</a></span>        [[nodiscard]] virtual std::string_view <a class="code hl_function" href="classtr_1_1exception.html#a1da44d607b7e2666fcc24aabae326a9f">description</a>() const noexcept = 0;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classtr_1_1exception.html#a26b7c5d53aa369a7b52bd650490d558d">   31</a></span>        [[nodiscard]] virtual std::string_view <a class="code hl_function" href="classtr_1_1exception.html#a26b7c5d53aa369a7b52bd650490d558d">details</a>() const noexcept = 0;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classtr_1_1exception.html#a00892b4abc5abaeb536e960543b7254c">   35</a></span>        [[nodiscard]] const <span class="keywordtype">char</span>* <a class="code hl_function" href="classtr_1_1exception.html#a00892b4abc5abaeb536e960543b7254c">what</a>() const noexcept final;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>      private:</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        static thread_local <a class="code hl_typedef" href="group__inplace__string.html#ga4d681c14ee065f1812f6873bcd1e7850">inplace_string</a>&lt;1024&gt; g_what_buffer;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    };</div>
 </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
-<div class="foldopen" id="foldopen00047" data-start="{" data-end="};">
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="structtr_1_1out__of__memory.html">   47</a></span>    struct <a class="code hl_function" href="structtr_1_1out__of__memory.html#aeed03d87039dd5a2a6acf2a612d9f084">out_of_memory</a> : public <a class="code hl_class" href="classtr_1_1exception.html">exception</a></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    {</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span>... Args&gt;</div>
-<div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structtr_1_1out__of__memory.html#aeed03d87039dd5a2a6acf2a612d9f084">   57</a></span>        [[nodiscard]] <a class="code hl_function" href="structtr_1_1out__of__memory.html#aeed03d87039dd5a2a6acf2a612d9f084">out_of_memory</a>(std::format_string&lt;Args...&gt; fmt, Args&amp;&amp;... args) <span class="keyword">noexcept</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        {</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            <span class="keywordflow">try</span> {</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                std::back_insert_iterator&lt;inplace_string&lt;255&gt;&gt; output_it{std::back_inserter(m_description)};</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                std::format_to(output_it, <span class="stringliteral">&quot;Error occurred during &quot;</span>);</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>                std::format_to_n(output_it, m_description.max_size() - 2 - m_description.size(), fmt, std::forward&lt;Args&gt;(args)...);</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>                std::format_to(output_it, <span class="stringliteral">&quot;.&quot;</span>);</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            }</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            <span class="keywordflow">catch</span> (...) {</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>                m_description.append(<span class="stringliteral">&quot;Failed to format error description.&quot;</span>);</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            }</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        }</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="};">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structtr_1_1out__of__memory.html">   46</a></span>    struct <a class="code hl_function" href="structtr_1_1out__of__memory.html#aeed03d87039dd5a2a6acf2a612d9f084">out_of_memory</a> final : public <a class="code hl_class" href="classtr_1_1exception.html">exception</a></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span>... Args&gt;</div>
+<div class="foldopen" id="foldopen00056" data-start="{" data-end="}">
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structtr_1_1out__of__memory.html#aeed03d87039dd5a2a6acf2a612d9f084">   56</a></span>        [[nodiscard]] <a class="code hl_function" href="structtr_1_1out__of__memory.html#aeed03d87039dd5a2a6acf2a612d9f084">out_of_memory</a>(std::format_string&lt;Args...&gt; fmt, Args&amp;&amp;... args) <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>            <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                std::back_insert_iterator&lt;inplace_string&lt;255&gt;&gt; output_it{std::back_inserter(m_description)};</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                std::format_to(output_it, <span class="stringliteral">&quot;Error occurred during &quot;</span>);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                std::format_to_n(output_it, m_description.max_size() - 2 - m_description.size(), fmt, std::forward&lt;Args&gt;(args)...);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>                std::format_to(output_it, <span class="stringliteral">&quot;.&quot;</span>);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            }</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            <span class="keywordflow">catch</span> (...) {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>                m_description.append(<span class="stringliteral">&quot;Failed to format error description.&quot;</span>);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            }</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        }</div>
 </div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span></div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="structtr_1_1out__of__memory.html#a07a93ddb0c78619b0884d2d76a509f55">   76</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="structtr_1_1out__of__memory.html#a07a93ddb0c78619b0884d2d76a509f55">name</a>() const noexcept override;</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="structtr_1_1out__of__memory.html#aaa1116feea75f72c0856e32708063003">   80</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="structtr_1_1out__of__memory.html#aaa1116feea75f72c0856e32708063003">description</a>() const noexcept override;</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span></div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="structtr_1_1out__of__memory.html#a7394a3dd16ccca20f102593c47c8bb5f">   84</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="structtr_1_1out__of__memory.html#a7394a3dd16ccca20f102593c47c8bb5f">details</a>() const noexcept override;</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>      private:</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <a class="code hl_typedef" href="group__inplace__string.html#ga4d681c14ee065f1812f6873bcd1e7850">inplace_string</a>&lt;255&gt; m_description;</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    };</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="structtr_1_1out__of__memory.html#a07a93ddb0c78619b0884d2d76a509f55">   75</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="structtr_1_1out__of__memory.html#a07a93ddb0c78619b0884d2d76a509f55">name</a>() const noexcept override;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="structtr_1_1out__of__memory.html#aaa1116feea75f72c0856e32708063003">   79</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="structtr_1_1out__of__memory.html#aaa1116feea75f72c0856e32708063003">description</a>() const noexcept override;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="structtr_1_1out__of__memory.html#a7394a3dd16ccca20f102593c47c8bb5f">   83</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="structtr_1_1out__of__memory.html#a7394a3dd16ccca20f102593c47c8bb5f">details</a>() const noexcept override;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>      private:</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <a class="code hl_typedef" href="group__inplace__string.html#ga4d681c14ee065f1812f6873bcd1e7850">inplace_string</a>&lt;255&gt; m_description;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    };</div>
 </div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span></div>
-<div class="foldopen" id="foldopen00095" data-start="{" data-end="};">
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="classtr_1_1custom__exception.html">   95</a></span>    class <a class="code hl_function" href="classtr_1_1custom__exception.html#a7e69519094163fbf2479ed18ac4e86ea">custom_exception</a> : public <a class="code hl_class" href="classtr_1_1exception.html">exception</a></div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    {</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>      <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span></div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="classtr_1_1custom__exception.html#a7e69519094163fbf2479ed18ac4e86ea">  105</a></span>        [[nodiscard]] <a class="code hl_function" href="classtr_1_1custom__exception.html#a7e69519094163fbf2479ed18ac4e86ea">custom_exception</a>(std::string&amp;&amp; <a class="code hl_function" href="classtr_1_1custom__exception.html#a5f473787a2d56795a4b02e6643b7eba9">name</a>, std::string&amp;&amp; <a class="code hl_function" href="classtr_1_1custom__exception.html#acafdfdbedbc755de32c82a8cc77d3970">description</a>, std::string&amp;&amp; <a class="code hl_function" href="classtr_1_1custom__exception.html#a74990b5c81d1b9e2da2b77a1905ef40a">details</a>) <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span></div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="classtr_1_1custom__exception.html#a5f473787a2d56795a4b02e6643b7eba9">  113</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="classtr_1_1custom__exception.html#a5f473787a2d56795a4b02e6643b7eba9">name</a>() const noexcept override;</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="classtr_1_1custom__exception.html#acafdfdbedbc755de32c82a8cc77d3970">  117</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="classtr_1_1custom__exception.html#acafdfdbedbc755de32c82a8cc77d3970">description</a>() const noexcept override;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span></div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="classtr_1_1custom__exception.html#a74990b5c81d1b9e2da2b77a1905ef40a">  121</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="classtr_1_1custom__exception.html#a74990b5c81d1b9e2da2b77a1905ef40a">details</a>() const noexcept override;</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span></div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>      private:</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        std::<span class="keywordtype">string</span> m_name;</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span></div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        std::<span class="keywordtype">string</span> m_description;</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span></div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        std::<span class="keywordtype">string</span> m_details;</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    };</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
+<div class="foldopen" id="foldopen00094" data-start="{" data-end="};">
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classtr_1_1custom__exception.html">   94</a></span>    class <a class="code hl_function" href="classtr_1_1custom__exception.html#a7e69519094163fbf2479ed18ac4e86ea">custom_exception</a> final : public <a class="code hl_class" href="classtr_1_1exception.html">exception</a></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>      <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="classtr_1_1custom__exception.html#a7e69519094163fbf2479ed18ac4e86ea">  104</a></span>        [[nodiscard]] <a class="code hl_function" href="classtr_1_1custom__exception.html#a7e69519094163fbf2479ed18ac4e86ea">custom_exception</a>(std::string&amp;&amp; <a class="code hl_function" href="classtr_1_1custom__exception.html#a5f473787a2d56795a4b02e6643b7eba9">name</a>, std::string&amp;&amp; <a class="code hl_function" href="classtr_1_1custom__exception.html#acafdfdbedbc755de32c82a8cc77d3970">description</a>, std::string&amp;&amp; <a class="code hl_function" href="classtr_1_1custom__exception.html#a74990b5c81d1b9e2da2b77a1905ef40a">details</a>) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="classtr_1_1custom__exception.html#a5f473787a2d56795a4b02e6643b7eba9">  112</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="classtr_1_1custom__exception.html#a5f473787a2d56795a4b02e6643b7eba9">name</a>() const noexcept override;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="classtr_1_1custom__exception.html#acafdfdbedbc755de32c82a8cc77d3970">  116</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="classtr_1_1custom__exception.html#acafdfdbedbc755de32c82a8cc77d3970">description</a>() const noexcept override;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="classtr_1_1custom__exception.html#a74990b5c81d1b9e2da2b77a1905ef40a">  120</a></span>        [[nodiscard]] std::string_view <a class="code hl_function" href="classtr_1_1custom__exception.html#a74990b5c81d1b9e2da2b77a1905ef40a">details</a>() const noexcept override;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>      private:</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        std::<span class="keywordtype">string</span> m_name;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        std::<span class="keywordtype">string</span> m_description;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        std::<span class="keywordtype">string</span> m_details;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    };</div>
 </div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>} <span class="comment">// namespace tr</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>} <span class="comment">// namespace tr</span></div>
 <div class="ttc" id="aclasstr_1_1custom__exception_html_a5f473787a2d56795a4b02e6643b7eba9"><div class="ttname"><a href="classtr_1_1custom__exception.html#a5f473787a2d56795a4b02e6643b7eba9">tr::custom_exception::name</a></div><div class="ttdeci">std::string_view name() const noexcept override</div><div class="ttdoc">Returns the name of the error.</div></div>
 <div class="ttc" id="aclasstr_1_1custom__exception_html_a74990b5c81d1b9e2da2b77a1905ef40a"><div class="ttname"><a href="classtr_1_1custom__exception.html#a74990b5c81d1b9e2da2b77a1905ef40a">tr::custom_exception::details</a></div><div class="ttdeci">std::string_view details() const noexcept override</div><div class="ttdoc">Returns further details about the error.</div></div>
 <div class="ttc" id="aclasstr_1_1custom__exception_html_a7e69519094163fbf2479ed18ac4e86ea"><div class="ttname"><a href="classtr_1_1custom__exception.html#a7e69519094163fbf2479ed18ac4e86ea">tr::custom_exception::custom_exception</a></div><div class="ttdeci">custom_exception(std::string &amp;&amp;name, std::string &amp;&amp;description, std::string &amp;&amp;details) noexcept</div><div class="ttdoc">Constructs an exception.</div></div>
 <div class="ttc" id="aclasstr_1_1custom__exception_html_acafdfdbedbc755de32c82a8cc77d3970"><div class="ttname"><a href="classtr_1_1custom__exception.html#acafdfdbedbc755de32c82a8cc77d3970">tr::custom_exception::description</a></div><div class="ttdeci">std::string_view description() const noexcept override</div><div class="ttdoc">Returns the description of the error.</div></div>
-<div class="ttc" id="aclasstr_1_1exception_html"><div class="ttname"><a href="classtr_1_1exception.html">tr::exception</a></div><div class="ttdoc">Extension of std::exception and base class of tr errors.</div><div class="ttdef"><b>Definition</b> exception.hpp:17</div></div>
+<div class="ttc" id="aclasstr_1_1exception_html"><div class="ttname"><a href="classtr_1_1exception.html">tr::exception</a></div><div class="ttdoc">Extension of std::exception and base class of tr errors.</div><div class="ttdef"><b>Definition</b> exception.hpp:16</div></div>
 <div class="ttc" id="aclasstr_1_1exception_html_a00892b4abc5abaeb536e960543b7254c"><div class="ttname"><a href="classtr_1_1exception.html#a00892b4abc5abaeb536e960543b7254c">tr::exception::what</a></div><div class="ttdeci">const char * what() const noexcept final</div><div class="ttdoc">Gets a formatted error message.</div></div>
 <div class="ttc" id="aclasstr_1_1exception_html_a1da44d607b7e2666fcc24aabae326a9f"><div class="ttname"><a href="classtr_1_1exception.html#a1da44d607b7e2666fcc24aabae326a9f">tr::exception::description</a></div><div class="ttdeci">virtual std::string_view description() const noexcept=0</div><div class="ttdoc">Returns the description of the error.</div></div>
 <div class="ttc" id="aclasstr_1_1exception_html_a26b7c5d53aa369a7b52bd650490d558d"><div class="ttname"><a href="classtr_1_1exception.html#a26b7c5d53aa369a7b52bd650490d558d">tr::exception::details</a></div><div class="ttdeci">virtual std::string_view details() const noexcept=0</div><div class="ttdoc">Returns further details about the error.</div></div>
@@ -225,7 +225,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('exception_8hpp
 <div class="ttc" id="astructtr_1_1out__of__memory_html_a07a93ddb0c78619b0884d2d76a509f55"><div class="ttname"><a href="structtr_1_1out__of__memory.html#a07a93ddb0c78619b0884d2d76a509f55">tr::out_of_memory::name</a></div><div class="ttdeci">std::string_view name() const noexcept override</div><div class="ttdoc">Returns the name of the error.</div></div>
 <div class="ttc" id="astructtr_1_1out__of__memory_html_a7394a3dd16ccca20f102593c47c8bb5f"><div class="ttname"><a href="structtr_1_1out__of__memory.html#a7394a3dd16ccca20f102593c47c8bb5f">tr::out_of_memory::details</a></div><div class="ttdeci">std::string_view details() const noexcept override</div><div class="ttdoc">Returns further details about the error.</div></div>
 <div class="ttc" id="astructtr_1_1out__of__memory_html_aaa1116feea75f72c0856e32708063003"><div class="ttname"><a href="structtr_1_1out__of__memory.html#aaa1116feea75f72c0856e32708063003">tr::out_of_memory::description</a></div><div class="ttdeci">std::string_view description() const noexcept override</div><div class="ttdoc">Returns the description of the error.</div></div>
-<div class="ttc" id="astructtr_1_1out__of__memory_html_aeed03d87039dd5a2a6acf2a612d9f084"><div class="ttname"><a href="structtr_1_1out__of__memory.html#aeed03d87039dd5a2a6acf2a612d9f084">tr::out_of_memory::out_of_memory</a></div><div class="ttdeci">out_of_memory(std::format_string&lt; Args... &gt; fmt, Args &amp;&amp;... args) noexcept</div><div class="ttdoc">Constructs an out-of-memory exception (arguments are formatted in-place).</div><div class="ttdef"><b>Definition</b> exception.hpp:57</div></div>
+<div class="ttc" id="astructtr_1_1out__of__memory_html_aeed03d87039dd5a2a6acf2a612d9f084"><div class="ttname"><a href="structtr_1_1out__of__memory.html#aeed03d87039dd5a2a6acf2a612d9f084">tr::out_of_memory::out_of_memory</a></div><div class="ttdeci">out_of_memory(std::format_string&lt; Args... &gt; fmt, Args &amp;&amp;... args) noexcept</div><div class="ttdoc">Constructs an out-of-memory exception (arguments are formatted in-place).</div><div class="ttdef"><b>Definition</b> exception.hpp:56</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

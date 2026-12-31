@@ -14,8 +14,8 @@ var searchData=
   ['one_5fof_11',['one_of',['../concepttr_1_1one__of.html',1,'tr']]],
   ['open_12',['open',['../classtr_1_1file__binary__sink.html#a34b77ef996272b08455f9a952979984f',1,'tr::file_binary_sink::open()'],['../classtr_1_1file__binary__source.html#ac69daca82963629e301a8707e8fd2c68',1,'tr::file_binary_source::open()']]],
   ['open_5faudio_5ffile_13',['open_audio_file',['../group__audio__stream.html#gaf65c53dd7299b84583792403a5d977ff',1,'tr']]],
-  ['open_5ffile_5fr_14',['open_file_r',['../namespacetr.html#aeb86995a8c01c3f3a9988717176abb8b',1,'tr']]],
-  ['open_5ffile_5fw_15',['open_file_w',['../namespacetr.html#ad3015981052bf741b1eff02708e32789',1,'tr']]],
+  ['open_5ffile_5fr_14',['open_file_r',['../group__iostream.html#gaeb86995a8c01c3f3a9988717176abb8b',1,'tr']]],
+  ['open_5ffile_5fw_15',['open_file_w',['../group__iostream.html#gad3015981052bf741b1eff02708e32789',1,'tr']]],
   ['opening_5fbrace_16',['opening_brace',['../group__localization__script__error.html#gga358cbb7b209d738d608455b760766575a5b576df0219a82d4d7565bb829868522',1,'tr']]],
   ['opening_5fbrace_5fline_17',['opening_brace_line',['../structtr_1_1localization__script__expected__closing__brace.html#a9c3f711bb579adb71b66181603382367',1,'tr::localization_script_expected_closing_brace']]],
   ['operator_20bool_18',['operator bool',['../classtr_1_1file__binary__sink.html#a999cdcd4afbb12352327183710c8bc0b',1,'tr::file_binary_sink::operator bool()'],['../classtr_1_1file__binary__source.html#a6af6b5cb3fb25de2ecc9447caf886132',1,'tr::file_binary_source::operator bool()'],['../classtr_1_1enum__wrapper.html#a1fec4220faa5b332b9ab235d89f76896',1,'tr::enum_wrapper::operator bool()'],['../classtr_1_1opt__ref.html#a2930adb5a2c876cd9f9a4c1cba15b394',1,'tr::opt_ref::operator bool()'],['../classtr_1_1optional__variant.html#ae9988afec55df79ebf3bc18c001b9c48',1,'tr::optional_variant::operator bool()'],['../classtr_1_1unique__handle.html#aa8f520be8bc01dabfe9cffc021b42842',1,'tr::unique_handle::operator bool()']]],
@@ -114,6 +114,7 @@ var searchData=
   ['out_5fhandle_2ehpp_111',['out_handle.hpp',['../out__handle_8hpp.html',1,'']]],
   ['out_5fof_5fmemory_112',['out_of_memory',['../structtr_1_1out__of__memory.html',1,'tr::out_of_memory'],['../structtr_1_1out__of__memory.html#aeed03d87039dd5a2a6acf2a612d9f084',1,'tr::out_of_memory::out_of_memory()']]],
   ['outer_5fcone_5fwidth_113',['outer_cone_width',['../classtr_1_1audio__source.html#acaac0ca1092aa33870d94ad54faf9584',1,'tr::audio_source']]],
-  ['output_5ffile_20variable_5fname_114',['OUTPUT_FILE VARIABLE_NAME',['../md_pages_2cmake.html#autotoc_md16',1,'&lt;span class=&quot;tt&quot;&gt;tr_generate_embeddable_binary(TARGET, INPUT_FILE, OUTPUT_FILE, VARIABLE_NAME)&lt;/span&gt;'],['../md_pages_2cmake.html#autotoc_md15',1,'&lt;span class=&quot;tt&quot;&gt;tr_generate_embeddable_string(TARGET, INPUT_FILE, OUTPUT_FILE, VARIABLE_NAME)&lt;/span&gt;']]],
-  ['output_5fstring_115',['output_string',['../concepttr_1_1utf8_1_1output__string.html',1,'tr::utf8']]]
+  ['output_20streams_114',['Input/output streams',['../group__iostream.html',1,'']]],
+  ['output_5ffile_20variable_5fname_115',['OUTPUT_FILE VARIABLE_NAME',['../md_pages_2cmake.html#autotoc_md16',1,'&lt;span class=&quot;tt&quot;&gt;tr_generate_embeddable_binary(TARGET, INPUT_FILE, OUTPUT_FILE, VARIABLE_NAME)&lt;/span&gt;'],['../md_pages_2cmake.html#autotoc_md15',1,'&lt;span class=&quot;tt&quot;&gt;tr_generate_embeddable_string(TARGET, INPUT_FILE, OUTPUT_FILE, VARIABLE_NAME)&lt;/span&gt;']]],
+  ['output_5fstring_116',['output_string',['../concepttr_1_1utf8_1_1output__string.html',1,'tr::utf8']]]
 ];

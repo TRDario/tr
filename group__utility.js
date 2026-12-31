@@ -4,6 +4,7 @@ var group__utility =
     [ "Colors", "group__color.html", "group__color" ],
     [ "Containers", "group__containers.html", "group__containers" ],
     [ "Encryption", "group__encryption.html", "group__encryption" ],
+    [ "Input/output streams", "group__iostream.html", "group__iostream" ],
     [ "Math and geometry", "group__math.html", "group__math" ],
     [ "Metaprogramming", "group__meta.html", "group__meta" ],
     [ "Random number generation", "group__rng.html", "group__rng" ],

@@ -126,19 +126,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('iostream_8hpp.
 </div><!--header-->
 <div class="contents">
 
-<p>Provides stream utilities.  
+<p>Provides input/output stream utilities.  
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Provides stream utilities. </p>
+<div class="textblock"><p>Provides input/output stream utilities. </p>
 </div>
 <p><a href="iostream_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:tr_3A_3Afile_5Fnot_5Ffound" id="r_tr_3A_3Afile_5Fnot_5Ffound"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1file__not__found.html">tr::file_not_found</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exception thrown when a file was not found.  <a href="classtr_1_1file__not__found.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exception thrown when a file is not found.  <a href="classtr_1_1file__not__found.html#details">More...</a><br /></td></tr>
 <tr class="memitem:tr_3A_3Afile_5Fopen_5Ferror" id="r_tr_3A_3Afile_5Fopen_5Ferror"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1file__open__error.html">tr::file_open_error</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exception thrown when a file opening fails.  <a href="classtr_1_1file__open__error.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exception thrown when file opening fails.  <a href="classtr_1_1file__open__error.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -147,12 +147,12 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ad3015981052bf741b1eff02708e32789" id="r_ad3015981052bf741b1eff02708e32789"><td class="memItemLeft">std::ofstream&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#ad3015981052bf741b1eff02708e32789">tr::open_file_w</a> (const std::filesystem::path &amp;path, std::ios::openmode openmode=std::ios::out)</td></tr>
-<tr class="memdesc:ad3015981052bf741b1eff02708e32789"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a file for writing with extra checks.  <br /></td></tr>
-<tr class="memitem:aeb86995a8c01c3f3a9988717176abb8b" id="r_aeb86995a8c01c3f3a9988717176abb8b"><td class="memItemLeft">std::ifstream&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#aeb86995a8c01c3f3a9988717176abb8b">tr::open_file_r</a> (const std::filesystem::path &amp;path, std::ios::openmode openmode=std::ios::in)</td></tr>
-<tr class="memdesc:aeb86995a8c01c3f3a9988717176abb8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a file for reading with extra checks.  <br /></td></tr>
-<tr class="memitem:a68b81ff0036f7e206c9e3a1dec904e19" id="r_a68b81ff0036f7e206c9e3a1dec904e19"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#a68b81ff0036f7e206c9e3a1dec904e19">tr::reached_eof</a> (std::istream &amp;stream)</td></tr>
-<tr class="memdesc:a68b81ff0036f7e206c9e3a1dec904e19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether a stream has reached end-of-file.  <br /></td></tr>
+<tr class="memitem:gad3015981052bf741b1eff02708e32789" id="r_gad3015981052bf741b1eff02708e32789"><td class="memItemLeft">std::ofstream&#160;</td><td class="memItemRight"><a class="el" href="group__iostream.html#gad3015981052bf741b1eff02708e32789">tr::open_file_w</a> (const std::filesystem::path &amp;path, std::ios::openmode openmode=std::ios::out)</td></tr>
+<tr class="memdesc:gad3015981052bf741b1eff02708e32789"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a file for writing with extra checks.  <br /></td></tr>
+<tr class="memitem:gaeb86995a8c01c3f3a9988717176abb8b" id="r_gaeb86995a8c01c3f3a9988717176abb8b"><td class="memItemLeft">std::ifstream&#160;</td><td class="memItemRight"><a class="el" href="group__iostream.html#gaeb86995a8c01c3f3a9988717176abb8b">tr::open_file_r</a> (const std::filesystem::path &amp;path, std::ios::openmode openmode=std::ios::in)</td></tr>
+<tr class="memdesc:gaeb86995a8c01c3f3a9988717176abb8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a file for reading with extra checks.  <br /></td></tr>
+<tr class="memitem:ga68b81ff0036f7e206c9e3a1dec904e19" id="r_ga68b81ff0036f7e206c9e3a1dec904e19"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group__iostream.html#ga68b81ff0036f7e206c9e3a1dec904e19">tr::reached_eof</a> (std::istream &amp;stream)</td></tr>
+<tr class="memdesc:ga68b81ff0036f7e206c9e3a1dec904e19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether a stream has reached end-of-file.  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

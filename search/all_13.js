@@ -130,7 +130,7 @@ var searchData=
   ['stereo16_127',['stereo16',['../group__audio__buffer.html#ggaadc8d482d8d35a661880c99bdd86069ead9c37a9391c91175a6c155b3803ec8b1',1,'tr']]],
   ['stop_128',['stop',['../classtr_1_1audio__source.html#a14bf0140ebd16934b3012f29a9996d7b',1,'tr::audio_source::stop()'],['../classtr_1_1benchmark.html#a3583745d8d66464006018c2b823c34f5',1,'tr::benchmark::stop()']]],
   ['stopped_129',['stopped',['../group__audio__source.html#gga12b7617e2889c1c8c6eca31545cffc9aaf0a0bfe6bc7d2c58d2989034f83183e0',1,'tr']]],
-  ['streams_130',['Audio streams',['../group__audio__stream.html',1,'']]],
+  ['streams_130',['streams',['../group__audio__stream.html',1,'Audio streams'],['../group__iostream.html',1,'Input/output streams']]],
   ['stride_131',['stride',['../classtr_1_1vertex__buffer__view.html#a9697cdeaa193d68bb49094d5956ede1b',1,'tr::vertex_buffer_view']]],
   ['strikethrough_132',['strikethrough',['../group__ttfont.html#ggaee6753fe7ad980521da36ce9ab20c41baae9a363b2dfa9181da7ffde8e37813b5',1,'tr']]],
   ['string_133',['string',['../group__inplace__string.html',1,'Inplace string'],['../structtr_1_1log__message.html#a840255415d6579c395f0f7c11b2796a6',1,'tr::log_message::string'],['../group__localization__script__error.html#gga358cbb7b209d738d608455b760766575ab45cffe084dd3d20d928bee85e7b0f21',1,'tr::string']]],
