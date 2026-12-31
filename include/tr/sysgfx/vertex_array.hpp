@@ -47,7 +47,7 @@ namespace tr
 		/// @param bindings Vertex bindings of the vertex array.
 		/// @param label Label of the vertex array.
 		/// @pre All vertex attributes in `bindings` must be valid.
-		/// @exceptionsafety If an excepiton is thrown, this function has no effect (strong exception guarantee).
+		/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 		[[nodiscard]] vertex_array(graphics_context& context, std::span<const vertex_binding> bindings, std::string_view label = {});
 
 		/// @brief Vertex arrays are not copyable.

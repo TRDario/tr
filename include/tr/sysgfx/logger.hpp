@@ -16,6 +16,7 @@ namespace tr
 {
 	/// @ingroup logger
 	/// @brief Logging subsystem singleton.
+	/// @threadsafety The logger is protcted with an internal mutex.
 	class logger
 	{
 	  public:
@@ -87,7 +88,7 @@ namespace tr
 
 	  private:
 		/// @brief Minimum handled log level.
-		log_level m_min_level;
+		std::atomic<log_level> m_min_level;
 
 		/// @brief List of sinks registered to the logger.
 		std::vector<std::shared_ptr<log_sink>> m_sinks;

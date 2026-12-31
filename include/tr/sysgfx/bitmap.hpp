@@ -375,7 +375,6 @@ namespace tr
 	/// @ingroup bitmap
 	/// @brief Loads a bitmap from file (BMP/PNG/QOI).
 	/// @param path Path to the bitmap file.
-	/// @exception file_not_found If the bitmap was not found.
 	/// @exception bitmap_load_error If the bitmap loading failed.
 	/// @exceptionsafety If an exception is thrown, this function has no effect (strong exception guarantee).
 	/// @return Loaded bitmap.

@@ -161,9 +161,6 @@ namespace tr
 		/// When the window size changes, a `tr::backbuffer_resize_event` event will be emitted with the new dimensions of the window's
 		/// backbuffer. Note that the new dimensions may not match the exact size requested, as the windowing system could restrict the
 		/// window size or outright deny the request.
-		///
-		/// After the resize, an attempt will be made to center the window on the screen, but this is not guaranteed to work, and fails
-		/// silently.
 		/// @param size New size of the window in window units.
 		/// @threadsafety This function should only be called on the main thread.
 		/// @exception window_error If setting the size of the window failed.
