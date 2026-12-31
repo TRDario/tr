@@ -52,6 +52,12 @@ var group__buffer =
     ] ],
     [ "tr::graphics_buffer&lt; Element &gt;", "classtr_1_1graphics__buffer.html", [
       [ "element_type", "classtr_1_1graphics__buffer.html#a4bb6c7c48361049aba7d689341dee35a", null ],
+      [ "graphics_buffer", "classtr_1_1graphics__buffer.html#ab46ff59237d00f04a7fc965627f2ed89", null ],
+      [ "graphics_buffer", "classtr_1_1graphics__buffer.html#aadf0b3c19367e2e63caffc309a1852d2", null ],
+      [ "graphics_buffer", "classtr_1_1graphics__buffer.html#a27f2191a2c760d9011b370bfc3c2d738", null ],
+      [ "~graphics_buffer", "classtr_1_1graphics__buffer.html#a186a4da4c584f29fcc0f974b9790be5f", null ],
+      [ "operator=", "classtr_1_1graphics__buffer.html#a9a243f302327e8ec2b445aacb3967892", null ],
+      [ "operator=", "classtr_1_1graphics__buffer.html#aaa4ffbdb66c0569fa60aee9865515a39", null ],
       [ "operator graphics_buffer_view", "classtr_1_1graphics__buffer.html#a63825fb4b90163980df678d4284da1dc", null ],
       [ "operator sized_graphics_buffer_view", "classtr_1_1graphics__buffer.html#aac2fa4dd2a68fd15a7e6982030d3e451", null ],
       [ "operator vertex_buffer_view", "classtr_1_1graphics__buffer.html#a2bf0d355d7550870b2c8500a5a32c34c", null ],

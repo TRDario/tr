@@ -90,17 +90,17 @@ var NAVTREEINDEX =
 "alignment_8hpp.html",
 "classtr_1_1audio__stream.html#a513ff296cf480d3afc49f98df87a3f58",
 "classtr_1_1defer.html#a70bec5d21322110dfb48548ed5cdca6b",
-"classtr_1_1graphics__context.html#aabda6d8ddb2b31b0da7fef77cf11d238",
-"classtr_1_1pointer__iterator.html#a2401b4f03ef12dfc4e056f1f4317820f",
-"classtr_1_1texture.html#ae0be75d7f6a451ba1a8cc45df165cc95",
-"classtr_1_1window__view.html#a4f6ab0cd9d1e583e25e5a867bf90612f",
-"group__binary__io.html#ga6141dd7756a3059a8b70d6d3923f2634",
-"group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da50b7273b7cecf50d1b1ae5dbd7306026",
-"group__rng.html#ga0a5efb95e8d0a5a1aba4a3ef84dd415d",
-"namespacetr_1_1aliases_1_1chrono__aliases.html#a10cca773e420ce7e2dd4eb33c6381683",
-"namespacetr_1_1literals_1_1keyboard__literals.html#aec6e8b23baa240123cf6b58f26db02d0",
-"structtr_1_1binary__reader_3_01std_1_1set_3_01Key_01_4_01_4.html",
-"structtr_1_1string__eq.html#a55beea7420c82dca7ff7736a8a458dff"
+"classtr_1_1graphics__context.html#a7d04292e2daa9fec11774a9c6fffba90",
+"classtr_1_1pixel__proxy.html#a6f0d0d97ffb7eab27ceceda25faceb71",
+"classtr_1_1texture.html#aa2f61dba6b31ac9f5a231aa1c72580e8",
+"classtr_1_1window__view.html#a226cb9947b741dd59488601423ab3315",
+"group__audio__source.html#gga63890f33eb09fdb1b2daceab30525c01a7d793037a0760186574b0282f2f435e7",
+"group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da415290769594460e2e485922904f345d",
+"group__rgba.html#gaa44acaaaa2deb912380e7de9e75198d7",
+"namespacetr_1_1ImGui.html#ab67962fb9e55074d23dfa6bbc9d36a98",
+"namespacetr_1_1literals_1_1integer__literals.html#acc5d89120ebddb8f0a9f382a35ef58a1",
+"structtr_1_1binary__reader_3_01boost_1_1unordered__node__set_3_01Key_01_4_01_4.html",
+"structtr_1_1rgba.html#abc0c5c08ea9c1c192a16ba77ef9c713c"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

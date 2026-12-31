@@ -1,5 +1,11 @@
 var NAVTREEINDEX13 =
 {
+"structtr_1_1rgba.html#abc0c5c08ea9c1c192a16ba77ef9c713c":[3,3,1,4,0,3],
+"structtr_1_1rgba.html#ae60c8f63881af4ca1801a5454a2a9ab9":[3,3,1,4,0,8],
+"structtr_1_1rgba.html#aea37c1d63053393d7f6d689a1785d0a3":[3,3,1,4,0,6],
+"structtr_1_1size__type.html":[3,3,6,31],
+"structtr_1_1size__type.html#a1fbc58d33b278aed98ba7f6fc7652adb":[3,3,6,31,0],
+"structtr_1_1string__eq.html":[3,3,2,2,1],
 "structtr_1_1string__eq.html#a55beea7420c82dca7ff7736a8a458dff":[3,3,2,2,1,0],
 "structtr_1_1string__hash.html":[3,3,2,2,0],
 "structtr_1_1string__hash.html#a4f0b9603aa3138bf2af0cd18967d91cd":[3,3,2,2,0,0],

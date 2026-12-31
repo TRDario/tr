@@ -1,5 +1,11 @@
 var NAVTREEINDEX7 =
 {
+"group__audio__source.html#gga63890f33eb09fdb1b2daceab30525c01a7d793037a0760186574b0282f2f435e7":[3,0,3,1,0],
+"group__audio__source.html#gga63890f33eb09fdb1b2daceab30525c01ad0b62cf0cd270bb58374f321620931ff":[3,0,3,1,1],
+"group__audio__stream.html":[3,0,4],
+"group__audio__stream.html#gaf65c53dd7299b84583792403a5d977ff":[3,0,4,2],
+"group__binary__io.html":[3,3,0],
+"group__binary__io.html#ga2d58666309f828f5efe68cf0606725cf":[3,3,0,50],
 "group__binary__io.html#ga6141dd7756a3059a8b70d6d3923f2634":[3,3,0,52],
 "group__binary__io.html#ga949a83515158a7fdb33dbe87b9d66381":[3,3,0,54],
 "group__binary__io.html#ga983e97f5028645cef9dae93061ad607f":[3,3,0,51],
@@ -243,11 +249,5 @@ var NAVTREEINDEX7 =
 "group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da3676d55f84497cbeadfc614c1b1b62fc":[3,2,8,3,98],
 "group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da3774c4131e6d971a4609a9051f9cd6bd":[3,2,8,3,100],
 "group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da386a023bd38fab85cb531824bfe9a879":[3,2,8,3,50],
-"group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da3ea17710316bd14054997ebded7c1177":[3,2,8,3,92],
-"group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da415290769594460e2e485922904f345d":[3,2,8,3,25],
-"group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da46c48bec0d282018b9d167eef7711b2c":[3,2,8,3,79],
-"group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da4a8a08f09d37b73795649038408b5f33":[3,2,8,3,3],
-"group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da4b43b0aee35624cd95b910189b3dc231":[3,2,8,3,18],
-"group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da4b6f5bb8c345f4dbe4a50ee0e9bc15ae":[3,2,8,3,54],
-"group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da4f6431b7d5fd7aeabaa6fbb0d90b0451":[3,2,8,3,96]
+"group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da3ea17710316bd14054997ebded7c1177":[3,2,8,3,92]
 };

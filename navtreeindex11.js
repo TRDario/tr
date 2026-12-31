@@ -1,5 +1,11 @@
 var NAVTREEINDEX11 =
 {
+"namespacetr_1_1literals_1_1integer__literals.html#acc5d89120ebddb8f0a9f382a35ef58a1":[4,0,0,499],
+"namespacetr_1_1literals_1_1integer__literals.html#acc5d89120ebddb8f0a9f382a35ef58a1":[4,0,0,10,3,1],
+"namespacetr_1_1literals_1_1integer__literals.html#acc5d89120ebddb8f0a9f382a35ef58a1":[4,0,0,10,36],
+"namespacetr_1_1literals_1_1keyboard__literals.html":[3,2,8,0],
+"namespacetr_1_1literals_1_1keyboard__literals.html#aec6e8b23baa240123cf6b58f26db02d0":[4,0,0,9,1],
+"namespacetr_1_1literals_1_1keyboard__literals.html#aec6e8b23baa240123cf6b58f26db02d0":[4,0,0,394],
 "namespacetr_1_1literals_1_1keyboard__literals.html#aec6e8b23baa240123cf6b58f26db02d0":[4,0,0,10,4,1],
 "namespacetr_1_1literals_1_1keyboard__literals.html#aec6e8b23baa240123cf6b58f26db02d0":[4,0,0,10,8],
 "namespacetr_1_1literals_1_1keyboard__literals.html#af5e3c1edf29ef5688b59ae6489cb6391":[4,0,0,9,0],
@@ -243,11 +249,5 @@ var NAVTREEINDEX11 =
 "structtr_1_1binary__reader_3_01bool_01_4.html":[3,3,0,12],
 "structtr_1_1binary__reader_3_01boost_1_1unordered__flat__map_3_01Key_00_01Value_01_4_01_4.html":[3,3,0,46],
 "structtr_1_1binary__reader_3_01boost_1_1unordered__flat__set_3_01Key_01_4_01_4.html":[3,3,0,40],
-"structtr_1_1binary__reader_3_01boost_1_1unordered__node__map_3_01Key_00_01Value_01_4_01_4.html":[3,3,0,48],
-"structtr_1_1binary__reader_3_01boost_1_1unordered__node__set_3_01Key_01_4_01_4.html":[3,3,0,42],
-"structtr_1_1binary__reader_3_01glm_1_1mat_3_01Columns_00_01Rows_00_01Rep_01_4_01_4.html":[3,3,0,24],
-"structtr_1_1binary__reader_3_01glm_1_1vec_3_01Dimensions_00_01Rep_01_4_01_4.html":[3,3,0,22],
-"structtr_1_1binary__reader_3_01inplace__string_3_01Capacity_01_4_01_4.html":[3,3,0,31],
-"structtr_1_1binary__reader_3_01std_1_1byte_01_4.html":[3,3,0,7],
-"structtr_1_1binary__reader_3_01std_1_1map_3_01Key_00_01Value_01_4_01_4.html":[3,3,0,44]
+"structtr_1_1binary__reader_3_01boost_1_1unordered__node__map_3_01Key_00_01Value_01_4_01_4.html":[3,3,0,48]
 };
