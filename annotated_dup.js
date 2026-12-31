@@ -77,7 +77,7 @@ var annotated_dup =
       [ "audio_context", "classtr_1_1audio__context.html", "classtr_1_1audio__context" ],
       [ "audio_context_init_error", "classtr_1_1audio__context__init__error.html", "classtr_1_1audio__context__init__error" ],
       [ "audio_device", "classtr_1_1audio__device.html", "classtr_1_1audio__device" ],
-      [ "audio_device_list_view_end_sentinel", "classtr_1_1audio__device__list__view__end__sentinel.html", null ],
+      [ "audio_device_list_view_end_sentinel", "structtr_1_1audio__device__list__view__end__sentinel.html", null ],
       [ "audio_device_list_view_iterator", "classtr_1_1audio__device__list__view__iterator.html", "classtr_1_1audio__device__list__view__iterator" ],
       [ "audio_device_open_error", "structtr_1_1audio__device__open__error.html", "structtr_1_1audio__device__open__error" ],
       [ "audio_file_open_error", "classtr_1_1audio__file__open__error.html", "classtr_1_1audio__file__open__error" ],

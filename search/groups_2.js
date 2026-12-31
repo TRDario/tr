@@ -4,5 +4,6 @@ var searchData=
   ['bitmaps_1',['Bitmaps',['../group__bitmap.html',1,'']]],
   ['blending_2',['Blending',['../group__blending.html',1,'']]],
   ['boxes_3',['Message boxes',['../group__message__box.html',1,'']]],
-  ['buffers_4',['Buffers',['../group__buffer.html',1,'']]]
+  ['buffers_4',['Buffers',['../group__buffer.html',1,'']]],
+  ['buffers_5',['Audio buffers',['../group__audio__buffer.html',1,'']]]
 ];

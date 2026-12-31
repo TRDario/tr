@@ -122,41 +122,42 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1aud
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::audio_buffer Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::audio_buffer Class Reference<div class="ingroups"><a class="el" href="group__audio.html">Audio module</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Audio data buffer.  
+<p>Object managing a buffer on an audio device.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Audio data buffer. </p>
-<p>Audio buffers are attached to audio sources and may store 16-bit mono or stereo audio data. </p>
+<div class="textblock"><p>Object managing a buffer on an audio device. </p>
+<p>Audio buffers represent a memory allocation on the audio device. Such allocations store 16-bit mono or stereo audio data and are intended to be attached or streamed to audio sources.</p>
+<p><span class="tt"><a class="el" href="classtr_1_1audio__buffer.html" title="Object managing a buffer on an audio device.">tr::audio_buffer</a></span> objects are not intended to be created and managed directly. Rather, their ownership is shared between the user and the audio context. The user is free to destroy their shared pointer, but the context may keep the buffer alive past that point if it is actively attached to an audio source. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:abfae79357fe3b63fffd4f9075a16065e" id="r_abfae79357fe3b63fffd4f9075a16065e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abfae79357fe3b63fffd4f9075a16065e">audio_buffer</a> (const audio_buffer &amp;)=delete</td></tr>
 <tr class="memdesc:abfae79357fe3b63fffd4f9075a16065e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Audio buffers are not copyable.  <br /></td></tr>
-<tr class="memitem:a6d3fb6792839d503b0c9dcd2f51881a6" id="r_a6d3fb6792839d503b0c9dcd2f51881a6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6d3fb6792839d503b0c9dcd2f51881a6">audio_buffer</a> (audio_buffer &amp;&amp;)=delete</td></tr>
-<tr class="memdesc:a6d3fb6792839d503b0c9dcd2f51881a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Audio buffers are not movable.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Assignment operators</div></td></tr>
 <tr class="memitem:ad0eaec4ed218c39cbe62bb2e5062682d" id="r_ad0eaec4ed218c39cbe62bb2e5062682d"><td class="memItemLeft"><a class="el" href="#abfae79357fe3b63fffd4f9075a16065e">audio_buffer</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad0eaec4ed218c39cbe62bb2e5062682d">operator=</a> (const <a class="el" href="#abfae79357fe3b63fffd4f9075a16065e">audio_buffer</a> &amp;)=delete</td></tr>
 <tr class="memdesc:ad0eaec4ed218c39cbe62bb2e5062682d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Audio buffers are not copyable.  <br /></td></tr>
+<tr class="memitem:a6d3fb6792839d503b0c9dcd2f51881a6" id="r_a6d3fb6792839d503b0c9dcd2f51881a6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6d3fb6792839d503b0c9dcd2f51881a6">audio_buffer</a> (audio_buffer &amp;&amp;)=delete</td></tr>
+<tr class="memdesc:a6d3fb6792839d503b0c9dcd2f51881a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Audio buffers are not movable.  <br /></td></tr>
 <tr class="memitem:a5df9aedc339238b0a07cdfffd20fe7be" id="r_a5df9aedc339238b0a07cdfffd20fe7be"><td class="memItemLeft"><a class="el" href="#abfae79357fe3b63fffd4f9075a16065e">audio_buffer</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a5df9aedc339238b0a07cdfffd20fe7be">operator=</a> (<a class="el" href="#abfae79357fe3b63fffd4f9075a16065e">audio_buffer</a> &amp;&amp;)=delete</td></tr>
 <tr class="memdesc:a5df9aedc339238b0a07cdfffd20fe7be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Audio buffers are not movable.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Getters</div></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Modifiers</div></td></tr>
+<tr class="memitem:aa2e7d7dab6061f3765d35459f69e68b7" id="r_aa2e7d7dab6061f3765d35459f69e68b7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa2e7d7dab6061f3765d35459f69e68b7">set</a> (std::span&lt; const <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a79db663f0e653c7d88222bd0453689e0">i16</a> &gt; data, <a class="el" href="group__audio__buffer.html#gaadc8d482d8d35a661880c99bdd86069e">audio_format</a> format, int sample_rate)</td></tr>
+<tr class="memdesc:aa2e7d7dab6061f3765d35459f69e68b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the data of the buffer.  <br /></td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
 <tr class="memitem:a2e8968257857913fdad49eb0c3e9c8a4" id="r_a2e8968257857913fdad49eb0c3e9c8a4"><td class="memItemLeft"><a class="el" href="classtr_1_1audio__context.html">audio_context</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a2e8968257857913fdad49eb0c3e9c8a4">context</a> () const noexcept</td></tr>
-<tr class="memdesc:a2e8968257857913fdad49eb0c3e9c8a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the context of the audio buffer.  <br /></td></tr>
+<tr class="memdesc:a2e8968257857913fdad49eb0c3e9c8a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a reference to the audio context the buffer is on.  <br /></td></tr>
 <tr class="memitem:a3bef8e2dea329e2e68f5187439f2f0f4" id="r_a3bef8e2dea329e2e68f5187439f2f0f4"><td class="memItemLeft"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3bef8e2dea329e2e68f5187439f2f0f4">size</a> () const noexcept</td></tr>
-<tr class="memdesc:a3bef8e2dea329e2e68f5187439f2f0f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the size of the buffer's storage.  <br /></td></tr>
+<tr class="memdesc:a3bef8e2dea329e2e68f5187439f2f0f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of samples stored in the buffer.  <br /></td></tr>
 <tr class="memitem:ab1b1293f0a271480a829dc0fd7e143fd" id="r_ab1b1293f0a271480a829dc0fd7e143fd"><td class="memItemLeft"><a class="el" href="namespacetr_1_1aliases_1_1chrono__aliases.html#a83b95a8c03cf278276131bc7b19db47c">fsecs</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab1b1293f0a271480a829dc0fd7e143fd">length</a> () const noexcept</td></tr>
-<tr class="memdesc:ab1b1293f0a271480a829dc0fd7e143fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the length of the buffer's audio.  <br /></td></tr>
+<tr class="memdesc:ab1b1293f0a271480a829dc0fd7e143fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the duration of the audio stored in the buffer.  <br /></td></tr>
 <tr class="memitem:a3a8e7fc4c45f8ab166fb65631fb9348b" id="r_a3a8e7fc4c45f8ab166fb65631fb9348b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a3a8e7fc4c45f8ab166fb65631fb9348b">sample_rate</a> () const noexcept</td></tr>
-<tr class="memdesc:a3a8e7fc4c45f8ab166fb65631fb9348b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the sample rate of the buffer's audio.  <br /></td></tr>
+<tr class="memdesc:a3a8e7fc4c45f8ab166fb65631fb9348b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the sample rate of the audio stored in the buffer.  <br /></td></tr>
 <tr class="memitem:aad5ffc0ffdc9634639034c24fff3101e" id="r_aad5ffc0ffdc9634639034c24fff3101e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aad5ffc0ffdc9634639034c24fff3101e">channels</a> () const noexcept</td></tr>
-<tr class="memdesc:aad5ffc0ffdc9634639034c24fff3101e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the number of channels in the buffer's audio.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Setters</div></td></tr>
-<tr class="memitem:a51b24cbbab83040945f1ead6d15b001c" id="r_a51b24cbbab83040945f1ead6d15b001c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a51b24cbbab83040945f1ead6d15b001c">set</a> (std::span&lt; const <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a79db663f0e653c7d88222bd0453689e0">i16</a> &gt; data, <a class="el" href="namespacetr.html#aadc8d482d8d35a661880c99bdd86069e">audio_format</a> format, int frequency)</td></tr>
+<tr class="memdesc:aad5ffc0ffdc9634639034c24fff3101e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of channels of the audio stored in the buffer.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="abfae79357fe3b63fffd4f9075a16065e" name="abfae79357fe3b63fffd4f9075a16065e"></a>
@@ -268,6 +269,43 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="aa2e7d7dab6061f3765d35459f69e68b7" name="aa2e7d7dab6061f3765d35459f69e68b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2e7d7dab6061f3765d35459f69e68b7">&#9670;&#160;</a></span>set()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tr::audio_buffer::set </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a79db663f0e653c7d88222bd0453689e0">i16</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__audio__buffer.html#gaadc8d482d8d35a661880c99bdd86069e">audio_format</a></td>          <td class="paramname"><span class="paramname"><em>format</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>sample_rate</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the data of the buffer. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>Audio data to set to the buffer. </td></tr>
+    <tr><td class="paramname">format</td><td>Format of the audio data. </td></tr>
+    <tr><td class="paramname">sample_rate</td><td>Sample rate of the audio data. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+
+</div>
+</div>
 <a id="a2e8968257857913fdad49eb0c3e9c8a4" name="a2e8968257857913fdad49eb0c3e9c8a4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2e8968257857913fdad49eb0c3e9c8a4">&#9670;&#160;</a></span>context()</h2>
 
@@ -291,8 +329,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the context of the audio buffer. </p>
-<dl class="section return"><dt>Returns</dt><dd>Reference to the audio context. </dd></dl>
+<p>Returns a reference to the audio context the buffer is on. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the audio context the buffer is on. </dd></dl>
 
 </div>
 </div>
@@ -319,8 +357,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the size of the buffer's storage. </p>
-<dl class="section return"><dt>Returns</dt><dd>Size of the buffer's storage in samples. </dd></dl>
+<p>Returns the number of samples stored in the buffer. </p>
+<dl class="section return"><dt>Returns</dt><dd>Number of samples stored in the buffer. </dd></dl>
 
 </div>
 </div>
@@ -347,8 +385,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the length of the buffer's audio. </p>
-<dl class="section return"><dt>Returns</dt><dd>Length of the buffer's audio in seconds. </dd></dl>
+<p>Returns the duration of the audio stored in the buffer. </p>
+<dl class="section return"><dt>Returns</dt><dd>Duration of the audio stored in the buffer. </dd></dl>
 
 </div>
 </div>
@@ -375,8 +413,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the sample rate of the buffer's audio. </p>
-<dl class="section return"><dt>Returns</dt><dd>Sample rate of the buffer's audio. </dd></dl>
+<p>Returns the sample rate of the audio stored in the buffer. </p>
+<dl class="section return"><dt>Returns</dt><dd>Sample rate of the audio stored in the buffer. </dd></dl>
 
 </div>
 </div>
@@ -403,34 +441,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the number of channels in the buffer's audio. </p>
-<dl class="section return"><dt>Returns</dt><dd>Number of channels in the buffer's audio. </dd></dl>
-
-</div>
-</div>
-<a id="a51b24cbbab83040945f1ead6d15b001c" name="a51b24cbbab83040945f1ead6d15b001c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a51b24cbbab83040945f1ead6d15b001c">&#9670;&#160;</a></span>set()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void tr::audio_buffer::set </td>
-          <td>(</td>
-          <td class="paramtype">std::span&lt; const <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a79db663f0e653c7d88222bd0453689e0">i16</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="namespacetr.html#aadc8d482d8d35a661880c99bdd86069e">audio_format</a></td>          <td class="paramname"><span class="paramname"><em>format</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>frequency</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
+<p>Returns the number of channels of the audio stored in the buffer. </p>
+<dl class="section return"><dt>Returns</dt><dd>Number of channels of the audio stored in the buffer. </dd></dl>
 
 </div>
 </div>

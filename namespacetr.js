@@ -105,7 +105,7 @@ var namespacetr =
     [ "audio_context", "classtr_1_1audio__context.html", "classtr_1_1audio__context" ],
     [ "audio_context_init_error", "classtr_1_1audio__context__init__error.html", "classtr_1_1audio__context__init__error" ],
     [ "audio_device", "classtr_1_1audio__device.html", "classtr_1_1audio__device" ],
-    [ "audio_device_list_view_end_sentinel", "classtr_1_1audio__device__list__view__end__sentinel.html", null ],
+    [ "audio_device_list_view_end_sentinel", "structtr_1_1audio__device__list__view__end__sentinel.html", null ],
     [ "audio_device_list_view_iterator", "classtr_1_1audio__device__list__view__iterator.html", "classtr_1_1audio__device__list__view__iterator" ],
     [ "audio_device_open_error", "structtr_1_1audio__device__open__error.html", "structtr_1_1audio__device__open__error" ],
     [ "audio_file_open_error", "classtr_1_1audio__file__open__error.html", "classtr_1_1audio__file__open__error" ],
@@ -364,9 +364,9 @@ var namespacetr =
     [ "specialization_of_tc", "concepttr_1_1specialization__of__tc.html", null ],
     [ "valid_format_string_for", "concepttr_1_1valid__format__string__for.html", null ],
     [ "variant_visitor", "concepttr_1_1variant__visitor.html", null ],
-    [ "audio_class_id", "namespacetr.html#ab81a84cec42a61d70297240cc77bd2e4", null ],
-    [ "audio_class_mask", "namespacetr.html#a3ec0222857c22fe4fe10f1f31f094f5f", null ],
-    [ "audio_device_list_view", "namespacetr.html#ae2af8d8b8559678f68c155fce4770859", null ],
+    [ "audio_class_id", "group__audio.html#gab81a84cec42a61d70297240cc77bd2e4", null ],
+    [ "audio_class_mask", "group__audio.html#ga3ec0222857c22fe4fe10f1f31f094f5f", null ],
+    [ "audio_device_list_view", "group__audio__device.html#gae2af8d8b8559678f68c155fce4770859", null ],
     [ "apply_result_t", "group__meta.html#gaaea20b286b1a6c01029ee8e87042e891", null ],
     [ "duration", "group__chrono.html#ga0a06575d52c3090c44755b9a8174f146", null ],
     [ "secs", "namespacetr_1_1aliases_1_1chrono__aliases.html#adbd43724ed6e1464d7e9601c4353aa20", null ],
@@ -410,9 +410,19 @@ var namespacetr =
     [ "wzstring_view", "group__zstring__view.html#gab29d00b42d92d07c0e9a12b5a71f8642", null ],
     [ "zstring_view_zspan", "group__zstring__view__zspan.html#gad235a84a8935109ea559902b6467232f", null ],
     [ "wzstring_view_zspan", "group__zstring__view__zspan.html#ga5e094e167093cbc3b9b720223223130c", null ],
-    [ "audio_format", "namespacetr.html#aadc8d482d8d35a661880c99bdd86069e", [
-      [ "mono16", "namespacetr.html#aadc8d482d8d35a661880c99bdd86069ea6b53b9f17c96fdeeac1fe6a4b4f64b88", null ],
-      [ "stereo16", "namespacetr.html#aadc8d482d8d35a661880c99bdd86069ead9c37a9391c91175a6c155b3803ec8b1", null ]
+    [ "audio_format", "group__audio__buffer.html#gaadc8d482d8d35a661880c99bdd86069e", [
+      [ "mono16", "group__audio__buffer.html#ggaadc8d482d8d35a661880c99bdd86069ea6b53b9f17c96fdeeac1fe6a4b4f64b88", null ],
+      [ "stereo16", "group__audio__buffer.html#ggaadc8d482d8d35a661880c99bdd86069ead9c37a9391c91175a6c155b3803ec8b1", null ]
+    ] ],
+    [ "audio_origin", "group__audio__source.html#ga63890f33eb09fdb1b2daceab30525c01", [
+      [ "world", "group__audio__source.html#gga63890f33eb09fdb1b2daceab30525c01a7d793037a0760186574b0282f2f435e7", null ],
+      [ "listener", "group__audio__source.html#gga63890f33eb09fdb1b2daceab30525c01ad0b62cf0cd270bb58374f321620931ff", null ]
+    ] ],
+    [ "audio_state", "group__audio__source.html#ga12b7617e2889c1c8c6eca31545cffc9a", [
+      [ "initial", "group__audio__source.html#gga12b7617e2889c1c8c6eca31545cffc9aacc51b81974287ab79cef9e94fe778cc9", null ],
+      [ "playing", "group__audio__source.html#gga12b7617e2889c1c8c6eca31545cffc9aa7ed501a93c1205e3a23f7f0313ea65dc", null ],
+      [ "paused", "group__audio__source.html#gga12b7617e2889c1c8c6eca31545cffc9aad13c3f7baed576768b11a714ef4d90e2", null ],
+      [ "stopped", "group__audio__source.html#gga12b7617e2889c1c8c6eca31545cffc9aaf0a0bfe6bc7d2c58d2989034f83183e0", null ]
     ] ],
     [ "graphics_buffer_storage_attribute", "group__buffer.html#gaf0f3bc735613b60e48e02e2be387e2cc", [
       [ "none", "group__buffer.html#ggaf0f3bc735613b60e48e02e2be387e2cca334c4a4c42fdb79d7ebc3e73b517e6f8", null ],
@@ -777,13 +787,13 @@ var namespacetr =
       [ "opening_brace", "group__localization__script__error.html#gga358cbb7b209d738d608455b760766575a5b576df0219a82d4d7565bb829868522", null ],
       [ "closing_brace", "group__localization__script__error.html#gga358cbb7b209d738d608455b760766575a3906703432df907e74d660387706fcbb", null ]
     ] ],
-    [ "create_audio_buffer", "namespacetr.html#a7a06030c4a961a3a016e18d6dcf8abdf", null ],
-    [ "load_audio_file", "namespacetr.html#ade60ce317fe9a4402a6df3c9edf14c06", null ],
-    [ "operator<=>", "namespacetr.html#a1204e723f043240ee44985265a959102", null ],
-    [ "operator==", "namespacetr.html#a1ff6a498bf24f988e4028807d2c36ab7", null ],
-    [ "operator==", "namespacetr.html#a5cda759b49fdca7d2dd2f3ab6fca9a89", null ],
-    [ "available_audio_devices", "namespacetr.html#abd1b216fab3f8261778719ecedb13db2", null ],
-    [ "open_audio_file", "namespacetr.html#af65c53dd7299b84583792403a5d977ff", null ],
+    [ "create_audio_buffer", "group__audio__buffer.html#ga92627c73ed412e299f633708a6f9c31b", null ],
+    [ "load_audio_file", "group__audio__buffer.html#gade60ce317fe9a4402a6df3c9edf14c06", null ],
+    [ "operator<=>", "group__audio__device.html#ga1204e723f043240ee44985265a959102", null ],
+    [ "operator==", "group__audio__device.html#ga1ff6a498bf24f988e4028807d2c36ab7", null ],
+    [ "operator==", "group__audio__device.html#ga5cda759b49fdca7d2dd2f3ab6fca9a89", null ],
+    [ "available_audio_devices", "group__audio__device.html#gabd1b216fab3f8261778719ecedb13db2", null ],
+    [ "open_audio_file", "group__audio__stream.html#gaf65c53dd7299b84583792403a5d977ff", null ],
     [ "run_application", "group__application.html#ga44b4ce0e234ad7bb45eddf2634130d10", null ],
     [ "set_update_frequency", "group__application.html#ga8245ecf1e271ff4898f87bec4dcb7e63", null ],
     [ "create_checkerboard", "group__bitmap.html#gac65915d228130f1d5718c738fee6e5f8", null ],
@@ -1024,7 +1034,7 @@ var namespacetr =
     [ "operator/", "group__zstring__view.html#ga8f91fe304a9183adfd9946cdecfa23e9", null ],
     [ "operator/=", "group__zstring__view.html#gaec152ac722f7c4355ffebbe107b16593", null ],
     [ "operator+=", "group__zstring__view.html#ga8714b5e08136b617b4f739b78a3dd35b", null ],
-    [ "audio_class_count", "namespacetr.html#ad97d980b5fdd18b0346b4690c31963b8", null ],
+    [ "audio_class_count", "group__audio.html#gad97d980b5fdd18b0346b4690c31963b8", null ],
     [ "uncapped_update_frequency", "group__application.html#gad84b4a51051e612d3e1a71629412f0b9", null ],
     [ "alpha_blending", "group__blending.html#gac522ccb6bcabde7ce6d84aa10e58b60f", null ],
     [ "premultiplied_alpha_blending", "group__blending.html#ga538c621461f2741684ec776ecb531248", null ],

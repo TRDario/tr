@@ -10,7 +10,7 @@ var searchData=
   ['listener_5forientation_7',['listener_orientation',['../classtr_1_1audio__context.html#a32c330a57ecf5072f08f066b0bbf075d',1,'tr::audio_context']]],
   ['listener_5fposition_8',['listener_position',['../classtr_1_1audio__context.html#acff3185508f5d0dd3804800aadb70ea2',1,'tr::audio_context']]],
   ['listener_5fvelocity_9',['listener_velocity',['../classtr_1_1audio__context.html#a943e49a8adcba13e748fc48d9cfffd87',1,'tr::audio_context']]],
-  ['load_5faudio_5ffile_10',['load_audio_file',['../namespacetr.html#ade60ce317fe9a4402a6df3c9edf14c06',1,'tr']]],
+  ['load_5faudio_5ffile_10',['load_audio_file',['../group__audio__buffer.html#gade60ce317fe9a4402a6df3c9edf14c06',1,'tr']]],
   ['load_5fbitmap_5ffile_11',['load_bitmap_file',['../group__bitmap.html#ga599a9544c499bd12c75e8ffe90f292d8',1,'tr']]],
   ['load_5fcompute_5fshader_12',['load_compute_shader',['../group__shader.html#gaef7690624edce9038a1a0f6478bdb0c8',1,'tr']]],
   ['load_5fembedded_5fbitmap_13',['load_embedded_bitmap',['../group__bitmap.html#ga6323c1c7268fac9925b45c0dff07d3ba',1,'tr::load_embedded_bitmap(std::span&lt; const std::byte &gt; data)'],['../group__bitmap.html#gafb92ea6213c863574ca64eef174f08b2',1,'tr::load_embedded_bitmap(Range &amp;&amp;range)']]],
@@ -24,6 +24,6 @@ var searchData=
   ['lock_5ffree_5fqueue_21',['lock_free_queue',['../classtr_1_1lock__free__queue.html#af458921f400fed1efa8fb45ce0cea7b3',1,'tr::lock_free_queue::lock_free_queue() noexcept'],['../classtr_1_1lock__free__queue.html#a28db0a62da6dcc0acafc850f37ef473d',1,'tr::lock_free_queue::lock_free_queue(const lock_free_queue &amp;)=delete'],['../classtr_1_1lock__free__queue.html#a5ed8b89d6be2c1888f78cd03ac14c224',1,'tr::lock_free_queue::lock_free_queue(lock_free_queue &amp;&amp;)=delete']]],
   ['log_22',['log',['../classtr_1_1log__sink.html#a21eb46ef683d71fefd6fff1dd05bd7a2',1,'tr::log_sink::log()'],['../classtr_1_1stdout__log__sink.html#a039b1cf8ed177707965b0b573fe30024',1,'tr::stdout_log_sink::log()'],['../classtr_1_1directory__log__sink.html#abd6e7777f21f482506997a1e22afbf79',1,'tr::directory_log_sink::log()'],['../classtr_1_1logger.html#a679afc47d06dfd046977bd1ed8fa697a',1,'tr::logger::log()']]],
   ['loop_5fend_23',['loop_end',['../classtr_1_1audio__source.html#a0a8af365b6b709d84e16e74b9db8c680',1,'tr::audio_source::loop_end()'],['../classtr_1_1audio__stream.html#a5ee060ae392c94f0f113972c5d509aaa',1,'tr::audio_stream::loop_end()']]],
-  ['loop_5fstart_24',['loop_start',['../classtr_1_1audio__source.html#a7b0540358d9ab6738efde0e4564ab7a5',1,'tr::audio_source::loop_start()'],['../classtr_1_1audio__stream.html#a42e8aa70048781442e6d954f4c103b38',1,'tr::audio_stream::loop_start()']]],
-  ['looping_25',['looping',['../classtr_1_1audio__source.html#a34237babd5aac5451a9c0210ed6dcc35',1,'tr::audio_source::looping()'],['../classtr_1_1audio__stream.html#aebe4e6595457a6ca28be26d53a7678ff',1,'tr::audio_stream::looping()']]]
+  ['loop_5fstart_24',['loop_start',['../classtr_1_1audio__source.html#a7b0540358d9ab6738efde0e4564ab7a5',1,'tr::audio_source::loop_start()'],['../classtr_1_1audio__stream.html#a351bc8f9e7ae5a53b6ddee91e3b6a5d6',1,'tr::audio_stream::loop_start()']]],
+  ['looping_25',['looping',['../classtr_1_1audio__source.html#a3de91e2dbe12e07ee6fac56a551cae6b',1,'tr::audio_source::looping()'],['../classtr_1_1audio__stream.html#a513ff296cf480d3afc49f98df87a3f58',1,'tr::audio_stream::looping()']]]
 ];

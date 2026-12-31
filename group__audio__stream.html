@@ -7,7 +7,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=11" />
   <meta name="generator" content="Doxygen 1.18.0" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>tr: tr::audio_device_list_view_end_sentinel Class Reference</title>
+  <title>tr: Audio streams</title>
   <link href="tabs.css" rel="stylesheet" type="text/css" />
   <script type="text/javascript" src="jquery.js"></script>
   <script type="text/javascript" src="dynsections.js"></script>
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1audio__device__list__view__end__sentinel.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group__audio__stream.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -122,15 +122,77 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1aud
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::audio_device_list_view_end_sentinel Class Reference</div></div>
+  <div class="headertitle"><div class="title">Audio streams <div class="ingroups"><a class="el" href="group__audio.html">Audio module</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Audio device list end sentinel.  
- <a href="#details">More...</a></p>
+<p>Contains the <span class="tt"><a class="el" href="classtr_1_1audio__stream.html" title="Interface for a 16-bit mono or stereo audio stream.">tr::audio_stream</a></span> interface and related functionality.  
+<a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Audio device list end sentinel. </p>
-</div></div><!-- contents -->
+<div class="textblock"><p>Contains the <span class="tt"><a class="el" href="classtr_1_1audio__stream.html" title="Interface for a 16-bit mono or stereo audio stream.">tr::audio_stream</a></span> interface and related functionality. </p>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:tr_3A_3Aaudio_5Ffile_5Fopen_5Ferror" id="r_tr_3A_3Aaudio_5Ffile_5Fopen_5Ferror"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1audio__file__open__error.html">tr::audio_file_open_error</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error thrown when opening an audio file failed.  <a href="classtr_1_1audio__file__open__error.html#details">More...</a><br /></td></tr>
+<tr class="memitem:tr_3A_3Aaudio_5Fstream" id="r_tr_3A_3Aaudio_5Fstream"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1audio__stream.html">tr::audio_stream</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interface for a 16-bit mono or stereo audio stream.  <a href="classtr_1_1audio__stream.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gaf65c53dd7299b84583792403a5d977ff" id="r_gaf65c53dd7299b84583792403a5d977ff"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="classtr_1_1audio__stream.html">audio_stream</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gaf65c53dd7299b84583792403a5d977ff">tr::open_audio_file</a> (const std::filesystem::path &amp;path)</td></tr>
+<tr class="memdesc:gaf65c53dd7299b84583792403a5d977ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens an audio stream from a file.  <br /></td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="gaf65c53dd7299b84583792403a5d977ff" name="gaf65c53dd7299b84583792403a5d977ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf65c53dd7299b84583792403a5d977ff">&#9670;&#160;</a></span>open_audio_file()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="classtr_1_1audio__stream.html">audio_stream</a> &gt; tr::open_audio_file </td>
+          <td>(</td>
+          <td class="paramtype">const std::filesystem::path &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Opens an audio stream from a file. </p>
+<p>Currently, only Ogg files are supported.</p>
+<p>Ogg files may have embedded loop point metadata which is automatically detected and set by the opening function:</p>
+<ul>
+<li>LOOPSTART=[FRAME] sets the starting loop point and enables looping.</li>
+<li>LOOPEND=[FRAME] sets the ending loop point and enables looping.</li>
+<li>LOOP enables looping. <dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>Path to the audio file. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classtr_1_1audio__file__open__error.html" title="Error thrown when opening an audio file failed.">audio_file_open_error</a></td><td>If opening the file failed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Audio file stream. </dd></dl>
+</li>
+</ul>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>
@@ -143,7 +205,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1aud
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="namespacetr.html">tr</a></li><li class="navelem"><a href="classtr_1_1audio__device__list__view__end__sentinel.html">audio_device_list_view_end_sentinel</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

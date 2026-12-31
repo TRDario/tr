@@ -12,7 +12,7 @@ var searchData=
   ['audio_5fcontext_9',['audio_context',['../classtr_1_1audio__context.html',1,'tr']]],
   ['audio_5fcontext_5finit_5ferror_10',['audio_context_init_error',['../classtr_1_1audio__context__init__error.html',1,'tr']]],
   ['audio_5fdevice_11',['audio_device',['../classtr_1_1audio__device.html',1,'tr']]],
-  ['audio_5fdevice_5flist_5fview_5fend_5fsentinel_12',['audio_device_list_view_end_sentinel',['../classtr_1_1audio__device__list__view__end__sentinel.html',1,'tr']]],
+  ['audio_5fdevice_5flist_5fview_5fend_5fsentinel_12',['audio_device_list_view_end_sentinel',['../structtr_1_1audio__device__list__view__end__sentinel.html',1,'tr']]],
   ['audio_5fdevice_5flist_5fview_5fiterator_13',['audio_device_list_view_iterator',['../classtr_1_1audio__device__list__view__iterator.html',1,'tr']]],
   ['audio_5fdevice_5fopen_5ferror_14',['audio_device_open_error',['../structtr_1_1audio__device__open__error.html',1,'tr']]],
   ['audio_5ffile_5fopen_5ferror_15',['audio_file_open_error',['../classtr_1_1audio__file__open__error.html',1,'tr']]],

@@ -9,5 +9,6 @@ var searchData=
   ['colors_6',['Colors',['../group__color.html',1,'']]],
   ['containers_7',['Containers',['../group__containers.html',1,'']]],
   ['context_8',['Context',['../group__context.html',1,'']]],
-  ['cursors_9',['Cursors',['../group__cursor.html',1,'']]]
+  ['context_9',['Audio context',['../group__audio__context.html',1,'']]],
+  ['cursors_10',['Cursors',['../group__cursor.html',1,'']]]
 ];

@@ -122,14 +122,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1aud
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::audio_device Class Reference</div></div>
+  <div class="headertitle"><div class="title">tr::audio_device Class Reference<div class="ingroups"><a class="el" href="group__audio.html">Audio module</a> &raquo; <a class="el" href="group__audio__device.html">Audio device</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Representation of a physical audio device.  
+<p>Object managing access to a hardware or virtual audio device.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Representation of a physical audio device. </p>
+<div class="textblock"><p>Object managing access to a hardware or virtual audio device. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -138,7 +138,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a48acb0bb480d3bb36be433131bd4969e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens an audio device.  <br /></td></tr>
 <tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
 <tr class="memitem:ac3906e4cba2190844fccaf8c5b44a141" id="r_ac3906e4cba2190844fccaf8c5b44a141"><td class="memItemLeft"><a class="el" href="group__zstring__view.html#gaf4536441b49fec056af6a2432b30afff">tr::zstring_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac3906e4cba2190844fccaf8c5b44a141">name</a> () const noexcept</td></tr>
-<tr class="memdesc:ac3906e4cba2190844fccaf8c5b44a141"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the name of the audio device.  <br /></td></tr>
+<tr class="memdesc:ac3906e4cba2190844fccaf8c5b44a141"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the name of the audio device.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a48acb0bb480d3bb36be433131bd4969e" name="a48acb0bb480d3bb36be433131bd4969e"></a>
@@ -173,10 +173,11 @@ Public Member Functions</h2></td></tr>
 </dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structtr_1_1audio__device__open__error.html" title="Exception thrown when audio device opening fails.">audio_device_open_error</a></td><td>If opening the audio device failed. </td></tr>
+    <tr><td class="paramname"><a class="el" href="structtr_1_1audio__device__open__error.html" title="Error thrown when audio device opening fails.">audio_device_open_error</a></td><td>If opening the audio device failed. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section user"><dt>Exception safety</dt><dd>If an exception is thrown, this function has no effect (strong exception guarantee). </dd></dl>
 
 </div>
 </div>
@@ -204,7 +205,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the name of the audio device. </p>
+<p>Returns the name of the audio device. </p>
 <dl class="section return"><dt>Returns</dt><dd>Name of the audio device. </dd></dl>
 
 </div>

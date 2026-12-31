@@ -1,5 +1,11 @@
 var hierarchy =
 [
+    [ "al_buffer_deleter", null, [
+      [ "tr::unique_handle< unsigned int, 0, al_buffer_deleter >", "classtr_1_1unique__handle.html", null ]
+    ] ],
+    [ "al_source_deleter", null, [
+      [ "tr::unique_handle< unsigned int, 0, al_source_deleter >", "classtr_1_1unique__handle.html", null ]
+    ] ],
     [ "tr::angle&lt; Rep &gt;", "classtr_1_1angle.html", null ],
     [ "tr::application", "classtr_1_1application.html", null ],
     [ "tr::application_metadata", "structtr_1_1application__metadata.html", null ],
@@ -9,7 +15,7 @@ var hierarchy =
     [ "tr::audio_buffer", "classtr_1_1audio__buffer.html", null ],
     [ "tr::audio_context", "classtr_1_1audio__context.html", null ],
     [ "tr::audio_device", "classtr_1_1audio__device.html", null ],
-    [ "tr::audio_device_list_view_end_sentinel", "classtr_1_1audio__device__list__view__end__sentinel.html", null ],
+    [ "tr::audio_device_list_view_end_sentinel", "structtr_1_1audio__device__list__view__end__sentinel.html", null ],
     [ "tr::audio_device_list_view_iterator", "classtr_1_1audio__device__list__view__iterator.html", null ],
     [ "tr::audio_source", "classtr_1_1audio__source.html", null ],
     [ "tr::audio_stream", "classtr_1_1audio__stream.html", null ],
@@ -91,9 +97,6 @@ var hierarchy =
       [ "tr::unique_handle< Handle, Empty, Deleter >", "classtr_1_1unique__handle.html", null ]
     ] ],
     [ "tr::defer&lt; Fn &gt;", "classtr_1_1defer.html", null ],
-    [ "deleter", null, [
-      [ "tr::unique_handle< unsigned int, 0, deleter >", "classtr_1_1unique__handle.html", null ]
-    ] ],
     [ "tr::display_view", "classtr_1_1display__view.html", null ],
     [ "tr::dynamic_atlas&lt; Key, Value, Hash, Pred &gt;", "classtr_1_1dynamic__atlas.html", null ],
     [ "tr::empty_variant_t", "structtr_1_1empty__variant__t.html", null ],
@@ -374,7 +377,7 @@ var hierarchy =
         [ "tr::optional_variant< Values..., Errors... >", "classtr_1_1optional__variant.html", [
           [ "tr::optional_result< result_values< Values... >, result_errors< Errors... > >", "classtr_1_1optional__result_3_01result__values_3_01Values_8_8_8_01_4_00_01result__errors_3_01Errors_8_8_8_01_4_01_4.html", null ]
         ] ],
-        [ "tr::optional_variant< std::shared_ptr< tr::audio_buffer >, buffered_stream >", "classtr_1_1optional__variant.html", null ],
+        [ "tr::optional_variant< std::shared_ptr< tr::audio_buffer >, internal::buffered_audio_stream >", "classtr_1_1optional__variant.html", null ],
         [ "tr::optional_variant< Alternatives >", "classtr_1_1optional__variant.html", null ]
       ] ],
       [ "tr::variant< Values..., Errors... >", "classtr_1_1variant.html", [

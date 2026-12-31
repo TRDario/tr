@@ -126,15 +126,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('audio__stream_
 </div><!--header-->
 <div class="contents">
 
-<p>Provides an audio stream interface and a function to load an audio stream from file.  
+<p>Provides the <span class="tt"><a class="el" href="classtr_1_1audio__stream.html" title="Interface for a 16-bit mono or stereo audio stream.">tr::audio_stream</a></span> interface and related functionality.  
 <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Provides an audio stream interface and a function to load an audio stream from file. </p>
+<div class="textblock"><p>Provides the <span class="tt"><a class="el" href="classtr_1_1audio__stream.html" title="Interface for a 16-bit mono or stereo audio stream.">tr::audio_stream</a></span> interface and related functionality. </p>
 </div>
 <p><a href="audio__stream_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:tr_3A_3Aaudio_5Ffile_5Fopen_5Ferror" id="r_tr_3A_3Aaudio_5Ffile_5Fopen_5Ferror"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1audio__file__open__error.html">tr::audio_file_open_error</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error thrown when opening an audio file failed.  <a href="classtr_1_1audio__file__open__error.html#details">More...</a><br /></td></tr>
 <tr class="memitem:tr_3A_3Aaudio_5Fstream" id="r_tr_3A_3Aaudio_5Fstream"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtr_1_1audio__stream.html">tr::audio_stream</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interface for a 16-bit mono or stereo audio stream.  <a href="classtr_1_1audio__stream.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
@@ -145,9 +147,8 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr id="func-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Factories</div></td></tr>
-<tr class="memitem:af65c53dd7299b84583792403a5d977ff" id="r_af65c53dd7299b84583792403a5d977ff"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="classtr_1_1audio__stream.html">audio_stream</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacetr.html#af65c53dd7299b84583792403a5d977ff">tr::open_audio_file</a> (const std::filesystem::path &amp;path)</td></tr>
-<tr class="memdesc:af65c53dd7299b84583792403a5d977ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens an audio stream from file.  <br /></td></tr>
+<tr class="memitem:gaf65c53dd7299b84583792403a5d977ff" id="r_gaf65c53dd7299b84583792403a5d977ff"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="classtr_1_1audio__stream.html">audio_stream</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__audio__stream.html#gaf65c53dd7299b84583792403a5d977ff">tr::open_audio_file</a> (const std::filesystem::path &amp;path)</td></tr>
+<tr class="memdesc:gaf65c53dd7299b84583792403a5d977ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens an audio stream from a file.  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

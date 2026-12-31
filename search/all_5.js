@@ -41,7 +41,8 @@ var searchData=
   ['events_38',['Events',['../group__event.html',1,'']]],
   ['example_39',['Example',['..//github/workspace/doxygen/pages/tloc.md#autotoc_md20',1,'']]],
   ['exception_40',['exception',['../classtr_1_1exception.html',1,'tr']]],
-  ['executable_5fdirectory_41',['executable_directory',['../group__path.html#ga7cd08e1d8ab689d537f64de2683dc7a1',1,'tr']]],
-  ['exit_42',['exit',['../classtr_1_1application.html#ad468e60c47e951ff861df0f9daa9bd7baf24f62eeb789199b9b2e467df3b1876b',1,'tr::application']]],
-  ['expected_5fbytes_43',['expected_bytes',['../classtr_1_1binary__read__error.html#a3154896a7d941b8908362df20ab4f5d2',1,'tr::binary_read_error::expected_bytes()'],['../classtr_1_1binary__write__error.html#a2c86490da746da3db506817bb9a3f0c8',1,'tr::binary_write_error::expected_bytes()']]]
+  ['exception_2ehpp_41',['exception.hpp',['../exception_8hpp.html',1,'']]],
+  ['executable_5fdirectory_42',['executable_directory',['../group__path.html#ga7cd08e1d8ab689d537f64de2683dc7a1',1,'tr']]],
+  ['exit_43',['exit',['../classtr_1_1application.html#ad468e60c47e951ff861df0f9daa9bd7baf24f62eeb789199b9b2e467df3b1876b',1,'tr::application']]],
+  ['expected_5fbytes_44',['expected_bytes',['../classtr_1_1binary__read__error.html#a3154896a7d941b8908362df20ab4f5d2',1,'tr::binary_read_error::expected_bytes()'],['../classtr_1_1binary__write__error.html#a2c86490da746da3db506817bb9a3f0c8',1,'tr::binary_write_error::expected_bytes()']]]
 ];

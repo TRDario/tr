@@ -133,6 +133,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1aud
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
+<tr id="pub-types-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Iterator traits</div></td></tr>
 <tr class="memitem:a62269458cc445a475e06e3c3fbc742a7" id="r_a62269458cc445a475e06e3c3fbc742a7"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a62269458cc445a475e06e3c3fbc742a7">value_type</a> = <a class="el" href="group__zstring__view.html#gaf4536441b49fec056af6a2432b30afff">zstring_view</a></td></tr>
 <tr class="memdesc:a62269458cc445a475e06e3c3fbc742a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Value type used by the iterator.  <br /></td></tr>
 <tr class="memitem:a63a01416d1c081d9921f4cbdf3de4320" id="r_a63a01416d1c081d9921f4cbdf3de4320"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a63a01416d1c081d9921f4cbdf3de4320">pointer</a> = <a class="el" href="#a62269458cc445a475e06e3c3fbc742a7">value_type</a>*</td></tr>
@@ -156,7 +157,7 @@ Public Types</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors, destructors, and assignment operators</div></td></tr>
 <tr class="memitem:afb46fa7b5dd18767004fc7b621aa422f" id="r_afb46fa7b5dd18767004fc7b621aa422f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afb46fa7b5dd18767004fc7b621aa422f">audio_device_list_view_iterator</a> (<a class="el" href="group__zstring__view.html#gaf4536441b49fec056af6a2432b30afff">zstring_view</a> view) noexcept</td></tr>
-<tr class="memdesc:afb46fa7b5dd18767004fc7b621aa422f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an iterator.  <br /></td></tr>
+<tr class="memdesc:afb46fa7b5dd18767004fc7b621aa422f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an audio device list view iterator.  <br /></td></tr>
 <tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Operators</div></td></tr>
 <tr class="memitem:a32c57cebf5244c62692ae71ad4c470d6" id="r_a32c57cebf5244c62692ae71ad4c470d6"><td class="memItemLeft"><a class="el" href="#a62269458cc445a475e06e3c3fbc742a7">value_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a32c57cebf5244c62692ae71ad4c470d6">operator*</a> () const noexcept</td></tr>
 <tr class="memdesc:a32c57cebf5244c62692ae71ad4c470d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dereferences the iterator.  <br /></td></tr>
@@ -336,7 +337,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Constructs an iterator. </p>
+<p>Constructs an audio device list view iterator. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">view</td><td>NUL-terminated string view to an audio device name. </td></tr>
@@ -371,6 +372,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Dereferences the iterator. </p>
+<dl class="section return"><dt>Returns</dt><dd>View to the string the iterator refers to. </dd></dl>
 
 </div>
 </div>
@@ -398,6 +400,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Dereferences the iterator. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the string the iterator refers to. </dd></dl>
 
 </div>
 </div>
@@ -425,6 +428,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Pre-increments the iterator. </p>
+<dl class="section return"><dt>Returns</dt><dd>Reference to <span class="tt">*this</span>. </dd></dl>
 
 </div>
 </div>
@@ -452,6 +456,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Post-increments the iterator. </p>
+<dl class="section return"><dt>Returns</dt><dd>Iterator equal to <span class="tt">*this</span> before it was incremented. </dd></dl>
 
 </div>
 </div>

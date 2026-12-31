@@ -12,5 +12,5 @@ var searchData=
   ['as_5fvertex_5fbinding_9',['as_vertex_binding',['../group__vertex__array.html#gacae3dfa2d6deb05490cbbc2c436deff7',1,'tr']]],
   ['as_5fvertex_5fbindings_10',['as_vertex_bindings',['../group__vertex__array.html#ga914dfdd8f225efa355d832e1308cbf86',1,'tr']]],
   ['attributes_11',['attributes',['../structtr_1_1vertex__binding.html#ab61b5e1c7f5cde7f792d32d9505a3e52',1,'tr::vertex_binding']]],
-  ['audio_5fclass_5fcount_12',['audio_class_count',['../namespacetr.html#ad97d980b5fdd18b0346b4690c31963b8',1,'tr']]]
+  ['audio_5fclass_5fcount_12',['audio_class_count',['../group__audio.html#gad97d980b5fdd18b0346b4690c31963b8',1,'tr']]]
 ];

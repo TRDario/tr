@@ -19,7 +19,7 @@ var searchData=
   ['indirectly_5fcolor_5fcastable_5fto_16',['indirectly_color_castable_to',['../concepttr_1_1indirectly__color__castable__to.html',1,'tr']]],
   ['info_17',['info',['../classtr_1_1graphics__context.html#a0a5dcdc09958c55e7531f4f89d639f8c',1,'tr::graphics_context::info()'],['../group__logger.html#ggaf80aef48811e46f90a915d32219add20acaf9b6b99962bf5c2264824231d7a40c',1,'tr::info'],['../group__message__box.html#gga4d5881ba37a7337aca11853f1ae62da1acaf9b6b99962bf5c2264824231d7a40c',1,'tr::info']]],
   ['init_18',['Init',['../namespacetr_1_1ImGui.html#ac12f6959cfa5a87a8d002662d06109a9',1,'tr::ImGui']]],
-  ['initial_19',['initial',['../classtr_1_1audio__source.html#ade6190c1289d24318487c039dba70b47acc51b81974287ab79cef9e94fe778cc9',1,'tr::audio_source']]],
+  ['initial_19',['initial',['../group__audio__source.html#gga12b7617e2889c1c8c6eca31545cffc9aacc51b81974287ab79cef9e94fe778cc9',1,'tr']]],
   ['initialize_20',['initialize',['../classtr_1_1application.html#a76cce249d808c43e7515af030ea5ef58',1,'tr::application']]],
   ['inner_5fcone_5fwidth_21',['inner_cone_width',['../classtr_1_1audio__source.html#a0fbe2a5c3046976e83317e5984ac99ba',1,'tr::audio_source']]],
   ['inplace_20string_22',['Inplace string',['../group__inplace__string.html',1,'']]],

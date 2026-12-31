@@ -88,19 +88,19 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "alignment_8hpp.html",
-"classtr_1_1audio__source.html#a1370efd5b4072c87084dd987f74f1ecb",
-"classtr_1_1basic__zstring__view__zspan.html#a5b4380363010a4d19ba70cb85bd02f17",
-"classtr_1_1file__binary__source.html#aed6abf5683dc370625c56860ca1d8c82",
-"classtr_1_1inplace__vector.html#aed1602b2ac71a7622c683ccc69217526",
-"classtr_1_1shader.html#acccb075cdc625ed4371ef0794abc1818",
-"classtr_1_1unique__handle.html#a9873ae54682d6d3e60350d4e65734f36",
-"functions_b.html",
-"group__hash__map.html#ga1098181b4002211010878c6b66dccab3",
-"group__math.html#gac2f5d86d70e5feb75ebfa7b50223081f",
-"keyboard_8hpp_source.html",
-"namespacetr_1_1literals_1_1angle__literals.html#a3db8f9ff004ac5cca1f20bc099a79796",
-"structstd_1_1formatter_3_01tr_1_1localization__script__error_01_4.html#a71ccc49e30ea1ca5f861c80a147c1397",
-"structtr_1_1localization__script__expected__equals__or__opening__brace.html#a6c6894a7f8cbef016dc33df588d7befa"
+"classtr_1_1audio__stream.html#a513ff296cf480d3afc49f98df87a3f58",
+"classtr_1_1defer.html#a70bec5d21322110dfb48548ed5cdca6b",
+"classtr_1_1graphics__context.html#a27e01e4ee5884513047b05aae7bb6237",
+"classtr_1_1pixel__iterator.html#aee853584d62b6e09a588d3346e3c3e5e",
+"classtr_1_1texture.html#a782b2ba160efb0ecf87ca68048d3baff",
+"classtr_1_1window__open__error.html#adfc8db36f032f6629be2b10ebb6364fd",
+"group__audio__source.html#ga12b7617e2889c1c8c6eca31545cffc9a",
+"group__keyboard.html#gga2486b4522ec6a5959377cec072e5f33da386a023bd38fab85cb531824bfe9a879",
+"group__rgba.html#ga566687e527fa7aa2e9087dda4b8bc005",
+"namespacetr.html#ga1ebf34a83293fd952afab49b44f7b49a",
+"namespacetr_1_1literals_1_1integer__literals.html#aa26472820fdde319b9fc23e78e44c697",
+"structtr_1_1binary__reader_3_01UnsignedInteger_01_4.html",
+"structtr_1_1rgba.html#a510af33e201841ce58601142e5bf9166"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

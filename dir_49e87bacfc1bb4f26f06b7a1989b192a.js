@@ -21,7 +21,7 @@ var dir_49e87bacfc1bb4f26f06b7a1989b192a =
     [ "dynamic_ref_cast.hpp", "dynamic__ref__cast_8hpp.html", "dynamic__ref__cast_8hpp" ],
     [ "encryption.hpp", "encryption_8hpp.html", "encryption_8hpp" ],
     [ "enum.hpp", "enum_8hpp.html", "enum_8hpp" ],
-    [ "exception.hpp", "utility_2exception_8hpp.html", null ],
+    [ "exception.hpp", "exception_8hpp.html", null ],
     [ "format_concepts.hpp", "format__concepts_8hpp.html", null ],
     [ "hash_concepts.hpp", "hash__concepts_8hpp.html", null ],
     [ "hash_map.hpp", "hash__map_8hpp.html", "hash__map_8hpp" ],

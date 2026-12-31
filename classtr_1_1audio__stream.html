@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtr_1_1aud
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">tr::audio_stream Class Reference<span class="mlabels"><span class="mlabel abstract">abstract</span></span></div></div>
+  <div class="headertitle"><div class="title">tr::audio_stream Class Reference<span class="mlabels"><span class="mlabel abstract">abstract</span></span><div class="ingroups"><a class="el" href="group__audio.html">Audio module</a> &raquo; <a class="el" href="group__audio__stream.html">Audio streams</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -138,43 +138,43 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6c2c7c84fbcebf0a2add5837b677eabb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes an audio stream.  <br /></td></tr>
 <tr class="memitem:a2efcd27edf05e891074ca1c7d6ccf1f7" id="r_a2efcd27edf05e891074ca1c7d6ccf1f7"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="#a2efcd27edf05e891074ca1c7d6ccf1f7">~audio_stream</a> () noexcept=default</td></tr>
 <tr class="memdesc:a2efcd27edf05e891074ca1c7d6ccf1f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the audio stream.  <br /></td></tr>
-<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Modifiers</div></td></tr>
+<tr class="memitem:a63ad260440f6f3802ab71905346fef70" id="r_a63ad260440f6f3802ab71905346fef70"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a63ad260440f6f3802ab71905346fef70">set_looping</a> (bool looping)</td></tr>
+<tr class="memdesc:a63ad260440f6f3802ab71905346fef70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets whether the stream is looping.  <br /></td></tr>
+<tr class="memitem:a5a2207ec8c85266e5430ec3f93e530fb" id="r_a5a2207ec8c85266e5430ec3f93e530fb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5a2207ec8c85266e5430ec3f93e530fb">set_loop_start</a> (<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> loop_start)</td></tr>
+<tr class="memdesc:a5a2207ec8c85266e5430ec3f93e530fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the loop start of the stream.  <br /></td></tr>
+<tr class="memitem:a664e8248e12b76e24f0d79b2975d138c" id="r_a664e8248e12b76e24f0d79b2975d138c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a664e8248e12b76e24f0d79b2975d138c">set_loop_end</a> (<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> loop_end)</td></tr>
+<tr class="memdesc:a664e8248e12b76e24f0d79b2975d138c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the loop end of the stream.  <br /></td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
 <tr class="memitem:a8bfc38301fe686d9eb720ab28c723a40" id="r_a8bfc38301fe686d9eb720ab28c723a40"><td class="memItemLeft">virtual <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8bfc38301fe686d9eb720ab28c723a40">length</a> () const =0</td></tr>
-<tr class="memdesc:a8bfc38301fe686d9eb720ab28c723a40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the length of the stream.  <br /></td></tr>
+<tr class="memdesc:a8bfc38301fe686d9eb720ab28c723a40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the length of the stream.  <br /></td></tr>
 <tr class="memitem:aaf373f6a471f5d782c15ed2e0703eb43" id="r_aaf373f6a471f5d782c15ed2e0703eb43"><td class="memItemLeft">virtual int&#160;</td><td class="memItemRight"><a class="el" href="#aaf373f6a471f5d782c15ed2e0703eb43">channels</a> () const =0</td></tr>
-<tr class="memdesc:aaf373f6a471f5d782c15ed2e0703eb43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the number of channels in the stream.  <br /></td></tr>
+<tr class="memdesc:aaf373f6a471f5d782c15ed2e0703eb43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of channels in the stream.  <br /></td></tr>
 <tr class="memitem:a343a4fb5e1eb893089ae23b816f3a30c" id="r_a343a4fb5e1eb893089ae23b816f3a30c"><td class="memItemLeft">virtual int&#160;</td><td class="memItemRight"><a class="el" href="#a343a4fb5e1eb893089ae23b816f3a30c">sample_rate</a> () const =0</td></tr>
 <tr class="memdesc:a343a4fb5e1eb893089ae23b816f3a30c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the sample rate of the stream.  <br /></td></tr>
-<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">IO</div></td></tr>
+<tr class="memitem:a513ff296cf480d3afc49f98df87a3f58" id="r_a513ff296cf480d3afc49f98df87a3f58"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a513ff296cf480d3afc49f98df87a3f58">looping</a> () const noexcept</td></tr>
+<tr class="memdesc:a513ff296cf480d3afc49f98df87a3f58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the stream is looping.  <br /></td></tr>
+<tr class="memitem:a351bc8f9e7ae5a53b6ddee91e3b6a5d6" id="r_a351bc8f9e7ae5a53b6ddee91e3b6a5d6"><td class="memItemLeft"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="#a351bc8f9e7ae5a53b6ddee91e3b6a5d6">loop_start</a> () const noexcept</td></tr>
+<tr class="memdesc:a351bc8f9e7ae5a53b6ddee91e3b6a5d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the loop start of the stream.  <br /></td></tr>
+<tr class="memitem:a5ee060ae392c94f0f113972c5d509aaa" id="r_a5ee060ae392c94f0f113972c5d509aaa"><td class="memItemLeft"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5ee060ae392c94f0f113972c5d509aaa">loop_end</a> () const</td></tr>
+<tr class="memdesc:a5ee060ae392c94f0f113972c5d509aaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the loop end of the stream.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pro-static-attribs" class="groupheader"><a id="pro-static-attribs" name="pro-static-attribs"></a>
+Static Protected Attributes</h2></td></tr>
+<tr id="pro-static-attribs-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Sentinels</div></td></tr>
+<tr class="memitem:ab5945fe521d8fcded9eaa6a374d1d108" id="r_ab5945fe521d8fcded9eaa6a374d1d108"><td class="memItemLeft">static constexpr <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab5945fe521d8fcded9eaa6a374d1d108">unknown_loop_point</a> {std::numeric_limits&lt;<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&gt;::max()}</td></tr>
+<tr class="memdesc:ab5945fe521d8fcded9eaa6a374d1d108"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sentinel representing an unknown ending loop point.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
+Operations</h2></td></tr>
 <tr class="memitem:a2915229c4b7de063f2e34c7a58a9d660" id="r_a2915229c4b7de063f2e34c7a58a9d660"><td class="memItemLeft">virtual <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2915229c4b7de063f2e34c7a58a9d660">tell</a> () const =0</td></tr>
-<tr class="memdesc:a2915229c4b7de063f2e34c7a58a9d660"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the current offset within the stream.  <br /></td></tr>
+<tr class="memdesc:a2915229c4b7de063f2e34c7a58a9d660"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the current offset within the stream.  <br /></td></tr>
 <tr class="memitem:afe13d3caf719abaf09854e4fefa05275" id="r_afe13d3caf719abaf09854e4fefa05275"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#afe13d3caf719abaf09854e4fefa05275">seek</a> (<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> where)=0</td></tr>
 <tr class="memdesc:afe13d3caf719abaf09854e4fefa05275"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seeks to an offset relative to the beginning.  <br /></td></tr>
 <tr class="memitem:aae4573d5abd7e645ec66ca89f60a3774" id="r_aae4573d5abd7e645ec66ca89f60a3774"><td class="memItemLeft">std::span&lt; <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a79db663f0e653c7d88222bd0453689e0">i16</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aae4573d5abd7e645ec66ca89f60a3774">read</a> (std::span&lt; <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a79db663f0e653c7d88222bd0453689e0">i16</a> &gt; buffer)</td></tr>
 <tr class="memdesc:aae4573d5abd7e645ec66ca89f60a3774"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads from the stream and returns the span of the buffer that was written to.  <br /></td></tr>
-<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Looping</div></td></tr>
-<tr class="memitem:aebe4e6595457a6ca28be26d53a7678ff" id="r_aebe4e6595457a6ca28be26d53a7678ff"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aebe4e6595457a6ca28be26d53a7678ff">looping</a> () const</td></tr>
-<tr class="memdesc:aebe4e6595457a6ca28be26d53a7678ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether the stream is looping.  <br /></td></tr>
-<tr class="memitem:a63ad260440f6f3802ab71905346fef70" id="r_a63ad260440f6f3802ab71905346fef70"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a63ad260440f6f3802ab71905346fef70">set_looping</a> (bool looping)</td></tr>
-<tr class="memdesc:a63ad260440f6f3802ab71905346fef70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets whether the stream is looping.  <br /></td></tr>
-<tr class="memitem:a42e8aa70048781442e6d954f4c103b38" id="r_a42e8aa70048781442e6d954f4c103b38"><td class="memItemLeft"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="#a42e8aa70048781442e6d954f4c103b38">loop_start</a> () const</td></tr>
-<tr class="memdesc:a42e8aa70048781442e6d954f4c103b38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the loop start of the stream.  <br /></td></tr>
-<tr class="memitem:a5a2207ec8c85266e5430ec3f93e530fb" id="r_a5a2207ec8c85266e5430ec3f93e530fb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5a2207ec8c85266e5430ec3f93e530fb">set_loop_start</a> (<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> loop_start)</td></tr>
-<tr class="memdesc:a5a2207ec8c85266e5430ec3f93e530fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the loop start of the stream.  <br /></td></tr>
-<tr class="memitem:a5ee060ae392c94f0f113972c5d509aaa" id="r_a5ee060ae392c94f0f113972c5d509aaa"><td class="memItemLeft"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5ee060ae392c94f0f113972c5d509aaa">loop_end</a> () const</td></tr>
-<tr class="memdesc:a5ee060ae392c94f0f113972c5d509aaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the loop end of the stream.  <br /></td></tr>
-<tr class="memitem:a664e8248e12b76e24f0d79b2975d138c" id="r_a664e8248e12b76e24f0d79b2975d138c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a664e8248e12b76e24f0d79b2975d138c">set_loop_end</a> (<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> loop_end)</td></tr>
-<tr class="memdesc:a664e8248e12b76e24f0d79b2975d138c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the loop end of the stream.  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
-Protected Member Functions</h2></td></tr>
 <tr class="memitem:a308cbb7335621644badd8f9f4af4d61b" id="r_a308cbb7335621644badd8f9f4af4d61b"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a308cbb7335621644badd8f9f4af4d61b">raw_read</a> (std::span&lt; <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a79db663f0e653c7d88222bd0453689e0">i16</a> &gt; buffer)=0</td></tr>
 <tr class="memdesc:a308cbb7335621644badd8f9f4af4d61b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads samples to a destination buffer.  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pro-static-attribs" class="groupheader"><a id="pro-static-attribs" name="pro-static-attribs"></a>
-Static Protected Attributes</h2></td></tr>
-<tr class="memitem:ab5945fe521d8fcded9eaa6a374d1d108" id="r_ab5945fe521d8fcded9eaa6a374d1d108"><td class="memItemLeft">static constexpr <a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab5945fe521d8fcded9eaa6a374d1d108">unknown_loop_point</a> {std::numeric_limits&lt;<a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a>&gt;::max()}</td></tr>
-<tr class="memdesc:ab5945fe521d8fcded9eaa6a374d1d108"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sentinel representing an unknown ending loop point.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a6c2c7c84fbcebf0a2add5837b677eabb" name="a6c2c7c84fbcebf0a2add5837b677eabb"></a>
@@ -232,6 +232,88 @@ Static Protected Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a63ad260440f6f3802ab71905346fef70" name="a63ad260440f6f3802ab71905346fef70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63ad260440f6f3802ab71905346fef70">&#9670;&#160;</a></span>set_looping()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tr::audio_stream::set_looping </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>looping</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets whether the stream is looping. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">looping</td><td><span class="tt">true</span> if the stream should loop, <span class="tt">false</span> otherwise. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd></dd></dl>
+<p>This function only throws if the specialization of <a class="el" href="#afe13d3caf719abaf09854e4fefa05275" title="Seeks to an offset relative to the beginning.">seek()</a> or <a class="el" href="#a2915229c4b7de063f2e34c7a58a9d660" title="Returns the current offset within the stream.">tell()</a> throws.</p>
+<p>If an exception is thrown and the specialized methods provide a strong exception guarantee, this function has no effect (strong exception guarantee). </p>
+
+</div>
+</div>
+<a id="a5a2207ec8c85266e5430ec3f93e530fb" name="a5a2207ec8c85266e5430ec3f93e530fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a2207ec8c85266e5430ec3f93e530fb">&#9670;&#160;</a></span>set_loop_start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tr::audio_stream::set_loop_start </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a></td>          <td class="paramname"><span class="paramname"><em>loop_start</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the loop start of the stream. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">loop_start</td><td>Starting loop frame of the stream (will be clamped between <span class="tt">0</span> and <span class="tt"><a class="el" href="#a5ee060ae392c94f0f113972c5d509aaa" title="Returns the loop end of the stream.">loop_end()</a> - 1</span>). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section user"><dt>Exception safety</dt><dd></dd></dl>
+<p>This function only throws if the specialization of <a class="el" href="#a8bfc38301fe686d9eb720ab28c723a40" title="Returns the length of the stream.">length()</a> throws.</p>
+<p>If an exception is thrown and the specialized method provides a strong exception guarantee, this function has no effect (strong exception guarantee). </p>
+
+</div>
+</div>
+<a id="a664e8248e12b76e24f0d79b2975d138c" name="a664e8248e12b76e24f0d79b2975d138c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a664e8248e12b76e24f0d79b2975d138c">&#9670;&#160;</a></span>set_loop_end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tr::audio_stream::set_loop_end </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a></td>          <td class="paramname"><span class="paramname"><em>loop_end</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the loop end of the stream. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">loop_end</td><td>Ending loop frame of the stream (will be clamped between <span class="tt"><a class="el" href="#a351bc8f9e7ae5a53b6ddee91e3b6a5d6" title="Returns the loop start of the stream.">loop_start()</a> + 1</span> and the length of the stream). This function only throws if the specialization of <a class="el" href="#afe13d3caf719abaf09854e4fefa05275" title="Seeks to an offset relative to the beginning.">seek()</a>, <a class="el" href="#a2915229c4b7de063f2e34c7a58a9d660" title="Returns the current offset within the stream.">tell()</a>, or <a class="el" href="#a8bfc38301fe686d9eb720ab28c723a40" title="Returns the length of the stream.">length()</a> throws.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>If an exception is thrown and the specialized methods provide a strong exception guarantee, this function has no effect (strong exception guarantee). </p>
+
+</div>
+</div>
 <a id="a8bfc38301fe686d9eb720ab28c723a40" name="a8bfc38301fe686d9eb720ab28c723a40"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8bfc38301fe686d9eb720ab28c723a40">&#9670;&#160;</a></span>length()</h2>
 
@@ -255,7 +337,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the length of the stream. </p>
+<p>Returns the length of the stream. </p>
 <dl class="section return"><dt>Returns</dt><dd>Number of frames in the stream. </dd></dl>
 
 </div>
@@ -283,7 +365,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the number of channels in the stream. </p>
+<p>Returns the number of channels in the stream. </p>
 <dl class="section return"><dt>Returns</dt><dd>Number of audio channels in the stream. </dd></dl>
 
 </div>
@@ -316,6 +398,92 @@ Static Protected Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a513ff296cf480d3afc49f98df87a3f58" name="a513ff296cf480d3afc49f98df87a3f58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a513ff296cf480d3afc49f98df87a3f58">&#9670;&#160;</a></span>looping()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tr::audio_stream::looping </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks whether the stream is looping. </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the stream is looping, <span class="tt">false</span> otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a351bc8f9e7ae5a53b6ddee91e3b6a5d6" name="a351bc8f9e7ae5a53b6ddee91e3b6a5d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a351bc8f9e7ae5a53b6ddee91e3b6a5d6">&#9670;&#160;</a></span>loop_start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> tr::audio_stream::loop_start </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the loop start of the stream. </p>
+<dl class="section return"><dt>Returns</dt><dd>Starting loop frame of the stream. </dd></dl>
+
+</div>
+</div>
+<a id="a5ee060ae392c94f0f113972c5d509aaa" name="a5ee060ae392c94f0f113972c5d509aaa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ee060ae392c94f0f113972c5d509aaa">&#9670;&#160;</a></span>loop_end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> tr::audio_stream::loop_end </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the loop end of the stream. </p>
+<dl class="section user"><dt>Exception safety</dt><dd></dd></dl>
+<p>This function only throws if the specialization of <a class="el" href="#a8bfc38301fe686d9eb720ab28c723a40" title="Returns the length of the stream.">length()</a> throws.</p>
+<p>If an exception is thrown and the specialized method provides a strong exception guarantee, this function has no effect (strong exception guarantee). </p><dl class="section return"><dt>Returns</dt><dd>Ending loop frame of the stream. </dd></dl>
+
+</div>
+</div>
 <a id="a2915229c4b7de063f2e34c7a58a9d660" name="a2915229c4b7de063f2e34c7a58a9d660"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2915229c4b7de063f2e34c7a58a9d660">&#9670;&#160;</a></span>tell()</h2>
 
@@ -339,7 +507,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gets the current offset within the stream. </p>
+<p>Returns the current offset within the stream. </p>
 <dl class="section return"><dt>Returns</dt><dd>Offset frames within the stream. </dd></dl>
 
 </div>
@@ -399,166 +567,9 @@ Static Protected Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Written-to span of the buffer. </dd></dl>
-
-</div>
-</div>
-<a id="aebe4e6595457a6ca28be26d53a7678ff" name="aebe4e6595457a6ca28be26d53a7678ff"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aebe4e6595457a6ca28be26d53a7678ff">&#9670;&#160;</a></span>looping()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool tr::audio_stream::looping </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets whether the stream is looping. </p>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the stream is looping, <span class="tt">false</span> otherwise. </dd></dl>
-
-</div>
-</div>
-<a id="a63ad260440f6f3802ab71905346fef70" name="a63ad260440f6f3802ab71905346fef70"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a63ad260440f6f3802ab71905346fef70">&#9670;&#160;</a></span>set_looping()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void tr::audio_stream::set_looping </td>
-          <td>(</td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>looping</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Sets whether the stream is looping. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">looping</td><td><span class="tt">true</span> if the stream should loop, <span class="tt">false</span> otherwise. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a42e8aa70048781442e6d954f4c103b38" name="a42e8aa70048781442e6d954f4c103b38"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a42e8aa70048781442e6d954f4c103b38">&#9670;&#160;</a></span>loop_start()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> tr::audio_stream::loop_start </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets the loop start of the stream. </p>
-<dl class="section return"><dt>Returns</dt><dd>Starting loop frame of the stream. </dd></dl>
-
-</div>
-</div>
-<a id="a5a2207ec8c85266e5430ec3f93e530fb" name="a5a2207ec8c85266e5430ec3f93e530fb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5a2207ec8c85266e5430ec3f93e530fb">&#9670;&#160;</a></span>set_loop_start()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void tr::audio_stream::set_loop_start </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a></td>          <td class="paramname"><span class="paramname"><em>loop_start</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Sets the loop start of the stream. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">loop_start</td><td>Starting loop frame of the stream (will be clamped between <span class="tt">0</span> and <span class="tt"><a class="el" href="#a5ee060ae392c94f0f113972c5d509aaa" title="Gets the loop end of the stream.">loop_end()</a> - 1</span>). </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a5ee060ae392c94f0f113972c5d509aaa" name="a5ee060ae392c94f0f113972c5d509aaa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5ee060ae392c94f0f113972c5d509aaa">&#9670;&#160;</a></span>loop_end()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a> tr::audio_stream::loop_end </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gets the loop end of the stream. </p>
-<dl class="section return"><dt>Returns</dt><dd>Ending loop frame of the stream. </dd></dl>
-
-</div>
-</div>
-<a id="a664e8248e12b76e24f0d79b2975d138c" name="a664e8248e12b76e24f0d79b2975d138c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a664e8248e12b76e24f0d79b2975d138c">&#9670;&#160;</a></span>set_loop_end()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void tr::audio_stream::set_loop_end </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="namespacetr_1_1aliases_1_1integer__aliases.html#a401704cad707ec504dfeae361641bb9b">usize</a></td>          <td class="paramname"><span class="paramname"><em>loop_end</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Sets the loop end of the stream. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">loop_end</td><td>Ending loop frame of the stream (will be clamped between <span class="tt"><a class="el" href="#a42e8aa70048781442e6d954f4c103b38" title="Gets the loop start of the stream.">loop_start()</a> + 1</span> and the length of the stream). </td></tr>
-  </table>
-  </dd>
-</dl>
+<dl class="section user"><dt>Exception safety</dt><dd></dd></dl>
+<p>This function only throws if the specialization of <a class="el" href="#a8bfc38301fe686d9eb720ab28c723a40" title="Returns the length of the stream.">length()</a> throws.</p>
+<p>If an exception is thrown and the specialized method provides a basic exception guarantee, <span class="tt">*this</span> is left in a valid, but unspecified state (basic exception guarantee). </p><dl class="section return"><dt>Returns</dt><dd>Written-to span of the buffer. </dd></dl>
 
 </div>
 </div>
